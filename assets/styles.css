@@ -1711,7 +1711,7 @@ svg.map-svg{ width:100%; height:auto; display:block; }
 
 /* ---------- compact desktop menu: the whole menu fits a normal laptop window, no scrollbar ----------
    Always (wide screens, desktop view): no tagline under the menu, and Contact + Comments share one line at the end instead of an "About" section.
-   Only on windows up to 920 px tall: slimmer rows, tighter spacing, a smaller logo. The phone menu (data-view="mobile") and the narrow strip are untouched. */
+   Only on windows up to 1050 px tall: slimmer rows, tighter spacing, a smaller logo. The phone menu (data-view="mobile") and the narrow strip are untouched. */
 @media (min-width: 761px){
   html:not([data-view="mobile"]) .sidebar-footer{ display:none; }
   html:not([data-view="mobile"]) nav.sidebar-nav{ display:grid; grid-template-columns:1fr 1fr; }
@@ -1720,7 +1720,7 @@ svg.map-svg{ width:100%; height:auto; display:block; }
   html:not([data-view="mobile"]) nav.sidebar-nav > a.nav-about .dot{ display:none; }
   html:not([data-view="mobile"]) nav.sidebar-nav > .nav-heading.nav-about{ height:0; overflow:hidden; font-size:0; padding:0; margin:10px 12px 0; border-top:1px solid var(--border); }
 }
-@media (min-width: 761px) and (max-height: 920px){
+@media (min-width: 761px) and (max-height: 1050px){
   html:not([data-view="mobile"]) .sidebar{ padding:12px 14px; gap:12px; }
   html:not([data-view="mobile"]) .sidebar-logo img{ max-width:140px; }
   html:not([data-view="mobile"]) nav.sidebar-nav{ gap:2px; }

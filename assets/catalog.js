@@ -12,6 +12,14 @@ const STATS_CATALOG = [
     url: "powertrain-mix-by-country.html?period=latest#elec-share-card"   // opens on Electrified Share by Country, last fully loaded month
   },
   {
+    title: "Single Country One Pager",
+    subject: "Country · One-page brief",
+    keywords: ["country", "one pager", "one-page", "brief", "profile", "ranking", "rankings", "brands", "models", "best sellers", "most sold", "ev share", "bev", "france", "norway", "germany", "summary", "print", "pdf"],
+    description: "One country on one page: the electric share of new cars and how it moved, who gained and who lost, the most sold brands and models, rankings against other countries, and the longer view.",
+    tag: "2000–2026",
+    url: "country-one-pager.html"
+  },
+  {
     title: "Manufacturers",
     subject: "World · Brands, groups & models",
     keywords: ["manufacturer", "brand", "model", "toyota", "tesla", "byd", "volkswagen", "group", "ranking", "top 50", "market share", "world sales", "country", "growth", "model y", "china", "us", "united states"],

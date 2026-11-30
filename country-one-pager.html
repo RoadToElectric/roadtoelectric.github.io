@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Country One Pager</title>
+<meta name="description" content="One country on one page: electric share of new cars, who gained and who lost, most sold brands and models, and rankings against other countries.">
+<link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/mobile.css?v=12">
+<script src="assets/view-mode.js?v=8"></script>
+<script src="assets/page-views.js?v=6" defer></script>
+<script src="assets/section-link.js?v=4" defer></script>
+<script src="assets/tooltip-fit.js" defer></script>
+<script src="assets/deeplink.js?v=2"></script>
+<style>
+  :root{ --f-bev:#1e8f5f; --f-phev:#2563eb; --f-hev:#f4a742; --f-petrol:#1a1a1a; --f-diesel:#6b7280; --f-others:#8b5cf6; --f-comb:#c3bdae; --f-total:#0a80d0; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --f-petrol:#d7dee8; --f-comb:#6d6a60; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; } }
+  :root[data-theme="dark"]{ --f-petrol:#d7dee8; --f-comb:#6d6a60; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; }
+  .page.op-page{ max-width:1020px; }
+  /* filters */
+  .op-filters{ position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 20px; padding:12px 16px; border:1px solid var(--border); border-radius:14px; background:color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(0,24,48,.10); }
+  .op-f{ display:flex; flex-direction:column; gap:5px; }
+  .op-f > label, .op-f > span.l{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+  .op-f select{ font:inherit; font-size:15px; font-weight:700; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:220px; }
+  .op-per{ flex:1; min-width:300px; }
+  .op-per .row{ display:flex; align-items:center; gap:10px; }
+  .op-per input[type=range]{ flex:1; accent-color:var(--f-bev); min-width:0; }
+  .op-arrow{ flex:0 0 36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:20px; font-weight:900; cursor:pointer; line-height:1; }
+  .op-arrow:hover:not(:disabled){ background:var(--f-bev); border-color:var(--f-bev); color:#fff; }
+  .op-arrow:disabled{ opacity:.3; cursor:default; }
+  .op-ends{ display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); padding:0 46px; margin-top:-2px; }
+  #op-period{ font-size:13px; font-weight:800; color:var(--text); text-transform:none; letter-spacing:0; margin-left:8px; }
+  .op-btn{ font:inherit; font-size:12.5px; font-weight:800; padding:9px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--text); cursor:pointer; }
+  /* the sheet */
+  #one-pager{ position:relative; padding:26px 30px 20px; scroll-margin-top:110px; }
+  #op-sheet h1, #op-sheet h2, #op-sheet h3, .op-title{ font-family:Georgia, "Source Serif 4", "Times New Roman", serif; }
+  .op-head{ display:flex; align-items:center; gap:16px; border-bottom:2px solid var(--text); padding-bottom:14px; margin-top:16px; }
+  #one-pager > .rte-copy-chart, #one-pager > .rte-sec-link{ float:none; position:absolute; top:10px; right:14px; margin:0; }
+  #one-pager > .rte-sec-link{ right:52px; }
+  .op-warn{ font-size:11.5px; line-height:1.45; margin:0 0 8px; padding:6px 10px; border-radius:8px; background:color-mix(in srgb, #f4a742 18%, transparent); }
+  .op-bigfl{ width:62px; height:42px; object-fit:cover; border-radius:4px; box-shadow:0 0 0 1px var(--border); flex:0 0 auto; }
+  .op-bigfl.blank, .op-mfl.blank{ display:inline-block; background:var(--surface-alt); }
+  .op-name{ flex:1; min-width:0; }
+  .op-title{ font-size:30px; font-weight:700; line-height:1.1; }
+  .op-kicker{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin-top:3px; }
+  .op-map{ width:132px; height:86px; flex:0 0 auto; border-radius:8px; overflow:hidden; }
+  .op-map svg{ width:132px; height:86px; display:block; }
+  .op-through{ text-align:right; flex:0 0 auto; }
+  .op-through span{ display:block; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-muted); }
+  .op-through b{ font-size:15px; }
+  #op-sheet h1.op-headline{ font-size:clamp(21px,3vw,27px); line-height:1.2; margin:16px 0 4px; }
+  .op-lead{ font-size:15px; color:var(--text-muted); margin:0 0 14px; line-height:1.45; }
+  .op-hero{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.15fr); gap:22px; align-items:start; }
+  .op-hero.solo{ grid-template-columns:1fr; }
+  .op-lab{ font-size:10.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); }
+  .op-big{ font-family:Georgia, serif; font-size:66px; line-height:1.05; color:var(--f-bev); font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums lining-nums; }
+  .op-big small{ font-size:30px; margin-left:2px; }
+  .op-lab2{ font-size:13px; color:var(--text-muted); }
+  .op-chip{ display:inline-block; margin:9px 0 6px; padding:4px 10px; border-radius:999px; font-size:12.5px; font-weight:800; background:var(--surface-alt); }
+  .op-chip.up{ color:var(--op-up); background:color-mix(in srgb, var(--op-up) 14%, transparent); }
+  .op-chip.down{ color:var(--op-down); background:color-mix(in srgb, var(--op-down) 12%, transparent); }
+  .op-kv{ font-size:12.5px; color:var(--text-muted); margin-top:3px; }
+  .op-kv b{ color:var(--text); }
+  .op-kv b.up{ color:var(--op-up); } .op-kv b.down{ color:var(--op-down); }
+  .op-vol{ margin-top:14px; padding-top:10px; border-top:1px solid var(--border); }
+  .op-mid{ font-family:Georgia, serif; font-size:30px; font-weight:700; font-variant-numeric:tabular-nums lining-nums; }
+  .op-hero.solo .op-vol{ margin-top:0; border-top:0; padding-top:0; }
+  .op-chart svg, .op-cmp svg, .op-two svg{ display:block; width:100%; height:auto; }
+  #op-sheet svg .ax{ font-size:10.5px; fill:var(--text-muted); }
+  #op-sheet svg .lg{ font-size:10.5px; fill:var(--text); }
+  #op-sheet svg .lgv{ font-size:12px; font-weight:800; fill:var(--text); }
+  #op-sheet svg .bv{ font-size:10px; font-weight:800; fill:var(--text); }
+  #op-sheet svg .hov:hover{ fill:rgba(127,127,127,.18); }
+  .op-fluct{ font-size:12.5px; color:var(--text-muted); margin:10px 0 0; }
+  .op-fluct b{ color:var(--text); }
+  .op-sec{ border-top:1px solid var(--border); margin-top:16px; padding-top:14px; }
+  .op-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; align-items:start; }
+  .op-two.solo{ grid-template-columns:1fr; }
+  .op-two.rk2{ grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
+  #op-sheet h2{ font-size:19px; margin:0 0 3px; }
+  #op-sheet h3{ font-size:17px; margin:0 0 3px; }
+  .op-sub{ font-size:12.5px; color:var(--text-muted); margin:0 0 8px; }
+  .op-boardh{ font-size:12px; font-weight:800; margin:0 0 6px; }
+  .op-none{ font-size:13px; color:var(--text-muted); font-style:italic; }
+  .op-foot{ font-size:11px; color:var(--text-muted); margin:7px 0 0; line-height:1.45; }
+  .op-scroll{ overflow-x:auto; }
+  table.op-t{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  table.op-t th{ font-size:10.5px; font-weight:700; color:var(--text-muted); text-align:right; padding:2px 6px 4px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  table.op-t td{ padding:3.5px 6px; text-align:right; border-bottom:1px solid color-mix(in srgb, var(--border) 55%, transparent); white-space:nowrap; }
+  table.op-t td.nm{ text-align:left; font-weight:700; }
+  table.op-t th:first-child, table.op-t th:nth-child(2){ text-align:left; }
+  table.op-t td.rk{ text-align:left; color:var(--text-muted); width:20px; }
+  table.op-t td.nm a{ color:inherit; text-decoration:none; }
+  table.op-t td.nm a:hover{ text-decoration:underline; }
+  table.op-t .br{ font-weight:500; color:var(--text-muted); }
+  table.op-t td.barc{ width:32%; min-width:50px; }
+  table.op-t td.mut, table.op-t tr.mutr td{ color:var(--text-muted); font-weight:500; }
+  table.op-t td.up{ color:var(--op-up); } table.op-t td.down{ color:var(--op-down); } table.op-t td.flat{ color:var(--text-muted); }
+  .op-bar{ display:block; height:10px; }
+  .op-mix{ display:flex; height:10px; border-radius:3px; overflow:hidden; min-width:2px; }
+  .op-mix i{ display:block; height:100%; }
+  table.op-gl td{ padding-top:5px; padding-bottom:5px; }
+  table.op-gl td.barc{ width:42%; }
+  table.op-gl th{ white-space:normal; }
+  .op-div{ display:block; position:relative; height:12px; }
+  .op-div i{ position:absolute; top:0; height:12px; border-radius:2px; min-width:1px; }
+  .op-div em{ position:absolute; top:-5px; bottom:-5px; width:1px; background:var(--text-muted); }
+  table.op-ranks tr[data-metric]{ cursor:pointer; }
+  table.op-ranks tr[data-metric]:hover{ background:var(--surface-alt); }
+  table.op-ranks tr.sel{ background:color-mix(in srgb, var(--f-bev) 13%, transparent); }
+  table.op-ranks td.nm{ white-space:normal; }
+  table.op-ranks .nb{ display:block; font-weight:500; font-size:10.5px; color:var(--text-muted); }
+  table.op-ranks td.rkv b{ font-family:Georgia, serif; font-size:16px; }
+  table.op-ranks td.rkv span{ color:var(--text-muted); font-size:11px; }
+  table.op-ranks td.pos{ width:72px; }
+  table.op-ranks td.pos span{ display:block; position:relative; height:4px; width:60px; border-radius:2px; background:var(--surface-alt); }
+  table.op-ranks td.pos i{ position:absolute; top:-3px; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--f-bev); }
+  table.op-board tr.go{ cursor:pointer; }
+  table.op-board tr.go:hover{ background:var(--surface-alt); }
+  table.op-board tr.me{ background:color-mix(in srgb, var(--f-bev) 16%, transparent); }
+  table.op-board tr.gap td{ text-align:center; color:var(--text-muted); padding:0; }
+  table.op-board sup{ color:var(--text-muted); font-weight:500; margin-left:3px; }
+  .op-mfl{ width:18px; height:12px; object-fit:cover; margin-right:6px; vertical-align:-1px; box-shadow:0 0 0 1px var(--border); }
+  .op-cmp{ display:grid; grid-template-columns:170px minmax(0,1fr); gap:14px; align-items:center; }
+  .op-cmpl{ display:flex; flex-direction:column; gap:3px; font-size:12.5px; color:var(--text-muted); }
+  .op-cmpl b{ color:var(--text); }
+  .op-key{ font-size:11px; color:var(--text-muted); display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin-top:4px; }
+  .op-key i{ width:9px; height:9px; border-radius:2px; display:inline-block; margin-left:8px; }
+  .op-fleet{ margin-top:16px; }
+  .op-fleetrow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+  .op-fleetrow > div{ border:1px solid var(--border); border-radius:10px; padding:9px 12px; }
+  .op-fleetrow span{ display:block; font-size:11px; font-weight:800; color:var(--text-muted); }
+  .op-fleetrow b{ display:block; font-family:Georgia, serif; font-size:26px; color:var(--f-bev); }
+  .op-fleetrow small{ display:block; font-size:11px; color:var(--text-muted); line-height:1.4; }
+  .op-footer{ border-top:2px solid var(--text); margin-top:16px; padding-top:10px; font-size:11px; color:var(--text-muted); line-height:1.5; }
+  .op-footer p{ margin:0 0 5px; }
+  .op-footer b{ color:var(--text); }
+  @media (max-width:760px){
+    .op-hero, .op-two, .op-two.rk2, .op-cmp{ grid-template-columns:minmax(0,1fr); }
+    .op-map{ display:none; }
+    .op-filters{ position:static; }
+    #one-pager{ padding:18px 14px; }
+    .op-title{ font-size:24px; }
+    .op-ends{ padding:0 4px; }
+    .op-per{ min-width:100%; }
+    table.op-t td.barc{ width:20%; min-width:30px; }
+    table.op-ranks .nb, table.op-ranks td.pos, table.op-ranks th:last-child{ display:none; }
+  }
+  html[data-view="mobile"] .op-hero, html[data-view="mobile"] .op-two, html[data-view="mobile"] .op-cmp{ grid-template-columns:minmax(0,1fr); }
+  /* print: the sheet alone, light colours, on two A4 pages (the brief and the brands; then models, rankings and the longer view) */
+  @page{ size:A4; margin:7mm; }
+  @media print{
+    :root, :root[data-theme="dark"], :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --surface-alt:#e8eef5; --text:#06182e; --text-muted:#46596e; --border:#cddcea; --f-petrol:#1a1a1a; --f-comb:#c3bdae; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .sidebar, .op-page .page-header, .op-filters, .page-views, #fm-copy, .rte-sec-link, .rte-copy-chart, footer.page-footer{ display:none !important; }
+    html, body{ background:#fff; }
+    .shell{ display:block !important; min-height:0 !important; } .main{ padding:0 !important; margin:0 !important; } .page.op-page{ padding:0 !important; margin:0 !important; max-width:none !important; display:block !important; }
+    #one-pager{ width:980px; zoom:.69; border:0; box-shadow:none; padding:0; }
+    .op-page2{ break-before:page; border-top:0; margin-top:0; padding-top:0; }
+    .op-two, .op-cmp, .op-fleet, tr, svg{ break-inside:avoid; }
+    .op-sec h2, .op-sec h3, .op-sub{ break-after:avoid; }
+    .op-head{ margin-top:0; }
+    .op-map{ display:block !important; }
+    .op-two{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important; } .op-two.solo{ grid-template-columns:1fr !important; } .op-two.rk2{ grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) !important; }
+    .op-hero{ grid-template-columns:minmax(0,1fr) minmax(0,2.15fr) !important; } .op-hero.solo{ grid-template-columns:1fr !important; }
+    .op-cmp{ grid-template-columns:170px minmax(0,1fr) !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html">
+      <img src="assets/road-to-electric-logo.webp" alt="Road to Electric — analyzing the current shift to EVs" width="204" height="91">
+      <span class="wordmark sr-only"><span class="brand">Road to Electric</span> <span class="sub">Analyzing the current shift to EVs</span></span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="dot"></span>Home</a>
+
+      <div class="nav-heading">Overview</div>
+      <a href="world-car-sales.html"><span class="dot"></span>World Car Sales</a>
+      <a href="powertrain-mix-by-country.html"><span class="dot"></span>Mix by Country</a>
+      <a href="country-one-pager.html" aria-current="page"><span class="dot"></span>Single Country One Pager</a>
+      <a href="manufacturers.html"><span class="dot"></span>Manufacturers</a>
+      <a href="ev-trucking.html"><span class="dot"></span>EV Trucking</a>
+      <a href="ev-buses.html"><span class="dot"></span>EV Buses</a>
+      <a href="autonomy-vehicles.html"><span class="dot"></span>Autonomy Vehicles</a>
+
+      <div class="nav-heading">Markets</div>
+      <a href="world-oil.html"><span class="dot"></span>World Oil</a>
+      <a href="population-energy.html"><span class="dot"></span>Population &amp; Energy</a>
+      <a href="charging-stations.html"><span class="dot"></span>EV Charging</a>
+      <a href="world-population.html"><span class="dot"></span>World Population</a>
+      <a href="energy-mix.html"><span class="dot"></span>Energy Mix</a>
+      <a href="gas-electricity-costs.html"><span class="dot"></span>Electricity &amp; Gas Costs per Country</a>
+
+      <div class="nav-heading">Trends</div>
+      <a class="nav-hot" href="eu-fsd-vote.html"><span class="dot"></span>EU Vote on Tesla FSD</a>
+      <a href="ev-vs-ice-cost.html"><span class="dot"></span>EV vs ICE Costs Simulator</a>
+      <a href="biggest-movers.html"><span class="dot"></span>Biggest Movers</a>
+
+      <div class="nav-heading nav-about">About</div>
+      <a class="nav-about" href="contact.html"><span class="dot"></span>Contact</a>
+      <a class="nav-about" href="comments.html"><span class="dot"></span>Comments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Monthly worldwide car sales &amp; powertrain stats — built for video &amp; social.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page op-page">
+      <header class="page-header">
+        <div class="eyebrow">Overview &middot; Single Country</div>
+        <h1>Single Country One Pager</h1>
+        <p class="subtitle">One country on one page: how fast it is going electric, which brands and models sell the most, and where it ranks. Pick a country, then move through time with the slider or the arrows.</p>
+      </header>
+
+      <div class="op-filters">
+        <div class="op-f"><label for="op-country">Country</label><select id="op-country"></select></div>
+        <div class="op-f op-per">
+          <span class="l">Period <span id="op-period" aria-live="polite"></span></span>
+          <div class="row">
+            <button type="button" class="op-arrow" id="op-prev" aria-label="Previous period" title="Previous period (left arrow key)">&#8249;</button>
+            <input type="range" id="op-slider" min="0" max="0" step="1" value="0" aria-label="Period">
+            <button type="button" class="op-arrow" id="op-next" aria-label="Next period" title="Next period (right arrow key)">&#8250;</button>
+          </div>
+          <div class="op-ends"><span id="op-first"></span><span id="op-last"></span></div>
+        </div>
+        <button type="button" class="op-btn" id="op-print">&#128424; Print / PDF</button>
+      </div>
+
+      <article class="card" id="one-pager"><div id="op-sheet"></div></article>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<script src="assets/country-iso2.js"></script>
+<script src="assets/country-monthly-data.js"></script>
+<script src="assets/country-yearly-data.js"></script>
+<script src="assets/manufacturer-monthly-data.js"></script>
+<script src="assets/manufacturer-yearly-data.js"></script>
+<script src="assets/rte-private.js"></script>
+<script src="assets/country-cars-on-road-data.js"></script>
+<script src="assets/population-energy-data.js"></script>
+<script src="assets/filter-memory.js?v=5"></script>
+<script src="assets/country-one-pager.js?v=7"></script>
+</body>
+</html>
