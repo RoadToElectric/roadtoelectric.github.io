@@ -4457,9 +4457,12 @@ fetch('assets/countries-50m.json').then(r => r.json()).then(topology => {
   projection.fitExtent([[10,10],[930,450]], geo);
   // opened without a query string: bring back the last filters (assets/filter-memory.js); a shared link with its own query always wins
   if(!window.location.search && window.FilterMemory){ const sv = FilterMemory.load(); if(sv && sv.qs) history.replaceState(null, '', window.location.pathname + '?' + sv.qs); }
+  // a country with sales totals only has no trend page to focus: a ?country= link opens its brand section instead (links from the Single Country One Pager)
+  const linked = new URLSearchParams(window.location.search).get('country');
   applyURLState();
   mixStateReady = true;
   recompute();
+  if(linked && !COUNTRIES_WITH_TREND.has(linked) && window.focusCountryBrands) window.focusCountryBrands(linked);
 });
 
 // --- legend chips (fuel types) — clickable to isolate, dimmed when filtered out ---

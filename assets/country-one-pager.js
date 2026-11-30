@@ -3,8 +3,9 @@
      MANUFACTURER_(MONTHLY|YEARLY)               brands
      MANUFACTURER_MODEL_(MONTHLY|YEARLY)         models (loaded after the first draw: large files)
      CARS_ON_ROAD, POPULATION_ENERGY, COUNTRY_ISO2
-   Two filters: the country, and a period slider. One slider step = one "data through" date:
+   Filters: the country, "Last 12 months / Current month", and a period slider. One slider step = one "data through" date:
      year  = a full calendar year        t12 = the 12 months ending at a month        ytd = January to a month (only where 12 months are not available)
+     month = one single month (the "Current month" view; the same board, built on that month alone)
    No new data file to maintain: a monthly load shows up here by itself. */
 (function(){
   'use strict';
@@ -65,20 +66,40 @@
       if(![...steps.keys()].some(k => Math.floor(k / 12) === y && k >= i)) steps.set(i, { end:i, kind:'ytd', data:agg([r]) });
     });
     const list = [...steps.values()].sort((a, b) => a.end - b.end);
-    return cache[c] = { c, months, annual, ytdRow, proj, win, steps:list };
+    const mlist = [...months.keys()].sort((a, b) => a - b).filter(i => +months.get(i).total > 0).map(i => ({ end:i, kind:'month', data:agg([months.get(i)]) }));
+    return cache[c] = { c, months, annual, ytdRow, proj, win, steps:list, msteps:mlist.length ? mlist : brandMonths(c, ytdRow) };
+  }
+  /* no monthly market file, but monthly brand lists that add up to the country's own year-to-date total: use them as the months.
+     The powertrain split is used only if the lists also reproduce the year-to-date battery-electric figure. */
+  function brandMonths(c, ytdRow){
+    const rows = MANUFACTURER_MONTHLY[c] || [], years = Object.keys(ytdRow).map(Number).sort((a, b) => b - a);
+    if(!rows.length || !years.length) return [];
+    const y = years[0], r = ytdRow[y], by = new Map();
+    rows.forEach(x => { const i = idxOf(x.year_month); if(!by.has(i)) by.set(i, []); by.get(i).push(x); });
+    const need = range(idx(y, 1), idx(y, r.months_covered || 1));
+    if(!need.every(i => by.has(i))) return [];
+    const sum = agg([].concat(...need.map(i => by.get(i))));
+    if(Math.abs(sum.total / r.total - 1) > 0.03) return [];
+    const split = +r.bev > 0 && Math.abs(sum.bev / r.bev - 1) <= 0.05;
+    return [...by.keys()].sort((a, b) => a - b).map(i => { const d = agg(by.get(i)); d.split = d.split && split; return { end:i, kind:'month', data:d, fromBrands:true }; });
   }
   const stepLabel = s => { const y = Math.floor(s.end / 12), m = s.end % 12 + 1;
-    return s.kind === 'year' ? 'Full year ' + y : s.kind === 't12' ? '12 months to ' + MONTH[m - 1] + ' ' + y : (m === 1 ? 'January ' + y : 'January–' + MONTH[m - 1] + ' ' + y); };
+    return s.kind === 'month' ? MONTH[m - 1] + ' ' + y : s.kind === 'year' ? 'Full year ' + y : s.kind === 't12' ? '12 months to ' + MONTH[m - 1] + ' ' + y : (m === 1 ? 'January ' + y : 'January–' + MONTH[m - 1] + ' ' + y); };
   const shortWin = s => { const y = Math.floor(s.end / 12), m = s.end % 12 + 1;
-    return s.kind === 'year' ? '' + y : s.kind === 't12' ? MON[m % 12] + ' ' + (m === 12 ? y : y - 1) + '–' + MON[m - 1] + ' ' + y : (m === 1 ? 'Jan ' + y : 'Jan–' + MON[m - 1] + ' ' + y); };
+    return s.kind === 'month' ? mLabel(s.end) : s.kind === 'year' ? '' + y : s.kind === 't12' ? MON[m % 12] + ' ' + (m === 12 ? y : y - 1) + '–' + MON[m - 1] + ' ' + y : (m === 1 ? 'Jan ' + y : 'Jan–' + MON[m - 1] + ' ' + y); };
 
   /* like-for-like comparison for a step: { cur, prev, curLabel, prevLabel, same } */
   function comparison(c, s){
     const I = info(c), y = Math.floor(s.end / 12), m = s.end % 12 + 1, yearAgg = yy => I.annual[yy] ? agg([I.annual[yy]]) : null;
+    if(s.kind === 'month'){                                       // the same month a year earlier (seasons), else the month before
+      const at = i => { const x = I.msteps.find(z => z.end === i); return x && x.data; };
+      const yoy = at(s.end - 12), p = yoy || at(s.end - 1);
+      return p ? { cur:s.data, prev:p, curLabel:mLabel(s.end), prevLabel:mLabel(yoy ? s.end - 12 : s.end - 1), same:true, basis:yoy ? 'yoy' : 'mom' } : null;
+    }
     if(s.kind === 'year'){ const p = yearAgg(y - 1); return p && { cur:s.data, prev:p, curLabel:'' + y, prevLabel:'' + (y - 1), same:true }; }
     if(s.kind === 't12'){
       const p = I.win(range(s.end - 23, s.end - 12));
-      if(p) return { cur:s.data, prev:p, curLabel:shortWin(s), prevLabel:'the 12 months before', same:true };
+      if(p) return { cur:s.data, prev:p, curLabel:shortWin(s), prevLabel:'the previous 12 months', same:true };
       if(m === 12 && yearAgg(y - 1)) return { cur:s.data, prev:yearAgg(y - 1), curLabel:'' + y, prevLabel:'' + (y - 1), same:true };
     }
     const a = I.win(range(idx(y, 1), s.end)), b = I.win(range(idx(y - 1, 1), s.end - 12)), lab = m === 1 ? 'Jan ' : 'Jan–' + MON[m - 1] + ' ';
@@ -88,14 +109,15 @@
   }
   const share = (d, k) => d.total ? d[k] / d.total : 0;
   /* the words after a change figure: what is compared with what (the comparison window is not always the period on screen) */
-  const versus = (cm, s) => cm.prevLabel === 'the 12 months before' ? 'vs a year earlier' : s.kind === 't12' && /^Jan/.test(cm.curLabel) ? cm.curLabel + ' vs ' + cm.prevLabel : 'vs ' + cm.prevLabel;
+  const versus = (cm, s) => cm.prevLabel === 'the previous 12 months' ? 'year on year' : s.kind === 't12' && /^Jan/.test(cm.curLabel) ? cm.curLabel + ' against ' + cm.prevLabel : 'against ' + cm.prevLabel;
 
   /* ---------- state ---------- */
   const allCountries = [...new Set([].concat(
     Object.keys(typeof COUNTRY_MONTHLY !== 'undefined' ? COUNTRY_MONTHLY : {}), Object.keys(COUNTRY_YEARLY),
     Object.keys(MANUFACTURER_MONTHLY), Object.keys(MANUFACTURER_YEARLY)))].filter(c => info(c).steps.length).sort((a, b) => a.localeCompare(b));
-  const S = { country: allCountries.includes('France') ? 'France' : allCountries[0], end: 'latest', metric: 'bev', models: null };
-  const steps = () => info(S.country).steps;
+  const S = { country: allCountries.includes('France') ? 'France' : allCountries[0], end: 'latest', mode: '12m', metric: 'bev', models: null };
+  const monthly = () => S.mode === 'month' && info(S.country).msteps.length > 0;      // a country without monthly data shows the 12-month view
+  const steps = () => monthly() ? info(S.country).msteps : info(S.country).steps;
   function stepIndex(){
     const a = steps(); if(S.end === 'latest') return a.length - 1;
     const e = idxOf(S.end); let k = -1; a.forEach((s, n) => { if(s.end <= e) k = n; });
@@ -104,23 +126,24 @@
 
   /* ---------- headline ---------- */
   function fraction(s){
-    if(s >= 0.93) return 'Nearly every new car is battery electric.';
-    if(s < 0.0095) return 'Fewer than 1 in 100 new cars is battery electric.';
+    if(s >= 0.93) return 'Battery-electric cars now have almost the whole new-car market.';
+    if(s < 0.0095) return 'Battery-electric cars are still under 1% of new-car sales.';
+    if(s < 0.18) return 'Battery-electric cars hold ' + pct(s) + ' of the new-car market.';
     let best = null;
-    if(s < 0.18){ let n = Math.round(1 / s); if(n > 20) n = Math.round(n / 5) * 5; best = [1 / n, 1, n]; }
-    else [[1,5],[1,4],[1,3],[2,5],[1,2],[3,5],[2,3],[7,10],[3,4],[4,5],[9,10]].forEach(f => { const v = f[0] / f[1]; if(!best || Math.abs(v - s) < Math.abs(best[0] - s)) best = [v, f[0], f[1]]; });
-    const rel = (s - best[0]) / best[0], word = rel > 0.06 ? 'More than' : rel < -0.06 ? 'Nearly' : 'About';
-    return word + ' ' + best[1] + ' in ' + best[2] + ' new cars ' + (best[1] === 1 ? 'is' : 'are') + ' battery electric.';
+    [[1/5,'a fifth'],[1/4,'a quarter'],[1/3,'a third'],[2/5,'two fifths'],[1/2,'half'],[3/5,'three fifths'],[2/3,'two thirds'],[7/10,'seven tenths'],[3/4,'three quarters'],[4/5,'four fifths'],[9/10,'nine tenths']]
+      .forEach(f => { if(!best || Math.abs(f[0] - s) < Math.abs(best[0] - s)) best = f; });
+    const rel = (s - best[0]) / best[0], word = rel > 0.06 ? 'more than' : rel < -0.06 ? 'nearly' : 'about';
+    return 'Battery-electric cars hold ' + word + ' ' + best[1] + ' of the new-car market.';
   }
 
   /* ---------- charts ---------- */
   function mixChart(series){
     const W = 600, H = 250, L = 30, R = 118, T = 8, B = 22, w = W - L - R, h = H - T - B;
-    const groups = [['comb', d => share(d, 'petrol') + share(d, 'diesel') + share(d, 'others'), 'Combustion & other'], ['hev', d => share(d, 'hev'), 'Hybrid'], ['phev', d => share(d, 'phev'), 'Plug-in hybrid'], ['bev', d => share(d, 'bev'), 'Battery electric']]
+    const groups = [['comb', d => share(d, 'petrol') + share(d, 'diesel') + share(d, 'others'), 'ICE & other'], ['hev', d => share(d, 'hev'), 'Hybrid'], ['phev', d => share(d, 'phev'), 'Plug-in hybrid'], ['bev', d => share(d, 'bev'), 'Battery electric']]
       .filter(g => series.some(s => g[1](s.data) > 0.0005));
     const norm = s => { const t = groups.reduce((a, g) => a + g[1](s.data), 0) || 1; return groups.map(g => g[1](s.data) / t); };
     const vals = series.map(norm), Y = v => T + h * (1 - v);
-    let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Share of new cars by powertrain over time">';
+    let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Powertrain mix over time">';
     [0, .5, 1].forEach(v => o += '<text x="' + (L - 6) + '" y="' + (Y(v) + 3) + '" text-anchor="end" class="ax">' + v * 100 + '</text>');
     const last = vals[vals.length - 1];
     if(series.length < 5){
@@ -138,9 +161,15 @@
         o += '<path d="' + d + '" fill="' + fc(g[0]) + '" stroke="var(--surface)" stroke-width=".6"/>';
         top.forEach((v, i) => base[i] = v);
       });
-      const y0 = Math.floor(x0 / 12), y1 = Math.floor(x1 / 12), every = Math.max(1, Math.ceil((y1 - y0 + 1) / 7));
-      for(let y = y1; y >= y0; y -= every){ const i = idx(y, 12) > x1 ? null : idx(y, 12); if(i !== null && i >= x0) o += '<text x="' + X(i) + '" y="' + (H - 7) + '" text-anchor="middle" class="ax">' + y + '</text>'; }
-      if(x1 % 12 !== 11) o += '<text x="' + X(x1) + '" y="' + (H - 7) + '" text-anchor="end" class="ax">' + mLabel(x1) + '</text>';
+      if(series[series.length - 1].kind === 'month'){
+        const every = x1 - x0 > 23 ? 6 : x1 - x0 > 11 ? 3 : x1 - x0 > 5 ? 2 : 1;
+        for(let i = x0; i <= x1; i++) if(i % every === 0 && X(x1) - X(i) > 62) o += '<text x="' + X(i) + '" y="' + (H - 7) + '" text-anchor="middle" class="ax">' + mLabel(i) + '</text>';
+        o += '<text x="' + X(x1) + '" y="' + (H - 7) + '" text-anchor="end" class="ax">' + mLabel(x1) + '</text>';
+      }else{
+        const y0 = Math.floor(x0 / 12), y1 = Math.floor(x1 / 12), every = Math.max(1, Math.ceil((y1 - y0 + 1) / 7));
+        for(let y = y1; y >= y0; y -= every){ const i = idx(y, 12) > x1 ? null : idx(y, 12); if(i !== null && i >= x0) o += '<text x="' + X(i) + '" y="' + (H - 7) + '" text-anchor="middle" class="ax">' + y + '</text>'; }
+        if(x1 % 12 !== 11) o += '<text x="' + X(x1) + '" y="' + (H - 7) + '" text-anchor="end" class="ax">' + mLabel(x1) + '</text>';
+      }
       series.forEach((s, i) => { const a = i ? (X(series[i - 1].end) + X(s.end)) / 2 : L, b = i < series.length - 1 ? (X(s.end) + X(series[i + 1].end)) / 2 : L + w;
         o += '<rect x="' + a + '" y="' + T + '" width="' + Math.max(1, b - a) + '" height="' + h + '" fill="transparent" class="hov"><title>' + stepLabel(s) + '\n' + groups.map((g, k) => g[2] + ': ' + pct(vals[i][k])).reverse().join('\n') + '</title></rect>'; });
     }
@@ -171,29 +200,32 @@
   /* ---------- peers & rankings ---------- */
   const rankable = () => allCountries.filter(c => !/^France - /.test(c));
   function peerStep(c, s){
-    const a = info(c).steps;
+    const a = s.kind === 'month' ? info(c).msteps : info(c).steps;
     if(s.kind === 'year') return a.find(p => p.end === s.end && p.kind !== 'ytd') || null;
     for(let k = a.length - 1; k >= 0; k--){ const p = a[k]; if(p.end <= s.end && p.end >= s.end - 2 && p.kind !== 'ytd') return p; }
     return null;
   }
   const popOf = c => (typeof POPULATION_ENERGY !== 'undefined' && POPULATION_ENERGY[c] && POPULATION_ENERGY[c].population) || null;
   const METRICS = [
-    { key:'bev',    label:'Battery-electric share',        need:'split', val:(d) => share(d, 'bev'),                          fmt:v => pct(v) },
-    { key:'bevchg', label:'Change in battery-electric share', need:'split', chg:true, val:(d, c, cm) => cm && cm.cur.split && cm.prev.split ? (share(cm.cur, 'bev') - share(cm.prev, 'bev')) * 100 : null, fmt:v => signed(v) + ' pts' },
-    { key:'plug',   label:'Plug-in share (BEV + PHEV)',    need:'split', val:(d) => share(d, 'bev') + share(d, 'phev'),       fmt:v => pct(v) },
-    { key:'bevu',   label:'Battery-electric cars sold',    need:'split', vol:true, val:(d) => d.bev,                          fmt:v => num(v) },
-    { key:'sales',  label:'New-car sales',                 vol:true, val:(d) => d.total,                                      fmt:v => num(v) },
-    { key:'growth', label:'Sales growth',                  chg:true, val:(d, c, cm) => cm && cm.same && cm.prev.total ? (cm.cur.total / cm.prev.total - 1) * 100 : null, fmt:v => signed(v) + '%' },
-    { key:'percap', label:'New cars per 1,000 people',     vol:true, val:(d, c) => popOf(c) ? d.total / popOf(c) * 1000 : null, fmt:v => v.toFixed(1) }
+    { key:'bev',    label:'BEV market share',              need:'split', val:(d) => share(d, 'bev'),                          fmt:v => pct(v) },
+    { key:'bevchg', label:'BEV share momentum', need:'split', chg:true, val:(d, c, cm) => cm && cm.cur.split && cm.prev.split ? (share(cm.cur, 'bev') - share(cm.prev, 'bev')) * 100 : null, fmt:v => signed(v) + ' pts' },
+    { key:'plug',   label:'Cars with a plug (BEV + PHEV)', need:'split', val:(d) => share(d, 'bev') + share(d, 'phev'),       fmt:v => pct(v) },
+    { key:'bevu',   label:'BEV volume',                    need:'split', vol:true, val:(d) => d.bev,                          fmt:v => num(v) },
+    { key:'sales',  label:'Size of the new-car market',     vol:true, val:(d) => d.total,                                      fmt:v => num(v) },
+    { key:'growth', label:'Market growth',                  chg:true, val:(d, c, cm) => cm && cm.same && cm.prev.total ? (cm.cur.total / cm.prev.total - 1) * 100 : null, fmt:v => signed(v) + '%' },
+    { key:'percap', label:'New cars per 1,000 residents',   vol:true, val:(d, c) => popOf(c) ? d.total / popOf(c) * 1000 : null, fmt:v => v.toFixed(v < 10 ? 2 : 1) }
   ];
   function ranking(m, s){
     const out = [];
     const yearly = s.kind !== 'ytd';
     if(m.vol && !yearly) return out;
+    const mine = m.chg && s.kind === 'month' ? comparison(S.country, s) : null;
     rankable().concat(/^France - /.test(S.country) ? [S.country] : []).forEach(c => {
       const p = c === S.country ? s : peerStep(c, s); if(!p) return;
       if(m.need === 'split' && !p.data.split) return;
-      const v = m.val(p.data, c, m.chg ? comparison(c, p) : null);
+      const cm = m.chg ? comparison(c, p) : null;
+      if(mine && cm && cm.basis !== mine.basis) return;            // a month: never mix "vs a year earlier" with "vs the month before"
+      const v = m.val(p.data, c, cm);
       if(v === null || v === undefined || !isFinite(v) || (m.vol && !(v > 0))) return;
       out.push({ c, v, p });
     });
@@ -211,6 +243,11 @@
     const yr = yy => Yr.filter(r => r.year === yy);
     const full = list => list.every(i => have.has(i));
     const span = list => list.length === 1 ? mLabel(list[0]) : (Math.floor(list[0] / 12) === y ? MON[list[0] % 12] : mLabel(list[0])) + '–' + mLabel(list[list.length - 1]);
+    if(s.kind === 'month'){                                        // that month, else the latest month before it that has the list (up to 6 months back)
+      const upto = [...have].filter(i => i <= s.end).sort((a, b) => a - b), i = upto[upto.length - 1];
+      if(i === undefined || s.end - i > 6) return null;
+      return { rows:take([i]), label:MONTH[i % 12] + ' ' + Math.floor(i / 12) + (i === s.end ? '' : ' (latest month with this data)'), months:[i], single:true, exact:i === s.end };
+    }
     if(s.kind === 'year'){
       if(yr(y).length) return { rows:yr(y), label:'Full year ' + y, year:y, exact:true };
       if(full(range(idx(y, 1), s.end))) return { rows:take(range(idx(y, 1), s.end)), label:'Full year ' + y, months:range(idx(y, 1), s.end), exact:true };
@@ -234,7 +271,8 @@
     const M = (monthly && monthly[c]) || [], Yr = (yearly && yearly[c]) || [];
     if(w.months){
       const list = w.months.map(i => i - 12), set = new Set(list), have = new Set(M.map(r => idxOf(r.year_month)));
-      if(list.every(i => have.has(i))) return { rows:M.filter(r => set.has(idxOf(r.year_month))), label:'a year earlier', short:'a year earlier' };
+      if(list.every(i => have.has(i))){ const lab = w.single ? mLabel(list[0]) : 'a year earlier'; return { rows:M.filter(r => set.has(idxOf(r.year_month))), label:lab, short:lab }; }
+      if(w.single && have.has(w.months[0] - 1)){ const i = w.months[0] - 1; return { rows:M.filter(r => idxOf(r.year_month) === i), label:mLabel(i), short:mLabel(i) }; }
     }
     const y = (w.year || Math.floor(w.months[w.months.length - 1] / 12)) - 1, rows = Yr.filter(r => r.year === y);
     return rows.length ? { rows, label:'full year ' + y, short:'' + y } : null;
@@ -269,31 +307,42 @@
   const LOW = 0.75;
   function evCover(g, w){ const m = dataWindowMarketBev(w); return m > 0 ? g.bev / m : null; }
 
+  /* share of one month's brand units that look like a quarterly figure spread evenly over its three months (some sources only report by quarter) */
+  function spreadShare(c, i){
+    const by = new Map(); (MANUFACTURER_MONTHLY[c] || []).forEach(r => { if(!by.has(r.brand)) by.set(r.brand, new Map()); by.get(r.brand).set(idxOf(r.year_month), +r.total || 0); });
+    const q = range(i - i % 3, i - i % 3 + 2); let spread = 0, all = 0;
+    by.forEach(m => { const v = m.get(i); if(v === undefined) return; all += v;
+      if(q.every(k => m.has(k))){ const t = q.map(k => m.get(k)); if(t[0] > 20 && Math.max(...t) - Math.min(...t) <= 1) spread += v; } });
+    return all ? spread / all : 0;
+  }
+  const spreadWarn = w => { if(!w.single) return ''; const x = spreadShare(S.country, w.months[0]);
+    return x > 0.1 ? '<p class="op-warn"><b>Partly estimated.</b> ' + pct(x, 0) + ' of this month\'s units come from brands that report by quarter; each quarter is spread evenly over its three months.</p>' : ''; };
+
   function renderBrands(s){
     const box = $('op-brands'); if(!box) return;
     const w = dataWindow(MANUFACTURER_MONTHLY, MANUFACTURER_YEARLY, S.country, s);
     const car = $('op-carries');
-    if(!w){ box.innerHTML = '<h3>Most sold brands</h3><p class="op-none">No brand data for this country and period.</p>'; if(car) car.innerHTML = ''; return; }
+    if(!w){ box.innerHTML = '<h3>Best-selling brands</h3><p class="op-none">No brand data for this country and period.</p>'; if(car) car.innerHTML = ''; return; }
     const g = group(w.rows, brandKey), pw = prevWindow(MANUFACTURER_MONTHLY, MANUFACTURER_YEARLY, S.country, w);
     const pg = pw && group(pw.rows, brandKey), pshare = pg ? new Map(pg.list.map(x => [x.brand, x.total / pg.total])) : null;
     const top = g.list.slice().sort((a, b) => b.total - a.total).slice(0, 10), cover = evCover(g, w), partial = cover !== null && cover < LOW, withSplit = splitKnown(g.list) && !partial, max = top.length ? top[0].total : 1;
-    const mRows = s.kind === 'year' ? [] : ((MANUFACTURER_MONTHLY[S.country] || []).filter(r => idxOf(r.year_month) === s.end));
+    const mRows = s.kind === 'year' || s.kind === 'month' ? [] : ((MANUFACTURER_MONTHLY[S.country] || []).filter(r => idxOf(r.year_month) === s.end));
     const mm = new Map(group(mRows, brandKey).list.map(x => [x.brand, x.total]));
     const showMonth = mm.size && !(w.months && w.months.length === 1);
-    box.innerHTML = '<h3>Most sold brands</h3><p class="op-sub">' + w.label + ' · ' + g.list.length + ' brands listed</p><div class="op-scroll"><table class="op-t"><thead><tr><th>#</th><th>Brand</th><th></th><th>Units</th>' +
+    box.innerHTML = '<h3>Best-selling brands</h3><p class="op-sub">' + w.label + ' · ' + g.list.length + ' brands listed</p>' + spreadWarn(w) + '<div class="op-scroll"><table class="op-t"><thead><tr><th>#</th><th>Brand</th><th></th><th>Units</th>' +
       (showMonth ? '<th>' + MON[s.end % 12] + ' only</th>' : '') + '<th>Share</th>' + (pshare ? '<th title="Change in market share, percentage points, against ' + pw.label + '">vs ' + pw.short + '</th>' : '') + (withSplit ? '<th title="Share of the brand\'s own sales that is battery electric">BEV</th>' : '') + '</tr></thead><tbody>' +
       top.map((b, i) => { const sh = b.total / g.total, d = pshare && pshare.has(b.brand) ? (sh - pshare.get(b.brand)) * 100 : null;
         return '<tr><td class="rk">' + (i + 1) + '</td><td class="nm"><a href="manufacturers.html" title="Open the Manufacturers page">' + esc(b.brand) + '</a></td><td class="barc"><span class="op-bar">' + (withSplit ? mixBar(b, b.total / max * 100) : '<span class="op-mix" style="width:' + (b.total / max * 100) + '%"><i style="width:100%;background:var(--accent)"></i></span>') + '</span></td><td>' + num(b.total) + '</td>' +
           (showMonth ? '<td class="mut">' + (mm.has(b.brand) ? num(mm.get(b.brand)) : '–') + '</td>' : '') + '<td>' + pct(sh) + '</td>' + (pshare ? '<td class="' + (d === null ? 'mut' : cls(d)) + '">' + (d === null ? 'new' : signed(d)) + '</td>' : '') + (withSplit ? '<td>' + pct(b.bev / b.total, 0) + '</td>' : '') + '</tr>'; }).join('') +
-      '</tbody></table></div><p class="op-foot">Top 10 hold ' + pct(top.reduce((a, b) => a + b.total, 0) / g.total, 0) + ' of the listed sales.' + (pshare ? ' “vs” = change in share (points) against ' + pw.label + '.' : '') + coverage(g.total, w, S.country) + (partial ? ' The battery-electric share of each brand is left out: the brand data identifies only ' + pct(cover, 0) + ' of the country\'s electric sales.' : '') + '</p>';
+      '</tbody></table></div><p class="op-foot">The ten leaders account for ' + pct(top.reduce((a, b) => a + b.total, 0) / g.total, 0) + ' of the brand list.' + (pshare ? ' “vs” = change in share (points) against ' + pw.label + '.' : '') + coverage(g.total, w, S.country) + (partial ? ' The battery-electric share of each brand is left out: the brand data identifies only ' + pct(cover, 0) + ' of the country\'s electric sales.' : '') + '</p>';
 
     if(car){
       const evs = g.list.filter(b => b.bev > 0).sort((a, b) => b.bev - a.bev), sum = g.bev;
-      if(!evs.length || sum <= 0 || (cover === null && !splitKnown(g.list))){ car.innerHTML = '<h3>Who sells the electric cars</h3><p class="op-none">The brand data for this period has no battery-electric split.</p>'; return; }
+      if(!evs.length || sum <= 0 || (cover === null && !splitKnown(g.list))){ car.innerHTML = '<h3>Top electric brands</h3><p class="op-none">The brand data for this period has no battery-electric split.</p>'; return; }
       const t5 = evs.slice(0, 5), rest = sum - t5.reduce((a, b) => a + b.bev, 0), mx = t5[0].bev;
-      car.innerHTML = '<h3>Who sells the electric cars</h3><p class="op-sub">Share of battery-electric sales by brand · ' + w.label + '</p>' + (partial ? '<p class="op-warn"><b>Incomplete.</b> The brand data identifies only ' + pct(cover, 0) + ' of the battery-electric sales: where a source gives the electric and the combustion version one name, they count as combustion. Read the order with care.</p>' : '') + '<table class="op-t op-carry"><thead><tr><th>Brand</th><th title="Battery-electric share of the brand\'s own sales">BEV share</th><th></th><th>of all BEVs</th></tr></thead><tbody>' +
+      car.innerHTML = '<h3>Top electric brands</h3><p class="op-sub">Each brand’s slice of all BEVs sold · ' + w.label + '</p>' + (partial ? '<p class="op-warn"><b>Incomplete.</b> The brand data identifies only ' + pct(cover, 0) + ' of the battery-electric sales: where a source gives the electric and the combustion version one name, they count as combustion. Read the order with care.</p>' : '') + '<table class="op-t op-carry"><thead><tr><th>Brand</th><th title="Battery-electric part of the brand\'s own sales">BEV in own range</th><th></th><th>Slice of BEVs</th></tr></thead><tbody>' +
         t5.map(b => '<tr><td class="nm">' + esc(b.brand) + '</td><td>' + pct(b.bev / b.total) + '</td><td class="barc"><span class="op-bar"><span class="op-mix" style="width:' + (b.bev / mx * 100) + '%"><i style="width:100%;background:var(--f-bev)"></i></span></span></td><td><b>' + pct(b.bev / sum) + '</b></td></tr>').join('') +
-        (rest > 0.5 ? '<tr class="mutr"><td class="nm">other brands</td><td></td><td></td><td>' + pct(rest / sum) + '</td></tr>' : '') + '</tbody></table>' +
+        (rest > 0.5 ? '<tr class="mutr"><td class="nm">all others</td><td></td><td></td><td>' + pct(rest / sum) + '</td></tr>' : '') + '</tbody></table>' +
         (!partial && cover !== null && cover < 0.9 ? '<p class="op-foot">Brand data identifies ' + pct(cover, 0) + ' of the country\'s battery-electric sales.</p>' : '');
     }
   }
@@ -323,22 +372,22 @@
   }
   function renderModels(s){
     const a = $('op-models'), b = $('op-evmodels'); if(!a) return;
-    if(!S.models){ a.innerHTML = '<h3>Most sold models</h3><p class="op-none">' + (S.models === false ? 'The model data could not be loaded.' : 'Loading models…') + '</p>'; b.innerHTML = ''; return; }
+    if(!S.models){ a.innerHTML = '<h3>Best-selling models</h3><p class="op-none">' + (S.models === false ? 'The model data could not be loaded.' : 'Loading models…') + '</p>'; b.innerHTML = ''; return; }
     const mm = S.models.monthly, my = S.models.yearly;
     const w = dataWindow(mm, my, S.country, s);
-    if(!w){ a.innerHTML = '<h3>Most sold models</h3><p class="op-none">No model data for this country and period.</p>'; b.innerHTML = ''; return; }
+    if(!w){ a.innerHTML = '<h3>Best-selling models</h3><p class="op-none">No model data for this country and period.</p>'; b.innerHTML = ''; return; }
     const g = group(w.rows, modelKey);
     const total = Math.max(sameWindowTotal(w), g.total), covered = g.total / total;
     const top = g.list.slice().sort((x, y) => y.total - x.total).slice(0, 10);
-    if(!top.length){ a.innerHTML = '<h3>Most sold models</h3><p class="op-none">No model data for this country and period.</p>'; b.innerHTML = ''; return; }
+    if(!top.length){ a.innerHTML = '<h3>Best-selling models</h3><p class="op-none">No model data for this country and period.</p>'; b.innerHTML = ''; return; }
     const covers = covered >= 0.98 ? '' : 'The model list covers ' + pct(covered, 0) + ' of all sales in this window; shares are of all sales.';
-    const warn = covered < 0.5 ? '<p class="op-warn"><b>Partial list.</b> Only ' + pct(covered, 0) + ' of sales are identified by model here, so this is not a ranking of the whole market.</p>' : '';
+    const warn = (covered < 0.5 ? '<p class="op-warn"><b>Partial list.</b> Only ' + pct(covered, 0) + ' of sales are identified by model here, so this is not a ranking of the whole market.</p>' : '') + spreadWarn(w);
     const cover = evCover(g, w), partial = cover !== null && cover < LOW;
-    a.innerHTML = modelTable('Most sold models', w.label, top, total, 'total', covers, partial || !splitKnown(g.list)).replace('</p>', '</p>' + warn);
+    a.innerHTML = modelTable('Best-selling models', w.label, top, total, 'total', covers, partial || !splitKnown(g.list)).replace('</p>', '</p>' + warn);
     const ev = g.list.filter(m => m.bev > 0).sort((x, y) => y.bev - x.bev).slice(0, 10);
     const dEv = dataWindowMarketBev(w), evSum = Math.max(g.bev, dEv || 0);
-    b.innerHTML = ev.length && !(cover === null && !splitKnown(g.list)) ? modelTable('Most sold electric models', 'Battery electric only · ' + w.label, ev, evSum, 'bev', cover !== null && cover < 0.9 ? (partial ? 'Incomplete: the model data identifies only ' : 'Model data identifies ') + pct(cover, 0) + ' of the country\'s battery-electric sales.' : '')
-      : '<h3>Most sold electric models</h3><p class="op-none">The model data for this period has no battery-electric split.</p>';
+    b.innerHTML = ev.length && !(cover === null && !splitKnown(g.list)) ? modelTable('Best-selling BEV models', 'Battery electric only · ' + w.label, ev, evSum, 'bev', cover !== null && cover < 0.9 ? (partial ? 'Incomplete: the model data identifies only ' : 'Model data identifies ') + pct(cover, 0) + ' of the country\'s battery-electric sales.' : '')
+      : '<h3>Best-selling BEV models</h3><p class="op-none">The model data for this period has no battery-electric split.</p>';
   }
 
   /* ---------- sections ---------- */
@@ -358,9 +407,12 @@
     const mx = Math.max.apply(null, L.map(x => Math.abs(x.v))) || 1;
     const board = show.map(i => { if(i < 0) return '<tr class="gap"><td colspan="4">⋯</td></tr>'; const x = L[i];
       return '<tr class="go' + (x.c === S.country ? ' me' : '') + '" data-country="' + esc(x.c) + '" title="' + stepLabel(x.p) + ' · click to open this country"><td class="rk">' + (i + 1) + '</td><td class="nm">' + flag(x.c, 'op-mfl') + esc(x.c) + (x.p.end !== s.end ? '<sup>' + MON[x.p.end % 12] + '</sup>' : '') + '</td><td class="barc"><span class="op-bar"><span class="op-mix" style="width:' + (Math.abs(x.v) / mx * 100) + '%"><i style="width:100%;background:' + (x.v < 0 ? 'var(--accent-strong)' : x.c === S.country ? 'var(--f-bev)' : 'var(--op-neutral)') + '"></i></span></span></td><td>' + cur.m.fmt(x.v) + '</td></tr>'; }).join('');
-    const note = (s.kind === 'year' ? 'Compared with every country that has ' + Math.floor(s.end / 12) + ' data.' : 'Compared with each country’s latest 12 months ending ' + mLabel(s.end - 2) + ' to ' + mLabel(s.end) + ' (a small month name marks an earlier end).') +
+    const basis = s.kind === 'month' && comparison(S.country, s);
+    const note = s.kind === 'month' ? 'Compared with each country’s latest single month from ' + mLabel(s.end - 2) + ' to ' + mLabel(s.end) + ' (a small month name marks an earlier one).' +
+      (basis ? ' The changes compare each month with ' + (basis.basis === 'yoy' ? 'the same month a year earlier.' : 'the month before.') : '') + ' French overseas departments are not ranked.' :
+      (s.kind === 'year' ? 'Compared with every country that has ' + Math.floor(s.end / 12) + ' data.' : 'Compared with each country’s latest 12 months ending ' + mLabel(s.end - 2) + ' to ' + mLabel(s.end) + ' (a small month name marks an earlier end).') +
       (s.kind === 'ytd' ? ' This country has less than 12 months here, so volume rankings are left out.' : '') + ' The changes use each country’s closest like-for-like earlier period. French overseas departments are not ranked.';
-    box.innerHTML = '<h2>Where ' + esc(the(S.country)) + ' ranks</h2><p class="op-sub">Click a measure to see its leaderboard; click a country to open its page.</p><div class="op-two rk2"><div class="op-scroll"><table class="op-t op-ranks"><thead><tr><th>Measure</th><th>Value</th><th>Rank</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><div><div class="op-boardh">' + cur.m.label + ' · leaderboard</div><div class="op-scroll"><table class="op-t op-board"><tbody>' + board + '</tbody></table></div></div></div><p class="op-foot">' + note + '</p>';
+    box.innerHTML = '<h2>' + esc(S.country) + ' on the world scale</h2><p class="op-sub">Pick a measure to list the countries ahead; pick a country to open its brief.</p><div class="op-two rk2"><div class="op-scroll"><table class="op-t op-ranks"><thead><tr><th>Measure</th><th>Value</th><th>Rank</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div><div><div class="op-boardh">' + cur.m.label + ' · country table</div><div class="op-scroll"><table class="op-t op-board"><tbody>' + board + '</tbody></table></div></div></div><p class="op-foot">' + note + '</p>';
     box.querySelectorAll('tr[data-metric]').forEach(tr => { const f = () => { S.metric = tr.dataset.metric; renderRankings(s); }; tr.onclick = f; tr.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); f(); } }; });
     box.querySelectorAll('tr[data-country]').forEach(tr => tr.onclick = () => { if(tr.dataset.country !== S.country) pickCountry(tr.dataset.country); });
   }
@@ -374,7 +426,7 @@
     const refs = [S.country].concat(['Norway','China','Germany','United States'].filter(c => c !== S.country && L.some(x => x.c === c))).map(c => ({ c, x:X(L.find(z => z.c === c).v), v:L.find(z => z.c === c).v }));
     const placed = [];
     refs.forEach(r => { let lvl = 0; while(placed.some(p => p.lvl === lvl && Math.abs(p.x - r.x) < 26)) lvl++; r.lvl = lvl; placed.push(r); });
-    let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Battery-electric share compared with other countries">';
+    let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="BEV share across countries">';
     o += '<line x1="' + X(v[0]) + '" x2="' + X(v[v.length - 1]) + '" y1="' + base + '" y2="' + base + '" stroke="var(--text-muted)"/><rect x="' + X(q(.25)) + '" y="' + (base - 9) + '" width="' + (X(q(.75)) - X(q(.25))) + '" height="18" fill="var(--surface-alt)" stroke="var(--text-muted)"/><line x1="' + X(q(.5)) + '" x2="' + X(q(.5)) + '" y1="' + (base - 9) + '" y2="' + (base + 9) + '" stroke="var(--text)" stroke-width="2"/>';
     L.forEach(x => o += '<line x1="' + X(x.v) + '" x2="' + X(x.v) + '" y1="' + (base + 13) + '" y2="' + (base + 19) + '" stroke="var(--text-muted)" opacity=".7"><title>' + esc(x.c) + ' ' + pct(x.v) + '</title></line>');
     refs.slice().reverse().forEach(r => { const y = base - 20 - r.lvl * 17, me = r.c === S.country;
@@ -382,7 +434,7 @@
         (iso(r.c) ? '<image href="https://flagcdn.com/w40/' + iso(r.c) + '.png" crossorigin="anonymous" x="' + (r.x - (me ? 12 : 9)) + '" y="' + (y - (me ? 13 : 10)) + '" width="' + (me ? 24 : 18) + '" height="' + (me ? 16 : 12) + '" preserveAspectRatio="none"/>' : '<circle cx="' + r.x + '" cy="' + y + '" r="5" fill="var(--f-bev)"/>') + '</g>'; });
     for(let t = 0; t <= top + 1e-9; t += top > 0.6 ? 0.25 : 0.1) o += '<text x="' + X(t) + '" y="' + (H - 3) + '" text-anchor="middle" class="ax">' + Math.round(t * 100) + '%</text>';
     o += '</svg>';
-    return '<section class="op-sec"><h2>How it compares</h2><p class="op-sub">Box = the middle half of ' + L.length + ' countries; the thick line is the typical (median) country. Flags: ' + refs.map(r => esc(r.c)).join(', ') + '.</p><div class="op-cmp"><div class="op-cmpl"><b>Battery-electric share</b><span><b>' + esc(S.country) + ' ' + pct(L[mine].v) + '</b> · ' + ord(mine + 1) + ' of ' + L.length + '</span><span>Typical share: ' + pct(q(.5)) + '</span></div><div>' + o + '</div></div></section>';
+    return '<section class="op-sec"><h2>The global spread</h2><p class="op-sub">' + L.length + ' countries side by side' + (s.kind === 'month' ? ' (latest single month)' : '') + '. Half of them fall inside the box; the bold line is the median. Flags: ' + refs.map(r => esc(r.c)).join(', ') + '.</p><div class="op-cmp"><div class="op-cmpl"><b>BEV market share</b><span><b>' + esc(S.country) + ' ' + pct(L[mine].v) + '</b> · ' + ord(mine + 1) + ' of ' + L.length + '</span><span>Median country: ' + pct(q(.5)) + '</span></div><div>' + o + '</div></div></section>';
   }
 
   function longView(s){
@@ -393,19 +445,19 @@
     Object.keys(I.proj).map(Number).filter(yy => yy > lastY).forEach(yy => list.push({ yy, d:agg([I.proj[yy]]), proj:true }));
     const sp = list.filter(x => x.d.split), parts = [];
     const lab = x => '’' + String(x.yy).slice(2) + (x.proj ? '*' : '');
-    if(sp.length > 1) parts.push('<div><div class="op-boardh">Share of new cars with a plug, by year</div>' + barsChart(sp.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:pct(share(x.d, 'bev'), share(x.d, 'bev') < .1 ? 1 : 0), parts:[['bev', share(x.d, 'bev')], ['phev', share(x.d, 'phev')]], title:x.yy + (x.proj ? ' (projected)' : '') + ': BEV ' + pct(share(x.d, 'bev')) + ', PHEV ' + pct(share(x.d, 'phev')) })), { id:'ev', aria:'Plug-in share of new cars by year' }) + '<div class="op-key"><i style="background:var(--f-bev)"></i>Battery electric (the figure shown)<i style="background:var(--f-phev)"></i>Plug-in hybrid</div></div>');
+    if(sp.length > 1) parts.push('<div><div class="op-boardh">Cars with a plug, year by year</div>' + barsChart(sp.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:pct(share(x.d, 'bev'), share(x.d, 'bev') < .1 ? 1 : 0), parts:[['bev', share(x.d, 'bev')], ['phev', share(x.d, 'phev')]], title:x.yy + (x.proj ? ' (projected)' : '') + ': BEV ' + pct(share(x.d, 'bev')) + ', PHEV ' + pct(share(x.d, 'phev')) })), { id:'ev', aria:'Plug-in share of new cars by year' }) + '<div class="op-key"><i style="background:var(--f-bev)"></i>Battery electric (labelled)<i style="background:var(--f-phev)"></i>Plug-in hybrid</div></div>');
     const vol = list.filter(x => x.d.total > 0);
-    if(vol.length > 1) parts.push('<div><div class="op-boardh">New-car sales, by year</div>' + barsChart(vol.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:compact(x.d.total), parts:[['total', x.d.total]], title:x.yy + (x.proj ? ' (projected)' : '') + ': ' + num(x.d.total) + ' new cars' })), { id:'vol', aria:'New car sales by year' }) + '</div>');
+    if(vol.length > 1) parts.push('<div><div class="op-boardh">Annual new-car volume</div>' + barsChart(vol.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:compact(x.d.total), parts:[['total', x.d.total]], title:x.yy + (x.proj ? ' (projected)' : '') + ': ' + num(x.d.total) + ' new cars' })), { id:'vol', aria:'New car sales by year' }) + '</div>');
     let fleet = '';
     const F = typeof CARS_ON_ROAD !== 'undefined' && CARS_ON_ROAD[S.country];
     if(F){
       const at = yy => F.find(r => r.year === yy), sh = r => r.bev / (r.bev + r.nonBev);
       const pick = [...new Set([y, 2030, 2035, 2040])].filter(yy => yy >= y && at(yy));
-      if(pick.length) fleet = '<div class="op-fleet"><div class="op-boardh">Battery-electric share of all cars on the road</div><div class="op-fleetrow">' + pick.map(yy => { const r = at(yy), real = r.method === 'REAL';
-        return '<div><span>' + yy + '</span><b>' + pct(sh(r), sh(r) < .1 ? 1 : 0) + '</b><small>' + compact(r.bev) + ' of ' + compact(r.bev + r.nonBev) + ' cars<br>' + (real ? 'observed' : 'estimate') + '</small></div>'; }).join('') + '</div><p class="op-foot">The road fleet changes much more slowly than new sales. Future years are this site’s own model, not a forecast from an official body.</p></div>';
+      if(pick.length) fleet = '<div class="op-fleet"><div class="op-boardh">Electric share of the cars in circulation (BEV)</div><div class="op-fleetrow">' + pick.map(yy => { const r = at(yy), real = r.method === 'REAL';
+        return '<div><span>' + yy + '</span><b>' + pct(sh(r), sh(r) < .1 ? 1 : 0) + '</b><small>' + compact(r.bev) + ' of ' + compact(r.bev + r.nonBev) + ' cars<br>' + (real ? 'observed' : 'estimate') + '</small></div>'; }).join('') + '</div><p class="op-foot">The fleet turns over far more slowly than new sales. Years ahead come from this site’s own model, not from an official forecast.</p></div>';
     }
     if(!parts.length && !fleet) return '';
-    return '<section class="op-sec"><h2>The longer view</h2><div class="op-two even">' + parts.join('') + '</div>' + (list.some(x => x.proj) ? '<p class="op-foot">* Hatched = this site’s projection for the full year from the months published so far.</p>' : '') + fleet + '</section>';
+    return '<section class="op-sec"><h2>Past years and road ahead</h2><div class="op-two even">' + parts.join('') + '</div>' + (list.some(x => x.proj) ? '<p class="op-foot">* Striped bar: our full-year estimate, built on the months published so far.</p>' : '') + fleet + '</section>';
   }
 
   function render(){
@@ -417,10 +469,19 @@
     $('op-last').textContent = a[a.length - 1].kind === 'year' ? Math.floor(a[a.length - 1].end / 12) : mLabel(a[a.length - 1].end);
     $('op-country').value = c;
     document.title = c + ' — Single Country One Pager';
+    [...$('op-mode').children].forEach(b => { const m = b.dataset.mode, on = (m === 'month') === monthly(); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+      if(m === 'month'){ b.disabled = !I.msteps.length; b.title = I.msteps.length ? 'The same board for one month: the latest available, or the month picked on the slider' : 'No monthly data for ' + c; } });
+    // the Mix by Country page, opened on this country and on the closest period it has (it ignores one it does not know)
+    const full = $('op-full'), mixPeriod = s.kind === 'month' ? ymOf(s.end) : s.kind === 'year' ? y + '-annual' : k === a.length - 1 ? y + '-ytd' : ymOf(s.end);
+    // a country with sales totals only has no trend there: land on its brand section instead (that page selects it from ?country=).
+    // fm=e30 is an empty filter set: it stops the visitor's remembered filters on that page from replacing the country and period asked for here
+    const hasMix = I.steps.concat(I.msteps).some(x => x.data.split);
+    full.href = 'powertrain-mix-by-country.html?country=' + encodeURIComponent(c) + '&period=' + mixPeriod + '&fm=e30' + (hasMix ? '#focus-stats-card' : '#mfr-section');
+    full.title = 'Click to see the complete data for ' + the(c) + ' on the Mix by Country page';
 
     const through = s.kind === 'year' ? 'December ' + y : MONTH[s.end % 12] + ' ' + y;
     const cont = (typeof POPULATION_ENERGY !== 'undefined' && POPULATION_ENERGY[c] && POPULATION_ENERGY[c].continent) || '';
-    let o = '<header class="op-head">' + flag(c, 'op-bigfl') + '<div class="op-name"><div class="op-title">' + esc(c) + '</div><div class="op-kicker">Country brief' + (cont ? ' · ' + cont : '') + ' · The shift to electric cars</div></div><div id="op-map" class="op-map"></div><div class="op-through"><span>Data through</span><b>' + through + '</b></div></header>';
+    let o = '<header class="op-head">' + flag(c, 'op-bigfl') + '<div class="op-name"><div class="op-title">' + esc(c) + '</div><div class="op-kicker">' + (cont ? cont + ' · ' : '') + 'The Road to Electric</div></div><div id="op-map" class="op-map"></div><div class="op-through"><span>Figures up to</span><b>' + through + '</b></div></header>';
 
     const bevS = share(d, 'bev');
     if(d.split){
@@ -428,41 +489,44 @@
       if(cm && cm.cur.split && cm.prev.split){
         const ch = f => (share(cm.cur, f) - share(cm.prev, f)) * 100, db = ch('bev');
         const other = ['petrol','diesel','hev','phev'].filter(f => cm.cur[f] || cm.prev[f]).map(f => [f, ch(f)]).sort((x, z) => Math.abs(z[1]) - Math.abs(x[1]))[0];
-        const word = v => Math.abs(v) < 0.05 ? 'flat' : (v > 0 ? 'up ' : 'down ') + Math.abs(v).toFixed(1) + ' points';
-        bits.push(cm.curLabel + ' vs ' + cm.prevLabel + ': battery electric ' + word(db) + (other ? ', ' + FUEL_LABEL[other[0]].toLowerCase() + ' ' + word(other[1]) : '') + '.');
+        const word = v => Math.abs(v) < 0.05 ? 'held steady' : (v > 0 ? 'gained ' : 'lost ') + Math.abs(v).toFixed(1) + ' points';
+        bits.push(cm.curLabel + ' against ' + cm.prevLabel + ': battery electric ' + word(db) + (other ? ' of market share, ' + FUEL_LABEL[other[0]].toLowerCase() + ' ' + word(other[1]) : ' of market share') + '.');
       }else bits.push(stepLabel(s) + ': ' + num(d.total) + ' new cars.');
       o += '<h1 class="op-headline">' + fraction(bevS) + '</h1><p class="op-lead">' + bits.join(' ') + '</p>';
     }else{
       const g = cm && cm.same && cm.prev.total ? (cm.cur.total / cm.prev.total - 1) * 100 : null;
-      o += '<h1 class="op-headline">' + compact(d.total) + ' new cars' + (g === null ? '' : ', ' + (g >= 0 ? 'up ' : 'down ') + Math.abs(g).toFixed(1) + '%') + '.</h1><p class="op-lead">' + stepLabel(s) + (g === null ? '' : ' · compared with ' + cm.prevLabel) + '. No split by powertrain is available for this country and period.</p>';
+      o += '<h1 class="op-headline">' + compact(d.total) + ' new cars' + (g === null ? '' : ', ' + (g >= 0 ? 'up ' : 'down ') + Math.abs(g).toFixed(1) + '%') + '.</h1><p class="op-lead">' + stepLabel(s) + (g === null ? '' : ' · set against ' + cm.prevLabel) + '. Sales here are not broken down by powertrain.</p>';
     }
 
     // key figures + mix over time
-    const monthRow = s.kind !== 'year' || I.months.has(s.end) ? I.months.get(s.end) : null;
+    const monthRow = s.kind === 'month' ? null : I.months.get(s.end);
+    const last12 = s.kind === 'month' ? I.win(range(s.end - 11, s.end)) : null, prevM = s.kind === 'month' && cm && cm.basis === 'yoy' ? I.msteps.find(x => x.end === s.end - 1) : null;
     const ytdD = I.win(range(idx(y, 1), s.end)), mo = s.end % 12 + 1;
     const growth = cm && cm.same && cm.prev.total ? (cm.cur.total / cm.prev.total - 1) * 100 : null;
     const pop = popOf(c);
     let key = '<div class="op-key1">';
     if(d.split){
-      key += '<div class="op-lab">Battery-electric share of new cars</div><div class="op-big">' + (bevS * 100).toFixed(1) + '<small>%</small></div><div class="op-lab2">' + stepLabel(s) + '</div>';
+      key += '<div class="op-lab">BEV market share</div><div class="op-big">' + (bevS * 100).toFixed(1) + '<small>%</small></div><div class="op-lab2">' + stepLabel(s) + '</div>';
       if(cm && cm.cur.split && cm.prev.split){ const ch = (share(cm.cur, 'bev') - share(cm.prev, 'bev')) * 100; key += '<div class="op-chip ' + cls(ch) + '">' + signed(ch) + ' pts · ' + versus(cm, s) + '</div>'; }
-      if(monthRow && s.kind !== 'year' && +monthRow.total) key += '<div class="op-kv">Single month · ' + mLabel(s.end) + ': <b>' + pct(monthRow.bev / monthRow.total) + '</b></div>';
-      if(ytdD && s.kind === 't12' && mo < 12 && ytdD.split) key += '<div class="op-kv">Year to date · Jan–' + MON[mo - 1] + ' ' + y + ': <b>' + pct(share(ytdD, 'bev')) + '</b></div>';
+      if(monthRow && s.kind !== 'year' && +monthRow.total) key += '<div class="op-kv">' + mLabel(s.end) + ' alone: <b>' + pct(monthRow.bev / monthRow.total) + '</b></div>';
+      if(prevM && prevM.data.split) key += '<div class="op-kv">Previous month (' + mLabel(prevM.end) + '): <b>' + pct(share(prevM.data, 'bev')) + '</b></div>';
+      if(ytdD && (s.kind === 't12' && mo < 12 || s.kind === 'month' && mo > 1) && ytdD.split) key += '<div class="op-kv">So far in ' + y + ' (Jan–' + MON[mo - 1] + '): <b>' + pct(share(ytdD, 'bev')) + '</b></div>';
+      if(last12 && last12.split) key += '<div class="op-kv">Rolling 12 months: <b>' + pct(share(last12, 'bev')) + '</b></div>';
     }
-    key += '<div class="op-vol"><div class="op-lab">New cars sold</div><div class="op-mid">' + num(d.total) + '</div>' +
+    key += '<div class="op-vol"><div class="op-lab">New-car volume</div><div class="op-mid">' + num(d.total) + '</div>' +
       (growth === null ? '' : '<div class="op-kv"><b class="' + cls(growth) + '">' + signed(growth) + '%</b> ' + versus(cm, s) + '</div>') +
       (d.split && d.bev ? '<div class="op-kv">Battery electric: <b>' + num(d.bev) + '</b></div>' : '') +
-      (pop && s.kind !== 'ytd' ? '<div class="op-kv">' + (d.total / pop * 1000).toFixed(1) + ' new cars per 1,000 people</div>' : '') + '</div></div>';
+      (pop && s.kind !== 'ytd' ? '<div class="op-kv">' + (d.total / pop * 1000).toFixed(s.kind === 'month' ? 2 : 1) + ' new cars for every 1,000 residents' + (s.kind === 'month' ? ' in the month' : '') + '</div>' : '') + '</div></div>';
 
-    const series = a.slice(0, k + 1).filter(x => x.data.split && x.end > s.end - 12 * 9);
+    const series = a.slice(0, k + 1).filter(x => x.data.split && x.end > s.end - (s.kind === 'month' ? 36 : 12 * 9));
     let chart = '';
-    if(d.split && series.length) chart = '<div class="op-chart"><div class="op-boardh">' + (series.every(x => x.kind === 'year') ? 'Share by powertrain, by year' : series.some(x => x.kind === 'year') ? 'Share by powertrain: full years, then trailing 12 months' : series.every(x => x.kind === 't12') ? 'Trailing 12-month share by powertrain' : 'Share by powertrain, year to date') + '</div>' + mixChart(series) + '</div>';
+    if(d.split && series.length) chart = '<div class="op-chart"><div class="op-boardh">' + (s.kind === 'month' ? 'Powertrain mix, month after month' : series.every(x => x.kind === 'year') ? 'Powertrain mix, year after year' : series.some(x => x.kind === 'year') ? 'Powertrain mix: calendar years, then rolling 12 months' : series.every(x => x.kind === 't12') ? 'Powertrain mix, rolling 12 months' : 'Share by powertrain, year to date') + '</div>' + mixChart(series) + '</div>';
     else if(!d.split) chart = '';
     o += '<div class="op-hero' + (chart ? '' : ' solo') + '">' + key + chart + '</div>';
     if(d.split && s.kind !== 'year'){
-      const ms = range(s.end - 11, s.end).filter(i => I.months.has(i) && +I.months.get(i).total > 0 && agg([I.months.get(i)]).split).map(i => ({ i, v:I.months.get(i).bev / I.months.get(i).total }));
+      const ms = I.msteps.filter(x => x.end > s.end - 12 && x.end <= s.end && x.data.split).map(x => ({ i:x.end, v:share(x.data, 'bev') }));
       if(ms.length > 2){ const lo = ms.reduce((p, q) => q.v < p.v ? q : p), hi = ms.reduce((p, q) => q.v > p.v ? q : p);
-        o += '<p class="op-fluct">Month by month, the battery-electric share moved between <b>' + pct(lo.v) + '</b> (' + mLabel(lo.i) + ') and <b>' + pct(hi.v) + '</b> (' + mLabel(hi.i) + ') over the last ' + ms.length + ' months shown.</p>'; }
+        o += '<p class="op-fluct">Best and weakest of the latest ' + ms.length + ' months for BEV share: <b>' + pct(hi.v) + '</b> in ' + mLabel(hi.i) + ', <b>' + pct(lo.v) + '</b> in ' + mLabel(lo.i) + '.</p>'; }
     }
 
     // who gained / lost + who sells the BEVs
@@ -471,10 +535,10 @@
       if(cm && cm.cur.split && cm.prev.split){
         const rows = FUELS.filter(f => cm.cur[f] || cm.prev[f]).map(f => ({ f, ch:(share(cm.cur, f) - share(cm.prev, f)) * 100, now:share(cm.cur, f) }));
         const mx = Math.max.apply(null, rows.map(r => Math.abs(r.ch))) || 1, anyNeg = rows.some(r => r.ch < 0), zero = anyNeg ? 50 : 0;
-        gl = '<h3>Who gained, who lost</h3><p class="op-sub">Change in share, percentage points: ' + cm.curLabel + ' vs ' + cm.prevLabel + '.</p><table class="op-t op-gl"><thead><tr><th></th><th></th><th>Change, pts</th><th>Share, ' + cm.curLabel + '</th></tr></thead><tbody>' +
+        gl = '<h3>Powertrain scorecard</h3><p class="op-sub">Market-share points won or lost, ' + cm.curLabel + ' against ' + cm.prevLabel + '.</p><table class="op-t op-gl"><thead><tr><th></th><th></th><th>Shift (pts)</th><th>Share, ' + cm.curLabel + '</th></tr></thead><tbody>' +
           rows.map(r => '<tr><td class="nm">' + FUEL_LABEL[r.f] + '</td><td class="barc"><span class="op-div"><i style="background:' + fc(r.f) + ';' + (r.ch >= 0 ? 'left:' + zero + '%' : 'right:' + (100 - zero) + '%') + ';width:' + (Math.abs(r.ch) / mx * (anyNeg ? 50 : 100)) + '%"></i><em style="left:' + zero + '%"></em></span></td><td><b>' + signed(r.ch) + '</b></td><td>' + pct(r.now) + '</td></tr>').join('') + '</tbody></table>';
       }else{
-        gl = '<h3>The mix</h3><p class="op-sub">No earlier period to compare with.</p><table class="op-t op-gl"><tbody>' + FUELS.filter(f => d[f]).map(f => '<tr><td class="nm">' + FUEL_LABEL[f] + '</td><td class="barc"><span class="op-div"><i style="background:' + fc(f) + ';left:0;width:' + share(d, f) * 100 + '%"></i></span></td><td><b>' + pct(share(d, f)) + '</b></td><td>' + num(d[f]) + '</td></tr>').join('') + '</tbody></table>';
+        gl = '<h3>Powertrain split</h3><p class="op-sub">There is no earlier period to set this against.</p><table class="op-t op-gl"><tbody>' + FUELS.filter(f => d[f]).map(f => '<tr><td class="nm">' + FUEL_LABEL[f] + '</td><td class="barc"><span class="op-div"><i style="background:' + fc(f) + ';left:0;width:' + share(d, f) * 100 + '%"></i></span></td><td><b>' + pct(share(d, f)) + '</b></td><td>' + num(d[f]) + '</td></tr>').join('') + '</tbody></table>';
       }
     }
     o += '<section class="op-sec op-two' + (gl ? '' : ' solo') + '">' + (gl ? '<div>' + gl + '</div>' : '') + '<div id="op-carries"></div></section>';
@@ -486,8 +550,9 @@
 
     const srcRow = s.kind === 'year' ? I.annual[y] : (I.ytdRow[y] || I.annual[y]);
     let src = (srcRow && srcRow.source) || ''; if(src.length > 260){ const cut = src.slice(0, 260); src = cut.slice(0, Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf(' '))) + ' …'; }
-    o += '<footer class="op-footer"><p><b>Abbreviations:</b> Battery electric (BEV): battery only. Plug-in hybrid (PHEV): engine plus a battery charged from the grid. Hybrid: engine plus battery, no plug. Shares are of new registrations or sales.</p>' +
-      '<p><b>Source:</b> ' + (src ? esc(src) : 'national and industry sources') + '. Scopes differ between countries; full notes are on the Mix by Country page.</p><p class="op-brandline"><b>Road to Electric</b> · roadtoelectric.github.io · data through ' + through + '</p></footer>';
+    if(s.fromBrands) src += (src ? ' ' : '') + '(Monthly totals here are the sum of the brand list.)';
+    o += '<footer class="op-footer"><p><b>Glossary:</b> a BEV runs on its battery alone; a PHEV has an engine and a battery you can plug in; a hybrid’s battery cannot be plugged in; ICE means a combustion engine. Percentages refer to new registrations or sales.</p>' +
+      '<p><b>Data from:</b> ' + (src ? esc(src) : 'national and industry sources') + '. Coverage varies from country to country; details are on the Mix by Country page.</p><p class="op-brandline"><b>Road to Electric</b> · roadtoelectric.github.io · figures up to ' + through + '</p></footer>';
     $('op-sheet').innerHTML = o;
     renderBrands(s); renderModels(s); renderRankings(s); drawMap();
   }
@@ -524,18 +589,22 @@
     e.preventDefault(); setEnd(stepIndex() + (e.key === 'ArrowLeft' ? -1 : 1));
   });
   $('op-print').addEventListener('click', () => window.print());
+  $('op-mode').addEventListener('click', e => { const b = e.target.closest('button'); if(!b || b.disabled) return;
+    const was = S.mode; S.mode = b.dataset.mode; if(S.mode === 'month' && was !== 'month') S.end = 'latest';          // "Current month" opens on the latest one
+    render(); });
 
   render();
   if(window.FilterMemory){
     FilterMemory.attach([
       { key:'country', sel:'#op-country', type:'select' },
+      { key:'mode', type:'fn', get:() => S.mode, set:v => { S.mode = v === 'month' ? 'month' : '12m'; render(); } },
       { key:'period', type:'fn', get:() => S.end, set:v => { S.end = v; render(); } }
     ]);
     FilterMemory.restore();
   }
-  const qs = new URLSearchParams(location.search);               // plain links: country-one-pager.html?country=Norway&period=2025-12
-  if(qs.get('country') && allCountries.includes(qs.get('country'))){ S.country = qs.get('country'); S.end = /^\d{4}-\d{2}$/.test(qs.get('period') || '') ? qs.get('period') : 'latest'; render();
-    qs.delete('country'); qs.delete('period'); qs.delete('fm');   // from here on the address follows the filters (?fm=), so the plain parameters must not override them on reload
+  const qs = new URLSearchParams(location.search);               // plain links: country-one-pager.html?country=Norway&period=2025-12&mode=month
+  if(qs.get('country') && allCountries.includes(qs.get('country'))){ S.country = qs.get('country'); S.end = /^\d{4}-\d{2}$/.test(qs.get('period') || '') ? qs.get('period') : 'latest'; S.mode = qs.get('mode') === 'month' ? 'month' : '12m'; render();
+    qs.delete('country'); qs.delete('period'); qs.delete('mode'); qs.delete('fm');   // from here on the address follows the filters (?fm=), so the plain parameters must not override them on reload
     history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); if(window.FilterMemory) FilterMemory.sync(); }
 
   const load = src => new Promise((ok, no) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });

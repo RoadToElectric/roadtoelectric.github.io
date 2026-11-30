@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Single Country One Pager</title>
-<meta name="description" content="One country on one page: electric share of new cars, who gained and who lost, most sold brands and models, and rankings against other countries.">
+<meta name="description" content="A single-page snapshot of one car market: BEV market share, the powertrain scorecard, best-selling brands and models, and its place among other countries.">
 <link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/mobile.css?v=12">
@@ -14,16 +14,23 @@
 <script src="assets/tooltip-fit.js" defer></script>
 <script src="assets/deeplink.js?v=2"></script>
 <style>
-  :root{ --f-bev:#1e8f5f; --f-phev:#2563eb; --f-hev:#f4a742; --f-petrol:#1a1a1a; --f-diesel:#6b7280; --f-others:#8b5cf6; --f-comb:#c3bdae; --f-total:#0a80d0; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
-  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --f-petrol:#d7dee8; --f-comb:#6d6a60; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; } }
-  :root[data-theme="dark"]{ --f-petrol:#d7dee8; --f-comb:#6d6a60; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; }
+  :root{ --f-bev:#1e8f5f; --f-phev:#2563eb; --f-hev:#f4a742; --f-petrol:#1a1a1a; --f-diesel:#6b7280; --f-others:#8b5cf6; --f-comb:#45484e; --f-total:#0a80d0; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --f-petrol:#d7dee8; --f-comb:#5a5e66; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; } }
+  :root[data-theme="dark"]{ --f-petrol:#d7dee8; --f-comb:#5a5e66; --op-neutral:#55708c; --op-land:#1b3556; --op-up:#4ade80; --op-down:#ff6b61; }
   .page.op-page{ max-width:1020px; }
   /* filters */
   .op-filters{ position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 20px; padding:12px 16px; border:1px solid var(--border); border-radius:14px; background:color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter:blur(8px); box-shadow:0 6px 18px rgba(0,24,48,.10); }
   .op-f{ display:flex; flex-direction:column; gap:5px; }
   .op-f > label, .op-f > span.l{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
   .op-f select{ font:inherit; font-size:15px; font-weight:700; padding:7px 10px; border-radius:9px; border:1px solid var(--border); background:var(--surface); color:var(--text); min-width:220px; }
-  .op-per{ flex:1; min-width:300px; }
+  .op-per{ flex:1; min-width:280px; }
+  .op-seg{ display:inline-flex; gap:3px; padding:3px; border-radius:999px; background:var(--surface-alt); }
+  .op-seg button{ font:inherit; font-size:12.5px; font-weight:800; padding:7px 12px; border:0; border-radius:999px; background:transparent; color:var(--text-muted); cursor:pointer; white-space:nowrap; }
+  .op-seg button.active{ background:var(--f-bev); color:#fff; }
+  .op-seg button:disabled{ opacity:.4; cursor:not-allowed; }
+  .op-btns{ display:flex; gap:8px; }
+  a.op-btn{ text-decoration:none; display:inline-block; white-space:nowrap; }
+  a.op-btn:hover, button.op-btn:hover{ border-color:var(--accent); color:var(--accent); }
   .op-per .row{ display:flex; align-items:center; gap:10px; }
   .op-per input[type=range]{ flex:1; accent-color:var(--f-bev); min-width:0; }
   .op-arrow{ flex:0 0 36px; height:36px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--text); font-size:20px; font-weight:900; cursor:pointer; line-height:1; }
@@ -151,7 +158,7 @@
   /* print: the sheet alone, light colours, on two A4 pages (the brief and the brands; then models, rankings and the longer view) */
   @page{ size:A4; margin:7mm; }
   @media print{
-    :root, :root[data-theme="dark"], :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --surface-alt:#e8eef5; --text:#06182e; --text-muted:#46596e; --border:#cddcea; --f-petrol:#1a1a1a; --f-comb:#c3bdae; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
+    :root, :root[data-theme="dark"], :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --surface-alt:#e8eef5; --text:#06182e; --text-muted:#46596e; --border:#cddcea; --f-petrol:#1a1a1a; --f-comb:#45484e; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
     *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
     .sidebar, .op-page .page-header, .op-filters, .page-views, #fm-copy, .rte-sec-link, .rte-copy-chart, footer.page-footer{ display:none !important; }
     html, body{ background:#fff; }
@@ -217,11 +224,13 @@
       <header class="page-header">
         <div class="eyebrow">Overview &middot; Single Country</div>
         <h1>Single Country One Pager</h1>
-        <p class="subtitle">One country on one page: how fast it is going electric, which brands and models sell the most, and where it ranks. Pick a country, then move through time with the slider or the arrows.</p>
+        <p class="subtitle">One country on one page: how fast it is going electric, which brands and models sell the most, and where it ranks. Pick a country, look at the last 12 months or a single month, then move through time with the slider or the arrows.</p>
       </header>
 
       <div class="op-filters">
         <div class="op-f"><label for="op-country">Country</label><select id="op-country"></select></div>
+        <div class="op-f"><span class="l">Show</span>
+          <div class="op-seg" id="op-mode" role="group" aria-label="Show"><button type="button" data-mode="12m" class="active" title="Each point on the slider covers the 12 months ending there (or a full year)">Last 12 months</button><button type="button" data-mode="month">Current month</button></div></div>
         <div class="op-f op-per">
           <span class="l">Period <span id="op-period" aria-live="polite"></span></span>
           <div class="row">
@@ -231,7 +240,8 @@
           </div>
           <div class="op-ends"><span id="op-first"></span><span id="op-last"></span></div>
         </div>
-        <button type="button" class="op-btn" id="op-print">&#128424; Print / PDF</button>
+        <div class="op-btns"><a class="op-btn" id="op-full" href="powertrain-mix-by-country.html" title="Click to see the complete data on the Mix by Country page">&#128202; Full data &#8599;</a>
+          <button type="button" class="op-btn" id="op-print">&#128424; Print / PDF</button></div>
       </div>
 
       <article class="card" id="one-pager"><div id="op-sheet"></div></article>
@@ -250,6 +260,6 @@
 <script src="assets/country-cars-on-road-data.js"></script>
 <script src="assets/population-energy-data.js"></script>
 <script src="assets/filter-memory.js?v=5"></script>
-<script src="assets/country-one-pager.js?v=7"></script>
+<script src="assets/country-one-pager.js?v=11"></script>
 </body>
 </html>
