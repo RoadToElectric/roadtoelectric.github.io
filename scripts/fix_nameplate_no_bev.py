@@ -16,7 +16,7 @@ SUF = re.compile(r'\s+(BEV|PHEV|ICE|HEV)$')
 NO_BEV = {
     ('ford', 'ranger'), ('ford', 'new ranger'), ('ford', 'everest'), ('ford', 'fusion'), ('ford', 'escape'),
     ('toyota', 'fortuner'), ('toyota', 'vios'), ('toyota', 'avanza'), ('toyota', 'raize'), ('toyota', 'voxy'), ('toyota', 'noah'), ('toyota', 'aqua'),
-    ('mitsubishi', 'xpander'), ('mitsubishi', 'mirage g4'), ('mitsubishi', 'l200'), ('mitsubishi', 'triton'), ('mitsubishi', 'pajero sport'),
+    ('mitsubishi', 'xpander'), ('mitsubishi', 'mirage g4'), ('mitsubishi', 'l200'), ('mitsubishi', 'l-200'), ('mitsubishi', 'triton'), ('mitsubishi', 'pajero sport'),
     ('isuzu', 'mu-x'), ('honda', 'vezel'), ('nissan', 'serena'), ('hyundai', 'grand i10'), ('kia', 'sonet'), ('volkswagen', 'virtus'),
     ('chevrolet', 'onix'), ('chevrolet', 'colorado'),
 }
