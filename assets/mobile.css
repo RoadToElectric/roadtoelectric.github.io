@@ -150,3 +150,7 @@ html[data-view="mobile"] .tl-chip{ flex:none; min-height:34px; padding:0 12px; }
 
 /* Manufacturers: the sticky selection summary scrolls with the page on a phone (stuck, it sat under the top bars and over the card) */
 html[data-view="mobile"] .fx-chipbar{ position:static; }
+
+/* notes / comments under a card's title go below the graph on a phone: view-mode.js moves them (the card keeps its own layout); this gives them back some air */
+html[data-view="mobile"] [data-rte-low]{ margin-top:10px !important; }
+html[data-view="mobile"] [data-rte-clear]{ clear:both; }

@@ -110,6 +110,43 @@
     window.addEventListener('resize', function(){ scheduleFit(300); });
   }
 
+  // ---------- phone view: the explanations under a card's title go below its graph ----------
+  // Only the note elements move (to the end of their own box), so the card keeps its layout: floating buttons, grids, collapsed sections. The desktop view puts them back.
+  var NOTES = '.note, .wo-note, .st-note, .wp-note, .em-note, .av-note, .eu-note, .ge-note, .sd-note', notesT = null, lowered = [], cleared = [];
+  function isNote(e){ return e.matches(NOTES) && e.matches('p, div, ul, ol'); }
+  function noteBox(p){ return p && p.matches('div, section') && p.closest('.card, .chart-card, .table-card') && !p.closest('.notes-card, .chart-header-row, .map-wrap, .tooltip'); }
+  function lowerNotes(){
+    notesT = null; if(current !== 'mobile' || !document.body) return;
+    var all = document.querySelectorAll(NOTES), boxes = [], i, p;
+    for(i = 0; i < all.length; i++){ p = all[i].parentElement; if(isNote(all[i]) && boxes.indexOf(p) < 0 && noteBox(p)) boxes.push(p); }
+    boxes.forEach(function(box){
+      var kids = [].slice.call(box.children), notes = kids.filter(isNote);
+      var below = kids.slice(kids.indexOf(notes[0])).every(function(k){ return isNote(k) || k.matches('.tooltip, script, style'); });
+      if(below) return;      // nothing but notes from the first note on: already at the bottom
+      var next = kids.slice(kids.indexOf(notes[0])).filter(function(k){ return !isNote(k); })[0];      // what moves up must still start under the floating link / picture buttons
+      if(next){ next.setAttribute('data-rte-clear', ''); cleared.push(next); }
+      notes.forEach(function(n){
+        if(!n.__rteMark){ n.__rteMark = document.createComment('rte-note'); box.insertBefore(n.__rteMark, n); lowered.push(n); }
+        box.appendChild(n); n.setAttribute('data-rte-low', '');
+      });
+    });
+  }
+  function restoreNotes(){
+    lowered.forEach(function(n){
+      var m = n.__rteMark; if(m && m.parentNode){ if(m.parentNode === n.parentNode) m.parentNode.insertBefore(n, m); m.parentNode.removeChild(m); }
+      n.__rteMark = null; n.removeAttribute('data-rte-low');
+    });
+    cleared.forEach(function(e){ e.removeAttribute('data-rte-clear'); });
+    lowered = []; cleared = [];
+  }
+  function notesSoon(){ if(current === 'mobile' && !notesT) notesT = setTimeout(lowerNotes, 150); }
+  function watchNotes(){
+    lowerNotes();
+    if(window.MutationObserver) new MutationObserver(notesSoon).observe(document.body, { childList: true, subtree: true });      // cards drawn or redrawn by the page scripts
+    window.addEventListener('load', notesSoon);
+  }
+  window.addEventListener('rte-viewchange', function(){ if(current === 'mobile') lowerNotes(); else restoreNotes(); });
+
   // ---------- section bar (phone): the sections of the page (the direct children of .page) with Previous / Next buttons ----------
   var sn = null, snT = null, snP = null, snN = null, snRaf = null;
   function secList(){
@@ -170,7 +207,7 @@
   window.addEventListener('rte-viewchange', function(){ lastIW = window.innerWidth; clearTimeout(reT); reT = setTimeout(fireRe, 150); });
 
   apply(false);
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ ui(); watchCharts(); }); else { ui(); watchCharts(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ ui(); watchCharts(); watchNotes(); }); else { ui(); watchCharts(); watchNotes(); }
   var t = null;
   window.addEventListener('resize', function(){ if(readPref()) return; clearTimeout(t); t = setTimeout(function(){ apply(true); }, 150); });
 })();
