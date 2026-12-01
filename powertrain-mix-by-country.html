@@ -6454,6 +6454,8 @@ if(window.RTEPrivate) RTEPrivate.mixNotes({MFR_SOURCE_NOTE, MFR_YEARLY_MODEL_SOU
       return MANUFACTURER_MODEL_YEARLY[mfrCountry].filter(r => r.year === mfrYear)
         .map(r => ({ ...r, label: mfrModelLabel(r.brand, r.model) }));
     }
+    // a shared link's sort button can be replayed before the page has a country: nothing to list yet
+    if(!(mfrMonthly ? MANUFACTURER_MONTHLY : MANUFACTURER_YEARLY)[mfrCountry]) return [];
     if(mfrMonthly){
       const ym = mfrMonthSelect.value;
       const rows = mfrIsSyntheticKey(ym)

@@ -82,6 +82,13 @@
   .op-fluct{ font-size:12.5px; color:var(--text-muted); margin:10px 0 0; }
   .op-fluct b{ color:var(--text); }
   .op-sec{ border-top:1px solid var(--border); margin-top:16px; padding-top:14px; }
+  /* a "Full data" button at the right of every section title */
+  .op-h{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .op-h > h2, .op-h > h3, .op-h > .op-boardh{ min-width:0; }
+  a.op-more{ flex:0 0 auto; display:inline-block; font-size:11px; font-weight:800; line-height:1; padding:5px 10px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--accent); text-decoration:none; white-space:nowrap; }
+  a.op-more:hover{ border-color:var(--accent); background:var(--accent); color:#fff; }
+  .op-chart .op-h{ margin-bottom:4px; }
+  .op-keymore{ margin-top:10px; }
   .op-two{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; align-items:start; }
   .op-two.solo{ grid-template-columns:1fr; }
   .op-two.rk2{ grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); }
@@ -160,7 +167,7 @@
   @media print{
     :root, :root[data-theme="dark"], :root:not([data-theme="light"]){ --bg:#fff; --surface:#fff; --surface-alt:#e8eef5; --text:#06182e; --text-muted:#46596e; --border:#cddcea; --f-petrol:#1a1a1a; --f-comb:#45484e; --op-neutral:#9aaec2; --op-land:#d5dfe9; --op-up:#137a4c; --op-down:#b3261e; }
     *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-    .sidebar, .op-page .page-header, .op-filters, .page-views, #fm-copy, .rte-sec-link, .rte-copy-chart, footer.page-footer{ display:none !important; }
+    .sidebar, .op-page .page-header, .op-filters, .page-views, #fm-copy, .rte-sec-link, .rte-copy-chart, a.op-more, .op-keymore, footer.page-footer{ display:none !important; }
     html, body{ background:#fff; }
     .shell{ display:block !important; min-height:0 !important; } .main{ padding:0 !important; margin:0 !important; } .page.op-page{ padding:0 !important; margin:0 !important; max-width:none !important; display:block !important; }
     #one-pager{ width:980px; zoom:.69; border:0; box-shadow:none; padding:0; }
@@ -260,6 +267,6 @@
 <script src="assets/country-cars-on-road-data.js"></script>
 <script src="assets/population-energy-data.js"></script>
 <script src="assets/filter-memory.js?v=5"></script>
-<script src="assets/country-one-pager.js?v=12"></script>
+<script src="assets/country-one-pager.js?v=13"></script>
 </body>
 </html>
