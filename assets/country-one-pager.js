@@ -338,6 +338,18 @@
   const spreadWarn = w => { if(!w.single) return ''; const x = spreadShare(S.country, w.months[0]);
     return x > 0.1 ? '<p class="op-warn"><b>Partly estimated.</b> ' + pct(x, 0) + ' of this month\'s units come from brands that report by quarter; each quarter is spread evenly over its three months.</p>' : ''; };
 
+  /* a one-month brand list much shorter than the country's usual one (a source that only publishes its top brands for now):
+     returns the usual number of brands (median of the full lists in the 12 months before), else null */
+  function usualBrands(w, listed){
+    if(!w.single) return null;
+    const by = new Map(); (MANUFACTURER_MONTHLY[S.country] || []).forEach(r => { const i = idxOf(r.year_month); if(i < w.months[0] && i >= w.months[0] - 12){ if(!by.has(i)) by.set(i, []); by.get(i).push(r); } });
+    const n = [...by.values()].map(rows => group(rows, brandKey).list.length), mx = Math.max(0, ...n);
+    const fl = n.filter(v => v >= 0.75 * mx).sort((a, b) => a - b);
+    if(fl.length < 3) return null;
+    const usual = Math.round((fl[(fl.length - 1) >> 1] + fl[fl.length >> 1]) / 2);
+    return listed < 0.75 * usual ? usual : null;
+  }
+
   function renderBrands(s){
     const box = $('op-brands'); if(!box) return;
     const w = dataWindow(MANUFACTURER_MONTHLY, MANUFACTURER_YEARLY, S.country, s);
@@ -349,8 +361,8 @@
     const mRows = s.kind === 'year' || s.kind === 'month' ? [] : ((MANUFACTURER_MONTHLY[S.country] || []).filter(r => idxOf(r.year_month) === s.end));
     const mm = new Map(group(mRows, brandKey).list.map(x => [x.brand, x.total]));
     const showMonth = mm.size && !(w.months && w.months.length === 1);
-    const per = listPeriod(w);
-    box.innerHTML = head('<h3>Best-selling brands</h3>', more('every brand sold in ' + the(S.country), { period:per, anchor:'mfr-section' })) + '<p class="op-sub">' + w.label + ' · ' + g.list.length + ' brands listed</p>' + spreadWarn(w) + '<div class="op-scroll"><table class="op-t"><thead><tr><th>#</th><th>Brand</th><th></th><th>Units</th>' +
+    const per = listPeriod(w), usual = usualBrands(w, g.list.length);
+    box.innerHTML = head('<h3>Best-selling brands' + (usual ? ' <small class="op-short">only ' + g.list.length + ' brands listed, out of about ' + usual + ' normally reporting</small>' : '') + '</h3>', more('every brand sold in ' + the(S.country), { period:per, anchor:'mfr-section' })) + '<p class="op-sub">' + w.label + (usual ? '' : ' · ' + g.list.length + ' brands listed') + '</p>' + spreadWarn(w) + '<div class="op-scroll"><table class="op-t"><thead><tr><th>#</th><th>Brand</th><th></th><th>Units</th>' +
       (showMonth ? '<th>' + MON[s.end % 12] + ' only</th>' : '') + '<th>Share</th>' + (pshare ? '<th title="Change in market share, percentage points, against ' + pw.label + '">vs ' + pw.short + '</th>' : '') + (withSplit ? '<th title="Share of the brand\'s own sales that is battery electric">BEV</th>' : '') + '</tr></thead><tbody>' +
       top.map((b, i) => { const sh = b.total / g.total, d = pshare && pshare.has(b.brand) ? (sh - pshare.get(b.brand)) * 100 : null;
         return '<tr><td class="rk">' + (i + 1) + '</td><td class="nm"><a href="manufacturers.html" title="Open the Manufacturers page">' + esc(b.brand) + '</a></td><td class="barc"><span class="op-bar">' + (withSplit ? mixBar(b, b.total / max * 100) : '<span class="op-mix" style="width:' + (b.total / max * 100) + '%"><i style="width:100%;background:var(--accent)"></i></span>') + '</span></td><td>' + num(b.total) + '</td>' +
