@@ -466,7 +466,7 @@
     Object.keys(I.proj).map(Number).filter(yy => yy > lastY).forEach(yy => list.push({ yy, d:agg([I.proj[yy]]), proj:true }));
     const sp = list.filter(x => x.d.split), parts = [];
     const lab = x => '’' + String(x.yy).slice(2) + (x.proj ? '*' : '');
-    if(sp.length > 1) parts.push('<div><div class="op-boardh">Cars with a plug, year by year</div>' + barsChart(sp.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:pct(share(x.d, 'bev'), share(x.d, 'bev') < .1 ? 1 : 0), parts:[['bev', share(x.d, 'bev')], ['phev', share(x.d, 'phev')]], title:x.yy + (x.proj ? ' (projected)' : '') + ': BEV ' + pct(share(x.d, 'bev')) + ', PHEV ' + pct(share(x.d, 'phev')) })), { id:'ev', aria:'Plug-in share of new cars by year' }) + '<div class="op-key"><i style="background:var(--f-bev)"></i>Battery electric (labelled)<i style="background:var(--f-phev)"></i>Plug-in hybrid</div></div>');
+    if(sp.length > 1) parts.push('<div><div class="op-boardh">BEV market share, year by year</div>' + barsChart(sp.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:pct(share(x.d, 'bev'), share(x.d, 'bev') < .1 ? 1 : 0), parts:[['bev', share(x.d, 'bev')]], title:x.yy + (x.proj ? ' (projected)' : '') + ': BEV ' + pct(share(x.d, 'bev')) })), { id:'ev', aria:'BEV share of new cars by year' }) + '</div>');
     const vol = list.filter(x => x.d.total > 0);
     if(vol.length > 1) parts.push('<div><div class="op-boardh">Annual new-car volume</div>' + barsChart(vol.map(x => ({ label:lab(x), hatched:x.proj, sel:x.yy === y, top:compact(x.d.total), parts:[['total', x.d.total]], title:x.yy + (x.proj ? ' (projected)' : '') + ': ' + num(x.d.total) + ' new cars' })), { id:'vol', aria:'New car sales by year' }) + '</div>');
     let fleet = '';
