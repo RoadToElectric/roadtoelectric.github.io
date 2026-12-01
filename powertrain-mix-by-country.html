@@ -144,7 +144,7 @@
             <li>Norway leads the world in EV adoption by a wide margin — battery-electric alone made up over 97% of May 2026 registrations, a market so far along the transition that petrol and diesel are now a rounding error.</li>
             <li>Some of the largest EU markets (Germany, France, Italy) still sit in the middle of the pack once hybrids are counted — hybrid-electric (not battery-electric) is the single most popular powertrain in most of Europe right now.</li>
             <li>Canada joined the mix starting January 2026. Statistics Canada publishes registrations quarterly (not monthly like Europe's ACEA data), so it appears as its own selectable period rather than being blended with Europe's figures — select "January 2026" to see it.</li>
-            <li>"September 2026" is the default and covers 59 markets: all of Europe (ACEA's 22 October release — Belgium and the 14 smaller ACEA markets now use ACEA's exact counts), the United States (Argonne; the September total is a preliminary figure), Serbia (the importers' association's nine-month report, with the third quarter split evenly across July-September) and the Americas and Asia-Pacific markets that have reported, plus Chile (ANAC, from its October reports), Nepal (Customs, September blended from the Bhadra and Ashwin fiscal months) and Tunisia (ATTT via OTO-News). Eight markets have not published September yet and only appear in earlier periods: Albania, Canada (quarterly), Georgia, Hong Kong, Kazakhstan, the Philippines, South Africa and Thailand — pick "August 2026" or "June 2026" to see them. Ukraine's figure is new passenger cars only — a small fraction of its total market (see the Country Detail table for the caveat).</li>
+            <li>"October 2026" is the default and covers 63 markets: all of Europe (ACEA's 24 November release), the United States, China, India, Japan and the other Americas, Asia-Pacific and African markets that have reported. Canada (quarterly), Georgia, Hong Kong and Serbia have no October figures here yet: pick "September 2026" to see them. A few October powertrain splits are provisional estimates. November 2026 can already be picked for the first markets that have published it. Ukraine's figure is new passenger cars only, a small fraction of its total market (see the Country Detail table for the caveat).</li>
 
             <li>"2026 (Projected)" is an estimate, not a real annual measurement. For every country with a real monthly breakdown — the 31 ACEA countries, New Zealand, Argentina, Australia, Brazil, Chile, China, India, Israel, Japan, Mexico, South Korea, Taiwan, and the United States (44 markets) — each fuel is trended independently: the rate is the higher of (the average of its last 3 actual months) or (its year-to-date average), applied to the remaining months and added onto the actual year-to-date total; the "YTD floor" means a fuel that's cooled off recently is never projected below plain run-rate, while one that's accelerating keeps accelerating rather than flattening out like a simple year-end multiplication would. This is recalculated from scratch every time a new month of actuals arrives. Canada, the Philippines, and Turkey stay on plain run-rate (YTD figure × 12/months): the Philippines has no monthly breakdown in the database at all, Canada has only a single real quarterly data point rather than 3 distinct months to trend from, and Turkey's monthly figures haven't been switched over to the trended method yet. Check the "Data Through" column for which method applies to each row.</li>
             <li>Select "2026 YTD" to see this year's progress so far — but each country is only summed through its own latest available data (Europe through June, Canada through Q1/March only, Mexico, Japan, Australia, Brazil, Argentina, Turkey, the Philippines, New Zealand, China, and the United States through July, India a partial-year snapshot from its live dashboard with no exact cutoff date). Check the "Data Through" column in the Country Detail table below for each country's exact cutoff before comparing totals across countries.</li>
@@ -3115,10 +3115,10 @@ let selectedFuels = new Set(FUEL_KEYS);
 let selectedContinents = new Set(ALL_CONTINENTS);
 let selectedCountries = new Set(FILTER_COUNTRIES);
 let selectedRankTiers = new Set(RANK_TIER_KEYS);
-// default = the newest month with full (Europe-included) coverage. ACEA's September release (22 Oct 2026)
-// brought Europe up to 2026-09 (55 markets), so September is now the default; earlier months stay selectable.
+// default = the newest month with full (Europe-included) coverage. ACEA's October release (24 Nov 2026)
+// completed 2026-10 (63 markets), so October is now the default; earlier months stay selectable.
 // (When a newer month only has the non-ACEA markets, keep the previous full-coverage month as the default.)
-const DEFAULT_MONTH = MONTHLY_DATA['2026-09'] ? '2026-09' : (MONTHLY_DATA['2026-06'] ? '2026-06' : ALL_MONTHS[0]);
+const DEFAULT_MONTH = MONTHLY_DATA['2026-10'] ? '2026-10' : (MONTHLY_DATA['2026-09'] ? '2026-09' : ALL_MONTHS[0]);
 let selectedMonths = new Set([DEFAULT_MONTH]); // single-select (radio), always exactly one entry
 
 // --- build filter panel ---
@@ -5632,6 +5632,7 @@ function updateFocusSectionVisibility(){
 }
 
 function recompute(){
+  if(!elecFrameKey) elecSyncControls();
   DATA = buildData();
   Object.keys(DATA_BY_NAME).forEach(k => delete DATA_BY_NAME[k]);
   DATA.forEach(d => { DATA_BY_NAME[d.country] = d; });
@@ -6639,7 +6640,7 @@ if(window.RTEPrivate) RTEPrivate.mixNotes({MFR_SOURCE_NOTE, MFR_YEARLY_MODEL_SOU
     allMonths.forEach(r => { (byMonth[r.year_month] = byMonth[r.year_month] || new Set()).add(r.brand); });
     const rosterSize = Math.max(...Object.values(byMonth).map(s => s.size));
     const thisMonthSize = (byMonth[ym] || new Set()).size;
-    if(rosterSize <= 1 || thisMonthSize >= rosterSize * 0.6){ mfrCoverageNote.classList.add('hidden'); return; }
+    if(rosterSize <= 1 || thisMonthSize >= rosterSize * 0.6 || (byMonth[ym] && byMonth[ym].has('Other (unclassified)'))){ mfrCoverageNote.classList.add('hidden'); return; }
     const fullMonths = Object.keys(byMonth).filter(m => byMonth[m].size >= rosterSize * 0.6).sort().reverse();
     mfrCoverageNote.classList.remove('hidden');
     mfrCoverageNote.innerHTML = `⚠ Only ${thisMonthSize} of ${rosterSize} brands tracked here report sales monthly in ${mfrCountry} for ${ym} — most automakers report quarterly/annually instead.` +
