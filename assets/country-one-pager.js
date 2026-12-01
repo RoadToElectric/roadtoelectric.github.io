@@ -139,7 +139,8 @@
   /* ---------- charts ---------- */
   function mixChart(series){
     const W = 600, H = 250, L = 30, R = 118, T = 8, B = 22, w = W - L - R, h = H - T - B;
-    const groups = [['comb', d => share(d, 'petrol') + share(d, 'diesel') + share(d, 'others'), 'ICE & other'], ['hev', d => share(d, 'hev'), 'Hybrid'], ['phev', d => share(d, 'phev'), 'Plug-in hybrid'], ['bev', d => share(d, 'bev'), 'Battery electric']]
+    // bottom of the stack first: electric at the bottom, combustion on top
+    const groups = [['bev', d => share(d, 'bev'), 'Battery electric'], ['phev', d => share(d, 'phev'), 'Plug-in hybrid'], ['hev', d => share(d, 'hev'), 'Hybrid'], ['comb', d => share(d, 'petrol') + share(d, 'diesel') + share(d, 'others'), 'ICE & other']]
       .filter(g => series.some(s => g[1](s.data) > 0.0005));
     const norm = s => { const t = groups.reduce((a, g) => a + g[1](s.data), 0) || 1; return groups.map(g => g[1](s.data) / t); };
     const vals = series.map(norm), Y = v => T + h * (1 - v);
