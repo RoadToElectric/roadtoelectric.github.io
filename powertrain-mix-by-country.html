@@ -588,12 +588,14 @@ const MONTHLY_DATA = {
       // AAA DATA / PFA 2026-12-01, new passenger cars, total 150,187: electric 70,773 (also PFA's YTD difference); PHEV 9,665; HEV = full 27,712 + micro 20,937; petrol 13,592; diesel 2,150 (as reported by Journal Auto); others = LPG 3,975 + EREV 1,383, EREV derived as the remainder (re-check against the AAA DATA release)
       "France": [70773,9665,48649,5358,13592,2150,150187],
       // PROVISIONAL: BOVAG / RAI Vereniging / RDC 2026-12-01: total 36,286, BEV 20,915, petrol 1,991, diesel 120, LPG 87 (others 88 with 1 unlisted) exact; hybrids 13,172 published as one figure, split PHEV 6,121 / HEV 7,051 with the ratio in the RDW open register pulled 2026-12-01 (OVC-HEV 6,128, NOVC-HEV 7,059). TO CORRECT with ACEA (2026-12-22)
-      "Netherlands": [20915,6121,7051,88,1991,120,36286]
+      "Netherlands": [20915,6121,7051,88,1991,120,36286],
+      // ANFAC 2026-12-01 (DGT data via IEA): turismos 103,489; gasolina 19,117 and diesel 2,126 (NP-Matriculaciones-Noviembre-2026, pp. 9-10); BEV 18,641 and PHEV 14,253 exact (electrificados release); HEV = the stated 44.02% share (45,556); others = remainder (gas 3.67% and other, 3,796)
+      "Spain": [18641,14253,45556,3796,19117,2126,103489]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124}
   },
   "2026-10": {
     label: "October 2026",
@@ -1943,7 +1945,7 @@ const MONTHLY_DATA = {
       "Romania": [9384,0,62059,13078,18475,6330,109326],
       "Slovakia": [5291,3653,25021,1483,27924,7770,71142],
       "Slovenia": [11587,2250,10066,853,26371,6627,57754],
-      "Spain": [117295,131373,470978,36956,220510,33433,1010545],
+      "Spain": [135936,145626,516534,40752,239627,35559,1114034],
       "Sweden": [116497,61103,21028,850,46807,14504,260789],
       "Switzerland": [52084,23561,68400,7,38315,10156,192523],
       "United Kingdom": [503777,267594,525760,159,543319,51393,1892002],
@@ -2025,7 +2027,7 @@ const MONTHLY_DATA = {
       "Hungary":"through Oct 2026","Iceland":"through Oct 2026","Ireland":"through Oct 2026","Italy":"through Oct 2026",
       "Latvia":"through Oct 2026","Lithuania":"through Oct 2026","Luxembourg":"through Oct 2026","Malta":"through Oct 2026",
       "Netherlands":"through Nov 2026","Norway":"through Nov 2026","Poland":"through Oct 2026","Portugal":"through Oct 2026",
-      "Romania":"through Oct 2026","Slovakia":"through Oct 2026","Slovenia":"through Oct 2026","Spain":"through Oct 2026",
+      "Romania":"through Oct 2026","Slovakia":"through Oct 2026","Slovenia":"through Oct 2026","Spain":"through Nov 2026",
       "Sweden":"through Nov 2026","Switzerland":"through Oct 2026","United Kingdom":"through Oct 2026",
       "Canada":"through Sep 2026 (Q3 est.)",
       "Colombia":"through Oct 2026",
@@ -2066,7 +2068,7 @@ const MONTHLY_DATA = {
       "Austria":51316,"Belgium":120581,"Bulgaria":1955,"Croatia":925,"Cyprus":1286,"Czechia":11444,"Denmark":111587,
       "Estonia":735,"Finland":23788,"France":284711,"Germany":434627,"Greece":6953,"Hungary":8968,"Iceland":4118,
       "Ireland":23082,"Italy":67338,"Latvia":1378,"Lithuania":2478,"Luxembourg":10318,"Malta":1918,"Netherlands":125608,
-      "Norway":137884,"Poland":30640,"Portugal":41325,"Romania":6443,"Slovakia":3372,"Slovenia":5111,"Spain":81166,
+      "Norway":137884,"Poland":30640,"Portugal":41325,"Romania":6443,"Slovakia":3372,"Slovenia":5111,"Spain":90482,
       "Sweden":89433,"Switzerland":39900,"United Kingdom":386244,
       "Canada":84582,"Mexico":17442,"New Zealand":5608,"United States":1109566,"India":160825,"South Korea":190942,"Taiwan":23266,
       "Israel":52910,
@@ -2094,7 +2096,7 @@ const MONTHLY_DATA = {
     priorYearTotal: {
       "Nepal":16611,
       "Ecuador":99948,
-      "Austria":239594,"Belgium":357822,"Bulgaria":41140,"Croatia":61891,"Cyprus":12951,"Czechia":205735,"Denmark":166166,"Estonia":10688,"Finland":66327,"France":1459225,"Germany":2360481,"Greece":122995,"Hungary":106756,"Iceland":11436,"Ireland":123855,"Italy":1293729,"Latvia":19397,"Lithuania":35428,"Luxembourg":40294,"Malta":5317,"Netherlands":342298,"Norway":144443,"Poland":480636,"Portugal":187701,"Romania":121609,"Slovakia":75669,"Slovenia":49302,"Spain":951445,"Sweden":249121,"Switzerland":187381,"United Kingdom":1723120,"Canada":1455051,"Mexico":1221825,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1409095,"Taiwan":288716,
+      "Austria":239594,"Belgium":357822,"Bulgaria":41140,"Croatia":61891,"Cyprus":12951,"Czechia":205735,"Denmark":166166,"Estonia":10688,"Finland":66327,"France":1459225,"Germany":2360481,"Greece":122995,"Hungary":106756,"Iceland":11436,"Ireland":123855,"Italy":1293729,"Latvia":19397,"Lithuania":35428,"Luxembourg":40294,"Malta":5317,"Netherlands":342298,"Norway":144443,"Poland":480636,"Portugal":187701,"Romania":121609,"Slovakia":75669,"Slovenia":49302,"Spain":1045569,"Sweden":249121,"Switzerland":187381,"United Kingdom":1723120,"Canada":1455051,"Mexico":1221825,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1409095,"Taiwan":288716,
       "Israel":268465,
       "Peru":172087,
       "Chile":255401,
@@ -2163,7 +2165,7 @@ const MONTHLY_DATA = {
       "Romania": [11409, 0, 74471, 16524, 22170, 7596, 132170],
       "Slovakia": [6666, 4529, 30025, 1807, 33509, 9324, 85860],
       "Slovenia": [14257, 2721, 12079, 1066, 31645, 7952, 69720],
-      "Spain": [146197, 157648, 565174, 44347, 264612, 40120, 1218098],
+      "Spain": [153413, 160110, 563492, 44602, 261411, 38792, 1221820],
       "Sweden": [129717, 66682, 22940, 927, 51153, 15823, 287242],
       "Switzerland": [64948, 28273, 82080, 8, 45978, 12187, 233474],
       "Turkey": [162380, 5429, 265614, 11731, 346024, 42365, 833543],
