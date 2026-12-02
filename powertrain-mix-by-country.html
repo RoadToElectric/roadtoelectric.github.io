@@ -596,12 +596,14 @@ const MONTHLY_DATA = {
       // TS/KOTSA new-registration API, November 2026 (pulled 2026-12-02): BEV code 5 = 31,946; hybrid codes 6+7 = 51,074; petrol codes 8+9+10 = 45,678; diesel code 2 = 3,595; others codes 1+3+4+11 = 10,342; total 142,635 (same mapping as October)
       "South Korea": [31946,0,51074,10342,45678,3595,142635],
       // UNRAE La struttura del mercato, Novembre 2026 (PDF 04, Per alimentazione, with rental, published 2026-12-01): GPL 12,524 + Metano 0 folded into petrol (22,873 + 12,524); HEV = full 24,886 + mild 38,635; PHEV incl. REx; Others = Idrogeno (FCEV=0); rows reconcile exactly to the table total 132,474
-      "Italy": [9760,16708,63521,0,35397,7088,132474]
+      "Italy": [9760,16708,63521,0,35397,7088,132474],
+      // FENALCO-ANDI joint bulletin 'Vehiculos nuevos Noviembre 2026' (RUNT registrations, andi.com.co/Uploads/11. INFORME SECTOR AUTOMOTOR NOV2026_PRENSA.pdf, posted 2026-12-02): total 33,452 (+40.6% vs Nov 2025), electric 4,274, hybrids 12,654; petrol = residual (total - BEV - HEV); PHEV/diesel not reported. Jan-Nov per the bulletin 312,839 total / 48,661 electric (monthly sums match)
+      "Colombia": [4274,0,12654,0,16524,0,33452]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791}
   },
   "2026-10": {
     label: "October 2026",
@@ -1926,7 +1928,7 @@ const MONTHLY_DATA = {
       "Belgium": [140707,21135,39826,3319,138185,9151,352323],
       "Bulgaria": [4359,1627,2896,5,32550,3676,45113],
       // source: FENALCO-ANDI, Colombia — Jan-Jul 2026 cumulative (dedicated monthly EV/Hybrid reports + ANDI monthly totals); PHEV folded into HEV; Petrol is the undifferentiated combustion remainder (Diesel=0). Total corrected 2026-09-02: 166,677 (an uncorroborated user-supplied figure) was wrong; 186,253 = confirmed H1 2026 total (157,620) + confirmed July total (28,633).
-      "Colombia": [44387,0,85081,0,149919,0,279387],
+      "Colombia": [48661,0,97735,0,166443,0,312839],
       "Croatia": [2643,4977,25537,636,22789,7533,64115],
       "Cyprus": [1243,749,6061,0,3511,172,11736],
       "Czechia": [15626,10464,50857,4705,88139,36341,206132],
@@ -2036,7 +2038,7 @@ const MONTHLY_DATA = {
       "Romania":"through Oct 2026","Slovakia":"through Oct 2026","Slovenia":"through Oct 2026","Spain":"through Nov 2026",
       "Sweden":"through Nov 2026","Switzerland":"through Nov 2026","United Kingdom":"through Oct 2026",
       "Canada":"through Sep 2026 (Q3 est.)",
-      "Colombia":"through Oct 2026",
+      "Colombia":"through Nov 2026",
       "Mexico":"through Oct 2026",
       "India":"through Oct 2026",
       "Japan":"through Oct 2026",
@@ -2093,7 +2095,7 @@ const MONTHLY_DATA = {
       "Brazil":61532,
       "Japan":31576,
       "Malaysia":31273,
-      "Colombia":14456,
+      "Colombia":16490,
       "Vietnam":124285,
       "Indonesia":68758,
       "Kazakhstan": 1499,
@@ -2119,7 +2121,7 @@ const MONTHLY_DATA = {
       "Brazil":2057270,
       "Japan":2149896,
       "Malaysia":695481,
-      "Colombia":200279,
+      "Colombia":224070,
       "Vietnam":402285,
       "Indonesia":635839,
       "Kazakhstan": 181574,
@@ -2205,7 +2207,7 @@ const MONTHLY_DATA = {
       // source: ACAU (Uruguay) — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
       "Uruguay": [27915, 3164, 7223, 0, 19259, 94, 57655],
       // source: FENALCO-ANDI, Colombia — each fuel trended from the last 3 actual months' average (May-Jul, all genuine/near-genuine single months) or the 7-mo YTD average if higher, applied to the remaining 5 months; PHEV folded into HEV, Petrol is the undifferentiated combustion remainder (Diesel=0)
-      "Colombia": [54414, 0, 105792, 0, 181271, 0, 341477],
+      "Colombia": [53585, 0, 109243, 0, 183165, 0, 345993],
       // source: DPSHTRR (Albania) — each fuel trended from the last 3 actual months' average (Jun-Aug) or the 8-mo YTD average if higher, applied to the remaining 4 months
       "Albania": [9840,0,2062,4565,17698,49303,83468],
       // source: DNA (Direccion Nacional de Aduanas) Paraguay — each fuel trended from the last 3 actual months' average (Jun-Aug) or the 8-mo YTD average if higher, applied to the remaining 4 months
