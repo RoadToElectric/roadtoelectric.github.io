@@ -146,7 +146,7 @@
       <header class="page-header">
         <div class="eyebrow">Trends · EU Vote</div>
         <h1>EU vote on Tesla FSD</h1>
-        <p class="subtitle">Will Tesla's FSD (Supervised) get an EU-wide approval? It takes 15 of the 27 member states, holding 65% of the EU population. Twelve states have already approved it on their own, Italy being the latest. Play the vote yourself.</p>
+        <p class="subtitle">Will Tesla's FSD (Supervised) get an EU-wide approval? It takes 15 of the 27 member states, holding 65% of the EU population. Twelve states have already approved it on their own, Italy being the latest, and France has announced it will vote yes on 15 December. Play the vote yourself.</p>
       </header>
 
       <section class="eu-hero" id="where-it-stands">
@@ -158,8 +158,8 @@
         <div class="eu-need">
           <div><span>The vote needs</span><b>15 states + 65% of the population</b></div>
           <div><span>It can be blocked by</span><b>4 states with over 35%</b></div>
-          <div><span>Next committee meeting</span><b>December 2026</b></div>
-          <div><span>Exact day / vote confirmed?</span><b>Not published / not confirmed</b></div>
+          <div><span>Next committee meeting</span><b>15 December 2026</b></div>
+          <div><span>Vote on the agenda?</span><b>"Possible vote" / not confirmed</b></div>
         </div>
       </section>
 
@@ -200,7 +200,7 @@
     </div>
   </main>
 </div>
-<script src="assets/eu-fsd-vote-data.js?v=20261123"></script>
+<script src="assets/eu-fsd-vote-data.js?v=20261204"></script>
 <script>
 (function(){
   'use strict';
@@ -208,16 +208,17 @@
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var tot = S.reduce(function(t, s){ return t + s[2]; }, 0), byName = {}, byIso = {};
   S.forEach(function(s){ byName[s[1]] = s; byIso[s[0]] = s; });
-  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2' }, STL = { approved:'Approved', review:'In review', none:'No approval' };
+  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2', yes:'#6fc283' }, STL = { approved:'Approved', review:'In review', none:'No approval', yes:'Will vote yes' };
   var VC = { yes:'#1b9e3f', no:'#d64541', abs:'#e8a317', und:'#aab4c2' }, VL = { yes:'Yes', no:'No', abs:'Abstain', und:'Undecided' }, VK = { y:'yes', n:'no', a:'abs' }, VR = { yes:'y', no:'n', abs:'a' };
   var CYC = ['yes', 'no', 'abs', 'und'], vote = {}, mode = 'status';
   var d0 = '2026-04-01', d1 = D.asOf, day = 86400000, t0 = new Date(d0 + 'T12:00:00').getTime(), t1 = new Date(d1 + 'T12:00:00').getTime(), asof = d1;
   var pct = function(x){ return (100 * x / tot); };
   var fmtDate = function(d){ return new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' }); };
 
+  function sayYes(s, d){ return !!(D.voteYes && D.voteYes[s[0]] && D.voteYes[s[0]].since <= d); }        // announced a yes vote (not a national approval)
   function approvedAt(d){ return S.filter(function(s){ return s[3] === 'approved' && s[4] <= d; }); }
-  function fromStatus(d){ S.forEach(function(s){ vote[s[0]] = (s[3] === 'approved' && s[4] <= d) ? 'yes' : 'und'; }); }
-  function scen(k){ S.forEach(function(s){ var v = 'und'; if(s[3] === 'approved') v = 'yes'; else if(k === 'review' && s[3] === 'review') v = 'yes'; else if(k === 'big4' && ['DE', 'FR', 'IT', 'ES'].indexOf(s[0]) >= 0) v = 'yes'; vote[s[0]] = v; }); }
+  function fromStatus(d){ S.forEach(function(s){ vote[s[0]] = ((s[3] === 'approved' && s[4] <= d) || sayYes(s, d)) ? 'yes' : 'und'; }); }
+  function scen(k){ S.forEach(function(s){ var v = 'und'; if(s[3] === 'approved' || sayYes(s, d1)) v = 'yes'; else if(k === 'review' && s[3] === 'review') v = 'yes'; else if(k === 'big4' && ['DE', 'FR', 'IT', 'ES'].indexOf(s[0]) >= 0) v = 'yes'; vote[s[0]] = v; }); }
   fromStatus(asof);
 
   // hero numbers: the real status today
@@ -256,20 +257,20 @@
     $('m-status').classList.toggle('on', mode === 'status'); $('m-sim').classList.toggle('on', mode === 'sim');
     $('date-row').style.display = mode === 'status' ? '' : 'none';
     if(mode === 'status') fromStatus(asof);
-    var colorOf = function(s){ return mode === 'status' ? (vote[s[0]] === 'yes' ? STC.approved : STC[s[3] === 'approved' ? 'none' : s[3]]) : VC[vote[s[0]]]; };
+    var colorOf = function(s){ return mode === 'status' ? (vote[s[0]] === 'yes' ? (s[3] === 'approved' ? STC.approved : STC.yes) : STC[s[3] === 'approved' ? 'none' : s[3]]) : VC[vote[s[0]]]; };
     if(paths) paths.filter(function(f){ return byName[f.properties.name]; }).style('fill', function(f){ return colorOf(byName[f.properties.name]); })
-      .each(function(f){ var s = byName[f.properties.name], t = d3.select(this).select('title'); if(t.empty()) t = d3.select(this).append('title'); t.text(s[1] + ' · ' + s[2].toFixed(1) + ' M people (' + pct(s[2]).toFixed(1) + '% of the EU) · ' + (mode === 'status' ? STL[s[3]] : VL[vote[s[0]]])); });
+      .each(function(f){ var s = byName[f.properties.name], t = d3.select(this).select('title'); if(t.empty()) t = d3.select(this).append('title'); t.text(s[1] + ' · ' + s[2].toFixed(1) + ' M people (' + pct(s[2]).toFixed(1) + '% of the EU) · ' + (mode === 'status' ? (vote[s[0]] === 'yes' && s[3] !== 'approved' ? STL.yes + ' on 15 Dec (not a national approval)' : STL[s[3]]) : VL[vote[s[0]]])); });
     var yes = S.filter(function(s){ return vote[s[0]] === 'yes'; }), no = S.filter(function(s){ return vote[s[0]] === 'no'; }), yp = pct(yes.reduce(function(t, s){ return t + s[2]; }, 0)), np = pct(no.reduce(function(t, s){ return t + s[2]; }, 0));
     var pass = yes.length >= D.needStates && yp >= D.needPop, blocked = no.length >= 4 && np > 35;
     // legend
     $('leg').innerHTML = mode === 'status'
-      ? [['approved', 'Approved nationally', function(s){ return s[3] === 'approved' && s[4] <= asof; }], ['review', 'National review open', function(s){ return s[3] === 'review'; }], ['none', 'No approval yet', function(s){ return s[3] === 'none' || (s[3] === 'approved' && s[4] > asof); }]].map(function(k){ var n = S.filter(k[2]); return '<span><i style="background:' + STC[k[0]] + '"></i>' + k[1] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '% of population</span>'; }).join('')
+      ? [['approved', 'Approved nationally', function(s){ return s[3] === 'approved' && s[4] <= asof; }], ['yes', 'Announced a yes vote (not a national approval)', function(s){ return s[3] !== 'approved' && sayYes(s, asof); }], ['review', 'National review open', function(s){ return s[3] === 'review' && !sayYes(s, asof); }], ['none', 'No approval yet', function(s){ return (s[3] === 'none' && !sayYes(s, asof)) || (s[3] === 'approved' && s[4] > asof); }]].map(function(k){ var n = S.filter(k[2]); return '<span><i style="background:' + STC[k[0]] + '"></i>' + k[1] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '% of population</span>'; }).join('')
       : CYC.map(function(k){ var n = S.filter(function(s){ return vote[s[0]] === k; }); return '<span><i style="background:' + VC[k] + '"></i>' + VL[k] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '%</span>'; }).join('');
     $('date-l').textContent = fmtDate(asof);
     // right-hand panel
     var prog = function(label, val, txt, need, max, col, needTxt){ return '<div class="eu-prog"><div class="h"><span>' + label + '</span><b>' + txt + '</b></div><div class="tr"><div class="fl" style="width:' + Math.min(100, 100 * val / max) + '%;background:' + col + '"></div><div class="mk" style="left:calc(' + (100 * need / max) + '% - 1.5px)"></div><span class="need" style="left:' + (100 * need / max) + '%">' + needTxt + '</span></div></div>'; };
     var fp = pass ? null : fastest(yes, yp);
-    $('panel').innerHTML = '<div class="eu-verdict ' + (pass ? 'ok' : 'no') + '">' + (pass ? 'It would pass' : 'It would not pass') + (blocked ? '<small>The No votes form a blocking minority: 4+ states with over 35% of the population.</small>' : '<small>' + (mode === 'status' ? 'Counting only the states that have approved it nationally (a national approval does not bind them in the vote).' : 'In your scenario.') + '</small>') + '</div>' +
+    $('panel').innerHTML = '<div class="eu-verdict ' + (pass ? 'ok' : 'no') + '">' + (pass ? 'It would pass' : 'It would not pass') + (blocked ? '<small>The No votes form a blocking minority: 4+ states with over 35% of the population.</small>' : '<small>' + (mode === 'status' ? 'Counting the states that have approved it nationally plus those that have announced a yes vote (a national approval does not bind a state in the vote).' : 'In your scenario.') + '</small>') + '</div>' +
       prog('States saying yes', yes.length, yes.length + ' of 27', D.needStates, 27, '#1b9e3f', 'need ' + D.needStates) +
       prog('Population saying yes', yp, yp.toFixed(1) + '%', D.needPop, 100, '#1b9e3f', 'need ' + D.needPop + '%') +
       (no.length ? prog('States saying no', no.length, no.length + ' · ' + np.toFixed(1) + '%', 4, 27, '#d64541', '4 can block') : '') +
