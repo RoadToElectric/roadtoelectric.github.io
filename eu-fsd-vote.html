@@ -208,7 +208,7 @@
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var tot = S.reduce(function(t, s){ return t + s[2]; }, 0), byName = {}, byIso = {};
   S.forEach(function(s){ byName[s[1]] = s; byIso[s[0]] = s; });
-  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2', yes:'#6fc283' }, STL = { approved:'Approved', review:'In review', none:'No approval', yes:'Will vote yes' };
+  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2', yes:'#1b9e3f' }, STL = { approved:'Approved', review:'In review', none:'No approval', yes:'Will vote yes' };
   var VC = { yes:'#1b9e3f', no:'#d64541', abs:'#e8a317', und:'#aab4c2' }, VL = { yes:'Yes', no:'No', abs:'Abstain', und:'Undecided' }, VK = { y:'yes', n:'no', a:'abs' }, VR = { yes:'y', no:'n', abs:'a' };
   var CYC = ['yes', 'no', 'abs', 'und'], vote = {}, mode = 'status';
   var d0 = '2026-04-01', d1 = D.asOf, day = 86400000, t0 = new Date(d0 + 'T12:00:00').getTime(), t1 = new Date(d1 + 'T12:00:00').getTime(), asof = d1;
