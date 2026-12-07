@@ -606,12 +606,16 @@ const MONTHLY_DATA = {
       // source: KBA (Kraftfahrt-Bundesamt) Pressemitteilung Nr. 48/2026 of 2026-12-03 (Fahrzeugzulassungen im November 2026): total 261,709, BEV 99,389 (38.0%), hybrid total 97,229 of which PHEV 31,578 -> HEV = 97,229-31,578 = 65,651; LPG 1,896. Petrol 39,360 and diesel 23,823 are not printed in the PM (shares only, 15.0% / 9.1%); counts taken from a press report of the KBA release (cleanthinking.de) and cross-checked against KBA's stated year-on-year changes vs Nov 2025 (-35.5% / -19.2%); Others = LPG 1,896 + 12 residual to KBA's total. FZ 10 / FZ 28 tables not online on 2026-12-04: re-check petrol/diesel/others against them.
       "Germany": [99389,31578,65651,1908,39360,23823,261709],
       // JADA registered passenger cars only (登録車), excludes kei-cars and commercial vehicles. Source: JADA fuel-type-by-manufacturer grid (燃料別メーカー別登録台数 Jan-Nov 2026 xlsx, sheet 2026年11月, published 2026-12-03), 乗用車計 row: gasoline 52,763, HEV 121,073, PHEV 5,124, diesel 5,087, EV 12,576, FCV 27 (others = FCV 27); total 196,650.
-      "Japan": [12576,5124,121073,27,52763,5087,196650]
+      "Japan": [12576,5124,121073,27,52763,5087,196650],
+      // FCAI/VFACTS via CarExpert 'VFACTS November 2026' monthly report ('Sales by fuel or propulsion type', excludes heavy commercial): Diesel 23,000, Electric 26,303, Petrol 21,492, Hybrid 20,019, PHEV 11,711; sum of the 5 categories (102,525) used as total, same method as every prior month (the article's headline 105,971 is light+heavy incl. Tesla/Polestar from the Electric Vehicle Council). Same table's YTD column (Jan-Nov) is diesel 281,361 / electric 231,739 / petrol 314,790 / hybrid 198,506 / PHEV 108,734.
+      "Australia": [26303,11711,20019,0,21492,23000,102525],
+      // ODMD press bulletin 2 Dec 2026 (odmd.org.tr), passenger cars only, Ek 5 'Motor Tipine Gore' November 2026: petrol 28,039, diesel 666, hybrid 27,268 (full HEV 4,556 + mild hybrid 22,495 + plug-in 217), electric 16,381 (BEV 16,332 + extended-range 49), LPG (otogaz) 1,551; total 73,905 = the bulletin's own passenger-car total (cars + light commercial 94,019). Mapping: bev = Saf Elektrik, phev = plug-in + extended-range, hev = full + mild, others = LPG. Jan-Nov YTD cars 766,821.
+      "Turkey": [16332,266,27051,1551,28039,666,73905]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795}
   },
   "2026-10": {
     label: "October 2026",
@@ -1974,13 +1978,13 @@ const MONTHLY_DATA = {
       // source: JADA — registered passenger cars only, excludes kei-cars (~35-40% of Japan's market) and commercial vehicles
       "Japan": [108190,44500,1472934,439,683782,90930,2400775],
       // source: FCAI (VFACTS) — light-vehicle market only (excludes heavy trucks/buses), Jan-Aug 2026 summed from monthly
-      "Australia": [205384,97008,178502,0,293296,258363,1032553],
+      "Australia": [231687,108719,198521,0,314788,281363,1135078],
       // source: ANFAVEA — "Carta da Anfavea"; Brazil's dominant Flex-fuel (gasoline/ethanol) vehicles mapped into petrol
       "Brazil": [187727,157258,150799,0,1697018,219373,2412175],
       // source: ACARA/SIOMAA -- Jan-Jul from the report's cumulative "Acum 2026" columns, plus the Aug, Sep and Oct months (ACARA/DNRPA via Infobae)
       "Argentina": [6719,0,67733,0,398930,0,473382],
       // source: ODMD — passenger cars (Otomobil) only, excludes light commercial vehicles; others = Otogaz (LPG-converted)
-      "Turkey": [134789,4524,221345,8601,288353,35304,692916],
+      "Turkey": [151121,4790,248396,10152,316392,35970,766821],
       // source: CAMPI-TMA — petrol is the ICE remainder (no petrol/diesel split published; diesel share is negligible in PH passenger vehicles)
       "Philippines": [34033,30678,37455,0,279130,0,381296],
       // source: NZTA Waka Kotahi — light passenger vehicles (cars/vans) only, excludes commercial vehicles
@@ -2050,10 +2054,10 @@ const MONTHLY_DATA = {
       "Mexico":"through Oct 2026",
       "India":"through Oct 2026",
       "Japan":"through Nov 2026",
-      "Australia":"through Oct 2026",
+      "Australia":"through Nov 2026",
       "Brazil":"through Oct 2026",
       "Argentina":"through Oct 2026",
-      "Turkey":"through Oct 2026",
+      "Turkey":"through Nov 2026",
       "Philippines":"through Oct 2026",
       "New Zealand":"through Oct 2026",
       "United States":"through Oct 2026",
@@ -2098,7 +2102,7 @@ const MONTHLY_DATA = {
       "Hong Kong":24494,
       "Thailand":90707,
       "Singapore":18359,
-      "Turkey":146773,
+      "Turkey":164665,
           "Bosnia-Herzegovina":59,
       "Brazil":61532,
       "Japan":35785,
@@ -2124,7 +2128,7 @@ const MONTHLY_DATA = {
       "Hong Kong":28910,
       "Thailand":494810,
       "Singapore":41893,
-      "Turkey":833382,
+      "Turkey":938177,
           "Bosnia-Herzegovina":9555,
       "Brazil":2057270,
       "Japan":2351895,
@@ -2146,7 +2150,7 @@ const MONTHLY_DATA = {
       "Ecuador": [15785, 0, 33272, 0, 78509, 44245, 171811],
       "Malaysia": [71100, 0, 55508, 2, 701066, 40188, 867864],
       "Argentina": [8205, 0, 83126, 0, 478716, 0, 570047],
-      "Australia": [257491, 118613, 215128, 0, 351955, 310036, 1253223],
+      "Australia": [257499, 119895, 217286, 0, 343405, 306941, 1245026],
       "China": [7463667, 3536667, 0, 0, 7341600, 0, 18341934],
       "Austria": [87921, 36775, 92557, 2, 74134, 28943, 320332],
       "Belgium": [171723, 24580, 53181, 3877, 154497, 10305, 418163],
@@ -2184,7 +2188,7 @@ const MONTHLY_DATA = {
       "Spain": [153413, 160110, 563492, 44602, 261411, 38792, 1221820],
       "Sweden": [129717, 66682, 22940, 927, 51153, 15823, 287242],
       "Switzerland": [66592, 28626, 82211, 10, 45173, 12144, 234756],
-      "Turkey": [162380, 5429, 265614, 11731, 346024, 42365, 833543],
+      "Turkey": [166401, 5225, 271278, 11709, 345155, 39240, 839008],
       "United Kingdom": [626078, 327782, 594508, 173, 679815, 66088, 2294444],
       // source: Argonne National Laboratory — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
       "United States": [986120, 200588, 2481267, 100, 12320584, 0, 15988659],
