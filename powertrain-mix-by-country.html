@@ -604,12 +604,14 @@ const MONTHLY_DATA = {
       // SMMT press release 4 Dec 2026 (Record EV share in November as manufacturers push to hit targets), NOVEMBER CAR REGISTRATION BY FUEL TYPE table (Cars_11_2026 zip): total 159,681 (+5.6%), BEV 54,711 (34.3%, record share), PHEV 24,524, HEV 19,206, petrol 55,187, diesel 6,053; petrol and diesel include mild hybrids (MHEV) as SMMT prints them, same mapping as October; sums exactly to the published total. SMMT's own Jan-Nov BEV 558,516 vs this site's monthly sum: SMMT revises earlier months.
       "United Kingdom": [54711,24524,19206,0,55187,6053,159681],
       // source: KBA (Kraftfahrt-Bundesamt) Pressemitteilung Nr. 48/2026 of 2026-12-03 (Fahrzeugzulassungen im November 2026): total 261,709, BEV 99,389 (38.0%), hybrid total 97,229 of which PHEV 31,578 -> HEV = 97,229-31,578 = 65,651; LPG 1,896. Petrol 39,360 and diesel 23,823 are not printed in the PM (shares only, 15.0% / 9.1%); counts taken from a press report of the KBA release (cleanthinking.de) and cross-checked against KBA's stated year-on-year changes vs Nov 2025 (-35.5% / -19.2%); Others = LPG 1,896 + 12 residual to KBA's total. FZ 10 / FZ 28 tables not online on 2026-12-04: re-check petrol/diesel/others against them.
-      "Germany": [99389,31578,65651,1908,39360,23823,261709]
+      "Germany": [99389,31578,65651,1908,39360,23823,261709],
+      // JADA registered passenger cars only (登録車), excludes kei-cars and commercial vehicles. Source: JADA fuel-type-by-manufacturer grid (燃料別メーカー別登録台数 Jan-Nov 2026 xlsx, sheet 2026年11月, published 2026-12-03), 乗用車計 row: gasoline 52,763, HEV 121,073, PHEV 5,124, diesel 5,087, EV 12,576, FCV 27 (others = FCV 27); total 196,650.
+      "Japan": [12576,5124,121073,27,52763,5087,196650]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999}
   },
   "2026-10": {
     label: "October 2026",
@@ -1970,7 +1972,7 @@ const MONTHLY_DATA = {
       // source: Vahan Dashboard, monthly, Jan-Aug 2026 summed
       "India": [296516,28,387804,1070348,1950098,797251,4502045],
       // source: JADA — registered passenger cars only, excludes kei-cars (~35-40% of Japan's market) and commercial vehicles
-      "Japan": [95614,39376,1351861,412,631019,85843,2204125],
+      "Japan": [108190,44500,1472934,439,683782,90930,2400775],
       // source: FCAI (VFACTS) — light-vehicle market only (excludes heavy trucks/buses), Jan-Aug 2026 summed from monthly
       "Australia": [205384,97008,178502,0,293296,258363,1032553],
       // source: ANFAVEA — "Carta da Anfavea"; Brazil's dominant Flex-fuel (gasoline/ethanol) vehicles mapped into petrol
@@ -2047,7 +2049,7 @@ const MONTHLY_DATA = {
       "Colombia":"through Nov 2026",
       "Mexico":"through Oct 2026",
       "India":"through Oct 2026",
-      "Japan":"through Oct 2026",
+      "Japan":"through Nov 2026",
       "Australia":"through Oct 2026",
       "Brazil":"through Oct 2026",
       "Argentina":"through Oct 2026",
@@ -2099,7 +2101,7 @@ const MONTHLY_DATA = {
       "Turkey":146773,
           "Bosnia-Herzegovina":59,
       "Brazil":61532,
-      "Japan":31576,
+      "Japan":35785,
       "Malaysia":31273,
       "Colombia":16490,
       "Vietnam":124285,
@@ -2125,7 +2127,7 @@ const MONTHLY_DATA = {
       "Turkey":833382,
           "Bosnia-Herzegovina":9555,
       "Brazil":2057270,
-      "Japan":2149896,
+      "Japan":2351895,
       "Malaysia":695481,
       "Colombia":224070,
       "Vietnam":402285,
@@ -2164,7 +2166,7 @@ const MONTHLY_DATA = {
       "Iceland": [8004, 2393, 2730, 0, 658, 616, 14401],
       "Ireland": [43522, 24167, 39373, 156, 30490, 19307, 157015],
       "Italy": [130740, 172022, 822833, 85691, 365705, 106792, 1683783],
-      "Japan": [118630, 48351, 1622233, 519, 757223, 103012, 2649968],
+      "Japan": [121106, 49623, 1607543, 479, 745944, 99196, 2623891],
       "Latvia": [2960, 3435, 0, 680, 14165, 2497, 23737],
       "Lithuania": [4574, 6727, 24773, 888, 7802, 4204, 48968],
       "Luxembourg": [16255, 3083, 16193, 59, 11047, 3857, 50494],
