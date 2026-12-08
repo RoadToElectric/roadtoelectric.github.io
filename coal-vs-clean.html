@@ -222,7 +222,7 @@
 <script src="assets/html-to-image.min.js?v=1" defer></script>
 <script>
 (function(){
-  const D = window.EMBER_MONTHLY_DATA || { areas: [], series: {} };
+  const D = (typeof EMBER_MONTHLY_DATA !== "undefined" ? EMBER_MONTHLY_DATA : null) || { areas: [], series: {} };
   const SOURCES = [
     { key: "coal", label: "Coal", color: "#59606a" },
     { key: "gas", label: "Gas", color: "#b87333" },
@@ -418,7 +418,7 @@
   }
 
   function renderEVScatter(){
-    const cy = window.COUNTRY_YEARLY_DATA;
+    const cy = (typeof COUNTRY_YEARLY_DATA !== "undefined" ? COUNTRY_YEARLY_DATA : null);
     const el = document.getElementById("cc-ev-chart");
     if (!cy) { el.innerHTML = `<div class="em-load">EV country data not available.</div>`; return; }
     const pts = [];
