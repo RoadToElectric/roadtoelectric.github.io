@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coal vs Clean Power — Road to Electric</title>
+<link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/mobile.css?v=12">
+<script src="assets/view-mode.js?v=8"></script>
+<script src="assets/page-views.js?v=6" defer></script>
+<script src="assets/tooltip-fit.js" defer></script>
+<script src="assets/section-link.js?v=4" defer></script>
+<script src="assets/deeplink.js?v=2"></script>
+<style>
+  .em-page{ --em-green:#16a34a; }
+  .em-note{ font-size:12.5px; color:var(--text-muted); line-height:1.5; margin:4px 0 10px; }
+  .em-hero{ border:1px solid var(--border); border-radius:18px; padding:16px 16px 6px; background:linear-gradient(135deg,#031a38,#0a3a72 60%,#0f6a56); color:#fff; }
+  .em-hero-h{ display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:10px; }
+  .em-eyebrow{ font-size:11.5px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:#8fe3ff; }
+  .em-hero-t{ font-size:clamp(24px,5vw,36px); font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:10px; }
+  .em-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:8px 0 12px; }
+  .em-kpi{ border:1px solid var(--border); border-left:4px solid var(--c,var(--accent)); background:var(--surface); border-radius:14px; padding:10px 14px; }
+  .em-kpis.big .em-kpi{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.16); border-left:4px solid var(--c,#22d3ee); }
+  .em-kpi .t{ font-size:11.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); }
+  .em-kpis.big .em-kpi .t{ color:#b9d6ee; }
+  .em-kpi .v{ font-size:24px; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .em-kpi .v small{ font-size:13px; font-weight:700; opacity:.7; margin-left:3px; }
+  .em-kpi .s{ font-size:12px; color:var(--text-muted); } .em-kpis.big .em-kpi .s{ color:#cfe3f5; }
+  .em-kpi .d{ font-size:11.5px; font-weight:800; margin-top:2px; color:var(--accent); } .em-kpis.big .em-kpi .d{ color:#8fe3ff; }
+  .em-filters{ display:grid; gap:8px; margin:6px 0 10px; }
+  .em-frow{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+  .em-fl{ font-size:11.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; }
+  .em-seg{ display:inline-flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+  .em-seg button{ appearance:none; border:0; background:var(--surface); color:var(--text-muted); font:inherit; font-size:12.5px; font-weight:800; padding:7px 12px; cursor:pointer; }
+  .em-seg button + button{ border-left:1px solid var(--border); } .em-seg button.active{ background:var(--accent); color:#fff; }
+  .em-sel{ border:1px solid var(--border); border-radius:10px; padding:7px 10px; font:inherit; font-size:13px; font-weight:700; background:var(--surface); color:var(--text); max-width:280px; }
+  .em-range{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--text-muted); } .em-range input{ width:150px; accent-color:var(--accent); } .em-range b{ color:var(--text); min-width:36px; font-variant-numeric:tabular-nums; }
+  .em-chart{ position:relative; width:100%; } .em-chart svg{ width:100%; height:auto; display:block; overflow:visible; }
+  .em-chart text{ fill:var(--text-muted); font-size:11px; } .em-chart .gl{ stroke:var(--border); stroke-dasharray:2 4; } .em-chart .ax path, .em-chart .ax line{ stroke:var(--border); }
+  .em-chart text.pl{ font-size:10px; font-weight:700; fill:var(--text); stroke:var(--surface); stroke-width:3px; paint-order:stroke; stroke-linejoin:round; }
+  .em-tip{ position:absolute; z-index:6; pointer-events:none; opacity:0; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; box-shadow:0 10px 28px rgba(0,16,40,.22); padding:9px 12px; font-size:12px; line-height:1.45; min-width:210px; transition:opacity .1s; }
+  .em-tip .r{ display:flex; justify-content:space-between; gap:14px; } .em-tip .r i{ display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; }
+  .em-chip{ appearance:none; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:4px 11px; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+  .em-chip i{ width:11px; height:11px; border-radius:3px; margin:0; }
+  .em-chip.off{ opacity:.45; text-decoration:line-through; } .em-chip:hover{ border-color:var(--accent); }
+  .em-chip-act{ appearance:none; border:1px dashed var(--border); background:transparent; color:var(--text-muted); border-radius:999px; padding:4px 10px; font:inherit; font-size:11.5px; font-weight:800; cursor:pointer; } .em-chip-act:hover{ color:var(--accent); border-color:var(--accent); }
+  .em-leg{ display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:10px; font-size:12px; color:var(--text-muted); }
+  .em-bars{ display:grid; gap:6px; margin-top:8px; }
+  .em-brow{ display:grid; grid-template-columns:28px minmax(120px,210px) 1fr 92px; align-items:center; gap:10px; font-size:12.5px; border-radius:8px; padding:2px 4px; }
+  .em-brow.click{ cursor:pointer; } .em-brow.click:hover{ background:var(--surface-alt); }
+  .em-brow .rk{ font-weight:900; color:var(--text-muted); text-align:right; font-variant-numeric:tabular-nums; }
+  .em-brow .n{ font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .em-brow .t{ position:relative; height:17px; border-radius:6px; background:var(--surface-alt); overflow:hidden; } .em-brow .t i{ position:absolute; left:0; top:0; bottom:0; border-radius:6px; }
+  .em-brow .v{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+  @media (max-width:700px){ .em-brow{ grid-template-columns:22px minmax(90px,150px) 1fr 80px; } }
+  .em-method{ margin:12px 0 4px; padding:12px 16px; border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); font-size:13px; line-height:1.55; } .em-method summary{ cursor:pointer; font-weight:800; font-size:14px; } .em-method li{ margin:5px 0; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html">
+      <img src="assets/road-to-electric-logo.webp" alt="Road to Electric — analyzing the current shift to EVs" width="204" height="91">
+      <span class="wordmark sr-only"><span class="brand">Road to Electric</span> <span class="sub">Analyzing the current shift to EVs</span></span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="dot"></span>Home</a>
+
+      <div class="nav-heading">Overview</div>
+      <a href="world-car-sales.html"><span class="dot"></span>World Car Sales</a>
+      <a href="powertrain-mix-by-country.html"><span class="dot"></span>Mix by Country</a>
+      <a href="country-one-pager.html"><span class="dot"></span>Single Country One Pager</a>
+      <a href="manufacturers.html"><span class="dot"></span>Manufacturers</a>
+      <a href="ev-trucking.html"><span class="dot"></span>EV Trucking</a>
+      <a href="ev-buses.html"><span class="dot"></span>EV Buses</a>
+      <a href="autonomy-vehicles.html"><span class="dot"></span>Autonomy Vehicles</a>
+
+      <div class="nav-heading">Markets</div>
+      <a href="world-oil.html"><span class="dot"></span>World Oil</a>
+      <a href="oil-demand.html"><span class="dot"></span>Monthly Oil Demand</a>
+      <a href="population-energy.html"><span class="dot"></span>Population &amp; Energy</a>
+      <a href="charging-stations.html"><span class="dot"></span>EV Charging</a>
+      <a href="world-population.html"><span class="dot"></span>World Population</a>
+      <a href="energy-mix.html"><span class="dot"></span>Energy Mix</a>
+      <a href="coal-vs-clean.html" aria-current="page"><span class="dot"></span>Coal vs Clean Power</a>
+      <a href="gas-electricity-costs.html"><span class="dot"></span>Electricity &amp; Gas Costs per Country</a>
+
+      <div class="nav-heading">Trends</div>
+      <a class="nav-hot" href="eu-fsd-vote.html"><span class="dot"></span>EU Vote on Tesla FSD</a>
+      <a href="ev-vs-ice-cost.html"><span class="dot"></span>EV vs ICE Costs Simulator</a>
+      <a href="biggest-movers.html"><span class="dot"></span>Biggest Movers</a>
+
+      <div class="nav-heading nav-about">About</div>
+      <a class="nav-about" href="contact.html"><span class="dot"></span>Contact</a>
+      <a class="nav-about" href="comments.html"><span class="dot"></span>Comments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Monthly worldwide car sales &amp; powertrain stats — built for video &amp; social.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page em-page">
+      <header class="page-header">
+        <div class="eyebrow">Markets · Coal vs Clean Power</div>
+        <h1>Coal vs wind, solar &amp; clean electricity — month by month</h1>
+        <p class="subtitle">Monthly electricity generation by source across 99 countries and regions (Ember, 2015 to latest month). Track record solar months, China's coal trajectory, Europe's clean-grid milestones, and how they pair with EV adoption.</p>
+      </header>
+
+      <section class="em-hero" id="em-hero">
+        <div class="em-hero-h">
+          <div>
+            <div class="em-eyebrow">Ember Monthly Electricity · Latest Month</div>
+            <div class="em-hero-t" id="cc-hero-title">World</div>
+          </div>
+          <div>
+            <select class="em-sel" id="cc-area" aria-label="Select country or region"></select>
+          </div>
+        </div>
+        <div class="em-kpis big" id="cc-hero-kpis"></div>
+      </section>
+
+      <!-- 1. Monthly stacked area -->
+      <section class="card chart-card" id="cc-stack-card">
+        <h2>1 · Monthly electricity generation by source</h2>
+        <p class="em-note">Switch between raw monthly generation (TWh), percentage share (%), or 12-month rolling averages to smooth seasonal swings.</p>
+        <div class="em-filters">
+          <div class="em-frow">
+            <span class="em-fl">Unit</span>
+            <div class="em-seg" id="cc-unit">
+              <button type="button" data-v="twh" class="active">Electricity (TWh)</button>
+              <button type="button" data-v="pct">% of generation</button>
+            </div>
+            <span class="em-fl">Smoothing</span>
+            <div class="em-seg" id="cc-smooth">
+              <button type="button" data-v="raw" class="active">Monthly</button>
+              <button type="button" data-v="roll12">12-mo rolling</button>
+            </div>
+            <div class="em-range">
+              <span>From</span>
+              <input type="range" id="cc-from" min="2015" max="2026" value="2018">
+              <b id="cc-from-lbl">2018</b>
+            </div>
+          </div>
+        </div>
+        <div class="em-chart" id="cc-stack-chart"></div>
+        <div class="em-leg" id="cc-stack-leg"></div>
+      </section>
+
+      <!-- 2. Country rankings -->
+      <section class="card chart-card" id="cc-rk-card">
+        <h2>2 · Country rankings — latest 12 months</h2>
+        <p class="em-note">Ranked across each country's latest 12-month rolling window. Click any country to load it above.</p>
+        <div class="em-filters">
+          <div class="em-frow">
+            <span class="em-fl">Metric</span>
+            <select class="em-sel" id="cc-rk-metric">
+              <option value="wind_solar_pct">Wind + Solar share (%)</option>
+              <option value="clean_pct">Clean power share (%)</option>
+              <option value="coal_pct">Coal share (%)</option>
+              <option value="solar_pct">Solar share (%)</option>
+              <option value="coal_drop">12-mo Coal share change (pts)</option>
+              <option value="total_twh">Annual generation (TWh)</option>
+            </select>
+            <div class="em-seg" id="cc-rk-dir">
+              <button type="button" data-v="desc" class="active">Highest</button>
+              <button type="button" data-v="asc">Lowest</button>
+            </div>
+            <div class="em-seg" id="cc-rk-n">
+              <button type="button" data-v="15" class="active">Top 15</button>
+              <button type="button" data-v="30">Top 30</button>
+              <button type="button" data-v="999">All</button>
+            </div>
+          </div>
+        </div>
+        <div class="em-bars" id="cc-rk-bars"></div>
+      </section>
+
+      <!-- 3. EV share vs Clean Grid -->
+      <section class="card chart-card" id="cc-ev-card">
+        <h2>3 · Electric car share vs. clean electricity</h2>
+        <p class="em-note">Comparing each market's 2026 YTD battery-electric (BEV) car share against its latest 12-month clean electricity share (Ember). Bubble size = annual TWh generated.</p>
+        <div class="em-filters">
+          <div class="em-frow">
+            <span class="em-fl">Grid metric</span>
+            <div class="em-seg" id="cc-ev-x">
+              <button type="button" data-v="clean_pct" class="active">Clean %</button>
+              <button type="button" data-v="wind_solar_pct">Wind + Solar %</button>
+              <button type="button" data-v="coal_pct">Coal %</button>
+            </div>
+            <span id="cc-ev-r" class="em-fl"></span>
+          </div>
+        </div>
+        <div class="em-chart" id="cc-ev-chart"></div>
+      </section>
+
+      <details class="em-method" id="method">
+        <summary>Data sources &amp; methodology</summary>
+        <ul>
+          <li><strong>Source:</strong> <a href="https://ember-energy.org/data/monthly-electricity-data/" target="_blank" rel="noopener">Ember Monthly Electricity Data</a> (Creative Commons Attribution CC-BY-4.0), covering 99 countries and regions through <strong>2026-11</strong>.</li>
+          <li><strong>Clean power:</strong> Renewables (wind, solar, hydro, bioenergy, other renewables) plus nuclear.</li>
+          <li><strong>EV comparison:</strong> Paired with Road to Electric's 2026 YTD BEV share of new passenger car registrations from <code>assets/country-yearly-data.js</code>.</li>
+        </ul>
+      </details>
+
+      <footer class="page-footer">
+        <div>Source: Ember Monthly Electricity Data (CC-BY-4.0) · Road to Electric</div>
+        <div id="rte-views"></div>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="assets/coal-vs-clean-data.js"></script>
+<script src="assets/country-yearly-data.js"></script>
+<script src="assets/filter-memory.js?v=5"></script>
+<script src="assets/chart-copy.js?v=8" defer></script>
+<script src="assets/html-to-image.min.js?v=1" defer></script>
+<script>
+(function(){
+  const D = window.EMBER_MONTHLY_DATA || { areas: [], series: {} };
+  const SOURCES = [
+    { key: "coal", label: "Coal", color: "#59606a" },
+    { key: "gas", label: "Gas", color: "#b87333" },
+    { key: "other_fossil", label: "Other fossil", color: "#2b2b2b" },
+    { key: "nuclear", label: "Nuclear", color: "#a855f7" },
+    { key: "hydro", label: "Hydro", color: "#0ea5e9" },
+    { key: "wind", label: "Wind", color: "#14b8a6" },
+    { key: "solar", label: "Solar", color: "#facc15" },
+    { key: "bioenergy", label: "Bioenergy", color: "#7a4a21" }
+  ];
+  let state = {
+    area: "World",
+    unit: "twh",
+    smooth: "raw",
+    fromYear: 2018,
+    off: new Set(),
+    rkMetric: "wind_solar_pct",
+    rkDir: "desc",
+    rkN: 15,
+    evX: "clean_pct"
+  };
+
+  const areaSel = document.getElementById("cc-area");
+  D.areas.forEach(a => {
+    const opt = document.createElement("option");
+    opt.value = a.name;
+    opt.textContent = a.name + (a.type === "Region" ? " (Region)" : "");
+    areaSel.appendChild(opt);
+  });
+  if (D.series["World"]) areaSel.value = "World";
+  else if (D.areas[0]) { state.area = D.areas[0].name; areaSel.value = state.area; }
+
+  function fmt(n, d=1){ return n == null || isNaN(n) ? "—" : Number(n).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }); }
+
+  function renderHero(){
+    const s = D.series[state.area];
+    if (!s || !s.m.length) return;
+    const i = s.m.length - 1;
+    const prev = i >= 12 ? i - 12 : -1;
+    document.getElementById("cc-hero-title").textContent = state.area + " · " + s.m[i];
+    const yoy = (arr) => (prev >= 0 && arr[i] != null && arr[prev] != null) ? (arr[i] - arr[prev]) : null;
+    const kpis = [
+      { t: "Total Generation", v: fmt(s.total[i], 1) + " <small>TWh</small>", s: "Month " + s.m[i], d: yoy(s.total) != null ? (yoy(s.total) >= 0 ? "+" : "") + fmt(yoy(s.total), 1) + " TWh YoY" : "", c: "#6b7280" },
+      { t: "Coal Share", v: fmt(s.coal_pct[i], 1) + "%", s: fmt(s.coal[i], 1) + " TWh", d: yoy(s.coal_pct) != null ? (yoy(s.coal_pct) >= 0 ? "+" : "") + fmt(yoy(s.coal_pct), 1) + " pts YoY" : "", c: "#59606a" },
+      { t: "Wind + Solar", v: fmt(s.wind_solar_pct[i], 1) + "%", s: fmt(s.wind_solar[i], 1) + " TWh", d: yoy(s.wind_solar_pct) != null ? (yoy(s.wind_solar_pct) >= 0 ? "+" : "") + fmt(yoy(s.wind_solar_pct), 1) + " pts YoY" : "", c: "#22d3ee" },
+      { t: "Clean Power", v: fmt(s.clean_pct[i], 1) + "%", s: fmt(s.clean[i], 1) + " TWh (Renewables + Nuclear)", d: yoy(s.clean_pct) != null ? (yoy(s.clean_pct) >= 0 ? "+" : "") + fmt(yoy(s.clean_pct), 1) + " pts YoY" : "", c: "#16a34a" }
+    ];
+    document.getElementById("cc-hero-kpis").innerHTML = kpis.map(k =>
+      `<div class="em-kpi" style="--c:${k.c}"><div class="t">${k.t}</div><div class="v">${k.v}</div><div class="s">${k.s}</div>${k.d ? `<div class="d">${k.d}</div>` : ""}</div>`
+    ).join("");
+  }
+
+  function rolling12(arr){
+    return arr.map((_, idx) => {
+      if (idx < 11) return null;
+      let sum = 0, cnt = 0;
+      for (let j = idx - 11; j <= idx; j++) if (arr[j] != null) { sum += arr[j]; cnt++; }
+      return cnt === 12 ? sum / 12 : null;
+    });
+  }
+
+  function renderStack(){
+    const s = D.series[state.area];
+    if (!s) return;
+    const active = SOURCES.filter(src => !state.off.has(src.key));
+    const idxs = [];
+    for (let i = 0; i < s.m.length; i++) {
+      if (parseInt(s.m[i].slice(0, 4), 10) >= state.fromYear) idxs.push(i);
+    }
+    const valsBySrc = {};
+    active.forEach(src => {
+      const base = state.smooth === "roll12" ? rolling12(s[src.key]) : s[src.key];
+      valsBySrc[src.key] = idxs.map(i => base[i] || 0);
+    });
+    const totals = idxs.map((_, k) => active.reduce((acc, src) => acc + valsBySrc[src.key][k], 0) || 1);
+    const seriesData = active.map(src => valsBySrc[src.key].map((v, k) => state.unit === "pct" ? (v / totals[k]) * 100 : v));
+
+    const W = 900, H = 350, pad = { l: 52, r: 16, t: 16, b: 30 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const n = idxs.length;
+    const maxY = state.unit === "pct" ? 100 : Math.max(10, ...totals) * 1.05;
+    const xOf = k => pad.l + (n > 1 ? (k / (n - 1)) * cw : cw / 2);
+    const yOf = v => pad.t + ch - (v / maxY) * ch;
+
+    let cum = new Array(n).fill(0);
+    let paths = "";
+    seriesData.forEach((arr, si) => {
+      const next = cum.map((c, k) => c + arr[k]);
+      const topPts = next.map((v, k) => `${xOf(k).toFixed(1)},${yOf(v).toFixed(1)}`).join(" L ");
+      const botPts = cum.slice().reverse().map((v, rk) => `${xOf(n - 1 - rk).toFixed(1)},${yOf(v).toFixed(1)}`).join(" L ");
+      paths += `<path d="M ${topPts} L ${botPts} Z" fill="${active[si].color}" fill-opacity="0.88" />`;
+      cum = next;
+    });
+
+    let grid = "";
+    for (let g = 0; g <= 4; g++) {
+      const v = (maxY * g) / 4, y = yOf(v);
+      grid += `<line class="gl" x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" />`;
+      grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end">${state.unit === "pct" ? Math.round(v) + "%" : Math.round(v)}</text>`;
+    }
+    let xTicks = "";
+    idxs.forEach((i, k) => {
+      if (s.m[i].endsWith("-01")) {
+        const x = xOf(k);
+        xTicks += `<text x="${x}" y="${H - 8}" text-anchor="middle">${s.m[i].slice(0, 4)}</text>`;
+      }
+    });
+
+    const chartEl = document.getElementById("cc-stack-chart");
+    chartEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><g class="ax">${grid}${xTicks}</g>${paths}<line id="cc-hover-line" x1="0" y1="${pad.t}" x2="0" y2="${pad.t + ch}" stroke="var(--text)" stroke-width="1" opacity="0" /></svg><div class="em-tip" id="cc-tip"></div>`;
+
+    const svg = chartEl.querySelector("svg");
+    const tip = document.getElementById("cc-tip");
+    const hline = document.getElementById("cc-hover-line");
+    svg.addEventListener("mousemove", e => {
+      if (!n) return;
+      const rect = svg.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / rect.width) * W;
+      const k = Math.max(0, Math.min(n - 1, Math.round(((mx - pad.l) / cw) * (n - 1))));
+      const x = xOf(k);
+      hline.setAttribute("x1", x); hline.setAttribute("x2", x); hline.setAttribute("opacity", "0.5");
+      const rows = active.slice().reverse().map((src, ri) => {
+        const si = active.length - 1 - ri;
+        const val = seriesData[si][k];
+        return `<div class="r"><span><i style="background:${src.color}"></i>${src.label}</span><b>${fmt(val, 1)}${state.unit === "pct" ? "%" : " TWh"}</b></div>`;
+      }).join("");
+      tip.innerHTML = `<div style="font-weight:800;margin-bottom:4px">${s.m[idxs[k]]}</div>${rows}`;
+      tip.style.opacity = "1";
+      tip.style.left = Math.min(rect.width - 230, Math.max(8, (x / W) * rect.width + 12)) + "px";
+      tip.style.top = "12px";
+    });
+    svg.addEventListener("mouseleave", () => { tip.style.opacity = "0"; hline.setAttribute("opacity", "0"); });
+
+    const legEl = document.getElementById("cc-stack-leg");
+    legEl.innerHTML = SOURCES.map(src =>
+      `<button type="button" class="em-chip ${state.off.has(src.key) ? "off" : ""}" data-k="${src.key}"><i style="background:${src.color}"></i>${src.label}</button>`
+    ).join("") + `<button type="button" class="em-chip-act" id="cc-all">All</button><button type="button" class="em-chip-act" id="cc-none">None</button>`;
+
+    legEl.querySelectorAll(".em-chip").forEach(b => b.onclick = () => {
+      const k = b.dataset.k;
+      if (state.off.has(k)) state.off.delete(k); else state.off.add(k);
+      renderStack();
+    });
+    document.getElementById("cc-all").onclick = () => { state.off.clear(); renderStack(); };
+    document.getElementById("cc-none").onclick = () => { SOURCES.forEach(s => state.off.add(s.key)); renderStack(); };
+  }
+
+  function countryStats12(name){
+    const s = D.series[name];
+    if (!s || s.m.length < 12) return null;
+    const n = s.m.length;
+    const sum12 = (arr, end) => {
+      let tot = 0;
+      for (let i = end - 11; i <= end; i++) tot += (arr[i] || 0);
+      return tot;
+    };
+    const tot = sum12(s.total, n - 1);
+    if (tot <= 0) return null;
+    const coal = sum12(s.coal, n - 1);
+    const ws = sum12(s.wind_solar, n - 1);
+    const clean = sum12(s.clean, n - 1);
+    const solar = sum12(s.solar, n - 1);
+    let coalDrop = null;
+    if (n >= 24) {
+      const prevTot = sum12(s.total, n - 13);
+      if (prevTot > 0) coalDrop = (coal / tot) * 100 - (sum12(s.coal, n - 13) / prevTot) * 100;
+    }
+    return {
+      name,
+      total_twh: tot,
+      coal_pct: (coal / tot) * 100,
+      wind_solar_pct: (ws / tot) * 100,
+      clean_pct: (clean / tot) * 100,
+      solar_pct: (solar / tot) * 100,
+      coal_drop: coalDrop
+    };
+  }
+
+  function renderRankings(){
+    const list = D.areas.filter(a => a.type === "Country or economy").map(a => countryStats12(a.name)).filter(x => x && x[state.rkMetric] != null);
+    list.sort((a, b) => state.rkDir === "desc" ? b[state.rkMetric] - a[state.rkMetric] : a[state.rkMetric] - b[state.rkMetric]);
+    const shown = list.slice(0, state.rkN);
+    const maxVal = Math.max(1, ...shown.map(x => Math.abs(x[state.rkMetric])));
+    const color = state.rkMetric === "coal_pct" || state.rkMetric === "coal_drop" ? "#59606a" : "#16a34a";
+    const unit = state.rkMetric === "total_twh" ? " TWh" : (state.rkMetric === "coal_drop" ? " pts" : "%");
+    document.getElementById("cc-rk-bars").innerHTML = shown.map((x, idx) => {
+      const pct = Math.min(100, (Math.abs(x[state.rkMetric]) / maxVal) * 100);
+      return `<div class="em-brow click" data-a="${x.name}"><div class="rk">${idx + 1}</div><div class="n">${x.name}</div><div class="t"><i style="width:${pct.toFixed(1)}%;background:${color}"></i></div><div class="v">${fmt(x[state.rkMetric], 1)}${unit}</div></div>`;
+    }).join("");
+    document.querySelectorAll("#cc-rk-bars .em-brow").forEach(el => {
+      el.onclick = () => { state.area = el.dataset.a; areaSel.value = state.area; renderHero(); renderStack(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    });
+  }
+
+  function renderEVScatter(){
+    const cy = window.COUNTRY_YEARLY_DATA;
+    const el = document.getElementById("cc-ev-chart");
+    if (!cy) { el.innerHTML = `<div class="em-load">EV country data not available.</div>`; return; }
+    const pts = [];
+    D.areas.filter(a => a.type === "Country or economy").forEach(a => {
+      const st = countryStats12(a.name);
+      const evArr = cy[a.name];
+      if (!st || !evArr) return;
+      const row26 = evArr.find(r => r.year === 2026) || evArr[evArr.length - 1];
+      if (!row26 || !row26.total || row26.bev == null) return;
+      const bevPct = (row26.bev / row26.total) * 100;
+      pts.push({ name: a.name, x: st[state.evX], y: bevPct, twh: st.total_twh });
+    });
+    if (!pts.length) { el.innerHTML = `<div class="em-load">No matching countries found.</div>`; return; }
+
+    const W = 900, H = 480, pad = { l: 52, r: 24, t: 20, b: 36 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const xOf = v => pad.l + (Math.max(0, Math.min(100, v)) / 100) * cw;
+    const yOf = v => pad.t + ch - (Math.max(0, Math.min(100, v)) / 100) * ch;
+    const maxTwh = Math.max(...pts.map(p => p.twh));
+
+    let grid = "";
+    for (let g = 0; g <= 100; g += 25) {
+      grid += `<line class="gl" x1="${pad.l}" y1="${yOf(g)}" x2="${W - pad.r}" y2="${yOf(g)}" />`;
+      grid += `<text x="${pad.l - 8}" y="${yOf(g) + 4}" text-anchor="end">${g}%</text>`;
+      grid += `<text x="${xOf(g)}" y="${H - 10}" text-anchor="middle">${g}%</text>`;
+    }
+    const bubbles = pts.map(p => {
+      const r = 4 + Math.sqrt(p.twh / maxTwh) * 20;
+      return `<g class="pt" data-n="${p.name}" data-x="${fmt(p.x,1)}" data-y="${fmt(p.y,1)}" data-t="${fmt(p.twh,0)}"><circle cx="${xOf(p.x)}" cy="${yOf(p.y)}" r="${r.toFixed(1)}" fill="#16a34a" fill-opacity="0.45" stroke="#16a34a" stroke-width="1.5" />${r > 9 || p.y > 40 ? `<text class="pl" x="${xOf(p.x)}" y="${yOf(p.y) - r - 3}" text-anchor="middle">${p.name}</text>` : ""}</g>`;
+    }).join("");
+
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><g class="ax">${grid}</g>${bubbles}</svg><div class="em-tip" id="cc-ev-tip"></div>`;
+    const tip = document.getElementById("cc-ev-tip");
+    el.querySelectorAll(".pt").forEach(g => {
+      g.addEventListener("mousemove", e => {
+        const rect = el.getBoundingClientRect();
+        tip.innerHTML = `<b>${g.dataset.n}</b><br>Grid: ${g.dataset.x}%<br>BEV share: ${g.dataset.y}%<br>Generation: ${g.dataset.t} TWh/yr`;
+        tip.style.opacity = "1";
+        tip.style.left = Math.min(rect.width - 180, Math.max(8, e.clientX - rect.left + 12)) + "px";
+        tip.style.top = Math.max(8, e.clientY - rect.top - 20) + "px";
+      });
+      g.addEventListener("mouseleave", () => tip.style.opacity = "0");
+    });
+  }
+
+  areaSel.onchange = () => { state.area = areaSel.value; renderHero(); renderStack(); };
+  document.getElementById("cc-from").oninput = e => { state.fromYear = +e.target.value; document.getElementById("cc-from-lbl").textContent = state.fromYear; renderStack(); };
+  document.querySelectorAll("#cc-unit button").forEach(b => b.onclick = () => { document.querySelectorAll("#cc-unit button").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.unit = b.dataset.v; renderStack(); });
+  document.querySelectorAll("#cc-smooth button").forEach(b => b.onclick = () => { document.querySelectorAll("#cc-smooth button").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.smooth = b.dataset.v; renderStack(); });
+  document.getElementById("cc-rk-metric").onchange = e => { state.rkMetric = e.target.value; renderRankings(); };
+  document.querySelectorAll("#cc-rk-dir button").forEach(b => b.onclick = () => { document.querySelectorAll("#cc-rk-dir button").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.rkDir = b.dataset.v; renderRankings(); });
+  document.querySelectorAll("#cc-rk-n button").forEach(b => b.onclick = () => { document.querySelectorAll("#cc-rk-n button").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.rkN = +b.dataset.v; renderRankings(); });
+  document.querySelectorAll("#cc-ev-x button").forEach(b => b.onclick = () => { document.querySelectorAll("#cc-ev-x button").forEach(x => x.classList.remove("active")); b.classList.add("active"); state.evX = b.dataset.v; renderEVScatter(); });
+
+  renderHero();
+  renderStack();
+  renderRankings();
+  renderEVScatter();
+})();
+</script>
+</body>
+</html>
