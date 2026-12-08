@@ -612,12 +612,14 @@ const MONTHLY_DATA = {
       // FCAI/VFACTS via CarExpert 'VFACTS November 2026' monthly report ('Sales by fuel or propulsion type', excludes heavy commercial): Diesel 23,000, Electric 26,303, Petrol 21,492, Hybrid 20,019, PHEV 11,711; sum of the 5 categories (102,525) used as total, same method as every prior month (the article's headline 105,971 is light+heavy incl. Tesla/Polestar from the Electric Vehicle Council). Same table's YTD column (Jan-Nov) is diesel 281,361 / electric 231,739 / petrol 314,790 / hybrid 198,506 / PHEV 108,734.
       "Australia": [26303,11711,20019,0,21492,23000,102525],
       // ODMD press bulletin 2 Dec 2026 (odmd.org.tr), passenger cars only, Ek 5 'Motor Tipine Gore' November 2026: petrol 28,039, diesel 666, hybrid 27,268 (full HEV 4,556 + mild hybrid 22,495 + plug-in 217), electric 16,381 (BEV 16,332 + extended-range 49), LPG (otogaz) 1,551; total 73,905 = the bulletin's own passenger-car total (cars + light commercial 94,019). Mapping: bev = Saf Elektrik, phev = plug-in + extended-range, hev = full + mild, others = LPG. Jan-Nov YTD cars 766,821.
-      "Turkey": [16332,266,27051,1551,28039,666,73905]
+      "Turkey": [16332,266,27051,1551,28039,666,73905],
+      // CPCA November 2026 full-month retail via CnEVPost (2026-12-08): total 1,717,000; NEV 1,246,000 = BEV 899,000 + PHEV 219,000 + EREV 128,000 (EREV counted as PHEV); ICE = total - NEV
+      "China": [899000,347000,0,0,471000,0,1717000]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000}
   },
   "2026-10": {
     label: "October 2026",
@@ -1994,7 +1996,7 @@ const MONTHLY_DATA = {
       // source: Argonne National Laboratory (Wards Auto), monthly, Jan-Jul 2026 summed — no Petrol/Diesel split published, Diesel=0
       "United States": [813334,162840,2060324,60,10267153,0,13303711],
       // source: CPCA (China Passenger Car Association) via CnEVPost — DOMESTIC passenger-vehicle RETAIL sales (sedans, SUVs, MPVs); excludes exports, heavy/commercial vehicles and light commercial vehicles. BEV exact; PHEV = PHEV + EREV; petrol = remainder (includes non-plug-in hybrids); HEV=0, Diesel=0 (not published)
-      "China": [5975000,2892000,0,0,6118000,0,14985000],
+      "China": [6874000,3239000,0,0,6589000,0,16702000],
       // source: world_auto_sales_annual, period_type='YTD' — FTI Automotive Industry Club, Jan-Oct 2026 summed; Total includes pickups/PPV, not passenger-cars-only; Diesel is a residual
       "Thailand": [179901,12197,128284,1342,83745,166844,572313],
       // source: TS/KOTSA new-registration API, Jan-Aug 2026 summed — PHEV folded into HEV
@@ -2063,7 +2065,7 @@ const MONTHLY_DATA = {
       "Philippines":"through Oct 2026",
       "New Zealand":"through Oct 2026",
       "United States":"through Oct 2026",
-      "China":"through Oct 2026",
+      "China":"through Nov 2026",
       "South Korea":"through Nov 2026",
       "Singapore":"through Oct 2026",
       "Malaysia":"through Oct 2026",
@@ -2099,7 +2101,7 @@ const MONTHLY_DATA = {
       "Uruguay":10884,
       "Albania":3038,
       "Paraguay":682,
-      "China":6250000,
+      "China":7088000,
       "Serbia":298,
       "Hong Kong":24494,
       "Thailand":90707,
@@ -2125,7 +2127,7 @@ const MONTHLY_DATA = {
       "Uruguay":39275,
       "Albania":54624,
       "Paraguay":25586,
-      "China":19192576,
+      "China":21420000,
       "Serbia":23968,
       "Hong Kong":28910,
       "Thailand":494810,
@@ -2153,7 +2155,7 @@ const MONTHLY_DATA = {
       "Malaysia": [71100, 0, 55508, 2, 701066, 40188, 867864],
       "Argentina": [8205, 0, 83126, 0, 478716, 0, 570047],
       "Australia": [257499, 119895, 217286, 0, 343405, 306941, 1245026],
-      "China": [7463667, 3536667, 0, 0, 7341600, 0, 18341934],
+      "China": [7685333, 3574667, 0, 0, 7188000, 0, 18448000],
       "Austria": [87921, 36775, 92557, 2, 74134, 28943, 320332],
       "Belgium": [171723, 24580, 53181, 3877, 154497, 10305, 418163],
       "Brazil": [235200, 198497, 187534, 0, 2050575, 264221, 2936027],
