@@ -1,6 +1,6 @@
 {
 "2024-01": {
-"total": 1272,
+"total": 1271,
 "el": 3,
 "heavy_total": 601,
 "heavy_el": 0,
@@ -32,23 +32,23 @@
 "bus_el": 6
 },
 "2024-05": {
-"total": 793,
+"total": 795,
 "el": 3,
-"heavy_total": 325,
+"heavy_total": 326,
 "heavy_el": 3,
 "bus_total": 433,
 "bus_el": 33
 },
 "2024-06": {
-"total": 779,
+"total": 781,
 "el": 1,
-"heavy_total": 283,
+"heavy_total": 284,
 "heavy_el": 0,
 "bus_total": 371,
 "bus_el": 26
 },
 "2024-07": {
-"total": 788,
+"total": 790,
 "el": 5,
 "heavy_total": 265,
 "heavy_el": 1,
@@ -56,7 +56,7 @@
 "bus_el": 63
 },
 "2024-08": {
-"total": 538,
+"total": 540,
 "el": 0,
 "heavy_total": 225,
 "heavy_el": 0,
@@ -64,23 +64,23 @@
 "bus_el": 71
 },
 "2024-09": {
-"total": 578,
+"total": 579,
 "el": 0,
 "heavy_total": 233,
 "heavy_el": 0,
-"bus_total": 293,
+"bus_total": 294,
 "bus_el": 29
 },
 "2024-10": {
-"total": 368,
-"el": 7,
+"total": 363,
+"el": 5,
 "heavy_total": 131,
 "heavy_el": 0,
-"bus_total": 323,
-"bus_el": 40
+"bus_total": 311,
+"bus_el": 28
 },
 "2024-11": {
-"total": 361,
+"total": 358,
 "el": 1,
 "heavy_total": 113,
 "heavy_el": 0,
@@ -96,7 +96,7 @@
 "bus_el": 49
 },
 "2025-01": {
-"total": 1447,
+"total": 1449,
 "el": 6,
 "heavy_total": 775,
 "heavy_el": 2,
@@ -104,7 +104,7 @@
 "bus_el": 47
 },
 "2025-02": {
-"total": 772,
+"total": 770,
 "el": 8,
 "heavy_total": 374,
 "heavy_el": 0,
@@ -112,15 +112,15 @@
 "bus_el": 38
 },
 "2025-03": {
-"total": 788,
+"total": 790,
 "el": 0,
-"heavy_total": 407,
+"heavy_total": 409,
 "heavy_el": 0,
 "bus_total": 385,
 "bus_el": 113
 },
 "2025-04": {
-"total": 590,
+"total": 589,
 "el": 0,
 "heavy_total": 280,
 "heavy_el": 0,
@@ -140,7 +140,7 @@
 "el": 12,
 "heavy_total": 268,
 "heavy_el": 2,
-"bus_total": 209,
+"bus_total": 208,
 "bus_el": 36
 },
 "2025-07": {
@@ -156,7 +156,7 @@
 "el": 4,
 "heavy_total": 358,
 "heavy_el": 0,
-"bus_total": 563,
+"bus_total": 564,
 "bus_el": 140
 },
 "2025-09": {
@@ -168,9 +168,9 @@
 "bus_el": 0
 },
 "2025-10": {
-"total": 493,
+"total": 491,
 "el": 10,
-"heavy_total": 202,
+"heavy_total": 201,
 "heavy_el": 0,
 "bus_total": 109,
 "bus_el": 0
@@ -200,9 +200,9 @@
 "bus_el": 32
 },
 "2026-02": {
-"total": 1115,
+"total": 1116,
 "el": 25,
-"heavy_total": 501,
+"heavy_total": 502,
 "heavy_el": 1,
 "bus_total": 351,
 "bus_el": 70
@@ -212,8 +212,8 @@
 "el": 10,
 "heavy_total": 427,
 "heavy_el": 2,
-"bus_total": 334,
-"bus_el": 80
+"bus_total": 335,
+"bus_el": 81
 },
 "2026-04": {
 "total": 683,
@@ -224,59 +224,67 @@
 "bus_el": 35
 },
 "2026-05": {
-"total": 916,
+"total": 915,
 "el": 22,
-"heavy_total": 454,
+"heavy_total": 455,
 "heavy_el": 2,
-"bus_total": 336,
-"bus_el": 19
+"bus_total": 339,
+"bus_el": 20
 },
 "2026-06": {
-"total": 1077,
+"total": 1078,
 "el": 58,
-"heavy_total": 503,
+"heavy_total": 505,
 "heavy_el": 1,
 "bus_total": 425,
 "bus_el": 189
 },
 "2026-07": {
-"total": 1115,
+"total": 1117,
 "el": 54,
-"heavy_total": 523,
+"heavy_total": 525,
 "heavy_el": 0,
 "bus_total": 336,
 "bus_el": 109
 },
 "2026-08": {
-"total": 1027,
+"total": 1032,
 "el": 23,
-"heavy_total": 470,
+"heavy_total": 472,
 "heavy_el": 3,
 "bus_total": 400,
 "bus_el": 63
 },
 "2026-09": {
-"total": 744,
+"total": 751,
 "el": 13,
-"heavy_total": 393,
+"heavy_total": 395,
 "heavy_el": 0,
-"bus_total": 270,
+"bus_total": 271,
 "bus_el": 81
 },
 "2026-10": {
-"total": 731,
+"total": 765,
 "el": 37,
-"heavy_total": 291,
+"heavy_total": 297,
 "heavy_el": 1,
-"bus_total": 295,
-"bus_el": 148
+"bus_total": 301,
+"bus_el": 152
 },
 "2026-11": {
-"total": 378,
-"el": 25,
-"heavy_total": 114,
+"total": 621,
+"el": 40,
+"heavy_total": 186,
 "heavy_el": 0,
-"bus_total": 114,
-"bus_el": 46
+"bus_total": 223,
+"bus_el": 118
+},
+"2026-12": {
+"total": 31,
+"el": 0,
+"heavy_total": 18,
+"heavy_el": 0,
+"bus_total": 61,
+"bus_el": 35
 }
 }

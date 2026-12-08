@@ -202,5 +202,11 @@
 "van_el": 4748,
 "bus_total": 2930,
 "bus_el": 1170
+},
+"2026-11": {
+"van_total": 10887,
+"van_el": 2209,
+"bus_total": 2482,
+"bus_el": 874
 }
 }
