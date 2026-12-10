@@ -80,9 +80,9 @@
 "bus_el": 6
 },
 "2024-09": {
-"total": 1221,
+"total": 1220,
 "el": 44,
-"heavy_total": 923,
+"heavy_total": 922,
 "heavy_el": 21,
 "van_total": 8966,
 "van_el": 708,
@@ -100,7 +100,7 @@
 "bus_el": 31
 },
 "2024-11": {
-"total": 1891,
+"total": 1889,
 "el": 84,
 "heavy_total": 1393,
 "heavy_el": 29,
@@ -110,9 +110,9 @@
 "bus_el": 31
 },
 "2024-12": {
-"total": 4687,
+"total": 4680,
 "el": 105,
-"heavy_total": 3256,
+"heavy_total": 3249,
 "heavy_el": 25,
 "van_total": 31524,
 "van_el": 1588,
@@ -334,29 +334,29 @@
 "el": 300,
 "heavy_total": 783,
 "heavy_el": 160,
-"van_total": 2653,
+"van_total": 2652,
 "van_el": 2176,
 "bus_total": 96,
 "bus_el": 60
 },
 "2026-11": {
-"total": 840,
-"el": 223,
+"total": 837,
+"el": 220,
 "heavy_total": 687,
 "heavy_el": 133,
-"van_total": 3299,
+"van_total": 3300,
 "van_el": 2718,
 "bus_total": 174,
 "bus_el": 152
 },
 "2026-12": {
-"total": 180,
-"el": 58,
-"heavy_total": 146,
-"heavy_el": 35,
-"van_total": 584,
-"van_el": 437,
-"bus_total": 22,
-"bus_el": 22
+"total": 246,
+"el": 91,
+"heavy_total": 189,
+"heavy_el": 48,
+"van_total": 864,
+"van_el": 660,
+"bus_total": 35,
+"bus_el": 35
 }
 }
