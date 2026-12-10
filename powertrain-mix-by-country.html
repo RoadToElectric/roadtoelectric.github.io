@@ -614,12 +614,14 @@ const MONTHLY_DATA = {
       // ODMD press bulletin 2 Dec 2026 (odmd.org.tr), passenger cars only, Ek 5 'Motor Tipine Gore' November 2026: petrol 28,039, diesel 666, hybrid 27,268 (full HEV 4,556 + mild hybrid 22,495 + plug-in 217), electric 16,381 (BEV 16,332 + extended-range 49), LPG (otogaz) 1,551; total 73,905 = the bulletin's own passenger-car total (cars + light commercial 94,019). Mapping: bev = Saf Elektrik, phev = plug-in + extended-range, hev = full + mild, others = LPG. Jan-Nov YTD cars 766,821.
       "Turkey": [16332,266,27051,1551,28039,666,73905],
       // CPCA November 2026 full-month retail via CnEVPost (2026-12-08): total 1,717,000; NEV 1,246,000 = BEV 899,000 + PHEV 219,000 + EREV 128,000 (EREV counted as PHEV); ICE = total - NEV
-      "China": [899000,347000,0,0,471000,0,1717000]
+      "China": [899000,347000,0,0,471000,0,1717000],
+      // source: Vahan public dashboard (analytics.parivahan.gov.in), vehicle category group Four Wheeler, durationWiseRegistrationTable per fuel group, live register read 2026-12-09 (late registrations keep landing, so a month is re-read the following month). BEV = PURE EV + ELECTRIC(BOV); PHEV = PLUG-IN HYBRID EV; HEV = STRONG HYBRID EV + PETROL/HYBRID + DIESEL/HYBRID + PETROL(E20)/HYBRID; petrol = PETROL + PETROL(E20); diesel; others = all-fuel total minus those five (CNG, LPG and other fuels). November 2026 is complete in the register (read 9 days after month end; expect about +1% as late registrations land).
+      "India": [35590,6,46485,107415,208734,81121,479351]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15266,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":124228,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546}
   },
   "2026-10": {
     label: "October 2026",
@@ -677,7 +679,7 @@ const MONTHLY_DATA = {
       // source: JPJ (Road Transport Department) new-vehicle registrations, data.gov.my cars_2026.parquet (read 2026-11-12), October 2026: all body types (motokar, jip, MPV, van, pick-up) = 75,004. electric = BEV 4,592; hybrid_petrol = HEV 5,023 (PHEV is inside hybrid and cannot be split); petrol 61,234; diesel = green diesel 4,016 + diesel 138; other 1. Same file and mapping as the 2026 brand/model rows; the earlier months of this country page run 0.2-0.4% above the file as it reads today (late corrections). MAA's own October TIV not out yet.
       "Malaysia": [4592,0,5023,1,61234,4154,75004],
       // source: Vahan public dashboard (analytics.parivahan.gov.in), vehicle category group Four Wheeler, durationWiseRegistrationTable per fuel group, live register read 2026-11-12 (late registrations keep landing, so a month is re-read the following month). BEV = PURE EV + ELECTRIC(BOV); PHEV = PLUG-IN HYBRID EV; HEV = STRONG HYBRID EV + PETROL/HYBRID + DIESEL/HYBRID + PETROL(E20)/HYBRID; petrol = PETROL + PETROL(E20); diesel; others = all-fuel total minus those five (CNG, LPG and other fuels). October 2026 is complete in the register (read 12 days after month end).
-      "India": [37983,2,51319,126368,212942,86180,514794],
+      "India": [38945,2,52061,127450,214624,88437,521519],
       // source: Luxembourg vehicle registry delta file Operations_Delta_202610.xlsx (data.public.lu, SNCA, posted 2026-11-05): new registrations (CODEOP N), passenger cars M1/M1G, special uses (ambulance, motor-home, emergency, tow, fair) dropped = 4,458. Fuel from the registry's own fuel codes: PEV = BEV 1,799; OVC-HEV = PHEV 263; NOVC-HEV = HEV 1,276; STD 10 petrol 818; STD 20 diesel 297; dual-fuel LPG 5 = others. Exact, same method as the September row (registry 3,542 vs 3,537 stored; August 3,105 vs 3,103). STATEC's own October series (DF_D6122) not out yet.
       "Luxembourg": [1799,263,1276,5,818,297,4458],
       // source: ACAU (Asociacion del Comercio Automotor del Uruguay) monthly sales by brand and model as republished by Autoblog Uruguay (Ventas: octubre 2026, posted 2026-11-09), autos + SUVs/CUVs basis (VUs/minibuses excluded): TOTAL is exact, 5,336 (autos 2,248 + SUVs 3,088; all vehicles 6,817, +0.8% on Oct 2025). Fuel split is an ESTIMATE: July's national mix scaled to the October total (ACAU had not published fuel type for Aug-Oct), same method as August and September.
@@ -822,7 +824,7 @@ const MONTHLY_DATA = {
       // auto-schweiz MOFIS (CH+FL), Switzerland (monthly) -- fuel totals from the same sheet as brand data; PHEV = Plug-In incl. REX, HEV = Hybrid HEV+MHEV
       "Switzerland": [7833,2529,7007,1,3673,905,21948],
       // Vahan Dashboard (analytics.parivahan.gov.in, Four Wheeler), India (monthly) -- live register pulled 2026-10-14; BEV=Pure EV+Electric(BOV), HEV=Strong+Petrol/Diesel hybrids, Others=CNG/LPG/other residual
-      "India": [38576,4,41995,101074,180635,79589,441873],
+      "India": [38748,5,42082,101515,180530,79925,442805],
       // U-CAR / TVBS registration (掛牌) report, Taiwan (monthly) -- total 37,054 and BEV 7,026 reported; HEV/Petrol/Diesel ESTIMATED by scaling August's non-BEV mix (no official September fuel split yet)
       "Taiwan": [7017,0,13328,0,12567,397,33309],
       // SIMI Motorstats (stats.simi.ie, Month From/To = Sep), Ireland (monthly) -- PHEV = petrol+diesel plug-in hybrids (1,043+17), HEV = petrol+diesel hybrids (932+38); loaded ahead of ACEA
@@ -929,7 +931,7 @@ const MONTHLY_DATA = {
       // source: RDC/RAI Vereniging/BOVAG -- see July comment for methodology. Petrol (1,613), Diesel (180) and LPG (192, plus 206 unclassified units = Others 398) are the August release's own exact figures (corrected 2026-10-12; previously shown as an even 289/289 estimate).
       "Netherlands": [12925,5001,6338,398,1613,180,26455],
       // source: Vahan Dashboard, India (monthly)
-      "India": [32700,6,37733,105565,166953,73633,416590],
+      "India": [32756,6,37753,105886,166734,73747,416882],
       // source: TS/KOTSA new-registration API, South Korea (monthly) — PHEV folded into HEV
       "South Korea": [30121,0,36142,10951,30255,2829,110298],
       // source: Israel Ministry of Transport vehicle registry (data.gov.il) — BEV/PHEV/Diesel exact; Petrol/HEV split using I-VIA's quarterly Trends Analysis ratio (see world_auto_sales.data_quality_note for full methodology)
@@ -1978,7 +1980,7 @@ const MONTHLY_DATA = {
       // source: INEGI RAIAVL, monthly -- Jan-Oct 2026 summed (revised open-data figures, 2026-11-25)
       "Mexico": [26918,30004,112121,0,1118182,0,1287225],
       // source: Vahan Dashboard, monthly, Jan-Aug 2026 summed
-      "India": [296516,28,387804,1070348,1950098,797251,4502045],
+      "India": [333296,35,435138,1179607,2160190,881079,4989345],
       // source: JADA — registered passenger cars only, excludes kei-cars (~35-40% of Japan's market) and commercial vehicles
       "Japan": [108190,44500,1472934,439,683782,90930,2400775],
       // source: FCAI (VFACTS) — light-vehicle market only (excludes heavy trucks/buses), Jan-Aug 2026 summed from monthly
@@ -2056,7 +2058,7 @@ const MONTHLY_DATA = {
       "Canada":"through Sep 2026 (Q3 est.)",
       "Colombia":"through Nov 2026",
       "Mexico":"through Oct 2026",
-      "India":"through Oct 2026",
+      "India":"through Nov 2026",
       "Japan":"through Nov 2026",
       "Australia":"through Nov 2026",
       "Brazil":"through Oct 2026",
@@ -2197,7 +2199,7 @@ const MONTHLY_DATA = {
       // source: Argonne National Laboratory — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
       "United States": [986120, 200588, 2481267, 100, 12320584, 0, 15988659],
       // source: Vahan Dashboard — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months
-      "India": [369355, 36, 475169, 1292353, 2340118, 956852, 5433883],
+      "India": [371057, 39, 482014, 1291734, 2361486, 964240, 5470570],
       // source: world_auto_sales_annual, period_type='PROJECTED' — Jan-Oct actuals plus 2 months at the higher of the last-3-month and YTD averages, per fuel (FTI Automotive Industry Club); Total includes pickups/PPV, not passenger-cars-only
       "Thailand": [215881, 15438, 155413, 1610, 100494, 200213, 689049],
       // source: TS/KOTSA — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months; PHEV folded into HEV
