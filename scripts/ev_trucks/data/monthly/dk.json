@@ -26,7 +26,7 @@
 "2024-04": {
 "total": 409,
 "el": 37,
-"heavy_total": 194,
+"heavy_total": 193,
 "heavy_el": 3,
 "van_total": 3129,
 "van_el": 296
@@ -236,7 +236,7 @@
 "el": 99,
 "heavy_total": 421,
 "heavy_el": 19,
-"van_total": 2763,
+"van_total": 2762,
 "van_el": 1284
 },
 "2026-07": {
@@ -270,5 +270,13 @@
 "heavy_el": 33,
 "van_total": 2084,
 "van_el": 1169
+},
+"2026-11": {
+"total": 346,
+"el": 80,
+"heavy_total": 151,
+"heavy_el": 8,
+"van_total": 2083,
+"van_el": 1119
 }
 }
