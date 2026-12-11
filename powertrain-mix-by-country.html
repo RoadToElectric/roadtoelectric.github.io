@@ -628,12 +628,14 @@ const MONTHLY_DATA = {
       // naamsa Industry Total, November 2026 = 57,659 (1 Dec 2026 release, all segments; passenger cars 41,363) is REAL. PROVISIONAL powertrain split: naamsa gives the NEV split one month late, so BEV/PHEV/HEV are October's split scaled to November's total -- TO CORRECT from the December release (~5 Jan 2027, Jan-Nov NEV minus Jan-Oct 25,861). Petrol = residual.
       "South Africa": [648,1268,1318,0,54425,0,57659],
       // INEGI RAIAVL open data queried 2026-12-11: hybrid/electric file BEV 2,688 / PHEV 4,546 / HEV 14,290; sales file total 145,563 (bulletin 145,573); petrol = remainder (no petrol/diesel split). Jan-Oct unchanged in this release.
-      "Mexico": [2688,4546,14290,0,124039,0,145563]
+      "Mexico": [2688,4546,14290,0,124039,0,145563],
+      // ACAU Compilado 2026 (acau.com.uy statistics xlsx, updated 2026-12-07), autos + SUVs by model with fuel code: E = BEV, PHEV = PHEV (+ H-coded PHEV/Recharge T8 models), H + MHEV = HEV, N = petrol, D = diesel; exact (replaces the July-mix estimate)
+      "Uruguay": [3171,247,718,0,1149,16,5301]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552}
   },
   "2026-10": {
     label: "October 2026",
@@ -695,7 +697,7 @@ const MONTHLY_DATA = {
       // source: Luxembourg vehicle registry delta file Operations_Delta_202610.xlsx (data.public.lu, SNCA, posted 2026-11-05): new registrations (CODEOP N), passenger cars M1/M1G, special uses (ambulance, motor-home, emergency, tow, fair) dropped = 4,458. Fuel from the registry's own fuel codes: PEV = BEV 1,799; OVC-HEV = PHEV 263; NOVC-HEV = HEV 1,276; STD 10 petrol 818; STD 20 diesel 297; dual-fuel LPG 5 = others. Exact, same method as the September row (registry 3,542 vs 3,537 stored; August 3,105 vs 3,103). STATEC's own October series (DF_D6122) not out yet.
       "Luxembourg": [1799,263,1276,5,818,297,4458],
       // source: ACAU (Asociacion del Comercio Automotor del Uruguay) monthly sales by brand and model as republished by Autoblog Uruguay (Ventas: octubre 2026, posted 2026-11-09), autos + SUVs/CUVs basis (VUs/minibuses excluded): TOTAL is exact, 5,336 (autos 2,248 + SUVs 3,088; all vehicles 6,817, +0.8% on Oct 2025). Fuel split is an ESTIMATE: July's national mix scaled to the October total (ACAU had not published fuel type for Aug-Oct), same method as August and September.
-      "Uruguay": [2814,329,606,0,1575,12,5336],
+      "Uruguay": [3002,378,463,0,1490,8,5341],
       // source: FENALCO-ANDI joint bulletin 'Vehiculos nuevos Octubre 2026' (RUNT registrations, andi.com.co/Uploads/10. INFORME SECTOR AUTOMOTOR OCT2026_PRENSA.pdf, posted 2026-11-03): total 32,175 (+27.4% vs Oct 2025, best October since 2014), electric 4,603 (+120.2%), hybrids 10,610 (+53.7%). Petrol = residual (total - BEV - HEV); PHEV/diesel not reported (counted inside hybrids/petrol), same convention as the earlier months. Jan-Oct 2026 per the bulletin: 279,387 total, 44,387 electric (our monthly sum is within 3 units of the total).
       "Colombia": [4603,0,10610,0,16962,0,32175],
       // source: MTA vstat (vstat.mta.org.nz/new, data snapshot Oct 2026; NZTA Waka Kotahi data), new passenger cars/vans only (commercial excluded), October 2026 total 11,824: BEV 1481 / PHEV 1477 / Hybrid 4978 / Petrol 3265 / Diesel 623 (vstat 'Other' = 0). Same dashboard and convention as August 2026. Prior-year month in the site is the NZTA register reconstruction (Oct 2025 10,676; vstat now shows 10,715).
@@ -846,7 +848,7 @@ const MONTHLY_DATA = {
       // source: DNA (Direccion Nacional de Aduanas) Paraguay, raw customs microdata filtered to NCM 8703.xx, USO=NUEVO, OPERACION=IMPORTACION — genuine standalone month; fuel split from the HS2022 8703 sub-heading structure itself, not a third-party aggregation
       "Paraguay": [353,455,999,134,3045,243,5229],
       // source: ACAU (Asociacion del Comercio Automotor del Uruguay) monthly brand sales via Autoblog Uruguay, passenger cars + SUVs (autos+SUV basis); total exact, fuel split ESTIMATED from model names and the July national mix (ACAU publishes no fuel type for this month)
-      "Uruguay": [2587,298,553,0,1440,10,4888],
+      "Uruguay": [2915,329,549,0,1087,11,4891],
       // AAP monthly Informe (SUNARP), standalone-month chart, new monthly market record (29,148); HEV=HEV+MHEV combined (no monthly MHEV split published); Total=light+heavy, Petrol=residual
       "Peru": [132,319,1476,0,27221,0,29148],
       // ACEA press release 'New car registrations: +5.7% in September 2026 year-to-date' (acea.auto, 22 Oct 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 9,723; PHEV 2,993; HEV (full + mild) 7,642; Petrol 6,727; Diesel 1,883; Others 0.
@@ -918,7 +920,7 @@ const MONTHLY_DATA = {
       // Added 2026-09-25: Chile (ANAC real BEV/PHEV/HEV for August; ANAC's "MHEV" bucket (2,338 units) is bundled by ANAC itself into conventional combustion, so it stays in the unsplit petrol+diesel residual, divided using July 2026's own petrol/diesel ratio), Ecuador (AEADE/press real BEV + combined-hybrid total; petrol/diesel residual split via July 2026's ratio, matching this country's existing no-PHEV-split convention), Uruguay (ACAU headline total 6,781 -- other outlets report 6,477/5,933 for what may be narrower vehicle-category scopes, flagged as a data-quality caveat; the reported combined "electricos" figure of 3,471 was split into bev/phev using July 2026's bev:phev ratio since ACAU did not separate them for August), South Africa (naamsa's August release only republishes July's NEV mix -- no fresh August EV breakdown exists yet -- so bev/phev/hev were ESTIMATED by scaling July 2026's ratios onto August's real total of 57,898; replace with real figures once naamsa publishes an August-specific NEV breakdown).
       "Chile": [696,593,3662,0,16360,6585,27896],
       "Ecuador": [2034,0,3308,0,6407,3532,15281],
-      "Uruguay": [2723,315,584,0,1513,9,5144],
+      "Uruguay": [3293,312,345,0,1189,5,5144],
       "South Africa": [459,1232,1416,0,54791,0,57898],
       // Added 2026-09-25: Indonesia (GAIKINDO wholesale, no petrol/diesel split published -- residual folded into petrol), Taiwan (real BEV+total; HEV/Petrol/Diesel split ESTIMATED by scaling July 2026's proportional mix onto August's actual total, since no official August breakdown beyond BEV+total was published), Malaysia (MAA headline total, HEV/Diesel/BEV derived by applying JPJ registration-category ratios per this project's usual method -- JPJ's "EV" category does not separate BEV from PHEV so phev is left 0 here to avoid double count), United States (Argonne National Laboratory monthly EV data + Cox/Wards/NADA total, diesel folded into petrol per existing US convention), and Ukraine (Ukravtoprom-reported ~5,000 total with fuel-type % shares -- approximate, PHEV not separated from HEV by the source).
       "Indonesia": [17413,1993,7667,0,54683,0,81756],
@@ -2033,7 +2035,7 @@ const MONTHLY_DATA = {
       // source: AAP (Asociacion Automotriz del Peru), Jan-Aug 2026 summed from the monthly figures — HEV includes MHEV combined; Diesel folded into Petrol
       "Peru": [929,1921,12327,0,229964,0,245141],
       // source: ACAU (Uruguay), Compilado 2026 — Jan-Jul 2026 summed from the monthly figures; HEV includes MHEV combined
-      "Uruguay": [22499,2536,6019,0,16049,73,47176],
+      "Uruguay": [26756,2860,6351,0,16436,82,52485],
       // source: DPSHTRR (Albania), Jan-Aug 2026 summed from the monthly figures — HEV combines petrol-hybrid+diesel-hybrid; PHEV not separately tracked
       "Albania": [6560,0,1375,2869,11050,31170,53024],
       // source: DNA (Direccion Nacional de Aduanas) Paraguay, Jan-Aug 2026 summed from the monthly figures — fuel split from the HS2022 8703 sub-heading structure itself, not a third-party aggregation
@@ -2092,7 +2094,7 @@ const MONTHLY_DATA = {
       "Israel":"through Oct 2026",
       "Kazakhstan":"through Oct 2026",
       "Peru":"through Oct 2026",
-      "Uruguay":"through Oct 2026",
+      "Uruguay":"through Nov 2026",
       "Albania":"through Aug 2026",
       "Paraguay":"through Oct 2026",
       "Mauritius":"through Sep 2026",
@@ -2112,7 +2114,7 @@ const MONTHLY_DATA = {
       "Israel":52910,
       "Peru":618,
       "Chile":4264,
-      "Uruguay":10884,
+      "Uruguay":12240,
       "Albania":3038,
       "Paraguay":682,
       "China":7088000,
@@ -2138,7 +2140,7 @@ const MONTHLY_DATA = {
       "Israel":268465,
       "Peru":172087,
       "Chile":255401,
-      "Uruguay":39275,
+      "Uruguay":43827,
       "Albania":54624,
       "Paraguay":25586,
       "China":21420000,
@@ -2235,7 +2237,7 @@ const MONTHLY_DATA = {
       // source: AAP (Asociacion Automotriz del Peru) — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months; HEV projection inherits the HEV+MHEV combined basis
       "Peru": [1152, 2535, 15134, 0, 281421, 0, 300242],
       // source: ACAU (Uruguay) — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
-      "Uruguay": [27915, 3164, 7223, 0, 19259, 94, 57655],
+      "Uruguay": [29785, 3178, 6928, 0, 17930, 94, 57915],
       // source: FENALCO-ANDI, Colombia — each fuel trended from the last 3 actual months' average (May-Jul, all genuine/near-genuine single months) or the 7-mo YTD average if higher, applied to the remaining 5 months; PHEV folded into HEV, Petrol is the undifferentiated combustion remainder (Diesel=0)
       "Colombia": [53585, 0, 109243, 0, 183165, 0, 345993],
       // source: DPSHTRR (Albania) — each fuel trended from the last 3 actual months' average (Jun-Aug) or the 8-mo YTD average if higher, applied to the remaining 4 months
