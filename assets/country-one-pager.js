@@ -124,7 +124,7 @@
     return k < 0 ? 0 : k;
   }
 
-  /* ---------- links to the complete data (Mix by Country page) ---------- */
+  /* ---------- links to the complete data (Electrification by Country page) ---------- */
   // the closest period that page has for the step on screen (it ignores one it does not know)
   function mixPeriod(s){ const y = Math.floor(s.end / 12), a = steps();
     return s.kind === 'month' ? ymOf(s.end) : s.kind === 'year' ? y + '-annual' : s.end === a[a.length - 1].end ? y + '-ytd' : ymOf(s.end); }
@@ -139,7 +139,7 @@
     const fm = btoa(JSON.stringify(state)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     return 'powertrain-mix-by-country.html?' + (o.world ? '' : 'country=' + encodeURIComponent(S.country) + '&') + 'period=' + o.period + '&fm=' + fm + '#' + o.anchor;
   }
-  const more = (what, o) => '<a class="op-more" data-nocapture href="' + esc(mixHref(o)) + '" title="' + esc('Click to see the complete data: ' + what + ', on the Mix by Country page') + '">Full data &#8599;</a>';
+  const more = (what, o) => '<a class="op-more" data-nocapture href="' + esc(mixHref(o)) + '" title="' + esc('Click to see the complete data: ' + what + ', on the Electrification by Country page') + '">Full data &#8599;</a>';
   const head = (title, link) => '<div class="op-h">' + title + (link || '') + '</div>';
   const hasTrend = c => { const I = info(c); return I.steps.concat(I.msteps).some(x => x.data.split); };      // totals-only countries have no trend sections there
 
@@ -504,10 +504,10 @@
     document.title = c + ' — Single Country One Pager';
     [...$('op-mode').children].forEach(b => { const m = b.dataset.mode, on = (m === 'month') === monthly(); b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
       if(m === 'month'){ b.disabled = !I.msteps.length; b.title = I.msteps.length ? 'The same board for one month: the latest available, or the month picked on the slider' : 'No monthly data for ' + c; } });
-    const full = $('op-full');                                      // the whole Mix by Country page for this country
+    const full = $('op-full');                                      // the whole Electrification by Country page for this country
     // (a totals-only country has no trend there: land on its brand section instead)
     full.href = mixHref({ period:mixPeriod(s), anchor:hasTrend(c) ? 'focus-stats-card' : 'mfr-section' });
-    full.title = 'Click to see the complete data for ' + the(c) + ' on the Mix by Country page';
+    full.title = 'Click to see the complete data for ' + the(c) + ' on the Electrification by Country page';
 
     const through = s.kind === 'year' ? 'December ' + y : MONTH[s.end % 12] + ' ' + y;
     const cont = (typeof POPULATION_ENERGY !== 'undefined' && POPULATION_ENERGY[c] && POPULATION_ENERGY[c].continent) || '';
@@ -583,7 +583,7 @@
     let src = (srcRow && srcRow.source) || ''; if(src.length > 260){ const cut = src.slice(0, 260); src = cut.slice(0, Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '), cut.lastIndexOf(' '))) + ' …'; }
     if(s.fromBrands) src += (src ? ' ' : '') + '(Monthly totals here are the sum of the brand list.)';
     o += '<footer class="op-footer"><p><b>Glossary:</b> a BEV runs on its battery alone; a PHEV has an engine and a battery you can plug in; a hybrid’s battery cannot be plugged in; ICE means a combustion engine. Percentages refer to new registrations or sales.</p>' +
-      '<p><b>Data from:</b> ' + (src ? esc(src) : 'national and industry sources') + '. Coverage varies from country to country; details are on the Mix by Country page.</p><p class="op-brandline"><b>Road to Electric</b> · roadtoelectric.github.io · figures up to ' + through + '</p></footer>';
+      '<p><b>Data from:</b> ' + (src ? esc(src) : 'national and industry sources') + '. Coverage varies from country to country; details are on the Electrification by Country page.</p><p class="op-brandline"><b>Road to Electric</b> · roadtoelectric.github.io · figures up to ' + through + '</p></footer>';
     $('op-sheet').innerHTML = o;
     renderBrands(s); renderModels(s); renderRankings(s); drawMap();
   }

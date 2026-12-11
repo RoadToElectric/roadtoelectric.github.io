@@ -4,7 +4,7 @@
 // QUESTIONS_CATALOG (below) drives the "Ask the data" cards: a question a visitor might ask, one verified fact, and the page that answers it.
 const STATS_CATALOG = [
   {
-    title: "Powertrain Mix by Country",
+    title: "Electrification by Country",
     subject: "World · Powertrain",
     keywords: ["ev", "electric", "bev", "phev", "hev", "hybrid", "petrol", "diesel", "powertrain", "fuel type", "europe", "asia", "americas", "country", "market share", "map", "monthly", "norway", "china", "germany"],
     description: "New-car registrations by powertrain in about 80 markets: battery-electric, plug-in hybrid, hybrid, petrol and diesel shares, a zoomable map, monthly trends, brands and models. Updated monthly — September 2026 is complete, October is rolling in.",

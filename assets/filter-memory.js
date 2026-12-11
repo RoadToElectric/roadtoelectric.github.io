@@ -3,7 +3,7 @@
    - Link: every change also rewrites the page address as  page.html?fm=<encoded selections>  (only what differs from the page's defaults),
      so copying the address, or the floating "Copy link" button, sends exactly this view. A link's selections win over the visitor's remembered ones.
    Three ways to use it:
-     FilterMemory.load() / FilterMemory.save(state)      the page keeps its own state object (Manufacturers). A state with a `qs` key (Mix by Country) keeps its own address.
+     FilterMemory.load() / FilterMemory.save(state)      the page keeps its own state object (Manufacturers). A state with a `qs` key (Electrification by Country) keeps its own address.
      FilterMemory.attach([...]); FilterMemory.restore()  list the controls: { key, sel, type:'select' | 'check' | 'range' | 'seg' | 'fn', n?, get?, set? }
                                                           seg = a group of buttons, the one with the class `active` (cls) is remembered; fn = { get(), set(v) } for state the page keeps itself
      FilterMemory.auto({ exclude:[ids], extra:[items] }); FilterMemory.restore()
@@ -31,7 +31,7 @@
     if(!curItems().length) return s;
     const d = {}; Object.keys(s).forEach(k => { if(!(k in baseline) || !same(baseline[k], s[k])) d[k] = s[k]; }); return d;
   };
-  let pageState = null;                                     // a page that keeps its own state (save()) and also has controls (auto): Mix by Country keeps its core filters in its own address (qs)
+  let pageState = null;                                     // a page that keeps its own state (save()) and also has controls (auto): Electrification by Country keeps its core filters in its own address (qs)
   const store = s => { try{ localStorage.setItem(KEY, JSON.stringify({ t:Date.now(), s })); }catch(e){} };
   const write = s => {
     used = true; ensureButton();

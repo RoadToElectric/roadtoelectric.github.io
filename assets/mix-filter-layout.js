@@ -1,4 +1,4 @@
-/* Mix by Country -- filter layout experiments.
+/* Electrification by Country -- filter layout experiments.
    The filter groups (Period, Market Rank, Powertrain, Car class, Continent, Country) and their handlers are untouched; this only decides WHERE they live:
      classic     the two side panels, as before
      collapse    the side panels with collapsible groups (each shows a one-line summary) and retractable side rails
