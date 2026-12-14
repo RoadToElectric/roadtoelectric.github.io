@@ -630,12 +630,28 @@ const MONTHLY_DATA = {
       // INEGI RAIAVL open data queried 2026-12-11: hybrid/electric file BEV 2,688 / PHEV 4,546 / HEV 14,290; sales file total 145,563 (bulletin 145,573); petrol = remainder (no petrol/diesel split). Jan-Oct unchanged in this release.
       "Mexico": [2688,4546,14290,0,124039,0,145563],
       // ACAU Compilado 2026 (acau.com.uy statistics xlsx, updated 2026-12-07), autos + SUVs by model with fuel code: E = BEV, PHEV = PHEV (+ H-coded PHEV/Recharge T8 models), H + MHEV = HEV, N = petrol, D = diesel; exact (replaces the July-mix estimate)
-      "Uruguay": [3171,247,718,0,1149,16,5301]
+      "Uruguay": [3171,247,718,0,1149,16,5301],
+      // ACARA/DNRPA via Infobae (7-8 Dec 2026): 36,248 cars and light commercials patentados in November, 6,437 hybrids (any format) and 657 BEV. Same basis as Sep/Oct (ACARA headline for all vehicles is 38,766). PHEV=0, diesel=0 (established convention); petrol = residual.
+      "Argentina": [657,0,6437,0,29154,0,36248],
+      // Members basis as Jan-Oct 2026: VAMA 26,601 (passenger 19,621, commercial 6,563, special 417; hybrid 2,107 = 11-month 20,055 minus 17,948) + Hyundai Thanh Cong 3,837 + VinFast 19,435 (all BEV, preliminary). Commercial vehicles -> diesel column; remainder -> petrol. VAMA report read through press.
+      "Vietnam": [19435,0,2107,0,21768,6563,49873],
+      // AEADE November 2026 (press, 4-7 Dec): total 15,045 exact; BEV 1,695 = Jan-Nov 13,713 minus Jan-Oct 12,018; HEV+PHEV 3,287 = Jan-Nov 30,142 minus 26,855 (their sum equals the published 4,982). Petrol/diesel split of the other 10,063 ESTIMATED from Jan-Nov shares (45.8% / 26%) until the AEADE bulletin is read.
+      "Ecuador": [1695,0,3287,0,6260,3803,15045],
+      // MTA vstat (vstat.mta.org.nz/new, data last updated 1 Dec 2026), new passenger vehicles November 2026: 10,629
+      "New Zealand": [1401,1472,4620,0,2549,587,10629],
+      // data.public.lu Operations_Delta_202611 (published 4 Dec 2026), new M1 registrations excluding special uses: 3,756; same mapping as earlier months (October re-run matches the loaded row)
+      "Luxembourg": [1638,227,1059,4,615,213,3756],
+      // GAIKINDO wholesales November 2026 via CNN Indonesia / detikOto (9-10 Dec): total 84,985, BEV 19,722, PHEV 842, hybrid 7,741; petrol = residual (includes diesel)
+      "Indonesia": [19722,842,7741,0,56680,0,84985],
+      // UkrAvtoprom November 2026 via Minfin (7 Dec): 4,836 new passenger cars; petrol 38.3%, diesel 19.4%, electric 10.3% of the total; hybrid (almost 32%) = residual, includes any LPG
+      "Ukraine": [498,0,1548,0,1852,938,4836],
+      // Israel MoT vehicle registry (data.gov.il, queried 2026-12-14, preliminary), moed_aliya_lakvish=2026-11, P+M: BEV 3,821 / PHEV 4,731 / diesel 1,070 exact; the petrol bucket 12,095 (petrol + HEV) split with I-VIA November deliveries (Jan-Nov minus Jan-Oct: HEV 8,413, petrol about 3,939)
+      "Israel": [3821,4731,8238,0,3857,1070,21717]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484}
   },
   "2026-10": {
     label: "October 2026",
@@ -1953,7 +1969,7 @@ const MONTHLY_DATA = {
       // source: GEOSTAT ex-trade, HS 8703 imports -- Jan-Sep 2026 summed from the monthly entries (preliminary, queried 2026-11-25)
       "Georgia": [10998,1191,37330,5477,103918,7049,165963],
       // source: AEADE (Asociación de Empresas Automotrices del Ecuador) / SRI — Jan-Jul 2026, from the July bulletin's own "Ene-Jul 26" YTD column, not summed from separately-revised months; Hibrido = MHEV+HEV+PHEV+EREV combined
-      "Ecuador": [12018,0,26855,0,64850,36562,140285],
+      "Ecuador": [13713,0,30142,0,71110,40365,155330],
       "Malaysia": [61928,0,50954,1,638626,36904,788413],
       // source: world_auto_sales_annual, period_type='YTD' — each country summed only through its own latest available month/quarter (see asOf below), not a fixed common cutoff
       "Austria": [81091,34127,83625,4,65979,26125,290951],
@@ -1976,7 +1992,7 @@ const MONTHLY_DATA = {
       "Italy": [119876,156544,754780,70695,337991,97574,1537460],
       "Latvia": [2254,2700,0,554,11804,2081,19393],
       "Lithuania": [3647,5492,20644,740,6502,3503,40528],
-      "Luxembourg": [13414,2569,13494,47,9206,3214,41944],
+      "Luxembourg": [15052,2796,14553,51,9821,3427,45700],
       "Malta": [2678,643,1913,1,1086,277,6598],
       "Netherlands": [148819,70873,89342,1435,23605,2881,336955],
       "Norway": [148550,703,1075,0,218,1037,151583],
@@ -2002,13 +2018,13 @@ const MONTHLY_DATA = {
       // source: ANFAVEA — "Carta da Anfavea"; Brazil's dominant Flex-fuel (gasoline/ethanol) vehicles mapped into petrol
       "Brazil": [210541,179269,170082,0,1877289,237849,2675030],
       // source: ACARA/SIOMAA -- Jan-Jul from the report's cumulative "Acum 2026" columns, plus the Aug, Sep and Oct months (ACARA/DNRPA via Infobae)
-      "Argentina": [6719,0,67733,0,398930,0,473382],
+      "Argentina": [7376,0,74170,0,428084,0,509630],
       // source: ODMD — passenger cars (Otomobil) only, excludes light commercial vehicles; others = Otogaz (LPG-converted)
       "Turkey": [151121,4790,248396,10152,316392,35970,766821],
       // source: CAMPI-TMA — petrol is the ICE remainder (no petrol/diesel split published; diesel share is negligible in PH passenger vehicles)
       "Philippines": [34033,30678,37455,0,279130,0,381296],
       // source: NZTA Waka Kotahi — light passenger vehicles (cars/vans) only, excludes commercial vehicles
-      "New Zealand": [15845,10299,33428,815,28245,5638,94270],
+      "New Zealand": [17246,11771,38048,815,30794,6225,104899],
       // source: Argonne National Laboratory (Wards Auto), monthly, Jan-Jul 2026 summed — no Petrol/Diesel split published, Diesel=0
       "United States": [813334,162840,2060324,60,10267153,0,13303711],
       // source: CPCA (China Passenger Car Association) via CnEVPost — DOMESTIC passenger-vehicle RETAIL sales (sedans, SUVs, MPVs); excludes exports, heavy/commercial vehicles and light commercial vehicles. BEV exact; PHEV = PHEV + EREV; petrol = remainder (includes non-plug-in hybrids); HEV=0, Diesel=0 (not published)
@@ -2018,7 +2034,7 @@ const MONTHLY_DATA = {
       // source: TS/KOTSA new-registration API, Jan-Aug 2026 summed — PHEV folded into HEV
       "South Korea": [364877,0,514281,132543,475755,38999,1526455],
       // source: world_auto_sales_annual, period_type='YTD' — GAIKINDO, Jan-Jul 2026 summed; no diesel split published (Diesel=0)
-      "Indonesia": [134098,11961,72045,0,542299,0,760403],
+      "Indonesia": [153820,12803,79786,0,598979,0,845388],
       // source: LTA (Land Transport Authority), Jan-Jul 2026 summed — COE quota-capped market, small volumes
       "Singapore": [28359,1539,12806,0,2481,3,45188],
       // source: THB (公路局) new-registration data, Seq=104, via Taiwan Stats (stats.tw), Jan-Jul 2026 summed — passenger cars only, PHEV folded into HEV
@@ -2028,8 +2044,8 @@ const MONTHLY_DATA = {
       // source: Department of Customs Nepal (customs.gov.np), HS 8703 imports, Jan-Jul 2026 summed from the day-weighted monthly figures — three-wheelers excluded; imports not registrations
       "Nepal": [14951,41,35,6,3995,599,19627],
       // source: VAMA + VinFast + TC Group (merged) — VAMA member-brand sales (PC+Special→Petrol, CV→Diesel) plus VinFast (100% BEV, not a VAMA member) plus TC Group/Hyundai (independent of VAMA, folded into Petrol)
-      "Vietnam": [204460,0,17948,0,201403,62314,486125],
-      "Israel": [36515,69388,87423,1,76822,14357,284506],
+      "Vietnam": [223895,0,20055,0,223171,68877,535998],
+      "Israel": [40336,74119,95661,1,80679,15427,306223],
       // source: KAO (kao.kz), Jan-Jun 2026 summed from the bimonthly-derived monthly figures — HEV is a floor from March on; Diesel=0
       "Kazakhstan": [2340,6196,1893,0,177196,0,187625],
       // source: AAP (Asociacion Automotriz del Peru), Jan-Aug 2026 summed from the monthly figures — HEV includes MHEV combined; Diesel folded into Petrol
@@ -2054,18 +2070,18 @@ const MONTHLY_DATA = {
       // source: ProAuto (proauto.ba) "Trziste novih automobila u BiH" -- Jan-Jan 2026 summed from monthly
       "Bosnia-Herzegovina": [134,303,3447,6075,0,0,9959],
       // source: NEW PASSENGER CARS ONLY (first registrations; Ukraine's used-import and resale segments are far larger and excluded). UkrAutoprom: ~5 -- Jan-Oct 2026 summed from monthly
-      "Ukraine": [4550,0,16105,130,20866,11626,53277]},
+      "Ukraine": [5048,0,17653,130,22718,12564,58113]},
     // per-country "as of" coverage, since cutoffs differ by source — surfaced in the Country Detail table's "Data Through" column
     asOf: {
       "Serbia":"through Sep 2026 (9M)",
-      "Ecuador":"through Oct 2026",
+      "Ecuador":"through Nov 2026",
       "Tunisia":"through Oct 2026",
       "Georgia":"through Sep 2026",
       "Austria":"through Nov 2026","Belgium":"through Nov 2026","Bulgaria":"through Oct 2026","Croatia":"through Oct 2026",
       "Cyprus":"through Oct 2026","Czechia":"through Oct 2026","Denmark":"through Nov 2026","Estonia":"through Oct 2026",
       "Finland":"through Nov 2026","France":"through Nov 2026","Germany":"through Nov 2026","Greece":"through Oct 2026",
       "Hungary":"through Oct 2026","Iceland":"through Oct 2026","Ireland":"through Oct 2026","Italy":"through Nov 2026",
-      "Latvia":"through Oct 2026","Lithuania":"through Oct 2026","Luxembourg":"through Oct 2026","Malta":"through Oct 2026",
+      "Latvia":"through Oct 2026","Lithuania":"through Oct 2026","Luxembourg":"through Nov 2026","Malta":"through Oct 2026",
       "Netherlands":"through Nov 2026","Norway":"through Nov 2026","Poland":"through Nov 2026","Portugal":"through Oct 2026",
       "Romania":"through Oct 2026","Slovakia":"through Oct 2026","Slovenia":"through Oct 2026","Spain":"through Nov 2026",
       "Sweden":"through Nov 2026","Switzerland":"through Nov 2026","United Kingdom":"through Nov 2026",
@@ -2076,22 +2092,22 @@ const MONTHLY_DATA = {
       "Japan":"through Nov 2026",
       "Australia":"through Nov 2026",
       "Brazil":"through Nov 2026",
-      "Argentina":"through Oct 2026",
+      "Argentina":"through Nov 2026",
       "Turkey":"through Nov 2026",
       "Philippines":"through Oct 2026",
-      "New Zealand":"through Oct 2026",
+      "New Zealand":"through Nov 2026",
       "United States":"through Oct 2026",
       "China":"through Nov 2026",
       "South Korea":"through Nov 2026",
       "Singapore":"through Oct 2026",
       "Malaysia":"through Nov 2026",
       "Thailand":"through Oct 2026",
-      "Indonesia":"through Oct 2026",
+      "Indonesia":"through Nov 2026",
       "Chile":"through Oct 2026",
-      "Vietnam":"through Oct 2026",
+      "Vietnam":"through Nov 2026",
       "Taiwan":"through Oct 2026",
       "Nepal":"through Oct 2026",
-      "Israel":"through Oct 2026",
+      "Israel":"through Nov 2026",
       "Kazakhstan":"through Oct 2026",
       "Peru":"through Oct 2026",
       "Uruguay":"through Nov 2026",
@@ -2100,7 +2116,7 @@ const MONTHLY_DATA = {
       "Mauritius":"through Sep 2026",
           "South Africa":"through Oct 2026",      "Russian Federation":"through Oct 2026",
       "Hong Kong":"through Sep 2026",
-          "Bosnia-Herzegovina":"through Oct 2026",      "Ukraine":"through Oct 2026"},
+          "Bosnia-Herzegovina":"through Oct 2026",      "Ukraine":"through Nov 2026"},
     // BEV units for the matching prior-year period (same months)
     priorYearBev: {
       "Nepal":11341,
@@ -2167,9 +2183,9 @@ const MONTHLY_DATA = {
       // source: derived, not published -- each fuel at the higher of the last-3-month and Jan-Sep 2026 averages, applied to the remaining 3 months, from GEOSTAT customs imports (recent months preliminary)
       "Georgia": [15781, 1588, 51046, 7703, 138557, 9399, 224074],
       // source: AEADE (Asociación de Empresas Automotrices del Ecuador) / SRI — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months; Hibrido = MHEV+HEV+PHEV+EREV combined
-      "Ecuador": [15785, 0, 33272, 0, 78509, 44245, 171811],
+      "Ecuador": [15484, 0, 33343, 0, 77890, 44297, 171014],
       "Malaysia": [67558, 0, 56359, 1, 698145, 40896, 862959],
-      "Argentina": [8205, 0, 83126, 0, 478716, 0, 570047],
+      "Argentina": [8116, 0, 81682, 0, 467001, 0, 556799],
       "Australia": [257499, 119895, 217286, 0, 343405, 306941, 1245026],
       "China": [7685333, 3574667, 0, 0, 7188000, 0, 18448000],
       "Austria": [90305, 37425, 91227, 5, 71977, 28500, 319439],
@@ -2193,11 +2209,11 @@ const MONTHLY_DATA = {
       "Japan": [121106, 49623, 1607543, 479, 745944, 99196, 2623891],
       "Latvia": [2960, 3435, 0, 680, 14165, 2497, 23737],
       "Lithuania": [4574, 6727, 24773, 888, 7802, 4204, 48968],
-      "Luxembourg": [16255, 3083, 16193, 59, 11047, 3857, 50494],
+      "Luxembourg": [16641, 3050, 15876, 58, 10714, 3739, 50078],
       "Malta": [3237, 799, 2296, 1, 1303, 344, 7980],
       "Mexico": [32297, 38699, 139086, 0, 1360330, 0, 1570412],
       "Netherlands": [168255, 77316, 97464, 1565, 25751, 3143, 373494],
-      "New Zealand": [19260, 12890, 42286, 978, 34981, 6841, 117236],
+      "New Zealand": [19071, 13166, 42870, 889, 34049, 6828, 116873],
       "Norway": [166631, 767, 1230, 0, 238, 1131, 169997],
       "Philippines": [42845, 38456, 47064, 0, 334956, 0, 463321],
       "Poland": [34411, 56708, 315639, 18438, 176147, 37103, 638446],
@@ -2219,7 +2235,7 @@ const MONTHLY_DATA = {
       // source: TS/KOTSA — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months; PHEV folded into HEV
       "South Korea": [398048, 0, 562270, 144592, 519005, 42544, 1666459],
       // source: world_auto_sales_annual, period_type='PROJECTED' — plain run-rate (YTD x 12/7) from GAIKINDO data; no diesel split published (Diesel=0)
-      "Indonesia": [167605, 15292, 87304, 0, 652053, 0, 922254],
+      "Indonesia": [171343, 14085, 87440, 0, 654522, 0, 927390],
       // source: world_auto_sales_annual, period_type='PROJECTED' — plain run-rate (YTD x 12/7) from LTA data; COE quota-capped market
       "Singapore": [34031, 2056, 15367, 0, 2977, 4, 54435],
       // source: THB via Taiwan Stats (stats.tw) — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months; PHEV folded into HEV
@@ -2227,11 +2243,11 @@ const MONTHLY_DATA = {
       // source: ANAC A.G. — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
       "Chile": [11203, 8758, 41672, 0, 186104, 74912, 322649],
       // source: VAMA + VinFast + TC Group — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
-      "Vietnam": [248918, 0, 21579, 0, 241684, 74777, 586958],
+      "Vietnam": [245881, 0, 22110, 0, 243732, 75175, 586898],
       // source: Department of Customs Nepal (customs.gov.np) — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months; imports not registrations, three-wheelers excluded
       "Nepal": [19904, 59, 49, 10, 5290, 730, 26042],
       // source: Israel Ministry of Transport (data.gov.il) — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months; Petrol/HEV split via I-VIA's quarterly ratio
-      "Israel": [44018, 83266, 104908, 1, 92186, 17228, 341607],
+      "Israel": [44532, 80857, 104357, 1, 88013, 16829, 334589],
       // source: KAO (kao.kz) — each fuel trended from the last 3 actual months' average (or the 6-mo YTD average if higher), applied to the remaining 6 months; HEV projection inherits the floor bias from Mar-Jun actuals
       "Kazakhstan": [3010, 7996, 2434, 0, 214443, 0, 227883],
       // source: AAP (Asociacion Automotriz del Peru) — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months; HEV projection inherits the HEV+MHEV combined basis
@@ -2252,7 +2268,7 @@ const MONTHLY_DATA = {
       // source: derived, not published -- each fuel = Jan-Jul 2026 actuals + the average of the last 3 actual months (May-Jul) x the remaining 5 months. Deliberately NO "YTD floor" (the site standard): Hong Kong ended its electric-car first-registration tax concession on 31 March 2026, so Jan-Apr is inflated by a rush (Mar 9,619 and Apr 8,535 new cars vs ~2,000-4,800 other months) and a YTD floor would project 2026 about 40% above 2025
       "Hong Kong": [40643, 0, 0, 0, 6498, 0, 47141],
       "Bosnia-Herzegovina": [169, 400, 4175, 7290, 0, 0, 12034],
-      "Ukraine": [5477, 0, 19326, 165, 25039, 13951, 63958]},
+      "Ukraine": [5507, 0, 19258, 142, 24783, 13706, 63396]},
     // Two projection methods, depending on what data exists per country:
     // (1) Every country with a real monthly breakdown — the 31 ACEA/Europe countries, New Zealand, Argentina,
     // Australia, Brazil, Chile, China, India, Israel, Japan, Mexico, South Korea, Taiwan, Vietnam, and the United States (45 total) — trends each fuel's own ABSOLUTE
