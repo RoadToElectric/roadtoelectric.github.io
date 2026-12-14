@@ -1189,7 +1189,7 @@ function computeGeoInfo(){
     if(isFinite(c[0]) && isFinite(c[1])) geoInfo[nameOf(f)] = { c, a };
   });
 }
-function isOtherName(n){ return /^(other|unknown)/i.test(n); }
+function isOtherName(n){ return /^(other|unknown|\(electric versions)/i.test(n); }
 function winnerOf(country){
   const d = byCountry[country]; if(!d) return null;
   if(mode() === 'match'){

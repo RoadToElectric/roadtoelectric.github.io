@@ -331,7 +331,7 @@ window.RTE_FRESH = Date.now();
     put(IDX.m, typeof MANUFACTURER_MODEL_MONTHLY !== 'undefined' ? MANUFACTURER_MODEL_MONTHLY : null);
     return IDX;
   }
-  var JUNK = /^\(?\s*(other|others|unknown|unclassified|total|discontinued)\b|^other\b|\(other/i;
+  var JUNK = /^\(?\s*(other|others|unknown|unclassified|total|discontinued)\b|^other\b|\(other|\(electric versions/i;
   var VARIANT = /\s+(BEV|PHEV|HEV|MHEV|SHEV|ICE|EV|e-?BOXER(\s+\w+)?|hybrid|plug-in)$/i;      // the same model split by powertrain in some tables: one model again
   function topBrands(c, m){
     var rows = (index().b[c] || {})[m] || [], by = {};
