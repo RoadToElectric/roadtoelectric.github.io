@@ -956,8 +956,8 @@ const MONTHLY_DATA = {
       "United Kingdom": [28082,13664,11968,0,35999,4523,94236],
       // source: auto-schweiz monthly press release, Switzerland -- Total (16,047) and every fuel share are auto-schweiz's own exact published August figures for the first time this year (BEV 30.2%, PHEV 12.4%, Petrol 20.6%, Diesel 5.5%); BEV unit count (4,843) independently cross-checked against press citations. HEV = residual (31.3%); temporary pending ACEA
       "Switzerland": [4843,1903,5981,0,2566,754,16047],
-      // source: UNRAE monthly bulletin via press -- see July comment for methodology. BEV=4,486 is UNRAE's own directly-cited figure (not percentage-derived, unlike the other categories this month); Others=GPL/metano residual against UNRAE's own 69,411 total.
-      "Italy": [4486,8399,32346,6133,14021,4026,69411],
+      // source: UNRAE La struttura del mercato, Agosto 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (6,213) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 70,304.
+      "Italy": [4486,8446,32969,0,20359,4044,70304],
       // source: RDC/RAI Vereniging/BOVAG -- see July comment for methodology. Petrol (1,613), Diesel (180) and LPG (192, plus 206 unclassified units = Others 398) are the August release's own exact figures (corrected 2026-10-12; previously shown as an even 289/289 estimate).
       "Netherlands": [12925,5001,6338,398,1613,180,26455],
       // source: Vahan Dashboard, India (monthly)
@@ -1083,8 +1083,8 @@ const MONTHLY_DATA = {
       "Belgium": [12559,1608,7114,272,6909,812,29274],
       // source: auto-schweiz (Vereinigung Schweizer Automobil-Importeure) monthly press release, Switzerland -- BEV (4,899) is auto-schweiz's own exact published July figure; Total (18,994) and PHEV (2,351) derived by subtracting the June YTD cumulative (already loaded) from auto-schweiz's published YTD-through-July cumulative (135,542 total; BEV 32,788 exact; PHEV ~12.4% YTD share). HEV/Petrol/Diesel/Others split from the remainder using Switzerland's own June 2026 monthly ratio among those four categories; temporary pending ACEA
       "Switzerland": [4899,2351,6685,1,3912,1146,18994],
-      // source: UNRAE (Unione Nazionale Rappresentanti Autoveicoli Esteri) monthly bulletin, via press (Quattroruote) -- Italy's official importers' association, published in the first days of the following month, ahead of ACEA. Absolute units derived from UNRAE's stated percentages x its stated 123,184 total; Others=GPL (Italy has a genuinely large LPG passenger-car segment, ~10.6% this month).
-      "Italy": [7268,13058,58512,13057,23405,7884,123184],
+      // source: UNRAE La struttura del mercato, Luglio 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (13,301) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 125,011.
+      "Italy": [7368,13103,59420,0,37082,8038,125011],
       // source: RDC registration data, analysed by RAI Vereniging and BOVAG (bovag.nl/mijn.bovag.nl) -- the Dutch industry bodies' monthly release, published in the first days of the following month, ahead of ACEA. Hybrid (12,342) not split into PHEV/HEV by any national-source press release found for this month, so it is split using the ~44.1%/55.9% PHEV/HEV ratio computed from the Netherlands' own real, ACEA-sourced Jan-Jun 2026 monthly data already in this dataset (42,165 PHEV / 53,445 HEV over those 6 months) -- flagged as an estimate, not a directly-cited split. (An earlier version of this row used phev=0, which was wrong: this country genuinely has a large PHEV share, confirmed by its own Jan-Jun figures, corrected 2026-09-07.) Petrol/Diesel/LPG make up the small remainder (2,457 units) undifferentiated by the source for this month -- split ~90/6/4 as a rough estimate based on August's own reported split, flagged as such rather than a directly-cited figure.
       "Netherlands": [13267,5443,6899,107,2200,150,28066],
       "Georgia": [1787,104,5747,643,14929,939,24149],
@@ -1218,7 +1218,8 @@ const MONTHLY_DATA = {
       "Greece": [1346,1064,10308,931,4771,248,18668],
       "Hungary": [1561,1364,7337,135,3287,1412,15096],
       "Ireland": [1119,291,390,0,164,223,2187],
-      "Italy": [14869,15627,67147,12691,26493,9524,146351],
+      // source: UNRAE La struttura del mercato, Giugno 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (12,830) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 148,124.
+      "Italy": [14894,15723,68363,0,39473,9671,148124],
       "Latvia": [287,387,0,84,1408,223,2389],
       "Lithuania": [475,640,2504,112,848,437,5016],
       "Luxembourg": [1583,316,1761,0,1153,296,5109],
@@ -1354,7 +1355,8 @@ const MONTHLY_DATA = {
       "Greece": [951,957,9117,593,4198,426,16242],
       "Hungary": [1319,1202,5272,94,2457,1174,11518],
       "Ireland": [2328,1075,1792,0,1830,1016,8041],
-      "Italy": [13274,15164,70334,10402,30768,10101,150043],
+      // source: UNRAE La struttura del mercato, Maggio 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (10,527) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 151,659.
+      "Italy": [13305,15433,71392,0,41483,10046,151659],
       "Latvia": [106,149,0,47,1490,263,2055],
       "Lithuania": [288,543,2797,97,733,374,4832],
       "Luxembourg": [1248,235,1372,0,841,244,3940],
@@ -1478,7 +1480,8 @@ const MONTHLY_DATA = {
       "Greece": [695,863,8194,195,3803,525,14275],
       "Hungary": [1420,1083,5531,76,2453,1269,11832],
       "Ireland": [2740,1480,2376,0,2159,1335,10090],
-      "Italy": [13199,13943,75775,9379,31729,11120,155145],
+      // source: UNRAE La struttura del mercato, Aprile 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (9,549) + Metano (1) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 156,348.
+      "Italy": [13238,14184,76808,0,41401,10718,156349],
       "Latvia": [123,191,0,36,1315,244,1909],
       "Lithuania": [331,569,2441,115,576,660,4692],
       "Luxembourg": [1533,272,1557,0,1165,395,4922],
@@ -1604,7 +1607,8 @@ const MONTHLY_DATA = {
       "Greece": [1015,780,8145,299,4175,296,14710],
       "Hungary": [1557,1022,10145,51,3274,1394,17443],
       "Ireland": [3829,2264,4510,0,2973,1837,15413],
-      "Italy": [16121,15805,93241,9890,37456,12744,185257],
+      // source: UNRAE La struttura del mercato, Marzo 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (10,073) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 186,688.
+      "Italy": [16137,16998,93652,0,47751,12150,186688],
       "Latvia": [133,188,0,74,1417,228,2040],
       "Lithuania": [278,454,2281,73,645,414,4145],
       "Luxembourg": [1384,234,1578,0,1194,409,4799],
@@ -1857,7 +1861,8 @@ const MONTHLY_DATA = {
       "Hungary": [780,638,4496,22,1682,669,8287],
       "Iceland": [181,630,412,0,68,94,1385],
       "Ireland": [7305,5183,10514,0,7236,4304,34542],
-      "Italy": [9423,11638,74422,9143,26641,10726,141993],
+      // source: UNRAE La struttura del mercato, Gennaio 2026 (PDF, Per alimentazione, WITH rental) -- re-entered 2026-12-15 to match Sep-Nov: GPL (9,345) + Metano (0) folded into petrol; HEV and PHEV incl. REx; Others=0; rows reconcile to the table total 143,332.
+      "Italy": [9446,12502,74742,0,36152,10490,143332],
       "Latvia": [99,163,0,16,1007,225,1510],
       "Lithuania": [266,403,1248,29,559,328,2833],
       "Luxembourg": [975,201,1076,0,720,367,3339],
@@ -1989,7 +1994,7 @@ const MONTHLY_DATA = {
       "Hungary": [11480,11076,59514,808,24555,11349,118782],
       "Iceland": [6321,1994,2275,0,548,513,11651],
       "Ireland": [36268,20139,32811,0,25408,16089,130715],
-      "Italy": [119876,156544,754780,70695,337991,97574,1537460],
+      "Italy": [120110,159299,760349,0,411179,96606,1547543],
       "Latvia": [2254,2700,0,554,11804,2081,19393],
       "Lithuania": [3647,5492,20644,740,6502,3503,40528],
       "Luxembourg": [15052,2796,14553,51,9821,3427,45700],
@@ -2205,7 +2210,7 @@ const MONTHLY_DATA = {
       "Hungary": [13776, 13533, 71417, 1021, 29466, 13619, 142832],
       "Iceland": [8004, 2393, 2730, 0, 658, 616, 14401],
       "Ireland": [43522, 24167, 39373, 156, 30490, 19307, 157015],
-      "Italy": [130774, 173006, 823396, 77122, 373810, 106444, 1684552],
+      "Italy": [131029, 175761, 829472, 0, 448559, 105388, 1690209],
       "Japan": [121106, 49623, 1607543, 479, 745944, 99196, 2623891],
       "Latvia": [2960, 3435, 0, 680, 14165, 2497, 23737],
       "Lithuania": [4574, 6727, 24773, 888, 7802, 4204, 48968],
