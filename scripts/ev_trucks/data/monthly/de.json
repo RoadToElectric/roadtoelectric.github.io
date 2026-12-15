@@ -147,9 +147,15 @@
 "bus_total": 789,
 "bus_el": 409
 },
+"2026-11": {
+"heavy_total": 2670,
+"heavy_el": 163,
+"bus_total": 642,
+"bus_el": 205
+},
 "ytd": {
-"to": "2026-10",
-"heavy_total": 26967,
-"heavy_el": 1425
+"to": "2026-11",
+"heavy_total": 29637,
+"heavy_el": 1588
 }
 }
