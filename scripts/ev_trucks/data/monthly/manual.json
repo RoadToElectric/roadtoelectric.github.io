@@ -192,6 +192,10 @@
    "2026-10": {
     "share": 57.13,
     "units": 35309
+   },
+   "2026-11": {
+    "share": 68.85,
+    "units": 55300
    }
   },
   "ytd": [
@@ -233,10 +237,20 @@
     "units": 261736,
     "share": 39.9,
     "growth": 66
+   },
+   {
+    "to": "2026-11",
+    "units": 316900,
+    "share": 43.0,
+    "growth": 71
    }
   ],
   "note": "Basis: compulsory-insurance / licensing registrations, exports excluded (cvworld.cn and reposts). Counts on another basis (transport permits) are lower, about 238,000 for January-October; not used.",
   "links": [
+   [
+    "November",
+    "https://k.sina.com.cn/article_5953189932_162d6782c067056a4l.html"
+   ],
    [
     "October",
     "https://www.sina.cn/weibo/detail/5365918735798388.html"
@@ -262,7 +276,7 @@
     "https://www.163.com/dy/article/KL0P7ADR0518EEN3.html"
    ]
   ],
-  "derived": "April units = published year-to-date to May minus May minus Q1; January share = February share plus the published 7.02-point fall; January-October share 39.9% = units divided by the sum of the monthly markets (units / share). Everything else is published. Monthly units add up to every published year-to-date total within rounding."
+  "derived": "April units = published year-to-date to May minus May minus Q1; January share = February share plus the published 7.02-point fall; January-October share 39.9% and January-November share 43.0% = units divided by the sum of the monthly markets (units / share). Everything else is published. Monthly units add up to every published year-to-date total within rounding (November: within 0.05%)."
  },
  "eu": {
   "basis": "ACEA, EU new trucks over 3.5 t, electrically chargeable (battery-electric + plug-in hybrid) share, year to date",
