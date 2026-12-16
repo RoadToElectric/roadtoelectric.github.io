@@ -23,8 +23,6 @@ with open(CSV_PATH, "r", encoding="utf-8-sig") as f:
     reader = csv.DictReader(f)
     for r in reader:
         ym = r["Date"][:7]
-        if ym < "2015-01":
-            continue
         area = r["Area"]
         if area not in area_meta:
             area_meta[area] = {
@@ -78,13 +76,16 @@ with open(CSV_PATH, "r", encoding="utf-8-sig") as f:
             rec["emissions_intensity"] = fnum(r["Emissions intensity (gCO2e/kWh)"])
         elif src == "Demand":
             rec["demand_twh"] = gen
+        elif src == "Net imports":
+            rec["net_imports_twh"] = gen
 
 # Build JS bundle
 series = {}
 areas_list = []
 by_area = defaultdict(list)
 for (area, ym), rec in rows_by_key.items():
-    by_area[area].append(rec)
+    if ym >= "2015-01":  # the page starts in 2015; the database keeps every month
+        by_area[area].append(rec)
 
 for area in sorted(by_area.keys()):
     recs = sorted(by_area[area], key=lambda x: x["year_month"])
@@ -123,7 +124,7 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
     json.dump(payload, f, separators=(",", ":"))
     f.write(";\n")
 
-print(f"Wrote {JS_OUT}: {os.path.getsize(JS_OUT):,} bytes, {len(areas_list)} areas, {len(rows_by_key)} area-months")
+print(f"Wrote {JS_OUT}: {os.path.getsize(JS_OUT):,} bytes, {len(areas_list)} areas, {sum(map(len, by_area.values()))} area-months")
 
 # Same rows for the database table:
 #   py scripts/db_load.py ember_monthly_electricity .scratch/ember/ember_monthly.csv --key area,year_month --apply
