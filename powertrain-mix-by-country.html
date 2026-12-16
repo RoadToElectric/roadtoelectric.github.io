@@ -646,12 +646,14 @@ const MONTHLY_DATA = {
       // UkrAvtoprom November 2026 via Minfin (7 Dec): 4,836 new passenger cars; petrol 38.3%, diesel 19.4%, electric 10.3% of the total; hybrid (almost 32%) = residual, includes any LPG
       "Ukraine": [498,0,1548,0,1852,938,4836],
       // Israel MoT vehicle registry (data.gov.il, queried 2026-12-14, preliminary), moed_aliya_lakvish=2026-11, P+M: BEV 3,821 / PHEV 4,731 / diesel 1,070 exact; the petrol bucket 12,095 (petrol + HEV) split with I-VIA November deliveries (Jan-Nov minus Jan-Oct: HEV 8,413, petrol about 3,939)
-      "Israel": [3821,4731,8238,0,3857,1070,21717]
+      "Israel": [3821,4731,8238,0,3857,1070,21717],
+      // ESTIMATE from press figures: November 2026 all-vehicle total 36,004 (+8.2% on October) and BEV 3,551 (U-CAR / UDN), scaled to passenger cars with October's official THB ratios; HEV/petrol/diesel split at October's official mix. Replace with the THB table
+      "Taiwan": [3477,0,14217,0,13706,395,31795]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163}
   },
   "2026-10": {
     label: "October 2026",
@@ -2045,7 +2047,7 @@ const MONTHLY_DATA = {
       // source: LTA (Land Transport Authority), Jan-Jul 2026 summed — COE quota-capped market, small volumes
       "Singapore": [28359,1539,12806,0,2481,3,45188],
       // source: THB (公路局) new-registration data, Seq=104, via Taiwan Stats (stats.tw), Jan-Jul 2026 summed — passenger cars only, PHEV folded into HEV
-      "Taiwan": [34328,0,128489,0,135060,3992,301869],
+      "Taiwan": [37805,0,142706,0,148766,4387,333664],
       // source: ANAC A.G. (Registro Civil), Jan-Jul 2026 summed — see monthly comments for Petrol/Diesel residual methodology
       "Chile": [9204,7298,34365,0,152582,61419,264868],
       // source: Department of Customs Nepal (customs.gov.np), HS 8703 imports, Jan-Jul 2026 summed from the day-weighted monthly figures — three-wheelers excluded; imports not registrations
@@ -2112,7 +2114,7 @@ const MONTHLY_DATA = {
       "Indonesia":"through Nov 2026",
       "Chile":"through Oct 2026",
       "Vietnam":"through Nov 2026",
-      "Taiwan":"through Oct 2026",
+      "Taiwan":"through Nov 2026",
       "Nepal":"through Oct 2026",
       "Israel":"through Nov 2026",
       "Kazakhstan":"through Oct 2026",
@@ -2133,7 +2135,7 @@ const MONTHLY_DATA = {
       "Ireland":23082,"Italy":82604,"Latvia":1378,"Lithuania":2478,"Luxembourg":10318,"Malta":1918,"Netherlands":125608,
       "Norway":137884,"Poland":35626,"Portugal":41325,"Romania":6443,"Slovakia":3372,"Slovenia":5111,"Spain":90482,
       "Sweden":89433,"Switzerland":44666,"United Kingdom":426209,
-      "Canada":94868,"Mexico":18997,"New Zealand":5608,"United States":1109566,"India":160825,"South Korea":211128,"Taiwan":23266,
+      "Canada":94868,"Mexico":18997,"New Zealand":5608,"United States":1109566,"India":160825,"South Korea":211128,"Taiwan":25192,
       "Israel":52910,
       "Peru":618,
       "Chile":4264,
@@ -2159,7 +2161,7 @@ const MONTHLY_DATA = {
     priorYearTotal: {
       "Nepal":16611,
       "Ecuador":99948,
-      "Austria":262602,"Belgium":385894,"Bulgaria":41140,"Croatia":61891,"Cyprus":12951,"Czechia":205735,"Denmark":166166,"Estonia":10688,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":122995,"Hungary":106756,"Iceland":11436,"Ireland":123855,"Italy":1417957,"Latvia":19397,"Lithuania":35428,"Luxembourg":40294,"Malta":5317,"Netherlands":342298,"Norway":144443,"Poland":529657,"Portugal":187701,"Romania":121609,"Slovakia":75669,"Slovenia":49302,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1554172,"Taiwan":288716,
+      "Austria":262602,"Belgium":385894,"Bulgaria":41140,"Croatia":61891,"Cyprus":12951,"Czechia":205735,"Denmark":166166,"Estonia":10688,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":122995,"Hungary":106756,"Iceland":11436,"Ireland":123855,"Italy":1417957,"Latvia":19397,"Lithuania":35428,"Luxembourg":40294,"Malta":5317,"Netherlands":342298,"Norway":144443,"Poland":529657,"Portugal":187701,"Romania":121609,"Slovakia":75669,"Slovenia":49302,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1554172,"Taiwan":320879,
       "Israel":268465,
       "Peru":172087,
       "Chile":255401,
@@ -2246,7 +2248,7 @@ const MONTHLY_DATA = {
       // source: world_auto_sales_annual, period_type='PROJECTED' — plain run-rate (YTD x 12/7) from LTA data; COE quota-capped market
       "Singapore": [34031, 2056, 15367, 0, 2977, 4, 54435],
       // source: THB via Taiwan Stats (stats.tw) — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months; PHEV folded into HEV
-      "Taiwan": [42853, 0, 154187, 0, 162072, 4790, 363902],
+      "Taiwan": [42151, 0, 156380, 0, 162290, 4786, 365607],
       // source: ANAC A.G. — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
       "Chile": [11203, 8758, 41672, 0, 186104, 74912, 322649],
       // source: VAMA + VinFast + TC Group — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
