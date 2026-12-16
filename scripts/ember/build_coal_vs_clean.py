@@ -124,3 +124,14 @@ with open(JS_OUT, "w", encoding="utf-8") as f:
     f.write(";\n")
 
 print(f"Wrote {JS_OUT}: {os.path.getsize(JS_OUT):,} bytes, {len(areas_list)} areas, {len(rows_by_key)} area-months")
+
+# Same rows for the database table:
+#   py scripts/db_load.py ember_monthly_electricity .scratch/ember/ember_monthly.csv --key area,year_month --apply
+DB_CSV = os.path.abspath(os.path.join(BASE, "..", "..", ".scratch", "ember", "ember_monthly.csv"))
+os.makedirs(os.path.dirname(DB_CSV), exist_ok=True)
+columns = list(dict.fromkeys(k for rec in rows_by_key.values() for k in rec))
+with open(DB_CSV, "w", encoding="utf-8", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=columns)
+    writer.writeheader()
+    writer.writerows(rows_by_key[k] for k in sorted(rows_by_key))
+print(f"Wrote {DB_CSV}: {len(rows_by_key)} rows, {len(columns)} columns")
