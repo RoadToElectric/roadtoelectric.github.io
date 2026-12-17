@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>YouTube dashboard — Road to Electric</title>
+<link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  /* private page: not linked from the public site, nothing is shown without the passphrase (same one as stats.html). The repo is public:
+     never write dashboard numbers in this file or in assets/, read them from a passphrase-checked database function. */
+  body{ margin:0; background:var(--bg); color:var(--text); }
+  .st{ max-width:1040px; margin:0 auto; padding:18px 16px 48px; }
+  .st h1{ font-size:22px; margin:0; font-weight:900; letter-spacing:-.01em; }
+  .st h1 small{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); border:1px solid var(--border); border-radius:999px; padding:2px 8px; margin-left:8px; vertical-align:middle; }
+  .st-top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; margin-bottom:14px; }
+  .st-top a{ color:var(--accent); font-weight:700; text-decoration:none; font-size:13px; }
+  .st-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  [hidden]{ display:none !important; }
+  .st-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px; box-shadow:var(--shadow); }
+  .st-card h2{ font-size:15px; margin:0 0 4px; font-weight:800; }
+  .st-note{ font-size:12.5px; color:var(--text-muted); margin:0 0 12px; line-height:1.45; }
+  .st-lock{ max-width:420px; margin:48px auto; text-align:center; }
+  .st-lock input{ width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); font:inherit; margin:10px 0; }
+  .st-btn{ appearance:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:6px 12px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .st-btn.on, .st-btn.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .st-err{ color:var(--accent-strong); font-size:13px; font-weight:700; min-height:18px; }
+</style>
+</head>
+<body>
+<main class="st">
+  <div class="st-top">
+    <h1>YouTube dashboard<small>private</small></h1>
+    <div class="st-bar" id="st-bar" hidden>
+      <button type="button" class="st-btn" id="st-lock" title="Forget the passphrase on this device">Lock</button>
+    </div>
+    <span><a href="stats.html">Site stats</a> · <a href="social.html">Post drafts</a> · <a href="index.html">← Road to Electric</a></span>
+  </div>
+
+  <section class="st-card st-lock" id="lock" hidden>
+    <h2>Passphrase</h2>
+    <p class="st-note">Nothing is shown without it. It is kept on this device only, until you press Lock.</p>
+    <input type="password" id="key" autocomplete="current-password" placeholder="Passphrase" aria-label="Passphrase">
+    <div class="st-err" id="err"></div>
+    <button type="button" class="st-btn primary" id="go">Open the dashboard</button>
+  </section>
+
+  <div id="dash" hidden>
+    <section class="st-card">
+      <h2>Nothing here yet</h2>
+      <p class="st-note" style="margin:0">The dashboard content will be added here.</p>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/site_stats', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
+  var $ = function(id){ return document.getElementById(id); };
+  var key = '';
+  try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
+
+  function unlock(){
+    $('err').textContent = '';
+    fetch(RPC, { method:'POST', headers:{ 'Content-Type':'application/json', apikey:API, Authorization:'Bearer ' + API }, body:JSON.stringify({ p_key:key, p_days:7 }) })
+      .then(function(r){ return r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)); })
+      .then(function(d){
+        if(!d || d.error){ lockUI(d && d.error === 'locked' ? 'Wrong passphrase.' : 'Could not check the passphrase.'); return; }
+        try{ localStorage.setItem('rte-stats-key', key); localStorage.setItem('rte-notrack', '1'); }catch(e){}
+        $('lock').hidden = true; $('dash').hidden = false; $('st-bar').hidden = false;
+      })
+      .catch(function(e){ $('lock').hidden = false; $('err').textContent = 'Could not reach the database (' + e.message + ').'; });
+  }
+  function lockUI(msg){
+    try{ localStorage.removeItem('rte-stats-key'); }catch(e){}
+    key = ''; $('dash').hidden = true; $('st-bar').hidden = true; $('lock').hidden = false; $('err').textContent = msg || '';
+  }
+  function go(){ key = $('key').value.trim(); if(key) unlock(); }
+  $('go').addEventListener('click', go);
+  $('key').addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
+  $('st-lock').addEventListener('click', function(){ $('key').value = ''; lockUI(); });
+  if(key) unlock(); else $('lock').hidden = false;
+})();
+</script>
+</body>
+</html>
