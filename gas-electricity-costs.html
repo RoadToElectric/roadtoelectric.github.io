@@ -43,6 +43,7 @@
   .ge-map path.na{ fill:var(--ge-na); }
   .ge-map path.ctx{ fill:var(--surface-alt); stroke:var(--surface); stroke-width:.5; }
   .ge-mapgrid{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr); gap:14px; align-items:stretch; }
+  .ge-mapgrid.wide{ grid-template-columns:minmax(0,1fr); } .ge-mapgrid.wide .ge-rank{ display:none; }   /* World: map only */
   .ge-rank{ position:relative; min-height:340px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
   .ge-rank-in{ position:absolute; inset:0; overflow-y:auto; padding:0 10px 8px; }
   .ge-rank h3{ position:sticky; top:0; z-index:1; margin:0 -10px 4px; padding:9px 10px 7px; background:var(--surface); border-bottom:1px solid var(--border); font-size:11.5px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--text-muted); }
@@ -613,6 +614,7 @@ function render(){
   [wm ? wm.labels : eu ? euLabels : labels].forEach(sel => sel.attr('fill', f => { const r = rb.get(f.id); const c = r && col.of(r); return c ? textOn(c) : 'var(--text-muted)'; }));
   $('ge-h2').textContent = st.reg !== 'na' ? `1 · EV vs gas car: running cost by country, ${REGNAME[st.reg]} 2026` : '1 · EV vs gas car: running cost by province and state, 2026';
   drawLegend(col);
+  document.querySelector('.ge-mapgrid').classList.toggle('wide', st.reg === 'wd');
   drawRank(rows, col);
   drawTable(rows, col);
 
