@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EU Vote on Tesla FSD — Road to Electric</title>
-<meta name="description" content="Will Tesla's FSD (Supervised) get an EU-wide approval? Which of the 27 member states have approved it, what the vote needs (15 states and 65% of the EU population), and a simulator to play the vote yourself.">
+<meta name="description" content="On 15 December 2026 EU states backed an EU-wide approval of Tesla Assisted Driving (FSD Supervised). The reported tally, the national approvals, what comes next, and a simulator to play the vote yourself.">
 <link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/mobile.css?v=12">
@@ -148,26 +148,26 @@
       <header class="page-header">
         <div class="eyebrow">Trends · EU Vote</div>
         <h1>EU vote on Tesla FSD</h1>
-        <p class="subtitle">Will Tesla's FSD (Supervised) get an EU-wide approval? It takes 15 of the 27 member states, holding 65% of the EU population. Twelve states have already approved it on their own, Italy being the latest, and France has announced it will vote yes on 15 December. Play the vote yourself.</p>
+        <p class="subtitle">Member states backed an EU-wide approval of Tesla Assisted Driving (the European name of FSD Supervised) on 15 December 2026: reported as 22 for and none against, when 15 states holding 65% of the EU population were needed. The European Commission's formal decision is expected in January. Replay the vote yourself.</p>
       </header>
 
       <section class="eu-hero" id="where-it-stands">
         <div>
           <div class="k">Where it stands</div>
-          <div class="big"><div><b id="h-st">–</b><span>of 27 states have approved it nationally</span></div><div><b id="h-pop">–</b><span>of the EU population</span></div></div>
-          <p>A national approval is not a vote: each state recognised the Dutch approval on its own. The EU-wide decision is taken by the technical committee on motor vehicles (TCMV), where the big states weigh most.</p>
+          <div class="big"><div><b id="h-st">–</b><span>of 27 states voted in favour (reported)</span></div><div><b id="h-pop">–</b><span>of the EU population, about (reported)</span></div></div>
+          <p>The technical committee on motor vehicles (TCMV) voted on 15 December. Before that, <b id="h-nat">–</b> states had recognised the Dutch approval on their own. The Dutch RDW says the system is approved EU-wide from 15 December; the Commission's formal decision is reported for January.</p>
         </div>
         <div class="eu-need">
           <div><span>The vote needs</span><b>15 states + 65% of the population</b></div>
           <div><span>It can be blocked by</span><b>4 states with over 35%</b></div>
-          <div><span>Next committee meeting</span><b>15 December 2026</b></div>
-          <div><span>Vote on the agenda?</span><b>"Possible vote" / not confirmed</b></div>
+          <div><span>Vote of 15 December (reported)</span><b>22 yes · 0 no · 1 abstention · 4 absent</b></div>
+          <div><span>Next step</span><b>Commission decision, expected January 2027</b></div>
         </div>
       </section>
 
       <section class="card chart-card eu-card" id="simulator">
         <h2>The vote simulator</h2>
-        <p class="eu-note">Click a country on the map or in the table to set its vote: Yes, No, Abstain, Undecided. Undecided and abstaining states count as not-yes, and the thresholds are measured on all 27 states. The first view shows today's real status, with a slider to watch the approvals arrive.</p>
+        <p class="eu-note">Click a country on the map or in the table to set its vote: Yes, No, Abstain, Undecided. Undecided and abstaining states count as not-yes, and the thresholds are measured on all 27 states. The first view shows the real status, with a slider to watch the approvals arrive up to the vote. How each state voted has not been published.</p>
         <div class="eu-row" data-nocapture><span class="eu-lab">Map shows</span><button class="eu-chip on" id="m-status">Real status</button><button class="eu-chip" id="m-sim">My vote</button></div>
         <div class="eu-row" data-nocapture id="sc-row"><span class="eu-lab">Try</span>
           <button class="eu-chip sc" data-sc="now">Approved states vote yes</button><button class="eu-chip sc" data-sc="review">+ all states in review</button><button class="eu-chip sc" data-sc="big4">+ Germany, France, Italy, Spain</button><button class="eu-chip sc" data-sc="clear" title="Back to the real status map">Clear all</button></div>
@@ -192,7 +192,7 @@
 
       <section class="card chart-card eu-card" id="sources">
         <h2>Sources and limits</h2>
-        <p class="eu-note">Data as of <b id="asof"></b>, checked <span id="checked"></span>. <span class="eu-tier">T</span> a tracker or news article citing its own sources, <span class="eu-tier C">C</span> a company statement read second-hand. Each state's approval was announced by the national authority or outlet named in the table. A state's own approval does not bind it in the EU vote (Finland says so itself), and how any state would vote is not known: that is what the simulator is for.</p>
+        <p class="eu-note">Data as of <b id="asof"></b>, checked <span id="checked"></span>. <span class="eu-tier">T</span> a tracker or news article citing its own sources, <span class="eu-tier C">C</span> a company statement read second-hand. Each state's approval was announced by the national authority or outlet named in the table. <span class="eu-tier P">P</span> the regulator or institution itself. The tally of the 15 December vote is reported from the voting sheet on the EU register; the sheet does not say how each state voted. The RDW says the approval applies EU-wide from 15 December, while the Commission's formal decision is reported for January and publication in the Official Journal is still to come.</p>
         <ul class="eu-src" id="src"></ul>
       </section>
 
@@ -202,7 +202,7 @@
     </div>
   </main>
 </div>
-<script src="assets/eu-fsd-vote-data.js?v=20261204"></script>
+<script src="assets/eu-fsd-vote-data.js?v=20261217"></script>
 <script>
 (function(){
   'use strict';
@@ -210,7 +210,7 @@
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
   var tot = S.reduce(function(t, s){ return t + s[2]; }, 0), byName = {}, byIso = {};
   S.forEach(function(s){ byName[s[1]] = s; byIso[s[0]] = s; });
-  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2', yes:'#1b9e3f' }, STL = { approved:'Approved', review:'In review', none:'No approval', yes:'Will vote yes' };
+  var STC = { approved:'#1b9e3f', review:'#e8a317', none:'#aab4c2', yes:'#1b9e3f' }, STL = { approved:'Approved', review:'In review', none:'No approval', yes:'Government said yes' };
   var VC = { yes:'#1b9e3f', no:'#d64541', abs:'#e8a317', und:'#aab4c2' }, VL = { yes:'Yes', no:'No', abs:'Abstain', und:'Undecided' }, VK = { y:'yes', n:'no', a:'abs' }, VR = { yes:'y', no:'n', abs:'a' };
   var CYC = ['yes', 'no', 'abs', 'und'], vote = {}, mode = 'status';
   var d0 = '2026-04-01', d1 = D.asOf, day = 86400000, t0 = new Date(d0 + 'T12:00:00').getTime(), t1 = new Date(d1 + 'T12:00:00').getTime(), asof = d1;
@@ -224,7 +224,8 @@
   fromStatus(asof);
 
   // hero numbers: the real status today
-  var ap = approvedAt(d1); $('h-st').textContent = ap.length; $('h-pop').textContent = pct(ap.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '%';
+  var R = D.result, rp = pct(R.yesPop);
+  $('h-st').textContent = R.yes; $('h-pop').textContent = rp.toFixed(0) + '%'; $('h-nat').textContent = approvedAt(d1).length;
   $('asof').textContent = fmtDate(D.asOf); $('checked').textContent = fmtDate(D.checked);
   $('tl').innerHTML = D.timeline.map(function(t){ return '<li><b>' + esc(/^\d{4}-/.test(t[0]) ? fmtDate(t[0]) : t[0]) + '</b><span>' + esc(t[1]) + '</span></li>'; }).join('');
   $('src').innerHTML = D.sources.map(function(s){ return '<li><span class="eu-tier ' + (s.t === 'C' ? 'C' : '') + '">' + s.t + '</span><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>'; }).join('');
@@ -261,28 +262,31 @@
     if(mode === 'status') fromStatus(asof);
     var colorOf = function(s){ return mode === 'status' ? (vote[s[0]] === 'yes' ? (s[3] === 'approved' ? STC.approved : STC.yes) : STC[s[3] === 'approved' ? 'none' : s[3]]) : VC[vote[s[0]]]; };
     if(paths) paths.filter(function(f){ return byName[f.properties.name]; }).style('fill', function(f){ return colorOf(byName[f.properties.name]); })
-      .each(function(f){ var s = byName[f.properties.name], t = d3.select(this).select('title'); if(t.empty()) t = d3.select(this).append('title'); t.text(s[1] + ' · ' + s[2].toFixed(1) + ' M people (' + pct(s[2]).toFixed(1) + '% of the EU) · ' + (mode === 'status' ? (vote[s[0]] === 'yes' && s[3] !== 'approved' ? STL.yes + ' on 15 Dec (not a national approval)' : STL[s[3]]) : VL[vote[s[0]]])); });
+      .each(function(f){ var s = byName[f.properties.name], t = d3.select(this).select('title'); if(t.empty()) t = d3.select(this).append('title'); t.text(s[1] + ' · ' + s[2].toFixed(1) + ' M people (' + pct(s[2]).toFixed(1) + '% of the EU) · ' + (mode === 'status' ? (vote[s[0]] === 'yes' && s[3] !== 'approved' ? STL.yes + ' (not a national approval)' : STL[s[3]]) : VL[vote[s[0]]])); });
     var yes = S.filter(function(s){ return vote[s[0]] === 'yes'; }), no = S.filter(function(s){ return vote[s[0]] === 'no'; }), yp = pct(yes.reduce(function(t, s){ return t + s[2]; }, 0)), np = pct(no.reduce(function(t, s){ return t + s[2]; }, 0));
-    var pass = yes.length >= D.needStates && yp >= D.needPop, blocked = no.length >= 4 && np > 35;
+    var done = mode === 'status' && asof >= R.date;      // the real vote has happened: show its tally, not a count of national approvals
+    var ny = done ? R.yes : yes.length, pp = done ? rp : yp;
+    var pass = ny >= D.needStates && pp >= D.needPop, blocked = !done && no.length >= 4 && np > 35;
     // legend
     $('leg').innerHTML = mode === 'status'
-      ? [['approved', 'Approved nationally', function(s){ return s[3] === 'approved' && s[4] <= asof; }], ['yes', 'Announced a yes vote (not a national approval)', function(s){ return s[3] !== 'approved' && sayYes(s, asof); }], ['review', 'National review open', function(s){ return s[3] === 'review' && !sayYes(s, asof); }], ['none', 'No approval yet', function(s){ return (s[3] === 'none' && !sayYes(s, asof)) || (s[3] === 'approved' && s[4] > asof); }]].map(function(k){ var n = S.filter(k[2]); return '<span><i style="background:' + STC[k[0]] + '"></i>' + k[1] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '% of population</span>'; }).join('')
+      ? [['approved', 'Approved nationally', function(s){ return s[3] === 'approved' && s[4] <= asof; }], ['yes', 'Government said yes (no national approval)', function(s){ return s[3] !== 'approved' && sayYes(s, asof); }], ['review', 'National review open', function(s){ return s[3] === 'review' && !sayYes(s, asof); }], ['none', 'No approval yet', function(s){ return (s[3] === 'none' && !sayYes(s, asof)) || (s[3] === 'approved' && s[4] > asof); }]].map(function(k){ var n = S.filter(k[2]); return '<span><i style="background:' + STC[k[0]] + '"></i>' + k[1] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '% of population</span>'; }).join('')
       : CYC.map(function(k){ var n = S.filter(function(s){ return vote[s[0]] === k; }); return '<span><i style="background:' + VC[k] + '"></i>' + VL[k] + ' <b>' + n.length + '</b> · ' + pct(n.reduce(function(t, s){ return t + s[2]; }, 0)).toFixed(1) + '%</span>'; }).join('');
     $('date-l').textContent = fmtDate(asof);
     // right-hand panel
     var prog = function(label, val, txt, need, max, col, needTxt){ return '<div class="eu-prog"><div class="h"><span>' + label + '</span><b>' + txt + '</b></div><div class="tr"><div class="fl" style="width:' + Math.min(100, 100 * val / max) + '%;background:' + col + '"></div><div class="mk" style="left:calc(' + (100 * need / max) + '% - 1.5px)"></div><span class="need" style="left:' + (100 * need / max) + '%">' + needTxt + '</span></div></div>'; };
     var fp = pass ? null : fastest(yes, yp);
-    $('panel').innerHTML = '<div class="eu-verdict ' + (pass ? 'ok' : 'no') + '">' + (pass ? 'It would pass' : 'It would not pass') + (blocked ? '<small>The No votes form a blocking minority: 4+ states with over 35% of the population.</small>' : '<small>' + (mode === 'status' ? 'Counting the states that have approved it nationally plus those that have announced a yes vote (a national approval does not bind a state in the vote).' : 'In your scenario.') + '</small>') + '</div>' +
-      prog('States saying yes', yes.length, yes.length + ' of 27', D.needStates, 27, '#1b9e3f', 'need ' + D.needStates) +
-      prog('Population saying yes', yp, yp.toFixed(1) + '%', D.needPop, 100, '#1b9e3f', 'need ' + D.needPop + '%') +
+    $('panel').innerHTML = '<div class="eu-verdict ' + (pass ? 'ok' : 'no') + '">' + (done ? 'Passed on 15 December' : pass ? 'It would pass' : 'It would not pass') + (blocked ? '<small>The No votes form a blocking minority: 4+ states with over 35% of the population.</small>' : '<small>' + (done ? 'Reported tally: ' + R.yes + ' yes, ' + R.no + ' no, ' + R.abs + ' abstention, ' + R.absent + ' not represented. How each state voted is not published.' : mode === 'status' ? 'Counting the states that have approved it nationally plus those that have announced a yes vote (a national approval does not bind a state in the vote).' : 'In your scenario.') + '</small>') + '</div>' +
+      prog('States saying yes', ny, ny + ' of 27', D.needStates, 27, '#1b9e3f', 'need ' + D.needStates) +
+      prog('Population saying yes', pp, (done ? 'about ' + pp.toFixed(0) : pp.toFixed(1)) + '%', D.needPop, 100, '#1b9e3f', 'need ' + D.needPop + '%') +
       (no.length ? prog('States saying no', no.length, no.length + ' · ' + np.toFixed(1) + '%', 4, 27, '#d64541', '4 can block') : '') +
       (pass ? '' : '<div class="eu-fast"><b>Gap:</b> ' + Math.max(0, D.needStates - yes.length) + ' more states and ' + Math.max(0, D.needPop - yp).toFixed(1) + ' points of population.' + (fp ? '<br><b>Fastest path:</b> ' + fp.pick.map(function(s){ return esc(s[1]) + ' (' + pct(s[2]).toFixed(1) + '%)'; }).join(' + ') + ' gets it to ' + fp.n + ' states and ' + fp.p.toFixed(1) + '%.' : '<br>It cannot get there without the states set to No.') + '</div>') +
       '<div class="eu-shh">Share of the EU population</div><p class="eu-shn">Each country’s weight in the vote, coloured like the map. Click one to change its vote.</p><div class="eu-shl">' +
       S.slice().sort(function(a, b){ return b[2] - a[2]; }).map(function(s){ return '<div class="eu-sh" data-i="' + s[0] + '" style="--c:' + colorOf(s) + ';--w:' + (100 * s[2] / S.reduce(function(m, x){ return Math.max(m, x[2]); }, 0)).toFixed(1) + '%" title="' + esc(s[1]) + ': ' + s[2].toFixed(1) + ' M people"><i></i><span class="nm">' + esc(s[1]) + '</span><b>' + pct(s[2]).toFixed(1) + '%</b></div>'; }).join('') + '</div>';
     $('panel').querySelectorAll('.eu-sh').forEach(function(r){ r.addEventListener('click', function(){ toggle(r.dataset.i); }); });
     // table
-    $('tbl').innerHTML = '<thead><tr><th>State</th><th class="n">Pop. (M)</th><th class="n">Share</th><th>Status</th><th>Since</th><th>Vote here</th><th>Who announced it / note</th></tr></thead><tbody>' + S.slice().sort(function(a, b){ return b[2] - a[2]; }).map(function(s){
-      return '<tr class="clk" data-i="' + s[0] + '"><td><b>' + esc(s[1]) + '</b></td><td class="n">' + s[2].toFixed(1) + '</td><td class="n">' + pct(s[2]).toFixed(1) + '%</td><td><span class="eu-badge" style="background:' + STC[s[3]] + '">' + STL[s[3]] + '</span></td><td class="n">' + (s[4] ? fmtDate(s[4]) : '') + '</td><td><span class="eu-badge" style="background:' + VC[vote[s[0]]] + '">' + VL[vote[s[0]]] + '</span></td><td>' + esc(s[5]) + '</td></tr>'; }).join('') + '</tbody>';
+    $('tbl').innerHTML = '<thead><tr><th>State</th><th class="n">Pop. (M)</th><th class="n">Share</th><th>Status</th><th>Since</th><th>' + (done ? 'Vote' : 'Vote here') + '</th><th>Who announced it / note</th></tr></thead><tbody>' + S.slice().sort(function(a, b){ return b[2] - a[2]; }).map(function(s){
+      var tv = done ? (sayYes(s, asof) ? 'yes' : 'und') : vote[s[0]];      // after the vote, only a government's own word tells how it voted
+      return '<tr class="clk" data-i="' + s[0] + '"><td><b>' + esc(s[1]) + '</b></td><td class="n">' + s[2].toFixed(1) + '</td><td class="n">' + pct(s[2]).toFixed(1) + '%</td><td><span class="eu-badge" style="background:' + STC[s[3]] + '">' + STL[s[3]] + '</span></td><td class="n">' + (s[4] ? fmtDate(s[4]) : '') + '</td><td><span class="eu-badge" style="background:' + VC[tv] + '">' + (done && tv === 'und' ? 'Not public' : VL[tv]) + '</span></td><td>' + esc(s[5]) + '</td></tr>'; }).join('') + '</tbody>';
     $('tbl').querySelectorAll('tr.clk').forEach(function(tr){ tr.addEventListener('click', function(){ toggle(tr.dataset.i); }); });
     writeUrl();
   }

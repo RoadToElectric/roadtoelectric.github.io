@@ -1,14 +1,17 @@
 /* EU vote on Tesla FSD (Supervised): page eu-fsd-vote.html (the draft autonomy-vehicles-draft.html reads it too).
    Compiled 2026-11-13 from public sources, each state with the authority or outlet that announced it. Source tiers:
      P = the regulator or ministry itself, C = a company statement read second-hand, T = a tracker or a news article citing its own sources.
-   Populations are in millions, as used by the FSD-EU-Tracker (CC BY 4.0). Nothing here is estimated by us. */
+   Populations are in millions, as used by the FSD-EU-Tracker (CC BY 4.0). Nothing here is estimated by us.
+   The 15 December 2026 vote: the register (V120276/01) confirms a positive opinion; the tally below is reported from that voting sheet, not read by us. */
 const EU_FSD = {
-  asOf: '2026-12-04',                 // last event in the data (France announces a yes vote, 4 Dec; the last national approval is Italy, 19 Nov)
-  checked: '2026-12-04',
+  asOf: '2026-12-16',                 // last event in the data (voting sheet on the register; the last national approval is Italy, 19 Nov)
+  checked: '2026-12-17',
   source: { label:'FSD-EU-Tracker.de (CC BY 4.0); each approval cites a national authority or news item', url:'https://fsd-eu-tracker.de/en/', tier:'T' },
   needStates: 15, needPop: 65,        // qualified majority: 15 of 27 states AND 65% of the EU population; 4 states with more than 35% block
-  // states that have announced how they will vote (a yes is not a national approval): { iso: { since, note } }
-  voteYes: { FR: { since:'2026-12-04', note:'Transport minister Philippe Tabarot on X, 4 Dec 2026: France will vote in favour at the TCMV meeting on 15 Dec; the ministry confirmed it to AFP' } },
+  // the committee vote. yesPop/absPop in millions; reported figures (voting sheet as quoted by press and trackers). How each state voted is not published.
+  result: { date:'2026-12-15', yes:22, no:0, abs:1, absent:4, yesPop:423.2, absPop:19.0 },
+  // states whose government said how it would vote, or did vote (a yes is not a national approval): { iso: { since, note } }
+  voteYes: { FR: { since:'2026-12-04', note:'Announced a yes on 4 Dec 2026 (minister Tabarot), welcomed the vote on 15 Dec' }, DE: { since:'2026-12-15', note:'Transport ministry says Germany voted yes (15 Dec 2026, reported)' } },
   // [iso, name, population M, status (approved | review | none), approved since, who announced it / note]
   states: [
     ['NL','Netherlands',17.9,'approved','2026-04-10','RDW (the type approval everyone else recognises)'],
@@ -23,8 +26,8 @@ const EU_FSD = {
     ['LV','Latvia',1.9,'approved','2026-10-26','CSDD (via LETA)'],
     ['FI','Finland',5.6,'approved','2026-11-10','Traficom (says its recognition does not bind Finland in the EU vote)'],
     ['IT','Italy',59.0,'approved','2026-11-19','MIT / Motorizzazione recognised the Dutch approval on 19 Nov, announced by the ministry and Minister Salvini on 20 Nov 2026 (via Italpress, Dire, Il Sole 24 Ore, FSD-EU-Tracker)'],
-    ['DE','Germany',83.4,'review','','Transport ministry, 6 Oct 2026: open to approval, wants a name change and the speed offset capped at +10%'],
-    ['FR','France',68.3,'review','','Reuters (national review); on 4 Dec 2026 minister Tabarot announced France will vote yes on 15 Dec (not a national approval)'],
+    ['DE','Germany',83.4,'review','','Transport ministry, 6 Oct 2026: open to approval, wants a name change and the speed offset capped at +10%. 15 Dec: the ministry says Germany voted yes (reported)'],
+    ['FR','France',68.3,'review','','Reuters (national review); minister Tabarot announced a yes vote on 4 Dec and welcomed the result on 15 Dec (not a national approval)'],
     ['ES','Spain',48.6,'review','','Minister Hereu'],
     ['GR','Greece',10.4,'review','','ETSC'],
     ['SE','Sweden',10.6,'review','','Trafikverket recommended the EU reject it while the system can exceed speed limits (June 2026)'],
@@ -49,9 +52,16 @@ const EU_FSD = {
     ['2026-11-10','Finland recognises the Dutch approval: the eleventh EU country. In Europe the system is now branded "Tesla Assisted Driving".'],
     ['2026-11-19','Italy recognises the Dutch approval: the twelfth EU country and the first of the four most populous (Germany, France, Italy, Spain). The Motorizzazione gave it effect on 19 Nov; the transport ministry and Minister Salvini announced it on 20 Nov. Tesla has not given a customer rollout date in Italy. On 22 Nov the ministry said it did not favour Tesla and had worked on the file since July (Italpress, Dire, Il Sole 24 Ore, via FSD-EU-Tracker).'],
     ['2026-12-04','France announces it will vote yes at the EU committee vote on 15 December, after ministry road tests and changes Tesla made at France’s request. Transport minister Philippe Tabarot on X; the ministry confirmed it to AFP and Le Figaro (TeslAnt, Tesla Mag). It is a stated vote, not a national approval: the tally of approving states stays at twelve.'],
-    ['15 December (planned)','Next scheduled TCMV meeting, item 4 "with possible vote" on the draft agenda (EU Commission, via Reuters). A vote is possible, not confirmed.'],
+    ['2026-12-15','In the EU technical committee (TCMV), a qualified majority backs the Commission draft that lets the Netherlands grant an EU-wide type approval. Reported tally: 22 states for, none against, 1 abstention, 4 not represented. The German transport ministry says Germany voted yes (reported); France had announced a yes.'],
+    ['2026-12-15','The Dutch RDW writes that Tesla Assisted Driving is approved for use throughout the EU from this date. Press reports quoting the Commission say its formal decision follows in January; publication in the Official Journal is still to come.'],
+    ['2026-12-16','The voting sheet (V120276/01) is posted on the EU committee register, showing a positive opinion. It gives totals, not how each country voted (as reported).'],
+    ['January 2027 (expected)','The Commission adopts and publishes its decision, and the RDW extends its approval to the whole EU (reported).'],
   ],
   sources: [
+    { t:'P', label:'EU comitology register: formal results of voting, V120276/01 (15 Dec 2026)', url:'https://ec.europa.eu/transparency/comitology-register/screen/documents/120276/1/consult' },
+    { t:'P', label:'RDW: explanation of the European type approval (15 Dec 2026)', url:'https://www.rdw.nl/en/news/2026/rdw-explanation-of-european-type-approval-for-tesla-assisted-driving' },
+    { t:'T', label:'Commission decision due in January; reported tally and German yes (TeslAnt, 15-16 Dec 2026)', url:'https://teslant.com/en/news/eu-member-states-approve-tesla-assisted-driving-tcmv-2026-12' },
+    { t:'T', label:'Tesla wins EU-wide approval vote (Electrek, 15 Dec 2026)', url:'https://electrek.co/2026/12/15/tesla-assisted-driving-fsd-eu-approval-vote/' },
     { t:'T', label:'France will vote yes on 15 December (TeslAnt, 4 Dec 2026)', url:'https://teslant.com/en/news/france-will-vote-for-tesla-assisted-driving-eu-15-december-tabarot-2026-12' },
     { t:'T', label:'La France votera en faveur (Tesla Mag, 4 Dec 2026)', url:'https://www.tesla-mag.com/fsd-france-vote-favorable-15-decembre-tabarot/' },
     { t:'T', label:'FSD-EU-Tracker.de: approvals by country, vote simulator (CC BY 4.0)', url:'https://fsd-eu-tracker.de/en/' },

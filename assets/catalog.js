@@ -95,7 +95,7 @@ const STATS_CATALOG = [
     title: "EU Vote on Tesla FSD",
     subject: "Europe · Self-driving rules",
     keywords: ["tesla", "fsd", "full self-driving", "supervised", "tesla assisted driving", "eu", "vote", "tcmv", "rdw", "approval", "netherlands", "germany", "autonomous", "self-driving", "simulator"],
-    description: "Which of the 27 EU states have approved Tesla FSD (Supervised), what an EU-wide approval needs (15 states and 65% of the EU population), the timeline, and a simulator to play the vote yourself.",
+    description: "The 15 December 2026 EU vote backing Tesla Assisted Driving (FSD Supervised), which states had approved it, what comes next, and a simulator to play the vote yourself.",
     tag: "Updated Nov 2026",
     url: "eu-fsd-vote.html#simulator"
   }
