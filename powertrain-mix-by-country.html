@@ -656,12 +656,14 @@ const MONTHLY_DATA = {
       // PROVISIONAL: SDA via evstats.org November edition: total 18630, BEV 1812, PHEV 1028; HEV/petrol/diesel/others split with October shares until ACEA (22 Dec).
       "Czechia": [1812,1028,4803,506,7629,2852,18630],
       // LTA DataMall M03, November 2026 (read 2026-12-17): 4529 new cars, exact.
-      "Singapore": [2946,212,1098,0,273,0,4529]
+      "Singapore": [2946,212,1098,0,273,0,4529],
+      // DNA customs open data 2026_NOVIEMBRE_Nivel_Item.csv, HS 8703 new imports: 5786. Same method as earlier months.
+      "Paraguay": [308,454,1461,102,2917,544,5786]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232,      "Paraguay":84},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395,      "Paraguay":2761}
   },
   "2026-10": {
     label: "October 2026",
@@ -2072,7 +2074,7 @@ const MONTHLY_DATA = {
       // source: DPSHTRR (Albania), Jan-Aug 2026 summed from the monthly figures — HEV combines petrol-hybrid+diesel-hybrid; PHEV not separately tracked
       "Albania": [6560,0,1375,2869,11050,31170,53024],
       // source: DNA (Direccion Nacional de Aduanas) Paraguay, Jan-Aug 2026 summed from the monthly figures — fuel split from the HS2022 8703 sub-heading structure itself, not a third-party aggregation
-      "Paraguay": [1841,2881,7098,690,25616,3325,41451],
+      "Paraguay": [2149,3335,8559,792,28533,3869,47237],
       // source: ATTT via webdo.tn/kapitalis.com — the real Jan-Jul 2026 combined total itself (the 7 identical monthly figures elsewhere are that same total split evenly, not independent months, so this reproduces it exactly: 7x220=1540 etc.)
       "Tunisia": [3794,3579,1246,0,51724,0,60343],
       // source: NLTA (National Land Transport Authority) -- annual BEV/HEV exact from dedicated reports; Petrol=residual (Total-BEV-HEV), Diesel=0 (no split published for either conventional or hybrid vehicles); 2026 figure is Jan-Jul YTD
@@ -2129,7 +2131,7 @@ const MONTHLY_DATA = {
       "Peru":"through Oct 2026",
       "Uruguay":"through Nov 2026",
       "Albania":"through Aug 2026",
-      "Paraguay":"through Oct 2026",
+      "Paraguay":"through Nov 2026",
       "Mauritius":"through Sep 2026",
           "South Africa":"through Oct 2026",      "Russian Federation":"through Oct 2026",
       "Hong Kong":"through Sep 2026",
@@ -2276,7 +2278,7 @@ const MONTHLY_DATA = {
       // source: DPSHTRR (Albania) — each fuel trended from the last 3 actual months' average (Jun-Aug) or the 8-mo YTD average if higher, applied to the remaining 4 months
       "Albania": [9840,0,2062,4565,17698,49303,83468],
       // source: DNA (Direccion Nacional de Aduanas) Paraguay — each fuel trended from the last 3 actual months' average (Jun-Aug) or the 8-mo YTD average if higher, applied to the remaining 4 months
-      "Paraguay": [2415, 3881, 9321, 848, 31030, 4180, 51675],
+      "Paraguay": [2486, 3772, 9702, 894, 31392, 4359, 52605],
       // source: ATTT via webdo.tn/kapitalis.com — plain run-rate (YTD x 12/7), same method as Philippines/Turkey: the underlying Jan-Jul figures are already a flat estimate (one combined total split evenly), so there's no real month-to-month variation to trend from
       "Tunisia": [5297, 4514, 1503, 0, 62069, 0, 73383],
       // source: uvoznicivozila.rs (Serbian Association of Vehicle and Parts Importers) / Cube Team — flat annualization (Jan-Sep 2026 x12/9), not the standard trend method: H1 2026 has no internal monthly granularity to trend from (it's itself an even split of the H1 total), so a plain doubling is the least-fabricated option available
