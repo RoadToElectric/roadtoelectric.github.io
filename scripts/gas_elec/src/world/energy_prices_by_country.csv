@@ -1,0 +1,152 @@
+area_code,region,country,subdivision,currency,electricity_per_kwh,electricity_tax_rate_to_add,electricity_period,electricity_source,gasoline_per_litre,gasoline_period,gasoline_source
+CA-NL,North America,Canada,Newfoundland and Labrador,CAD,0.1695,0.15,rates as of Nov 2025,Canada Energy Regulator,1.8236,Jan to Sep 2026,Statistics Canada
+CA-PE,North America,Canada,Prince Edward Island,CAD,0.1981,0.05,rates as of Nov 2025,Canada Energy Regulator,1.8,Jan to Sep 2026,Statistics Canada
+CA-NS,North America,Canada,Nova Scotia,CAD,0.161,0.05,rates as of Nov 2025,Canada Energy Regulator,1.7007,Jan to Sep 2026,Statistics Canada
+CA-NB,North America,Canada,New Brunswick,CAD,0.152,0.05,rates as of Nov 2025,Canada Energy Regulator,1.6869,Jan to Sep 2026,Statistics Canada
+CA-QC,North America,Canada,Quebec,CAD,0.0829,0.14975,rates as of Nov 2025,Canada Energy Regulator,1.7676,Jan to Sep 2026,Statistics Canada
+CA-ON,North America,Canada,Ontario,CAD,0.1645,0.13,rates as of Nov 2025,Canada Energy Regulator,1.6293,Jan to Sep 2026,Statistics Canada
+CA-MB,North America,Canada,Manitoba,CAD,0.1095,0.12,rates as of Nov 2025,Canada Energy Regulator,1.5688,Jan to Sep 2026,Statistics Canada
+CA-SK,North America,Canada,Saskatchewan,CAD,0.1789,0.11,rates as of Nov 2025,Canada Energy Regulator,1.5884,Jan to Sep 2026,Statistics Canada
+CA-AB,North America,Canada,Alberta,CAD,0.1871,0.05,rates as of Nov 2025,Canada Energy Regulator,1.5347,Jan to Sep 2026,Statistics Canada
+CA-BC,North America,Canada,British Columbia,CAD,0.1319,0.05,rates as of Nov 2025,Canada Energy Regulator,1.9471,Jan to Sep 2026,Statistics Canada
+CA-YT,North America,Canada,Yukon,CAD,0.1361,0.05,rates as of Nov 2025,Canada Energy Regulator,1.8431,Jan to Sep 2026,Statistics Canada
+CA-NT,North America,Canada,Northwest Territories,CAD,0.2552,0.05,rates as of Nov 2025,Canada Energy Regulator,1.6922,Jan to Sep 2026,Statistics Canada
+CA-NU,North America,Canada,Nunavut,CAD,0.3747,0.05,rates as of Nov 2025,Canada Energy Regulator,,,
+US-AL,North America,United States,Alabama,USD,0.1651,0.0,Jan to Aug 2026,EIA,0.9039,Jan to Oct 2026,AAA state average on EIA level
+US-AK,North America,United States,Alaska,USD,0.2732,0.0,Jan to Aug 2026,EIA,1.1768,Jan to Oct 2026,AAA state average on EIA level
+US-AZ,North America,United States,Arizona,USD,0.1536,0.08,Jan to Aug 2026,EIA,1.0842,Jan to Oct 2026,AAA state average on EIA level
+US-AR,North America,United States,Arkansas,USD,0.1374,0.09,Jan to Aug 2026,EIA,0.8909,Jan to Oct 2026,AAA state average on EIA level
+US-CA,North America,United States,California,USD,0.3258,0.0,Jan to Aug 2026,EIA,1.4156,Jan to Oct 2026,EIA
+US-CO,North America,United States,Colorado,USD,0.168,0.0,Jan to Aug 2026,EIA,0.9761,Jan to Oct 2026,EIA
+US-CT,North America,United States,Connecticut,USD,0.2747,0.0,Jan to Aug 2026,EIA,1.0115,Jan to Oct 2026,AAA state average on EIA level
+US-DE,North America,United States,Delaware,USD,0.1798,0.0,Jan to Aug 2026,EIA,0.9692,Jan to Oct 2026,AAA state average on EIA level
+US-FL,North America,United States,Florida,USD,0.1532,0.0,Jan to Aug 2026,EIA,0.9699,Jan to Oct 2026,EIA
+US-GA,North America,United States,Georgia,USD,0.1548,0.07,Jan to Aug 2026,EIA,0.9135,Jan to Oct 2026,AAA state average on EIA level
+US-HI,North America,United States,Hawaii,USD,0.4641,0.0,Jan to Aug 2026,EIA,1.354,Jan to Oct 2026,AAA state average on EIA level
+US-ID,North America,United States,Idaho,USD,0.1302,0.0,Jan to Aug 2026,EIA,1.0548,Jan to Oct 2026,AAA state average on EIA level
+US-IL,North America,United States,Illinois,USD,0.1923,0.0,Jan to Aug 2026,EIA,1.0602,Jan to Oct 2026,AAA state average on EIA level
+US-IN,North America,United States,Indiana,USD,0.1704,0.07,Jan to Aug 2026,EIA,0.9035,Jan to Oct 2026,AAA state average on EIA level
+US-IA,North America,United States,Iowa,USD,0.1455,0.01,Jan to Aug 2026,EIA,0.9174,Jan to Oct 2026,AAA state average on EIA level
+US-KS,North America,United States,Kansas,USD,0.1526,0.02,Jan to Aug 2026,EIA,0.8924,Jan to Oct 2026,AAA state average on EIA level
+US-KY,North America,United States,Kentucky,USD,0.142,0.0,Jan to Aug 2026,EIA,0.9158,Jan to Oct 2026,AAA state average on EIA level
+US-LA,North America,United States,Louisiana,USD,0.1327,0.0,Jan to Aug 2026,EIA,0.8899,Jan to Oct 2026,AAA state average on EIA level
+US-ME,North America,United States,Maine,USD,0.3023,0.055,Jan to Aug 2026,EIA,0.9957,Jan to Oct 2026,AAA state average on EIA level
+US-MD,North America,United States,Maryland,USD,0.2131,0.0,Jan to Aug 2026,EIA,0.9826,Jan to Oct 2026,AAA state average on EIA level
+US-MA,North America,United States,Massachusetts,USD,0.3019,0.0,Jan to Aug 2026,EIA,1.002,Jan to Oct 2026,EIA
+US-MI,North America,United States,Michigan,USD,0.2173,0.04,Jan to Aug 2026,EIA,1.0253,Jan to Oct 2026,AAA state average on EIA level
+US-MN,North America,United States,Minnesota,USD,0.1644,0.075,Jan to Aug 2026,EIA,0.9657,Jan to Oct 2026,EIA
+US-MS,North America,United States,Mississippi,USD,0.1506,0.0,Jan to Aug 2026,EIA,0.8872,Jan to Oct 2026,AAA state average on EIA level
+US-MO,North America,United States,Missouri,USD,0.1428,0.0,Jan to Aug 2026,EIA,0.9029,Jan to Oct 2026,AAA state average on EIA level
+US-MT,North America,United States,Montana,USD,0.1413,0.0,Jan to Aug 2026,EIA,0.999,Jan to Oct 2026,AAA state average on EIA level
+US-NE,North America,United States,Nebraska,USD,0.1292,0.07,Jan to Aug 2026,EIA,0.9286,Jan to Oct 2026,AAA state average on EIA level
+US-NV,North America,United States,Nevada,USD,0.1336,0.0,Jan to Aug 2026,EIA,1.1991,Jan to Oct 2026,AAA state average on EIA level
+US-NH,North America,United States,New Hampshire,USD,0.2691,0.0,Jan to Aug 2026,EIA,0.9836,Jan to Oct 2026,AAA state average on EIA level
+US-NJ,North America,United States,New Jersey,USD,0.2409,0.06625,Jan to Aug 2026,EIA,0.9946,Jan to Oct 2026,AAA state average on EIA level
+US-NM,North America,United States,New Mexico,USD,0.1534,0.076,Jan to Aug 2026,EIA,0.972,Jan to Oct 2026,AAA state average on EIA level
+US-NY,North America,United States,New York,USD,0.2926,0.03,Jan to Aug 2026,EIA,1.0233,Jan to Oct 2026,EIA
+US-NC,North America,United States,North Carolina,USD,0.1494,0.07,Jan to Aug 2026,EIA,0.923,Jan to Oct 2026,AAA state average on EIA level
+US-ND,North America,United States,North Dakota,USD,0.1246,0.0,Jan to Aug 2026,EIA,0.9203,Jan to Oct 2026,AAA state average on EIA level
+US-OH,North America,United States,Ohio,USD,0.1881,0.0,Jan to Aug 2026,EIA,0.9849,Jan to Oct 2026,EIA
+US-OK,North America,United States,Oklahoma,USD,0.1381,0.0,Jan to Aug 2026,EIA,0.8748,Jan to Oct 2026,AAA state average on EIA level
+US-OR,North America,United States,Oregon,USD,0.1546,0.0,Jan to Aug 2026,EIA,1.1919,Jan to Oct 2026,AAA state average on EIA level
+US-PA,North America,United States,Pennsylvania,USD,0.2113,0.0,Jan to Aug 2026,EIA,1.027,Jan to Oct 2026,AAA state average on EIA level
+US-RI,North America,United States,Rhode Island,USD,0.2905,0.0,Jan to Aug 2026,EIA,0.9854,Jan to Oct 2026,AAA state average on EIA level
+US-SC,North America,United States,South Carolina,USD,0.159,0.0,Jan to Aug 2026,EIA,0.9079,Jan to Oct 2026,AAA state average on EIA level
+US-SD,North America,United States,South Dakota,USD,0.1458,0.062,Jan to Aug 2026,EIA,0.941,Jan to Oct 2026,AAA state average on EIA level
+US-TN,North America,United States,Tennessee,USD,0.138,0.0,Jan to Aug 2026,EIA,0.899,Jan to Oct 2026,AAA state average on EIA level
+US-TX,North America,United States,Texas,USD,0.1603,0.0,Jan to Aug 2026,EIA,0.8921,Jan to Oct 2026,EIA
+US-UT,North America,United States,Utah,USD,0.1319,0.03,Jan to Aug 2026,EIA,1.0269,Jan to Oct 2026,AAA state average on EIA level
+US-VT,North America,United States,Vermont,USD,0.2393,0.0,Jan to Aug 2026,EIA,1.0162,Jan to Oct 2026,AAA state average on EIA level
+US-VA,North America,United States,Virginia,USD,0.1695,0.0,Jan to Aug 2026,EIA,0.9548,Jan to Oct 2026,AAA state average on EIA level
+US-WA,North America,United States,Washington,USD,0.1442,0.0,Jan to Aug 2026,EIA,1.3045,Jan to Oct 2026,EIA
+US-WV,North America,United States,West Virginia,USD,0.1558,0.0,Jan to Aug 2026,EIA,0.969,Jan to Oct 2026,AAA state average on EIA level
+US-WI,North America,United States,Wisconsin,USD,0.1905,0.0275,Jan to Aug 2026,EIA,0.9403,Jan to Oct 2026,AAA state average on EIA level
+US-WY,North America,United States,Wyoming,USD,0.1401,0.0545,Jan to Aug 2026,EIA,0.9877,Jan to Oct 2026,AAA state average on EIA level
+EU-AT,Europe,Austria,,EUR,0.326,0,2026-S1,Eurostat,1.7239,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-BE,Europe,Belgium,,EUR,0.3575,0,2026-S1,Eurostat,1.7904,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-BG,Europe,Bulgaria,,EUR,0.1341,0,2026-S1,Eurostat,1.4619,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-HR,Europe,Croatia,,EUR,0.1816,0,2026-S1,Eurostat,1.639,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-CY,Europe,Cyprus,,EUR,0.2688,0,2026-S1,Eurostat,1.5304,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-CZ,Europe,Czechia,,EUR,0.2884,0,2026-S1,Eurostat,1.6504,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-DK,Europe,Denmark,,EUR,0.2375,0,2026-S1,Eurostat,2.3068,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-EE,Europe,Estonia,,EUR,0.2118,0,2026-S1,Eurostat,1.7131,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-FI,Europe,Finland,,EUR,0.2694,0,2026-S1,Eurostat,2.0976,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-FR,Europe,France,,EUR,0.2485,0,2026-S1,Eurostat,1.9916,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-DE,Europe,Germany,,EUR,0.3618,0,2026-S1,Eurostat,2.0664,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-EL,Europe,Greece,,EUR,0.2401,0,2026-S1,Eurostat,1.9892,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-HU,Europe,Hungary,,EUR,0.1139,0,2026-S1,Eurostat,1.6195,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-IE,Europe,Ireland,,EUR,0.3871,0,2026-S1,Eurostat,1.8317,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-IT,Europe,Italy,,EUR,0.3142,0,2026-S1,Eurostat,1.8675,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-LV,Europe,Latvia,,EUR,0.2415,0,2026-S1,Eurostat,1.7804,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-LT,Europe,Lithuania,,EUR,0.2162,0,2026-S1,Eurostat,1.7198,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-LU,Europe,Luxembourg,,EUR,0.2023,0,2026-S1,Eurostat,1.6823,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-MT,Europe,Malta,,EUR,0.1268,0,2026-S1,Eurostat,1.34,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-NL,Europe,Netherlands,,EUR,0.244,0,2026-S1,Eurostat,2.2726,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-PL,Europe,Poland,,EUR,0.2999,0,2026-S1,Eurostat,1.5149,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-PT,Europe,Portugal,,EUR,0.2367,0,2026-S1,Eurostat,1.9102,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-RO,Europe,Romania,,EUR,0.2836,0,2026-S1,Eurostat,1.7263,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-SK,Europe,Slovakia,,EUR,0.1985,0,2026-S1,Eurostat,1.6714,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-SI,Europe,Slovenia,,EUR,0.2118,0,2026-S1,Eurostat,1.5826,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-ES,Europe,Spain,,EUR,0.2509,0,2026-S1,Eurostat,1.6109,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-SE,Europe,Sweden,,EUR,0.3062,0,2026-S1,Eurostat,1.543,"EU Weekly Oil Bulletin, 2026-01-05 to 2026-11-09",EU Weekly Oil Bulletin
+EU-IS,Europe,Iceland,,EUR,0.2076,0,2026-S1,Eurostat,1.7485,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-LI,Europe,Liechtenstein,,EUR,0.2988,0,2026-S1,Eurostat,2.0664,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-NO,Europe,Norway,,EUR,0.1993,0,2026-S1,Eurostat,2.1358,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-CH,Europe,Switzerland,,EUR,0.3241,0,,"ElCom median 2026 tariff, typical household H4 (4,500 kWh/yr): 27.7 Rp/kWh, + 8.1% VAT",2.0664,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-UK,Europe,United Kingdom,,EUR,0.3921,0,,"Ofgem energy price cap 1 Oct-31 Dec 2026, Direct Debit average: 26.32p/kWh + 54.83p/day standing charge spread over 2,700 kWh/yr (Ofgem typical use); electricity zero-rated for VAT in that period",1.8087,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-AL,Europe,Albania,,EUR,0.119,0,2026-S1,Eurostat,1.9648,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-BA,Europe,Bosnia and Herzegovina,,EUR,0.0995,0,2026-S1,Eurostat,1.465,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-GE,Europe,Georgia,,EUR,0.0731,0,2026-S1,Eurostat,1.4817,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-XK,Europe,Kosovo,,EUR,0.0869,0,2026-S1,Eurostat,,,
+EU-MD,Europe,Moldova,,EUR,0.1872,0,2026-S1,Eurostat,1.4195,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-ME,Europe,Montenegro,,EUR,0.1039,0,2026-S1,Eurostat,1.6116,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-MK,Europe,North Macedonia,,EUR,0.1168,0,2026-S1,Eurostat,1.3647,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-RS,Europe,Serbia,,EUR,0.1197,0,2026-S1,Eurostat,1.6718,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-TR,Europe,Türkiye,,EUR,0.0657,0,2026-S1,Eurostat,1.2285,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+EU-UA,Europe,Ukraine,,EUR,0.0847,0,,"Regulated household tariff 4.32 UAH/kWh (Cabinet of Ministers, extended to 31 Oct 2026)",1.4955,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
+LA-AR,Latin America,Argentina,,USD,0.107,0,March 2026,globalpetrolprices.com,1.36,14 December 2026,globalpetrolprices.com
+LA-BB,Latin America,Barbados,,USD,0.301,0,March 2026,globalpetrolprices.com,2.22,14 December 2026,globalpetrolprices.com
+LA-BR,Latin America,Brazil,,USD,0.167,0,March 2026,globalpetrolprices.com,1.14,14 December 2026,globalpetrolprices.com
+LA-CL,Latin America,Chile,,USD,0.254,0,March 2026,globalpetrolprices.com,1.53,14 December 2026,globalpetrolprices.com
+LA-CO,Latin America,Colombia,,USD,0.235,0,March 2026,globalpetrolprices.com,1.2,14 December 2026,globalpetrolprices.com
+LA-CR,Latin America,Costa Rica,,USD,0.194,0,March 2026,globalpetrolprices.com,1.76,14 December 2026,globalpetrolprices.com
+LA-DO,Latin America,Dominican Republic,,USD,0.11,0,March 2026,globalpetrolprices.com,1.55,14 December 2026,globalpetrolprices.com
+LA-EC,Latin America,Ecuador,,USD,0.097,0,March 2026,globalpetrolprices.com,0.81,14 December 2026,globalpetrolprices.com
+LA-SV,Latin America,El Salvador,,USD,0.272,0,March 2026,globalpetrolprices.com,1.32,14 December 2026,globalpetrolprices.com
+LA-GT,Latin America,Guatemala,,USD,0.328,0,March 2026,globalpetrolprices.com,1.02,14 December 2026,globalpetrolprices.com
+LA-HN,Latin America,Honduras,,USD,0.193,0,March 2026,globalpetrolprices.com,1.25,14 December 2026,globalpetrolprices.com
+LA-JM,Latin America,Jamaica,,USD,0.296,0,March 2026,globalpetrolprices.com,1.49,14 December 2026,globalpetrolprices.com
+LA-MX,Latin America,Mexico,,USD,0.106,0,March 2026,globalpetrolprices.com,1.43,14 December 2026,globalpetrolprices.com
+LA-NI,Latin America,Nicaragua,,USD,0.176,0,March 2026,globalpetrolprices.com,1.33,14 December 2026,globalpetrolprices.com
+LA-PA,Latin America,Panama,,USD,0.175,0,March 2026,globalpetrolprices.com,1.13,14 December 2026,globalpetrolprices.com
+LA-PY,Latin America,Paraguay,,USD,0.064,0,March 2026,globalpetrolprices.com,1.16,14 December 2026,globalpetrolprices.com
+LA-PE,Latin America,Peru,,USD,0.183,0,March 2026,globalpetrolprices.com,1.77,14 December 2026,globalpetrolprices.com
+LA-SR,Latin America,Suriname,,USD,0.061,0,March 2026,globalpetrolprices.com,1.29,14 December 2026,globalpetrolprices.com
+LA-UY,Latin America,Uruguay,,USD,0.257,0,March 2026,globalpetrolprices.com,2.09,14 December 2026,globalpetrolprices.com
+AS-AM,Asia,Armenia,,USD,0.121,0,March 2026,globalpetrolprices.com,1.7,14 December 2026,globalpetrolprices.com
+AS-BH,Asia,Bahrain,,USD,0.05,0,March 2026,globalpetrolprices.com,0.63,14 December 2026,globalpetrolprices.com
+AS-BD,Asia,Bangladesh,,USD,0.062,0,March 2026,globalpetrolprices.com,1.32,14 December 2026,globalpetrolprices.com
+AS-KH,Asia,Cambodia,,USD,0.15,0,March 2026,globalpetrolprices.com,1.27,14 December 2026,globalpetrolprices.com
+AS-CN,Asia,China,,USD,0.08,0,March 2026,globalpetrolprices.com,1.29,14 December 2026,globalpetrolprices.com
+AS-HK,Asia,Hong Kong,,USD,0.175,0,March 2026,globalpetrolprices.com,4.43,14 December 2026,globalpetrolprices.com
+AS-IN,Asia,India,,USD,0.075,0,March 2026,globalpetrolprices.com,1.18,14 December 2026,globalpetrolprices.com
+AS-ID,Asia,Indonesia,,USD,0.078,0,March 2026,globalpetrolprices.com,1.07,14 December 2026,globalpetrolprices.com
+AS-IL,Asia,Israel,,USD,0.197,0,March 2026,globalpetrolprices.com,2.32,14 December 2026,globalpetrolprices.com
+AS-JP,Asia,Japan,,USD,0.203,0,March 2026,globalpetrolprices.com,1.07,14 December 2026,globalpetrolprices.com
+AS-JO,Asia,Jordan,,USD,0.09,0,March 2026,globalpetrolprices.com,1.87,14 December 2026,globalpetrolprices.com
+AS-KW,Asia,Kuwait,,USD,0.045,0,March 2026,globalpetrolprices.com,0.34,14 December 2026,globalpetrolprices.com
+AS-LA,Asia,Laos,,USD,0.039,0,March 2026,globalpetrolprices.com,1.52,14 December 2026,globalpetrolprices.com
+AS-MY,Asia,Malaysia,,USD,0.048,0,March 2026,globalpetrolprices.com,0.82,14 December 2026,globalpetrolprices.com
+AS-NP,Asia,Nepal,,USD,0.039,0,March 2026,globalpetrolprices.com,1.36,14 December 2026,globalpetrolprices.com
+AS-OM,Asia,Oman,,USD,0.036,0,March 2026,globalpetrolprices.com,0.62,14 December 2026,globalpetrolprices.com
+AS-PK,Asia,Pakistan,,USD,0.058,0,March 2026,globalpetrolprices.com,1.13,14 December 2026,globalpetrolprices.com
+AS-PH,Asia,Philippines,,USD,0.203,0,March 2026,globalpetrolprices.com,1.19,14 December 2026,globalpetrolprices.com
+AS-QA,Asia,Qatar,,USD,0.032,0,March 2026,globalpetrolprices.com,0.58,14 December 2026,globalpetrolprices.com
+AS-SA,Asia,Saudi Arabia,,USD,0.053,0,March 2026,globalpetrolprices.com,0.62,14 December 2026,globalpetrolprices.com
+AS-SG,Asia,Singapore,,USD,0.224,0,March 2026,globalpetrolprices.com,2.44,14 December 2026,globalpetrolprices.com
+AS-KR,Asia,South Korea,,USD,0.13,0,March 2026,globalpetrolprices.com,1.41,14 December 2026,globalpetrolprices.com
+AS-LK,Asia,Sri Lanka,,USD,0.079,0,March 2026,globalpetrolprices.com,1.47,14 December 2026,globalpetrolprices.com
+AS-TW,Asia,Taiwan,,USD,0.097,0,March 2026,globalpetrolprices.com,0.99,14 December 2026,globalpetrolprices.com
+AS-TH,Asia,Thailand,,USD,0.117,0,March 2026,globalpetrolprices.com,1.41,14 December 2026,globalpetrolprices.com
+AS-AE,Asia,United Arab Emirates,,USD,0.08,0,March 2026,globalpetrolprices.com,0.86,14 December 2026,globalpetrolprices.com
+AS-VN,Asia,Vietnam,,USD,0.079,0,March 2026,globalpetrolprices.com,0.77,14 December 2026,globalpetrolprices.com

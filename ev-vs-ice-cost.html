@@ -170,7 +170,7 @@
       <header class="page-header">
         <div class="eyebrow">Trends · EV vs ICE Costs Simulator</div>
         <h1>EV vs gas car: costs simulator</h1>
-        <p class="subtitle">Pick where you live, an electric car and a gas car: the comparator fills in the local home electricity price (taxes included), the 2026 gasoline price and each car's official consumption. Add the purchase prices, insurance, tires, oil changes and any other yearly cost, and see what each car costs after 1, 3, 5 and 10 years. Canada, the United States and 42 European countries.</p>
+        <p class="subtitle">Pick where you live, an electric car and a gas car: the comparator fills in the local home electricity price (taxes included), the 2026 gasoline price and each car's official consumption. Add the purchase prices, insurance, tires, oil changes and any other yearly cost, and see what each car costs after 1, 3, 5 and 10 years. Canada, the United States and countries in Europe, Latin America and Asia.</p>
       </header>
 
       <div class="card chart-card" id="cmp-card">
@@ -283,6 +283,7 @@
           <li><b>Europe, electricity:</b> Eurostat household price (consumption band 2,500–4,999 kWh a year), all taxes and levies included, first half of 2026, for the EU countries, Iceland, Liechtenstein, Norway, the Western Balkans, Moldova, Georgia and Türkiye. The United Kingdom: Ofgem price cap for October–December 2026 (Direct Debit average 26.32p/kWh plus a 54.83p/day standing charge spread over 2,700 kWh a year; electricity is zero-rated for VAT in that period). Switzerland: ElCom median 2026 tariff for a typical household (27.7 Rp/kWh) + 8.1% VAT. Ukraine: the regulated household tariff of 4.32 UAH/kWh.</li>
           <li><b>Europe, gasoline:</b> EU countries: the European Commission's Weekly Oil Bulletin, Euro-super 95 with all taxes, average of every week of 2026 (<span id="m-wob"></span>). Outside the EU there is no official series: globalpetrolprices.com's Europe table (Octane-95) is read on every 2026 copy kept by the Internet Archive plus 9 November (8 readings, 29 Dec 2025 to 9 Nov 2026), each put on the Oil Bulletin's level that same week (factor from the EU countries both cover), and averaged as a level relative to the EU; tested on the 27 EU countries, this lands within 1% of the bulletin's 2026 average (4.2% at most). Georgia has one reading only. Liechtenstein uses the Swiss price. <b>Kosovo: no gasoline price found</b>, enter one.</li>
           <li><b>Europe, cars:</b> every electric model and every petrol and petrol-hybrid version registered new in 2025 in the EU, Iceland and Norway (European Environment Agency CO2 monitoring data, 2025 provisional; electric models with 100+ and petrol versions with 200+ registrations), with the registration-weighted average WLTP consumption. WLTP electric consumption is measured at the plug, so charging losses are included, but WLTP figures are 10–20% more optimistic than the US EPA cycle, and both are lower than winter or motorway driving. A few registry entries with impossible values were left out.</li>
+          <li><b>Latin America (19 countries) and Asia (27 countries):</b> both prices are read from <a href="https://www.globalpetrolprices.com/" rel="noopener">globalpetrolprices.com</a> country pages (16 December 2026), which compile them from regulators, ministries and utilities. Electricity = residential price per kWh, <b>all taxes and fees included, March 2026</b>. Gasoline = Octane-95, <b>the price of 14 December 2026, not a 2026 average</b> as for Canada, the US and Europe, so compare across regions with care. One national figure per country (no provinces or states); prices in US dollars at the source. Many of these countries subsidise or fix fuel or power prices. A country missing either price is left out. The car lists and ratings offered there are the European ones (EEA, WLTP): a car sold locally may differ or be missing, so type its consumption if you know it. Rebuild: <code>scripts/gas_elec/build_world.py</code>.</li>
           <li><b>Currencies:</b> Bank of Canada 2026 average rates (1 USD = <span id="m-cad"></span> CAD = <span id="m-eur"></span> EUR). British pounds, Swiss francs and Ukrainian hryvnias were converted to euros at 2026 average rates.</li>
           <li><b>Rebuild:</b> <code>scripts/gas_elec/build_gas_elec.py</code>, <code>build_ev_models.py</code>, <code>build_ice_models.py</code> (North America) and <code>build_europe.py</code> (Europe; the EEA extract is refreshed with <code>src/europe/eea_pull.py</code>).</li>
         </ol>
@@ -299,6 +300,7 @@
 <script src="assets/ev-models-data.js?v=1"></script>
 <script src="assets/ice-models-data.js?v=1"></script>
 <script src="assets/europe-cost-data.js?v=2"></script>
+<script src="assets/world-cost-data.js?v=1"></script>
 <script src="assets/filter-memory.js?v=5"></script>
 <script>
 const $ = id => document.getElementById(id);
@@ -307,11 +309,13 @@ const PER_USD = { USD:1, CAD:NA.cadPerUsd, EUR:EU.eurPerUsd };                  
 const nf = (v, d = 0) => v.toLocaleString('en-US', { minimumFractionDigits:d, maximumFractionDigits:d });
 const pct = t => parseFloat((t * 100).toFixed(3)) + '%';
 
-// ---------- regions: Canada, US, Europe; electricity tax included, prices in the region's own currency ----------
+// ---------- regions: Canada, US, Europe, Latin America, Asia; electricity tax included, prices in the region's own currency ----------
 const REG = [];
 NA.rows.forEach(r => REG.push({ id:r.id, grp:r.c === 'CA' ? 'Canada' : 'United States', n:r.n, cur:r.c === 'CA' ? 'CAD' : 'USD', cont:'NA', us:r.c === 'US',
   el:r.e * (1 + r.t), el0:r.e, tax:r.t, taxn:r.tn, gas:r.g, gs:r.gs, gr:r.gr }));
 EU.rows.forEach(r => REG.push({ id:r.id, grp:'Europe', n:r.n, cur:'EUR', cont:'EU', el:r.e, gas:r.g, gs:r.gs, es:r.es, ep:r.ep }));
+const WGRP = { la:'Latin America', as:'Asia' };
+WORLD.rows.forEach(r => REG.push({ id:r.id, grp:WGRP[r.reg], n:r.n, cur:'USD', cont:r.reg.toUpperCase(), el:r.e, gas:r.g }));
 const RB = new Map(REG.map(r => [r.id, r]));
 
 // ---------- car lists: North America (EPA / NRCan) or Europe (EEA, WLTP) ----------
@@ -340,7 +344,8 @@ const M = v => money(usdTo(v));
 const fmtEv = k => isUS() ? nf(k * KM_MI, 0) + ' kWh/100 mi' : nf(k, 1) + ' kWh/100 km';
 const fmtIce = L => isUS() ? nf(MPG_K / L, 1) + ' MPG' : nf(L, 1) + ' L/100 km';
 const region = () => RB.get(cmp.reg);
-const evList = () => region().cont === 'EU' ? EV_EU : EV_NA, iceList = () => region().cont === 'EU' ? ICE_EU : ICE_NA;
+const carSet = r => r.cont === 'NA' ? 'NA' : 'EU';                           // outside North America: the European (WLTP) lists
+const evList = () => carSet(region()) === 'EU' ? EV_EU : EV_NA, iceList = () => carSet(region()) === 'EU' ? ICE_EU : ICE_NA;
 const MKT = { US:' · US only', CA:' · Canada only', 'US+CA':'' };
 const evLab = e => e.typ ? `${e.n} — ${fmtEv(e.k)}` : `${e.md}${e.y ? ' (' + e.y + ')' : ''} — ${fmtEv(e.k)}${e.mkt ? MKT[e.mkt] : ''}`;
 const iceLab = e => e.typ ? `${e.n} — ${fmtIce(e.L)}` : e.eng !== undefined
@@ -352,7 +357,7 @@ function makePicker(selId, qId, list, label, key){
   const sel = $(selId), q = $(qId); let sig = '';
   const build = () => {
     const items = list(), words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cur = cmp[key];
-    const s = words.join(' ') + '|' + cmp.units + '|' + cur + '|' + region().cont;
+    const s = words.join(' ') + '|' + cmp.units + '|' + cur + '|' + carSet(region());
     if(s === sig) return; sig = s;
     const show = e => e.id === cur || !words.length || words.every(w => (e.n + ' ' + e.g).toLowerCase().includes(w));
     sel.innerHTML = ''; let grp = null, gname = null;
@@ -384,7 +389,7 @@ const ctryOf = id => id.startsWith('CA-') ? 'CA' : id.startsWith('US-') ? 'US' :
 (() => {
   const s = $('c-ctry');
   s.innerHTML = '<optgroup label="North America"><option value="CA">Canada</option><option value="US">United States</option></optgroup>' +
-    '<optgroup label="Europe">' + REG.filter(r => r.grp === 'Europe').sort((a, b) => a.n.localeCompare(b.n)).map(r => `<option value="${r.id}">${r.n}</option>`).join('') + '</optgroup>';
+    ['Europe', 'Latin America', 'Asia'].map(g => `<optgroup label="${g}">` + REG.filter(r => r.grp === g).sort((a, b) => a.n.localeCompare(b.n)).map(r => `<option value="${r.id}">${r.n}</option>`).join('') + '</optgroup>').join('');
   s.addEventListener('change', () => { const c = s.value; setRegion(c === 'CA' || c === 'US' ? (lastSub[c] || SUB_DEF[c]) : c); });
   $('c-sub').addEventListener('change', () => setRegion($('c-sub').value));
 })();
@@ -406,7 +411,7 @@ function setRegion(id){
   const old = region(), r = RB.get(id);
   cmp.reg = id; cmp.el = null; cmp.gas = null;
   cmp.cur = r.cur; cmp.units = r.us ? 'us' : 'metric';                          // local currency and units; both can be changed after
-  if(old.cont !== r.cont){                                                       // other continent: other car lists
+  if(carSet(old) !== carSet(r)){                                                       // other continent: other car lists
     if(!TYP_EV.some(e => e.id === cmp.ev)){ cmp.ev = 'avg'; cmp.evK = null; }
     if(!TYP_ICE.some(e => e.id === cmp.ice)){ cmp.ice = 'tg3'; cmp.iceL = null; }
     evPick.reset(); icePick.reset();
@@ -489,7 +494,9 @@ function render(force){
   $('c-fx').textContent = `2026 averages: 1 USD = ${PER_USD.CAD.toFixed(4)} CAD = ${PER_USD.EUR.toFixed(4)} EUR`;
   const elTxt = `${(usdTo(rowUsd(r.el, r)) * 100).toFixed(1)}${cmp.cur === 'EUR' ? ' c€' : '¢'}/kWh`;
   const gasTxt = r.gas == null ? 'no gasoline price for this region, enter one' : `gas ${money(usdTo(rowUsd(r.gas, r)) * (us ? L_GAL : 1), 2)}/${us ? 'gal' : 'L'}`;
-  const srcTxt = r.cont === 'EU'
+  const srcTxt = WGRP[r.cont.toLowerCase()]
+    ? `electricity ${WORLD.elecPeriod} · gasoline ${WORLD.gasDate} · globalpetrolprices.com`
+    : r.cont === 'EU'
     ? (r.es === 'eurostat' ? 'electricity: Eurostat 2026 H1, all taxes' : 'electricity: ' + (r.ep || '').split(':')[0]) + ' · ' +
       (r.gs === 'wob' ? 'gasoline: EU Oil Bulletin 2026 average' : r.gs ? 'gasoline: globalpetrolprices.com 2026 readings, put on the EU bulletin level' : '')
     : `electricity with ${pct(r.tax)} tax · gasoline: ${r.gs === 'eia' ? 'EIA' : r.gs === 'aaa' ? 'AAA state average' : 'Statistics Canada'} 2026`;
@@ -552,7 +559,7 @@ function render(force){
   // ---- chart: total cost after 1, 3, 5, 10 years, purchase price at the bottom of each bar ----
   const items = (cmp.prOn ? [{ k:'purchase', n:'Purchase price', ev:pEV, ice:pICE, once:true }] : []).concat(cs);
   $('cmp-leg').innerHTML = items.map(c => `<span><i style="background:${CAT[c.k]}"></i>${c.n}</span>`).join('');
-  $('cmp-tnote').textContent = `${r.cont === 'EU' ? 'European car ratings: EEA WLTP (2025 registrations).' : 'Car ratings: US EPA and Natural Resources Canada.'} Home charging at the residential price shown. Totals at today's prices; no financing, resale value or incentives.`;
+  $('cmp-tnote').textContent = `${carSet(r) === 'EU' ? 'European car ratings: EEA WLTP (2025 registrations).' : 'Car ratings: US EPA and Natural Resources Canada.'} Home charging at the residential price shown. Totals at today's prices; no financing, resale value or incentives.`;
   if(document.documentElement.dataset.view === 'mobile' || $('cmp-chart').clientWidth < 560){        // phone: plain horizontal bars, readable without zooming
     const max = Math.max(totEV(10), totICE(10)) || 1;
     $('cmp-chart').innerHTML = YEARS.map(n => {

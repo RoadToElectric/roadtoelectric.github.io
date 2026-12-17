@@ -37,7 +37,7 @@ begin
     'country_data_coverage', 'manufacturer_data_coverage', 'data_release_schedule',
     'country_cars_on_road', 'cars_duration_rate', 'country_oil_consumption', 'world_population_by_age',
     'charging_country_brand', 'charging_country_snapshot', 'charging_country_year', 'charging_fast_history',
-    'ember_monthly_electricity', 'jodi_oil_monthly'
+    'ember_monthly_electricity', 'jodi_oil_monthly', 'energy_prices_by_country'
   ]
   loop
     execute format('grant select, insert, update on public.%I to loader', t);
