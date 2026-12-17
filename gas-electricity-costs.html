@@ -17,7 +17,7 @@
   @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ge-page{ --ge-na:#24364d; --ge-pos:#4ade80; --ge-neg:#f87171; } }
   :root[data-theme="dark"] .ge-page{ --ge-na:#24364d; --ge-pos:#4ade80; --ge-neg:#f87171; }
   .ge-note{ font-size:12.5px; color:var(--text-muted); line-height:1.5; margin:4px 0 10px; }
-  .ge-filters{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px 14px; margin:6px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); }
+  .ge-filters{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px 14px; margin:6px 0 12px; padding:12px 14px; border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); }
   .ge-f{ display:flex; flex-direction:column; gap:5px; min-width:0; }
   .ge-fl{ font-size:11.5px; font-weight:800; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; }
   .ge-sel, .ge-num{ border:1px solid var(--border); border-radius:10px; padding:7px 10px; font:inherit; font-size:13px; font-weight:700; background:var(--surface); color:var(--text); width:100%; box-sizing:border-box; }
@@ -26,8 +26,10 @@
   .ge-seg{ display:inline-flex; border:1px solid var(--border); border-radius:10px; overflow:hidden; align-self:flex-start; }
   .ge-seg button{ appearance:none; border:0; background:var(--surface); color:var(--text-muted); font:inherit; font-size:12.5px; font-weight:800; padding:7px 12px; cursor:pointer; }
   .ge-seg button + button{ border-left:1px solid var(--border); } .ge-seg button.active{ background:var(--accent); color:#fff; }
-  /* four regions do not fit one column: 2 x 2 */
-  #ge-reg{ display:grid; grid-template-columns:1fr 1fr; align-self:stretch; } #ge-reg button:nth-child(odd){ border-left:0; } #ge-reg button:nth-child(n+3){ border-top:1px solid var(--border); }
+  /* line 1: region (3 columns) + currency; line 2: car, units, fuel use, distance */
+  .ge-f-reg{ grid-column:span 3; }
+  #ge-reg{ display:flex; align-self:stretch; } #ge-reg button{ flex:1 1 auto; min-width:0; padding:7px 6px; font-weight:600; }
+  #ge-reg button[data-v="wd"]{ font-weight:900; }
   .ge-hint{ font-size:11.5px; color:var(--text-muted); }
   .ge-sum{ font-size:13px; font-weight:700; margin:0 0 8px; color:var(--text); } .ge-sum b{ color:var(--accent); }
   .ge-kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin:4px 0 12px; }
@@ -88,8 +90,9 @@
   .ge-wip .ic{ font-size:26px; line-height:1; flex:none; }
   .ge-wip b{ display:block; font-size:15px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
   .ge-wip span{ font-size:13px; line-height:1.45; }
-  @media (max-width:700px){ .ge-filters{ grid-template-columns:1fr 1fr; } table.ge-t{ font-size:12px; } }
-  @media (max-width:430px){ .ge-filters{ grid-template-columns:1fr; } .ge-kpis{ grid-template-columns:1fr 1fr; gap:8px; } .ge-kpi{ padding:8px 10px; } .ge-kpi .v{ font-size:18px; } .ge-kpi .s{ font-size:11px; } }
+  @media (max-width:780px){ .ge-filters{ grid-template-columns:1fr 1fr; } .ge-f-reg, .ge-f-cur{ grid-column:1 / -1; } }
+  @media (max-width:700px){ table.ge-t{ font-size:12px; } }
+  @media (max-width:430px){ .ge-filters{ grid-template-columns:1fr; } #ge-reg button{ font-size:11.5px; padding:7px 3px; } .ge-kpis{ grid-template-columns:1fr 1fr; gap:8px; } .ge-kpi{ padding:8px 10px; } .ge-kpi .v{ font-size:18px; } .ge-kpi .s{ font-size:11px; } }
 </style>
 </head>
 <body>
@@ -151,10 +154,15 @@
         <p class="ge-note" id="ge-note"></p>
 
         <div class="ge-filters" data-nocapture>
-          <div class="ge-f">
+          <div class="ge-f ge-f-reg">
             <span class="ge-fl">Region</span>
-            <div class="ge-seg" id="ge-reg"><button type="button" data-v="na" class="active">Canada + US</button><button type="button" data-v="eu">Europe</button><button type="button" data-v="la">Latin America</button><button type="button" data-v="as">Asia</button></div>
+            <div class="ge-seg" id="ge-reg"><button type="button" data-v="wd">World</button><button type="button" data-v="na" class="active">Canada + US</button><button type="button" data-v="eu">Europe</button><button type="button" data-v="la">Latin America</button><button type="button" data-v="as">Asia</button></div>
             <span class="ge-hint" id="ge-reg-h"></span>
+          </div>
+          <div class="ge-f ge-f-cur">
+            <span class="ge-fl">Currency</span>
+            <div class="ge-seg" id="ge-cur"><button type="button" data-v="USD" class="active">USD</button><button type="button" data-v="CAD">CAD</button><button type="button" data-v="EUR">EUR</button></div>
+            <span class="ge-hint" id="ge-fx-h"></span>
           </div>
           <div class="ge-f">
             <label class="ge-fl" for="ge-ev">1 · Electric car</label>
@@ -177,11 +185,6 @@
             <label class="ge-fl" for="ge-dist">4 · Distance per year</label>
             <div class="ge-inline"><input class="ge-num" id="ge-dist" type="number" min="0" step="500" data-nofm><span class="ge-unit" id="ge-dist-u">km</span></div>
             <span class="ge-hint" id="ge-dist-h"></span>
-          </div>
-          <div class="ge-f">
-            <span class="ge-fl">Currency</span>
-            <div class="ge-seg" id="ge-cur"><button type="button" data-v="USD" class="active">USD</button><button type="button" data-v="CAD">CAD</button><button type="button" data-v="EUR">EUR</button></div>
-            <span class="ge-hint" id="ge-fx-h"></span>
           </div>
         </div>
 
@@ -279,7 +282,13 @@ const ROWS = D.rows.map(r => Object.assign({}, r, { reg:'na', cur:r.c === 'CA' ?
   EU.rows.map(r => ({ id:r.id, c:r.eu27 ? 'EU' : r.ab, ab:r.ab, n:r.n, reg:'eu', cur:'EUR', e:r.e, t:0, incl:true, es:r.es, ep:r.ep, g:r.g, gs:r.gs, eu27:r.eu27,
     tn: r.es === 'eurostat' ? 'all taxes included (Eurostat)' : 'all taxes included (' + (r.ep || '').split(':')[0] + ')' })),
   WORLD.rows.map(r => ({ id:r.id, c:r.ab, ab:r.ab, n:r.n, reg:r.reg, cur:'USD', e:r.e, t:0, incl:true, g:r.g, gs:r.avg ? 'avg' : 'spot', gav:r.avg, gsrc:r.src, tn:'all taxes and fees included' })));
-const REGNAME = { eu:'Europe', la:'Latin America', as:'Asia' };
+const REGNAME = { wd:'World', eu:'Europe', la:'Latin America', as:'Asia' };
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const NATIONAL = [['CA', 'Canada', 'CAD', 'provinces and territories'], ['US', 'United States', 'USD', 'states']].map(([c, n, cur, parts]) => {
+  const rs = ROWS.filter(r => r.reg === 'na' && r.c === c && r.g != null);
+  return { id:'NA-' + c, c, ab:c, n, reg:'na', cur, e:mean(rs.map(r => r.e * (1 + r.t))), t:0, incl:true, g:mean(rs.map(r => r.g)), gs:'nat', parts:`${rs.length} ${parts}`, tn:'sales tax included' };
+});
+const WORLD_ROWS = NATIONAL.concat(ROWS.filter(r => r.reg !== 'na'));
 const EST = r => r.gs === 'gpp' || r.gs === 'gpp-ch';      // gasoline price that is an estimate / third-party reading
 
 // ---------- calculation ----------
@@ -287,7 +296,7 @@ const toCur = (v, c) => v / PER_USD[c] * PER_USD[st.cur];          // v in curre
 const evK = () => st.ev === 'custom' ? st.evCustom : EVS.find(e => e.id === st.ev).k;
 function calc(){
   const k = evK();
-  return ROWS.filter(r => r.reg === st.reg).map(r => {
+  return (st.reg === 'wd' ? WORLD_ROWS : ROWS.filter(r => r.reg === st.reg)).map(r => {
     const cc = r.cur;
     const e0 = toCur(r.e, cc), e = e0 * (1 + r.t), g = r.g == null ? null : toCur(r.g, cc);     // e = home electricity price with sales tax
     const ev100 = k * e, ice100 = g == null ? null : st.iceL * g;     // per 100 km
@@ -363,23 +372,25 @@ const allShapes = () => d3.selectAll('#ge-map path.st');
 // Latin America and Asia maps, same world file; a dot stands in for the states too small to see
 const WMAP = {
   la:{ label:'Latin America', corners:[[-117, 32.5], [-34, 32.5], [-34, -56], [-117, -56]], minArea:600 },
-  as:{ label:'Asia', corners:[[26, 54], [146, 54], [146, -10], [26, -10]], minArea:600 } };
-Object.entries(WMAP).forEach(([k, m]) => { m.svg = d3.select('#ge-map').insert('svg', '#ge-tip').attr('id', 'ge-svg-' + k).attr('viewBox', `0 0 ${W} ${H}`)
+  as:{ label:'Asia', corners:[[26, 54], [146, 54], [146, -10], [26, -10]], minArea:600 },
+  wd:{ label:'the world', corners:[[-179, 0], [179, 0], [0, 80], [0, -56]], minArea:450, h:500, proj:d3.geoNaturalEarth1, dot:3.5 } };
+Object.entries(WMAP).forEach(([k, m]) => { m.svg = d3.select('#ge-map').insert('svg', '#ge-tip').attr('id', 'ge-svg-' + k).attr('viewBox', `0 0 ${W} ${m.h || H}`)
   .attr('role', 'img').attr('aria-label', `Map of ${m.label} coloured by EV savings`).style('display', 'none'); m.shapes = m.labels = d3.select(null); });
 function buildWorld(k, m, feats){
-  const num = new Map(WORLD.rows.filter(r => r.reg === k).map(r => [r.num, r.id]));
-  const fs = feats.map(f => ({ type:'Feature', geometry:f.geometry, id:num.get(+f.properties.num) || 'X' }));
-  const p = d3.geoMercator().fitExtent([[6, 6], [W - 6, H - 6]], { type:'MultiPoint', coordinates:m.corners }).clipExtent([[0, 0], [W, H]]);
+  const num = new Map(WORLD.rows.filter(r => k === 'wd' || r.reg === k).map(r => [r.num, r.id]));
+  if(k === 'wd'){ Object.entries(EU_NUM).forEach(([ab, n]) => num.set(n, 'EU-' + ab)); num.set(124, 'NA-CA'); num.set(840, 'NA-US'); }
+  const fs = feats.filter(f => f.properties.name !== 'Antarctica').map(f => ({ type:'Feature', geometry:f.geometry, id:k === 'wd' && f.properties.name === 'Kosovo' ? 'EU-XK' : num.get(+f.properties.num) || 'X' }));
+  const h = m.h || H, p = (m.proj || d3.geoMercator)().fitExtent([[6, 6], [W - 6, h - 6]], { type:'MultiPoint', coordinates:m.corners }).clipExtent([[0, 0], [W, h]]);
   const pth = d3.geoPath(p), has = fs.filter(f => f.id !== 'X');
   m.svg.append('g').selectAll('path').data(fs.filter(f => f.id === 'X')).join('path').attr('class', 'ctx').attr('d', pth);
-  const dot = f => { if(pth.area(f) >= 40) return pth(f); const [x, y] = pth.centroid(f); return `M${x - 6},${y}a6,6 0 1,0 12,0a6,6 0 1,0 -12,0`; };
+  const dot = f => { if(pth.area(f) >= 40) return pth(f); const [x, y] = pth.centroid(f); const d = m.dot || 6; return `M${x - d},${y}a${d},${d} 0 1,0 ${2 * d},0a${d},${d} 0 1,0 ${-2 * d},0`; };
   m.shapes = m.svg.append('g').selectAll('path').data(has).join('path').attr('class', 'st').attr('d', dot);
   m.labels = m.svg.append('g').selectAll('text').data(has.filter(f => pth.area(f) > m.minArea)).join('text').attr('class', 'lb')
     .attr('transform', f => `translate(${pth.centroid(f)})`).text(f => f.id.slice(3));
 }
 const euReady = fetch('assets/countries-50m.json').then(r => r.json()).then(topo => {
   const feats = topojson.feature(topo, topo.objects.countries).features;
-  feats.forEach(f => { f.properties.num = f.id; });
+  feats.forEach(f => { f.properties = Object.assign({}, f.properties, { num:f.id }); });
   Object.entries(WMAP).forEach(([k, m]) => buildWorld(k, m, feats));
   feats.forEach(f => { f.id = f.properties.name === 'Kosovo' ? 'EU-XK' : (NUM_EU[+f.id] || 'X' + f.id); });
   const box = { type:'Feature', geometry:{ type:'Polygon', coordinates:[[[-24, 34], [-24, 71.5], [45, 71.5], [45, 34], [-24, 34]]] } };
@@ -415,6 +426,7 @@ function showTip(ev, r){
     ${r.gs === 'gpp' ? `<div class="est">≈ Gasoline: globalpetrolprices.com, ${EU.gpp.perCountry[r.ab] || 1} readings in 2026, put on the EU Oil Bulletin's level (no official series outside the EU).</div>` : ''}
     ${r.gs === 'gpp-ch' ? '<div class="est">≈ Gasoline: Swiss price (same market).</div>' : ''}
     ${r.gs === 'wob' ? '<div class="est">Gasoline: EU Weekly Oil Bulletin, Euro-super 95, 2026 average.</div>' : ''}
+    ${r.gs === 'nat' ? `<div class="est">National figure: simple average of ${r.parts}, not weighted by population.</div>` : ''}
     ${r.gs === 'spot' ? `<div class="est">† Gasoline: price of ${WORLD.gasDate}, not a 2026 average. Electricity: ${WORLD.elecPeriod}. Source: globalpetrolprices.com.</div>` : ''}
     ${r.gs === 'avg' ? `<div class="est">Gasoline: ${r.gav} average. ${r.gsrc}. Electricity: ${WORLD.elecPeriod}, globalpetrolprices.com.</div>` : ''}
     <div class="est">Electricity tax: ${r.tn}${r.c === 'US' ? ' (typical local rate)' : ''}.</div>
@@ -594,7 +606,7 @@ function render(){
   syncInputs();
   const rows = calc(), col = colorFn(rows), rb = new Map(rows.map(r => [r.id, r]));
   const eu = st.reg === 'eu', wm = WMAP[st.reg];
-  ['na', 'eu', 'la', 'as'].forEach(k => { $('ge-svg-' + k).style.display = st.reg === k ? '' : 'none'; });
+  ['na', 'eu', 'la', 'as', 'wd'].forEach(k => { $('ge-svg-' + k).style.display = st.reg === k ? '' : 'none'; });
   [wm ? wm.shapes : eu ? euShapes : shapes].forEach(sel => sel.attr('fill', f => { const r = rb.get(f.id); const c = r && col.of(r); return c || null; })
     .classed('na', f => { const r = rb.get(f.id); return !r || r.sv == null; })
     .on('mousemove', (ev, f) => { showTip(ev, rb.get(f.id)); markRank(f.id); }).on('mouseleave', () => { hideTip(); markRank(null); }));
@@ -625,18 +637,23 @@ function render(){
   const ice = isUS() ? `${nf(MPG_K / st.iceL, 1)} MPG` : `${nf(st.iceL, 1)} L/100 km`;
   const dist = isUS() ? `${nf(st.km / KM_MI)} miles` : `${nf(st.km)} km`;
   $('ge-sum').innerHTML = `<b>${evName}</b> (${evCons}) vs a gas car at <b>${ice}</b>, <b>${dist}</b> a year, home charging, amounts in <b>${st.cur}</b>.`;
-  $('ge-note').textContent = wm
+  const wd = st.reg === 'wd';
+  $('ge-note').textContent = wd
+    ? `Every country on the page in one view. Canada and the United States are the simple average of their provinces or states. Gasoline is a 2026 average except where marked † (price of ${WORLD.gasDate}); periods and sources differ by region, see the notes below.`
+    : wm
     ? `Gasoline: 2026 average of monthly prices for the big markets; † = price of ${WORLD.gasDate} only. Electricity: residential price, ${WORLD.elecPeriod}, all taxes included (globalpetrolprices.com). One national figure per country.`
     : eu
     ? `Gasoline: EU Weekly Oil Bulletin, Euro-super 95, 2026 average (EU countries); outside the EU, globalpetrolprices.com readings through 2026 put on the bulletin's level (≈). Electricity: Eurostat household price, first half of 2026, all taxes included; UK Ofgem cap Oct–Dec 2026, Switzerland ElCom 2026, Ukraine regulated tariff. Kosovo has no gasoline price.`
     : `Gasoline: 2026 average (Canada ${D.periods.caGas}, US ${D.periods.usGas}). Electricity: US residential average ${D.periods.usEl}; Canada ${D.periods.caEl} (CER, 1,000 kWh/month). Electricity prices include sales tax (GST/HST/QST/PST in Canada; state + typical local sales tax in the US). Nunavut has no gasoline series.`;
-  $('ge-tnote').textContent = wm
+  $('ge-tnote').textContent = wd
+    ? `${valid.length} countries. Hover a row to find it on the map. † = gasoline price of 14 December 2026, not a 2026 average. ≈ = gasoline from globalpetrolprices.com readings. Amounts converted to ${st.cur}.`
+    : wm
     ? `${valid.length} countries. Hover a row to find it on the map. † = gasoline price of 14 December 2026, not a 2026 average. Amounts in US dollars; many of these countries subsidise or fix fuel or power prices.`
     : eu
     ? `${valid.length} countries. Hover a row to find it on the map. ≈ = gasoline from globalpetrolprices.com readings, put on the EU Oil Bulletin's level (countries outside the EU). Prices in euros at the source, converted at Bank of Canada 2026 averages (1 USD = ${FX.toFixed(4)} CAD = ${PER_USD.EUR.toFixed(4)} EUR).`
     : `${valid.length} provinces, territories and states. Hover a row to find it on the map. US gasoline: EIA (9 states) and AAA state averages (41 states). Canadian and US prices converted at the Bank of Canada 2026 average, 1 USD = ${FX.toFixed(4)} CAD.`;
-  $('ge-est-h').textContent = 'gasoline from globalpetrolprices.com readings (outside the EU)'; $('ge-est-w').style.display = eu ? '' : 'none';
-  $('ge-reg-h').textContent = wm ? `${rows.length} countries · prices in USD at the source` : eu ? '42 countries · prices in EUR at the source' : 'Provinces, territories and states';
+  $('ge-est-h').textContent = 'gasoline from globalpetrolprices.com readings (outside the EU)'; $('ge-est-w').style.display = eu || wd ? '' : 'none';
+  $('ge-reg-h').textContent = wd ? `${rows.length} countries · one figure each` : wm ? `${rows.length} countries · prices in USD at the source` : eu ? '42 countries · prices in EUR at the source' : 'Provinces, territories and states';
 }
 
 document.querySelectorAll('[data-p]').forEach(e => e.textContent = D.periods[e.dataset.p]);
