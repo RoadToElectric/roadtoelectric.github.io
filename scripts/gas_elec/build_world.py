@@ -3,7 +3,8 @@
 Input: scripts/gas_elec/src/world/gpp_2026-12-16.json, read 16 Dec 2026 from globalpetrolprices.com country pages
 (https://www.globalpetrolprices.com/<Country>/electricity_prices/ and /gasoline_prices/):
   e = residential electricity, USD/kWh, March 2026, all taxes and fees included
-  g = Octane-95 gasoline, USD/L, price of 14 Dec 2026 (NOT a 2026 average: the Internet Archive excludes these pages)
+  g = Octane-95 gasoline, USD/L, price of 14 Dec 2026, replaced for the big markets by a 2026 average from
+      src/world/gasoline_2026_official.json (official monthly series; see each entry's source)
 Countries missing either price are left out. LBN/VEN/IRN etc. publish 0.000 = no value.
 
 usage (repo root): python -I scripts/gas_elec/build_world.py
@@ -17,10 +18,14 @@ SRC = os.path.join(HERE, 'src', 'world')
 ROOT = os.path.dirname(os.path.dirname(HERE))
 raw = json.load(open(os.path.join(SRC, 'gpp_2026-12-16.json'), encoding='utf-8'))
 
+avg = json.load(open(os.path.join(SRC, 'gasoline_2026_official.json'), encoding='utf-8'))['countries']
 rows = []
 for reg, key in (('la', 'latin_america'), ('as', 'asia')):
     for ab, num, name, e, g in raw[key]:
         rows.append({'id': reg.upper() + '-' + ab, 'reg': reg, 'ab': ab, 'num': num, 'n': name, 'e': e, 'g': g})
+        a = avg.get(reg.upper() + '-' + ab)
+        if a:
+            rows[-1].update(g=a['usd'], avg=a['period'], src=a['source'])
 data = {'elecPeriod': raw['elecPeriod'], 'gasDate': raw['gasDate'], 'rows': rows}
 open(os.path.join(ROOT, 'assets', 'world-cost-data.js'), 'w', encoding='utf-8', newline='\n').write(
     '// Built by scripts/gas_elec/build_world.py - do not edit by hand. USD. e: residential USD/kWh incl. taxes; g: gasoline USD/L.\n'
@@ -48,7 +53,7 @@ for r in eu['rows']:
                 None if r['g'] is None else 'EU Weekly Oil Bulletin' if r['gs'] == 'wob' else 'globalpetrolprices.com'])
 for r in rows:
     out.append([r['id'], 'Latin America' if r['reg'] == 'la' else 'Asia', r['n'], None, 'USD', r['e'], 0, raw['elecPeriod'], 'globalpetrolprices.com',
-                r['g'], raw['gasDate'], 'globalpetrolprices.com'])
+                r['g'], r.get('avg', raw['gasDate']), r.get('src', 'globalpetrolprices.com')])
 with open(os.path.join(SRC, 'energy_prices_by_country.csv'), 'w', encoding='utf-8', newline='') as f:
     w = csv.writer(f); w.writerow(COLS); w.writerows(out)
 print(len(rows), 'LatAm+Asia rows;', len(out), 'rows in the database CSV')

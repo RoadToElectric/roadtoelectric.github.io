@@ -104,11 +104,11 @@ EU-MK,Europe,North Macedonia,,EUR,0.1168,0,2026-S1,Eurostat,1.3647,"globalpetrol
 EU-RS,Europe,Serbia,,EUR,0.1197,0,2026-S1,Eurostat,1.6718,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
 EU-TR,Europe,Türkiye,,EUR,0.0657,0,2026-S1,Eurostat,1.2285,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
 EU-UA,Europe,Ukraine,,EUR,0.0847,0,,"Regulated household tariff 4.32 UAH/kWh (Cabinet of Ministers, extended to 31 Oct 2026)",1.4955,"globalpetrolprices.com, 8 readings 2025-12-29 to 2026-11-09, put on the Oil Bulletin level",globalpetrolprices.com
-LA-AR,Latin America,Argentina,,USD,0.107,0,March 2026,globalpetrolprices.com,1.36,14 December 2026,globalpetrolprices.com
+LA-AR,Latin America,Argentina,,USD,0.107,0,March 2026,globalpetrolprices.com,1.423,January-November 2026,"Secretaria de Energia survey (table by indicadores.ar), nafta super"
 LA-BB,Latin America,Barbados,,USD,0.301,0,March 2026,globalpetrolprices.com,2.22,14 December 2026,globalpetrolprices.com
-LA-BR,Latin America,Brazil,,USD,0.167,0,March 2026,globalpetrolprices.com,1.14,14 December 2026,globalpetrolprices.com
-LA-CL,Latin America,Chile,,USD,0.254,0,March 2026,globalpetrolprices.com,1.53,14 December 2026,globalpetrolprices.com
-LA-CO,Latin America,Colombia,,USD,0.235,0,March 2026,globalpetrolprices.com,1.2,14 December 2026,globalpetrolprices.com
+LA-BR,Latin America,Brazil,,USD,0.167,0,March 2026,globalpetrolprices.com,1.26,January-November 2026,"ANP, regular gasoline, national monthly average"
+LA-CL,Latin America,Chile,,USD,0.254,0,March 2026,globalpetrolprices.com,1.582,January-October 2026,"CNE monthly reports, 93 octane, January-October"
+LA-CO,Latin America,Colombia,,USD,0.235,0,March 2026,globalpetrolprices.com,1.249,January-November 2026,"CREG reference price, regular gasoline, Bogota"
 LA-CR,Latin America,Costa Rica,,USD,0.194,0,March 2026,globalpetrolprices.com,1.76,14 December 2026,globalpetrolprices.com
 LA-DO,Latin America,Dominican Republic,,USD,0.11,0,March 2026,globalpetrolprices.com,1.55,14 December 2026,globalpetrolprices.com
 LA-EC,Latin America,Ecuador,,USD,0.097,0,March 2026,globalpetrolprices.com,0.81,14 December 2026,globalpetrolprices.com
@@ -116,7 +116,7 @@ LA-SV,Latin America,El Salvador,,USD,0.272,0,March 2026,globalpetrolprices.com,1
 LA-GT,Latin America,Guatemala,,USD,0.328,0,March 2026,globalpetrolprices.com,1.02,14 December 2026,globalpetrolprices.com
 LA-HN,Latin America,Honduras,,USD,0.193,0,March 2026,globalpetrolprices.com,1.25,14 December 2026,globalpetrolprices.com
 LA-JM,Latin America,Jamaica,,USD,0.296,0,March 2026,globalpetrolprices.com,1.49,14 December 2026,globalpetrolprices.com
-LA-MX,Latin America,Mexico,,USD,0.106,0,March 2026,globalpetrolprices.com,1.43,14 December 2026,globalpetrolprices.com
+LA-MX,Latin America,Mexico,,USD,0.106,0,March 2026,globalpetrolprices.com,1.348,January-November 2026,"PROFECO national average, regular (held near 23.6-23.7 pesos all year)"
 LA-NI,Latin America,Nicaragua,,USD,0.176,0,March 2026,globalpetrolprices.com,1.33,14 December 2026,globalpetrolprices.com
 LA-PA,Latin America,Panama,,USD,0.175,0,March 2026,globalpetrolprices.com,1.13,14 December 2026,globalpetrolprices.com
 LA-PY,Latin America,Paraguay,,USD,0.064,0,March 2026,globalpetrolprices.com,1.16,14 December 2026,globalpetrolprices.com
@@ -127,16 +127,16 @@ AS-AM,Asia,Armenia,,USD,0.121,0,March 2026,globalpetrolprices.com,1.7,14 Decembe
 AS-BH,Asia,Bahrain,,USD,0.05,0,March 2026,globalpetrolprices.com,0.63,14 December 2026,globalpetrolprices.com
 AS-BD,Asia,Bangladesh,,USD,0.062,0,March 2026,globalpetrolprices.com,1.32,14 December 2026,globalpetrolprices.com
 AS-KH,Asia,Cambodia,,USD,0.15,0,March 2026,globalpetrolprices.com,1.27,14 December 2026,globalpetrolprices.com
-AS-CN,Asia,China,,USD,0.08,0,March 2026,globalpetrolprices.com,1.29,14 December 2026,globalpetrolprices.com
+AS-CN,Asia,China,,USD,0.08,0,March 2026,globalpetrolprices.com,1.278,January-November 2026,"NDRC price-ceiling changes applied to a 7.36 yuan start price, 95 octane (estimate)"
 AS-HK,Asia,Hong Kong,,USD,0.175,0,March 2026,globalpetrolprices.com,4.43,14 December 2026,globalpetrolprices.com
-AS-IN,Asia,India,,USD,0.075,0,March 2026,globalpetrolprices.com,1.18,14 December 2026,globalpetrolprices.com
+AS-IN,Asia,India,,USD,0.075,0,March 2026,globalpetrolprices.com,1.054,January-November 2026,Delhi retail price (PPAC reference city)
 AS-ID,Asia,Indonesia,,USD,0.078,0,March 2026,globalpetrolprices.com,1.07,14 December 2026,globalpetrolprices.com
 AS-IL,Asia,Israel,,USD,0.197,0,March 2026,globalpetrolprices.com,2.32,14 December 2026,globalpetrolprices.com
-AS-JP,Asia,Japan,,USD,0.203,0,March 2026,globalpetrolprices.com,1.07,14 December 2026,globalpetrolprices.com
+AS-JP,Asia,Japan,,USD,0.203,0,March 2026,globalpetrolprices.com,1.057,January-November 2026,"METI weekly survey, regular"
 AS-JO,Asia,Jordan,,USD,0.09,0,March 2026,globalpetrolprices.com,1.87,14 December 2026,globalpetrolprices.com
 AS-KW,Asia,Kuwait,,USD,0.045,0,March 2026,globalpetrolprices.com,0.34,14 December 2026,globalpetrolprices.com
 AS-LA,Asia,Laos,,USD,0.039,0,March 2026,globalpetrolprices.com,1.52,14 December 2026,globalpetrolprices.com
-AS-MY,Asia,Malaysia,,USD,0.048,0,March 2026,globalpetrolprices.com,0.82,14 December 2026,globalpetrolprices.com
+AS-MY,Asia,Malaysia,,USD,0.048,0,March 2026,globalpetrolprices.com,0.495,January-November 2026,"Ministry of Finance (data.gov.my), RON95 at the BUDI95 citizen price"
 AS-NP,Asia,Nepal,,USD,0.039,0,March 2026,globalpetrolprices.com,1.36,14 December 2026,globalpetrolprices.com
 AS-OM,Asia,Oman,,USD,0.036,0,March 2026,globalpetrolprices.com,0.62,14 December 2026,globalpetrolprices.com
 AS-PK,Asia,Pakistan,,USD,0.058,0,March 2026,globalpetrolprices.com,1.13,14 December 2026,globalpetrolprices.com
@@ -144,9 +144,9 @@ AS-PH,Asia,Philippines,,USD,0.203,0,March 2026,globalpetrolprices.com,1.19,14 De
 AS-QA,Asia,Qatar,,USD,0.032,0,March 2026,globalpetrolprices.com,0.58,14 December 2026,globalpetrolprices.com
 AS-SA,Asia,Saudi Arabia,,USD,0.053,0,March 2026,globalpetrolprices.com,0.62,14 December 2026,globalpetrolprices.com
 AS-SG,Asia,Singapore,,USD,0.224,0,March 2026,globalpetrolprices.com,2.44,14 December 2026,globalpetrolprices.com
-AS-KR,Asia,South Korea,,USD,0.13,0,March 2026,globalpetrolprices.com,1.41,14 December 2026,globalpetrolprices.com
+AS-KR,Asia,South Korea,,USD,0.13,0,March 2026,globalpetrolprices.com,1.299,January-November 2026,"KNOC Opinet, regular"
 AS-LK,Asia,Sri Lanka,,USD,0.079,0,March 2026,globalpetrolprices.com,1.47,14 December 2026,globalpetrolprices.com
 AS-TW,Asia,Taiwan,,USD,0.097,0,March 2026,globalpetrolprices.com,0.99,14 December 2026,globalpetrolprices.com
-AS-TH,Asia,Thailand,,USD,0.117,0,March 2026,globalpetrolprices.com,1.41,14 December 2026,globalpetrolprices.com
+AS-TH,Asia,Thailand,,USD,0.117,0,March 2026,globalpetrolprices.com,1.157,January-November 2026,"EPPO table 9, Gasohol 95, Bangkok"
 AS-AE,Asia,United Arab Emirates,,USD,0.08,0,March 2026,globalpetrolprices.com,0.86,14 December 2026,globalpetrolprices.com
 AS-VN,Asia,Vietnam,,USD,0.079,0,March 2026,globalpetrolprices.com,0.77,14 December 2026,globalpetrolprices.com
