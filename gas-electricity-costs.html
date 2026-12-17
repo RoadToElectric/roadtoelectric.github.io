@@ -39,6 +39,10 @@
   .ge-kpi .s{ font-size:12px; color:var(--text-muted); }
   .ge-maptop{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:4px; }
   .ge-map{ position:relative; width:100%; } .ge-map svg{ width:100%; height:auto; display:block; }
+  .ge-map svg{ cursor:grab; touch-action:pan-y; } .ge-map svg:active{ cursor:grabbing; } .ge-map path{ vector-effect:non-scaling-stroke; }
+  .ge-zoom{ position:absolute; top:6px; right:6px; z-index:5; display:flex; flex-direction:column; gap:4px; }
+  .ge-zoom button{ width:30px; height:30px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); font:inherit; font-size:17px; font-weight:800; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(0,16,40,.14); }
+  .ge-zoom button:hover{ border-color:var(--accent); color:var(--accent); }
   .ge-map path.st{ stroke:var(--surface); stroke-width:.7; cursor:pointer; } .ge-map path.st:hover, .ge-map path.st.hl{ stroke:var(--text); stroke-width:1.6; }
   .ge-map path.na{ fill:var(--ge-na); }
   .ge-map path.ctx{ fill:var(--surface-alt); stroke:var(--surface); stroke-width:.5; }
@@ -200,7 +204,7 @@
         </div>
         <div class="ge-mapgrid">
           <div>
-            <div class="ge-map" id="ge-map"><div class="ge-tip" id="ge-tip"></div></div>
+            <div class="ge-map" id="ge-map"><div class="ge-zoom" data-nocapture><button type="button" data-z="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-z="out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" data-z="reset" title="Whole map" aria-label="Show the whole map">⟲</button></div><div class="ge-tip" id="ge-tip"></div></div>
             <div class="ge-leg" id="ge-leg"></div>
           </div>
           <div class="ge-rank"><div class="ge-rank-in" id="ge-rank"></div></div>
@@ -384,7 +388,7 @@ function buildWorld(k, m, feats){
   const h = m.h || H, p = (m.proj || d3.geoMercator)().fitExtent([[6, 6], [W - 6, h - 6]], { type:'MultiPoint', coordinates:m.corners }).clipExtent([[0, 0], [W, h]]);
   const pth = d3.geoPath(p), has = fs.filter(f => f.id !== 'X');
   m.svg.append('g').selectAll('path').data(fs.filter(f => f.id === 'X')).join('path').attr('class', 'ctx').attr('d', pth);
-  const dot = f => { if(pth.area(f) >= 40) return pth(f); const [x, y] = pth.centroid(f); const d = m.dot || 6; return `M${x - d},${y}a${d},${d} 0 1,0 ${2 * d},0a${d},${d} 0 1,0 ${-2 * d},0`; };
+  const dot = f => { if(pth.area(f) >= 40) return pth(f); const [x, y] = pth.centroid(f); f.dot = [x, y, m.dot || 6]; return dotPath(f.dot); };
   m.shapes = m.svg.append('g').selectAll('path').data(has).join('path').attr('class', 'st').attr('d', dot);
   m.labels = m.svg.append('g').selectAll('text').data(has.filter(f => pth.area(f) > m.minArea)).join('text').attr('class', 'lb')
     .attr('transform', f => `translate(${pth.centroid(f)})`).text(f => f.id.slice(3));
@@ -407,6 +411,27 @@ const euReady = fetch('assets/countries-50m.json').then(r => r.json()).then(topo
     .text(f => f.id.slice(3));
   render();
 }).catch(() => {});
+
+// zoom and pan, one state per map: wheel / pinch / double-click / buttons, drag to move. At full view, scrolling down and a
+// one-finger swipe still scroll the page. Borders and country names keep their size; the dots of the small states grow slowly.
+const zoom = d3.zoom().scaleExtent([1, 14])
+  .filter(function(ev){ if(ev.type === 'touchstart' && ev.touches.length < 2 && d3.zoomTransform(this).k === 1) return false; return (!ev.ctrlKey || ev.type === 'wheel') && !ev.button; })
+  .on('zoom', function(ev){
+    const t = ev.transform, el = d3.select(this);
+    el.selectChildren().attr('transform', t);
+    el.selectAll('text.lb').style('font-size', (9.5 / t.k) + 'px');
+    el.selectAll('path.st').filter(f => f.dot).attr('d', f => dotPath(f.dot, Math.sqrt(t.k) / t.k));
+    el.style('touch-action', t.k > 1 ? 'none' : 'pan-y');
+    hideTip();
+  });
+const dotPath = ([x, y, r], k = 1) => { const d = r * k; return `M${x - d},${y}a${d},${d} 0 1,0 ${2 * d},0a${d},${d} 0 1,0 ${-2 * d},0`; };
+function zoomable(sel){ const [, , w, h] = sel.attr('viewBox').split(' ').map(Number); sel.call(zoom.extent([[0, 0], [w, h]]).translateExtent([[0, 0], [w, h]])); }
+document.querySelector('.ge-zoom').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const sel = d3.select('#ge-svg-' + st.reg);
+  if(b.dataset.z === 'reset') sel.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+  else sel.transition().duration(250).call(zoom.scaleBy, b.dataset.z === 'in' ? 1.7 : 1 / 1.7);
+});
 
 const tip = $('ge-tip');
 function showTip(ev, r){
@@ -671,6 +696,7 @@ document.querySelectorAll('.ge-share').forEach(bar => bar.addEventListener('clic
   let k = 0; const t = setInterval(() => { const m = MSG[src.textContent.trim()]; if(m){ b.textContent = m; b.classList.toggle('ok', m[0] === '✓' || m[0] === '⬇'); }
     if(++k > 80 || (k > 2 && /📷|🔗/.test(src.textContent))){ clearInterval(t); setTimeout(() => { b.textContent = label; b.classList.remove('ok'); }, 1200); } }, 100);
 }));
+['na', 'eu', 'la', 'as', 'wd'].forEach(k => zoomable(d3.select('#ge-svg-' + k)));
 render();
 
 FilterMemory.auto({ exclude:['ge-ev'], extra:[
