@@ -396,12 +396,15 @@
     return d ? d.total : r ? +r.total : 0;
   }
 
+  const uyTesla = m => S.country === 'Uruguay' && m.brand === 'Tesla';
   function modelTable(title, sub, list, total, field, foot, plain, link){
     const mx = list.length ? list[0][field] : 1;
     return head('<h3>' + title + '</h3>', link) + '<p class="op-sub">' + sub + '</p><div class="op-scroll"><table class="op-t"><thead><tr><th>#</th><th>Model</th><th></th><th>Units</th><th>' + (field === 'bev' ? 'of BEVs' : 'Share') + '</th></tr></thead><tbody>' +
-      list.map((m, i) => '<tr><td class="rk">' + (i + 1) + '</td><td class="nm"><span class="br">' + esc(m.brand) + '</span> ' + esc(m.model) + '</td><td class="barc"><span class="op-bar">' +
+      list.map((m, i) => '<tr><td class="rk">' + (i + 1) + '</td><td class="nm"><span class="br">' + esc(m.brand) + '</span> ' + esc(m.model) + (uyTesla(m) ? '<b style="font-size:22px;line-height:0;color:#e8590c" title="Estimated Model 3 / Model Y split">*</b>' : '') + '</td><td class="barc"><span class="op-bar">' +
         (field === 'bev' || plain ? '<span class="op-mix" style="width:' + (m[field] / mx * 100) + '%"><i style="width:100%;background:var(' + (field === 'bev' ? '--f-bev' : '--accent') + ')"></i></span>' : mixBar(m, m.total / mx * 100)) +
-        '</span></td><td>' + num(m[field]) + '</td><td>' + (total ? pct(m[field] / total) : '–') + '</td></tr>').join('') + '</tbody></table></div>' + (foot ? '<p class="op-foot">' + foot + '</p>' : '');
+        '</span></td><td>' + num(m[field]) + '</td><td>' + (total ? pct(m[field] / total) : '–') + '</td></tr>').join('') + '</tbody></table></div>' + (foot ? '<p class="op-foot">' + foot + '</p>' : '') +
+      (list.some(uyTesla) ? '<p class="op-warn"><b style="font-size:20px;color:#e8590c">*</b> <b>The Model 3 / Model Y split is ESTIMATED: SUCIVE gives only the Tesla total, which we split like Tesla Shanghai\u2019s exports of September to November 2026 (47% Model 3, 53% Model Y).</b></p>' : '') +
+      (S.country === 'Uruguay' ? '<p class="op-foot">Tesla is not reported by ACAU: it is added from SUCIVE plate registrations for October (288) and November 2026 (1,496), all battery electric. Our figures do NOT include Tesla before October 2026 (SUCIVE shows 1 registered in June and none in September). The two sources count differently (dealer sales vs plate registrations).</p>' : '');
   }
   function renderModels(s){
     const a = $('op-models'), b = $('op-evmodels'); if(!a) return;
