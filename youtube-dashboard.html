@@ -40,6 +40,14 @@
   #rv-chart .col:hover, #yt-chart .col:hover{ opacity:.7; }
   #yt-chart .tot{ fill:none; stroke:#e8710a; stroke-width:2.5; }
   .yt-leg{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; margin-top:6px; }
+  #pj-chart svg{ display:block; width:100%; min-width:900px; height:auto; }
+  #pj-chart text{ fill:var(--text-muted); font-size:11px; }
+  #pj-chart text.vl{ fill:var(--text); font-weight:800; }
+  #pj-chart text.tl{ fill:#e8710a; font-weight:800; }
+  #pj-chart .gl{ stroke:var(--border); }
+  #pj-chart .ms{ stroke:#e8710a; stroke-dasharray:4 4; opacity:.6; }
+  #pj-table th{ text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:4px 6px; border-bottom:1px solid var(--border); }
+  #pj-table td{ padding:6px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
 </style>
 </head>
@@ -86,7 +94,23 @@
       </div>
       <p class="st-note" id="rv-note"></p>
       <div class="yt-scroll"><div id="rv-chart"></div></div>
-      <div class="yt-leg">Each bar is one release day; several videos released the same day are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.</div>
+      <div class="yt-leg" id="rv-leg">Each bar is one release day; several videos released the same day are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.</div>
+    </section>
+
+    <section class="st-card">
+      <div class="yt-head">
+        <h2 id="pj-title"></h2>
+        <div class="st-bar" id="pj-toggle">
+          <button type="button" class="st-btn" data-m="members">Members</button>
+          <button type="button" class="st-btn" data-m="hours">Nb of hours</button>
+          <button type="button" class="st-btn" data-m="views">Views</button>
+        </div>
+      </div>
+      <p class="st-note" id="pj-note"></p>
+      <label class="st-note" style="display:inline-block;margin:0 0 8px">Change of the pace from one week to the next: <input type="number" id="pj-g" value="0" min="-30" max="50" step="1" style="width:64px;padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);font:inherit"> % a week</label>
+      <div class="yt-scroll"><div id="pj-chart"></div></div>
+      <div class="yt-leg"><span><i style="background:var(--accent)"></i>Real, week by week</span><span><i style="background:#e8710a"></i>Projection (dashed)</span></div>
+      <table class="st-t" id="pj-table" style="margin-top:12px;width:100%;border-collapse:collapse;font-size:13px"></table>
     </section>
   </div>
 </main>
@@ -95,8 +119,8 @@
   'use strict';
   var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/youtube_dashboard', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
   var $ = function(id){ return document.getElementById(id); };
-  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views';
-  try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; }catch(e){}
+  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members';
+  try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; pmetric = localStorage.getItem('rte-yt-pmetric') || 'members'; }catch(e){}
   try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
 
   function unlock(){
@@ -107,7 +131,7 @@
         if(!d || d.error){ lockUI(d && d.error === 'locked' ? 'Wrong passphrase.' : 'Could not check the passphrase.'); return; }
         try{ localStorage.setItem('rte-stats-key', key); localStorage.setItem('rte-notrack', '1'); }catch(e){}
         $('lock').hidden = true; $('dash').hidden = false; $('st-bar').hidden = false;
-        rows = d.days || []; vids = d.videos || []; readAt = d.read_at; draw(); drawRel();
+        rows = d.days || []; vids = d.videos || []; readAt = d.read_at; draw(); drawRel(); drawProj();
       })
       .catch(function(e){ $('lock').hidden = false; $('err').textContent = 'Could not reach the database (' + e.message + ').'; });
   }
@@ -174,6 +198,56 @@
     });
     $('rv-chart').innerHTML = o + '</svg>';
   }
+  var MS = [{ f:'subs', t:500, l:'500 subscribers' }, { f:'subs', t:1000, l:'1,000 subscribers' }, { f:'hours', t:4000, l:'4,000 watch hours' }, { f:'hours', t:8000, l:'8,000 watch hours' }];
+  function addDays(iso, k){ return new Date(new Date(iso + 'T12:00:00').getTime() + k * 864e5).toISOString().slice(0, 10); }
+  function drawProj(){
+    var n = rows.length, f = pmetric;
+    Array.prototype.forEach.call(document.querySelectorAll('#pj-toggle [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === f); });
+    $('pj-title').textContent = { members:'Subscribers: where we are heading', hours:'Watch hours: where we are heading', views:'Weekly views: where we are heading' }[f];
+    if(n < 14){ $('pj-note').textContent = 'Not enough days yet.'; $('pj-chart').innerHTML = ''; $('pj-table').innerHTML = ''; return; }
+    var g = Number($('pj-g').value) / 100; if(!isFinite(g)) g = 0;
+    var cumS = 0, cumH = 0, wk = [];
+    rows.forEach(function(r, i){ cumS += Number(r.all_subs); cumH += Number(r.long_hours); });
+    var sv = 0, sh = 0, ss = 0, wv = 0, wh = 0, ws = 0, run = 0, runH = 0;
+    rows.forEach(function(r, i){ run += Number(r.all_subs); runH += Number(r.long_hours); wv += Number(r.long_views); wh += Number(r.long_hours); ws += Number(r.all_subs);
+      if((n - 1 - i) % 7 === 0){ wk.push({ end:r.day, views:wv, hours:wh, subs:ws, cs:run, ch:runH }); wv = wh = ws = 0; } });
+    var last = rows.slice(-10), base = { views:last.reduce(function(a, r){ return a + Number(r.long_views); }, 0) / 10 * 7, hours:last.reduce(function(a, r){ return a + Number(r.long_hours); }, 0) / 10 * 7, subs:last.reduce(function(a, r){ return a + Number(r.all_subs); }, 0) / 10 * 7 };
+    var endDay = rows[n - 1].day, cap = 156;
+    // milestones
+    MS.forEach(function(m){
+      var cur = m.f === 'subs' ? cumS : cumH, c = cur, j = 0, w = 0; m.date = null;
+      while(c < m.t && j < cap){ j++; w = base[m.f] * Math.pow(1 + g, j); if(w <= 0) break; if(c + w >= m.t){ m.frac = (m.t - c) / w; m.j = j; m.date = addDays(endDay, Math.round(7 * (j - 1 + m.frac)) ); m.days = 7 * (j - 1 + m.frac); c += w; break; } c += w; }
+      m.wk = m.j ? { views:base.views * Math.pow(1 + g, m.j), hours:base.hours * Math.pow(1 + g, m.j), subs:base.subs * Math.pow(1 + g, m.j) } : null;
+    });
+    var mine = MS.filter(function(m){ return f === 'views' || m.f === (f === 'members' ? 'subs' : 'hours'); });
+    var reach = mine.filter(function(m){ return m.date; }), horizon = reach.length ? Math.min(cap, Math.max.apply(null, reach.map(function(m){ return m.j; })) + 2) : 26;
+    var N = wk.length + horizon, key = f === 'members' ? 'subs' : f, cumKey = f === 'members' ? 'cs' : 'ch';
+    var hist = wk.map(function(w){ return f === 'views' ? w.views : w[cumKey]; }), proj = [], c2 = hist[hist.length - 1];
+    for(var j = 1; j <= horizon; j++){ var wr = Math.max(0, base[key] * Math.pow(1 + g, j)); c2 = f === 'views' ? wr : c2 + wr; proj.push(c2); }
+    var all = hist.concat(proj), mx = Math.max.apply(null, all.concat(f === 'views' ? [1] : mine.map(function(m){ return m.t; }).filter(function(t){ return !reach.length || t <= Math.max.apply(null, all) * 1.15 || true; })));
+    var W = 1360, H = 540, L = 64, R = 24, T = 40, B = 40, w = W - L - R, h = H - T - B, st = step(mx), top = Math.ceil(mx / st) * st;
+    var y = function(v){ return T + h - v / top * h; }, x = function(i){ return L + w * (i + .5) / N; };
+    var d = f === 'hours' ? 1 : 0, o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('pj-title').textContent + '">';
+    for(var gg = 0; gg <= top + st / 2; gg += st) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(gg) + '" y2="' + y(gg) + '"/><text x="' + (L - 8) + '" y="' + (y(gg) + 4) + '" text-anchor="end">' + num(gg, 0) + '</text>';
+    var every = Math.ceil(N / 16);
+    for(var i2 = 0; i2 < N; i2++) if((N - 1 - i2) % every === 0 || i2 === 0){ var dd = addDays(wk[0].end, 7 * i2); o += '<text x="' + x(i2) + '" y="' + (H - 12) + '" text-anchor="middle">' + dayName(dd) + '</text>'; }
+    if(f === 'views'){
+      reach.forEach(function(m){ var xi = wk.length - 1 + m.j - 1 + m.frac; var xx = L + w * (xi + .5) / N; o += '<line class="ms" x1="' + xx + '" x2="' + xx + '" y1="' + T + '" y2="' + (T + h) + '"/><text class="tl" transform="translate(' + (xx - 5) + ' ' + (T + 8) + ') rotate(-90)" text-anchor="end">' + m.l + ' · ' + dayName(m.date) + '</text>'; });
+    } else {
+      mine.forEach(function(m){ o += '<line class="ms" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(m.t) + '" y2="' + y(m.t) + '"/><text class="tl" x="' + (L + 6) + '" y="' + (y(m.t) - 6) + '">' + m.l + (m.date ? ' → ' + dayName(m.date) : ' → not reached') + '</text>';
+        if(m.date){ var xi = wk.length - 1 + m.j - 1 + m.frac; o += '<circle cx="' + (L + w * (xi + .5) / N) + '" cy="' + y(m.t) + '" r="5" fill="#e8710a"/>'; } });
+    }
+    o += '<polyline fill="none" stroke="var(--accent)" stroke-width="3" points="' + hist.map(function(v, i){ return x(i) + ',' + y(v); }).join(' ') + '"/>';
+    o += '<polyline fill="none" stroke="#e8710a" stroke-width="3" stroke-dasharray="8 6" points="' + [hist[hist.length - 1]].concat(proj).map(function(v, i){ return x(wk.length - 1 + i) + ',' + y(v); }).join(' ') + '"/>';
+    hist.forEach(function(v, i){ o += '<circle cx="' + x(i) + '" cy="' + y(v) + '" r="4" fill="var(--accent)"><title>Week to ' + dayName(wk[i].end) + ': ' + num(v, d) + '</title></circle>'; });
+    o += '<text class="vl" x="' + x(wk.length - 1) + '" y="' + (y(hist[hist.length - 1]) - 10) + '" text-anchor="middle">' + num(hist[hist.length - 1], d) + '</text>';
+    $('pj-chart').innerHTML = o + '</svg>';
+    $('pj-note').textContent = 'Pace = average of the last 10 days (' + dayName(last[0].day) + ' to ' + dayName(endDay) + '): ' + num(base.subs / 7, 1) + ' subscribers, ' + num(base.hours / 7, 1) + ' watch hours and ' + num(base.views / 7, 0) + ' long-video views a day (' + num(base.subs, 0) + ' / ' + num(base.hours, 0) + ' / ' + num(base.views, 0) + ' a week), then changed by the weekly % below. Now: ' + num(cumS, 0) + ' subscribers gained and ' + num(cumH, 1) + ' long-video hours since Nov 12 (the real totals in Studio can be a little higher). A forecast, not a promise: one video can change the pace a lot.';
+    $('pj-table').innerHTML = '<tr><th>Milestone</th><th>Estimated date</th><th>In</th><th>Weekly views then</th></tr>' + MS.map(function(m){
+      return '<tr><td>' + m.l + '</td><td>' + (m.date ? dayName(m.date) + ', ' + new Date(m.date + 'T12:00:00').getFullYear() : 'not reached within 3 years') + '</td><td>' + (m.date ? (m.days < 14 ? Math.round(m.days) + ' days' : num(m.days / 7, 1) + ' weeks') : '—') + '</td><td>' + (m.wk ? num(m.wk.views, 0) + ' a week' : '—') + '</td></tr>'; }).join('');
+  }
+  $('pj-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; pmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-pmetric', pmetric); }catch(e2){} drawProj(); });
+  $('pj-g').addEventListener('input', drawProj);
   $('rv-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; rmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-rmetric', rmetric); }catch(e2){} drawRel(); });
   $('yt-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; metric = b.dataset.m; try{ localStorage.setItem('rte-yt-metric', metric); }catch(e2){} draw(); });
 
