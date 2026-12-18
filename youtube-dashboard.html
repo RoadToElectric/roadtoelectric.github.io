@@ -129,7 +129,7 @@
     var fromLong = rows.reduce(function(a, r){ return a + Number(r.long_subs); }, 0);
     $('yt-note').textContent = dayName(rows[0].day) + ' to ' + dayName(rows[n - 1].day) + ' · total ' + num(sum, m.d) + (mem ? ' net new subscribers (whole channel), ' + num(fromLong, 0) + ' of them from long videos' : ' (long videos only, no Shorts)') +
       ' · average ' + num(sum / n, 1) + ' a day · read from YouTube Studio on ' + new Date(readAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-    var W = 1360, H = 540, L = 56, R = mem ? 56 : 12, T = 46, B = 34, w = W - L - R, h = H - T - B;
+    var W = 1360, H = 540, L = 56, R = 64, T = 46, B = 34, w = W - L - R, h = H - T - B;
     var st = step(Math.max.apply(null, vals.concat(1))), top = Math.ceil(Math.max.apply(null, vals.concat(1)) / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
     var y = function(v){ return T + h - (v - low) / (top - low) * h; }, slot = w / n, bw = Math.max(2, slot * .72), every = Math.ceil(44 / slot), vert = slot < 34;
     var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
@@ -140,15 +140,15 @@
       if(v) o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (yy - 5) + ') rotate(-90)">' + num(v, m.d) + '</text>' : '<text class="vl" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + num(v, m.d) + '</text>';
       if((n - 1 - i) % every === 0) o += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle">' + dayName(r.day) + '</text>';
     });
-    if(mem){
+    {
       var run = 0, tot = vals.map(function(v){ run += v; return run; }), t2 = step(Math.max(run, 1)), max2 = Math.ceil(Math.max(run, 1) / t2) * t2;
       var y2 = function(v){ return y(0) - v / max2 * (y(0) - T); };
       o += '<polyline class="tot" points="' + tot.map(function(v, i){ return (L + slot * (i + .5)) + ',' + y2(v); }).join(' ') + '"/>';
       for(var k = 0; k <= max2; k += t2) o += '<text class="tl" x="' + (W - R + 8) + '" y="' + (y2(k) + 4) + '">' + num(k, 0) + '</text>';
-      o += '<text class="tl" x="' + (L + slot * (n - .5)) + '" y="' + (y2(run) - 10) + '" text-anchor="end">' + num(run, 0) + ' total</text>';
+      o += '<text class="tl" x="' + (L + slot * (n - .5)) + '" y="' + (y2(run) - 10) + '" text-anchor="end">' + num(run, m.d) + ' total</text>';
     }
     $('yt-chart').innerHTML = o + '</svg>';
-    $('yt-leg').innerHTML = mem ? '<span><i style="background:var(--accent)"></i>New that day (left scale)</span><span><i style="background:#e8710a"></i>Running total since ' + dayName(rows[0].day) + ' (right scale)</span>' : '';
+    $('yt-leg').innerHTML = '<span><i style="background:var(--accent)"></i>' + (mem ? 'New that day' : m.f === 'long_hours' ? 'Hours that day' : 'Views that day') + ' (left scale)</span><span><i style="background:#e8710a"></i>Running total since ' + dayName(rows[0].day) + ' (right scale)</span>';
   }
   function drawRel(){
     var f = rmetric === 'hours' ? 'hours' : 'views', d = f === 'hours' ? 1 : 0;
