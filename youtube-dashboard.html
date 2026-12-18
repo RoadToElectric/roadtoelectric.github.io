@@ -115,7 +115,7 @@
         <h2 id="ea-title"></h2>
         <div class="st-bar" id="ea-metric"><button type="button" class="st-btn" data-m="views">Views</button><button type="button" class="st-btn" data-m="hours">Nb of hours</button></div>
       </div>
-      <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d14">14 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button></div>
+      <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d10">10 days</button><button type="button" class="st-btn" data-h="d15">15 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button></div>
       <p class="st-note" id="ea-note"></p>
       <div class="yt-scroll"><div id="ea-chart"></div></div>
       <div class="yt-leg" id="ea-leg"></div>
@@ -281,12 +281,12 @@
     $('rv-chart').innerHTML = o + '</svg>';
     $('rv-leg').textContent = stacked ? 'Each bar is one release ' + unit + '; several videos released in it are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.' : 'Each bar is one release ' + unit + ', computed on all the videos released in it (totals to Dec 16). Hover a bar for the number of videos.';
   }
-  var EK = [['d1', '0-1 day', '#0a7fd1'], ['d2', '1-2 days', '#2a9d5c'], ['d5', '2-5 days', '#e8710a'], ['d14', '5-14 days', '#8e44ad'], ['d30', '14 days-1 month', '#c0392b'], ['tot', 'after 1 month / total', '#7f8c8d']];
+  var EK = [['d1', '0-1 day', '#0a7fd1'], ['d2', '1-2 days', '#2a9d5c'], ['d5', '2-5 days', '#e8710a'], ['d10', '5-10 days', '#f1c40f'], ['d15', '10-15 days', '#8e44ad'], ['d30', '15 days-1 month', '#c0392b'], ['tot', 'after 1 month / total', '#7f8c8d']];
   function drawEarly(){
     var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0;
     Array.prototype.forEach.call(document.querySelectorAll('#ea-metric [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === emetric); });
     Array.prototype.forEach.call(document.querySelectorAll('#ea-toggle [data-h]'), function(b){ b.classList.toggle('on', b.dataset.h === eh); });
-    var hi = EK.map(function(k){ return k[0]; }).indexOf(eh), names = { d1:'1 day', d2:'2 days', d5:'5 days', d14:'14 days', d30:'1 month', tot:'the total' };
+    var hi = EK.map(function(k){ return k[0]; }).indexOf(eh), names = { d1:'1 day', d2:'2 days', d5:'5 days', d10:'10 days', d15:'15 days', d30:'1 month', tot:'the total' };
     $('ea-title').textContent = (hrs ? 'Watch hours' : 'Views') + ' per video ' + (eh === 'tot' ? 'in total' : 'after ' + names[eh]) + ', by release date';
     if(!vids.length){ $('ea-note').textContent = 'No data yet.'; $('ea-chart').innerHTML = ''; return; }
     var list = vids.map(function(v){
