@@ -138,7 +138,7 @@
         <h2 id="ea-title"></h2>
         <div class="st-bar" id="ea-metric"><button type="button" class="st-btn" data-m="views">Views</button><button type="button" class="st-btn" data-m="hours">Nb of hours</button></div>
       </div>
-      <div class="st-bar" id="ea-mode" style="margin-bottom:6px"><button type="button" class="st-btn" data-o="video">Video</button><button type="button" class="st-btn" data-o="subject">Subject</button></div>
+      <div class="st-bar" id="ea-mode" style="margin-bottom:6px"><button type="button" class="st-btn" data-o="video">Video</button><button type="button" class="st-btn" data-o="subject">Subject</button><span style="width:14px"></span><button type="button" class="st-btn" data-s="date">Sort: Date</button><button type="button" class="st-btn" data-s="nb">Sort: Nb</button></div>
       <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d10">10 days</button><button type="button" class="st-btn" data-h="d15">15 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button><span style="width:14px"></span><button type="button" class="st-btn" data-h="l1">Last 1 day</button><button type="button" class="st-btn" data-h="l2">Last 2 days</button><button type="button" class="st-btn" data-h="l5">Last 5 days</button></div>
       <p class="st-note" id="ea-note"></p>
       <div class="yt-scroll"><div id="ea-chart"></div></div>
@@ -167,7 +167,7 @@
   'use strict';
   var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/youtube_dashboard', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
   var $ = function(id){ return document.getElementById(id); };
-  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5', emode = 'video';
+  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5', emode = 'video', esort = 'date';
   try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; pmetric = localStorage.getItem('rte-yt-pmetric') || 'members'; g1 = localStorage.getItem('rte-yt-g1') || 'd'; g2 = localStorage.getItem('rte-yt-g2') || 'd'; }catch(e){}
   try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
 
@@ -366,11 +366,14 @@
     for(var i = 0; i < CTRY.length; i++) if(t.indexOf(CTRY[i]) > -1) return CTRY[i];
     return 'Other';
   }
+  var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb' };
+  function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
   var DCOL = ['#0a7fd1', '#2a9d5c', '#e8710a', '#8e44ad', '#c0392b'];
   function drawEarly(){
     var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0, last = /^l\d$/.test(eh), subj = emode === 'subject';
     Array.prototype.forEach.call(document.querySelectorAll('#ea-metric [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === emetric); });
     Array.prototype.forEach.call(document.querySelectorAll('#ea-toggle [data-h]'), function(b){ b.classList.toggle('on', b.dataset.h === eh); });
+    Array.prototype.forEach.call(document.querySelectorAll('#ea-mode [data-s]'), function(b){ b.classList.toggle('on', b.dataset.s === esort); });
     Array.prototype.forEach.call(document.querySelectorAll('#ea-mode [data-o]'), function(b){ b.classList.toggle('on', b.dataset.o === emode); });
     var names = { d1:'1 day', d2:'2 days', d5:'5 days', d10:'10 days', d15:'15 days', d30:'1 month', tot:'the total', l1:'the last day', l2:'the last 2 days', l5:'the last 5 days' };
     $('ea-title').textContent = (hrs ? 'Watch hours' : 'Views') + ' per ' + (subj ? 'subject' : 'video') + ' ' + (last ? 'in ' + names[eh] : eh === 'tot' ? 'in total' : 'after ' + names[eh]) + (subj ? '' : ', by release date');
@@ -397,26 +400,30 @@
       var gm = {}, order = [];
       list.forEach(function(r){ if(!r.reached) return; var g = gm[r.subject]; if(!g){ g = gm[r.subject] = { name:r.subject, n:0, segs:{}, sum:0, reached:true, titles:[] }; order.push(g); } g.n++; g.sum += r.sum; g.titles.push(r.v.title); r.segs.forEach(function(sg){ g.segs[sg.k] = (g.segs[sg.k] || 0) + sg.v; }); });
       var special = { Energy:1, Regions:2, Other:3 };
-      order.sort(function(a, b){ return (special[a.name] || 0) - (special[b.name] || 0) || b.sum - a.sum; });
+      order.sort(function(a, b){ return (esort === 'nb' ? 0 : (special[a.name] || 0) - (special[b.name] || 0)) || b.sum - a.sum; });
       list = order.map(function(g){ return { name:g.name, n:g.n, sum:g.sum, reached:true, titles:g.titles, segs:Object.keys(g.segs).map(function(k){ return { k:Number(k), v:g.segs[k] }; }).sort(function(a, b){ return a.k - b.k; }) }; });
     }
-    var shown = list.filter(function(r){ return r.reached; }), mx = Math.max.apply(null, shown.map(function(r){ return r.sum; }).concat(1)), st = step(mx), top = Math.ceil(mx / st) * st;
+    if(!subj && esort === 'nb') list.sort(function(a, b){ return (b.reached ? 1 : 0) - (a.reached ? 1 : 0) || b.sum - a.sum; });
+    var shown = list.filter(function(r){ return r.reached; }), mx = Math.max.apply(null, shown.map(function(r){ return r.sum; }).concat(1)), st = (!hrs && mx >= 2000) ? 1000 : step(mx), top = Math.ceil(mx / st) * st;
     var cnt = subj ? vids.length : shown.length;
     $('ea-note').textContent = (last ? 'Views of the day(s) ' + KEYS.map(function(k){ return k[1]; }).reverse().join(', ') + ' only, split by day: this shows which videos, old ones included, bring the traffic of the last days. ' : subj ? 'Videos grouped by subject (one line per country, then Energy, Regions and Other, sorted from the title), up to ' + (eh === 'tot' ? 'today' : names[eh]) + '; videos that have not reached that age yet are left out. ' : shown.length + ' of ' + list.length + ' long videos have reached ' + (eh === 'tot' ? 'today' : names[eh]) + '; the others are not shown yet. ' + (eh === 'tot' ? 'The last block is whatever came after the last full window we have for that video. ' : '') + 'Each colour is the part earned between two ages (hover a block). ') + '12 hours is missing: Studio keeps no hourly history for videos already online.';
-    var n = list.length, rowH = 26, W = 1360, L = 360, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + v / top * w; }, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var n = list.length, rowH = 26, W = 1360, L = 392, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + v / top * w; }, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('ea-title').textContent + '">';
     for(var g = 0; g <= top + st / 2; g += st) o += '<line class="gl" x1="' + x(g) + '" x2="' + x(g) + '" y1="' + (T - 6) + '" y2="' + (H - B) + '"/><text x="' + x(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + num(g, 0) + '</text>';
     list.forEach(function(r, i){
       var y = T + i * rowH, nm;
+      var fl = subj ? (ISO[r.name] || '') : flagOf(r.v.title);
       if(subj) nm = r.name + ' · ' + r.n + ' video' + (r.n > 1 ? 's' : '');
       else nm = dayName(r.v.published) + ' · ' + (r.v.title.length > 46 ? r.v.title.slice(0, 45) + '…' : r.v.title);
       o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj ? ' style="font-weight:800"' : '') + '>' + esc(nm) + (subj ? '<title>' + esc(r.titles.join('\n')) + '</title>' : '') + '</text>';
+      if(fl) o += '<image class="fg" href="https://flagcdn.com/w20/' + fl + '.png" x="8" y="' + (y + rowH / 2 - 7) + '" width="20" height="14"/>';
       if(!r.reached){ o += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 4) + '" font-style="italic">not yet ' + names[eh] + ' old</text>'; return; }
       var acc = 0;
       r.segs.forEach(function(sg){ if(!sg.v) return; var k = KEYS[sg.k]; o += '<rect class="seg" x="' + x(acc) + '" y="' + (y + 3) + '" width="' + Math.max(x(acc + sg.v) - x(acc), 1) + '" height="' + (rowH - 6) + '" fill="' + k[2] + '"><title>' + esc(subj ? r.name : r.v.title) + ' · ' + k[1] + ': ' + num(sg.v, d) + ' ' + unit + '</title></rect>'; acc += sg.v; });
       o += '<text class="vl" x="' + (x(acc) + 6) + '" y="' + (y + rowH / 2 + 4) + '">' + num(acc, d) + '</text>';
     });
     $('ea-chart').innerHTML = o + '</svg>';
+    Array.prototype.forEach.call(document.querySelectorAll('#ea-chart .fg'), function(im){ try{ var bb = im.previousElementSibling.getBBox(); im.setAttribute('x', Math.max(bb.x - 26, 2)); }catch(e){} });
     $('ea-leg').innerHTML = (last ? KEYS : KEYS.slice(0, hi + 1)).map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('');
   }
   function drawCards(){
@@ -504,7 +511,7 @@
   $('g2-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; g2 = b.dataset.g; try{ localStorage.setItem('rte-yt-g2', g2); }catch(e2){} drawRel(); });
   $('ag-metric').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; amet = b.dataset.m; drawAge(); });
   $('ea-metric').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; emetric = b.dataset.m; drawEarly(); });
-  $('ea-mode').addEventListener('click', function(e){ var b = e.target.closest('[data-o]'); if(!b) return; emode = b.dataset.o; drawEarly(); });
+  $('ea-mode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(b.dataset.o) emode = b.dataset.o; if(b.dataset.s) esort = b.dataset.s; drawEarly(); });
   $('ea-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-h]'); if(!b || b.disabled) return; eh = b.dataset.h; drawEarly(); });
   $('rv-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; rmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-rmetric', rmetric); }catch(e2){} drawRel(); });
   $('yt-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; metric = b.dataset.m; try{ localStorage.setItem('rte-yt-metric', metric); }catch(e2){} draw(); });
