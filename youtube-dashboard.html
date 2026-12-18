@@ -36,7 +36,7 @@
   #yt-chart text.tl{ fill:#e8710a; font-weight:800; }
   #rv-chart .gl, #yt-chart .gl{ stroke:var(--border); }
   #yt-chart .col{ fill:var(--accent); }
-  #rv-chart .col{ stroke:var(--surface); stroke-width:1.5; }
+  #rv-chart .col{ fill:var(--accent); stroke:var(--surface); stroke-width:1.5; }
   #rv-chart .col:hover, #yt-chart .col:hover{ opacity:.7; }
   #yt-chart .tot{ fill:none; stroke:#e8710a; stroke-width:2.5; }
   .yt-leg{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; margin-top:6px; }
@@ -90,6 +90,11 @@
         <div class="st-bar" id="rv-toggle">
           <button type="button" class="st-btn" data-m="views">Views</button>
           <button type="button" class="st-btn" data-m="hours">Nb of hours</button>
+          <button type="button" class="st-btn" data-m="vph">Views per hour</button>
+          <button type="button" class="st-btn" data-m="mpv">Min per view</button>
+          <button type="button" class="st-btn" data-m="subv">% subscriber views</button>
+          <button type="button" class="st-btn" data-m="subh">% subscriber hours</button>
+          <button type="button" class="st-btn" data-m="mix">New / occasional / regular</button>
         </div>
       </div>
       <p class="st-note" id="rv-note"></p>
@@ -174,29 +179,71 @@
     $('yt-chart').innerHTML = o + '</svg>';
     $('yt-leg').innerHTML = '<span><i style="background:var(--accent)"></i>' + (mem ? 'New that day' : m.f === 'long_hours' ? 'Hours that day' : 'Views that day') + ' (left scale)</span><span><i style="background:#e8710a"></i>Running total since ' + dayName(rows[0].day) + ' (right scale)</span>';
   }
+  var RV = {
+    views:{ t:'Views by release day (long videos)', d:0, u:' views' },
+    hours:{ t:'Watch hours by release day (long videos)', d:1, u:' hours' },
+    vph:{ t:'Views per hour of viewing, by release day', d:1, u:' views per watch hour' },
+    mpv:{ t:'Average viewing time per view (minutes), by release day', d:2, u:' min per view' },
+    subv:{ t:'Share of views from subscribers, by release day', d:1, u:'% of views', pct:1 },
+    subh:{ t:'Share of watch hours from subscribers, by release day', d:1, u:'% of hours', pct:1 },
+    mix:{ t:'New vs occasional vs regular viewers (share of views), by release day', d:1, u:'' }
+  };
+  function sum(arr, k){ return arr.reduce(function(a, v){ return a + Number(v[k] || 0); }, 0); }
+  function rval(f, vs){
+    var V = sum(vs, 'views'), H = sum(vs, 'hours');
+    if(f === 'views') return V; if(f === 'hours') return H;
+    if(f === 'vph') return H ? V / H : 0; if(f === 'mpv') return V ? H * 60 / V : 0;
+    if(f === 'subv') return V ? sum(vs, 'sub_views') / V * 100 : 0; if(f === 'subh') return H ? sum(vs, 'sub_hours') / H * 100 : 0;
+    return 0;
+  }
   function drawRel(){
-    var f = rmetric === 'hours' ? 'hours' : 'views', d = f === 'hours' ? 1 : 0;
+    var f = RV[rmetric] ? rmetric : 'views', cf = RV[f], d = cf.d;
     Array.prototype.forEach.call(document.querySelectorAll('#rv-toggle [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === f); });
-    $('rv-title').textContent = (f === 'hours' ? 'Watch hours' : 'Views') + ' by release day (long videos)';
+    $('rv-title').textContent = cf.t;
     if(!vids.length){ $('rv-note').textContent = 'No data yet.'; $('rv-chart').innerHTML = ''; return; }
     var first = new Date(vids[0].published + 'T12:00:00'), last = new Date(vids[vids.length - 1].published + 'T12:00:00'), list = [];
     for(var t = first; t <= last; t = new Date(t.getTime() + 864e5)) list.push(t.toISOString().slice(0, 10));
     var by = {}; vids.forEach(function(v){ (by[v.published] = by[v.published] || []).push(v); });
-    var tot = vids.reduce(function(a, v){ return a + Number(v[f]); }, 0), n = list.length, max = 1;
-    list.forEach(function(k){ var s2 = (by[k] || []).reduce(function(a, v){ return a + Number(v[f]); }, 0); if(s2 > max) max = s2; });
-    $('rv-note').textContent = vids.length + ' long videos released ' + dayName(list[0]) + ' to ' + dayName(list[n - 1]) + ' · total ' + num(tot, d) + (f === 'hours' ? ' hours' : ' views') + ' · average per video ' + num(tot / vids.length, d) + ' · read from YouTube Studio on ' + new Date(readAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
-    var W = 1360, H = 540, L = 56, R = 12, T = 46, B = 34, w = W - L - R, h = H - T - B, st = step(max), top = Math.ceil(max / st) * st;
-    var y = function(v){ return T + h - v / top * h; }, slot = w / n, bw = Math.max(2, slot * .72), every = Math.ceil(44 / slot), vert = slot < 34;
-    var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('rv-title').textContent + '">';
-    for(var g = 0; g <= top + st / 2; g += st) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + num(g, 0) + '</text>';
+    var n = list.length, stacked = f === 'views' || f === 'hours', tot = f === 'views' || f === 'hours' ? sum(vids, f) : rval(f, vids);
+    var read = ' · read from YouTube Studio on ' + new Date(readAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+    var W = 1360, H = 540, L = 56, R = 12, T = 46, B = 34, w = W - L - R, h = H - T - B, slot = w / n, bw = Math.max(2, slot * .72), every = Math.ceil(44 / slot), vert = slot < 34, o;
+    var xlab = function(k, i){ return (n - 1 - i) % every === 0 ? '<text x="' + (L + slot * i + slot / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + dayName(k) + '</text>' : ''; };
+    if(f === 'mix'){
+      var pts = [], missing = 0;
+      list.forEach(function(k, i){ var vs = by[k]; if(!vs) return; var nw = sum(vs, 'new_views'), oc = sum(vs, 'occ_views'), rg = sum(vs, 'reg_views'), tt = nw + oc + rg; if(!tt){ missing++; return; } pts.push({ i:i, k:k, nw:nw / tt * 100, oc:oc / tt * 100, rg:rg / tt * 100 }); });
+      var tn = sum(vids, 'new_views'), to = sum(vids, 'occ_views'), tr = sum(vids, 'reg_views'), tt2 = tn + to + tr || 1;
+      $('rv-note').textContent = 'All videos together: ' + num(tn / tt2 * 100, 1) + '% new, ' + num(to / tt2 * 100, 1) + '% occasional, ' + num(tr / tt2 * 100, 1) + '% regular viewers (Studio audience types, share of views). Each point is a release day; a channel this young has almost only new viewers.' + read;
+      var x = function(p){ return L + slot * p.i + slot / 2; }, y = function(v){ return T + h - v / 100 * h; };
+      o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + cf.t + '">';
+      for(var g = 0; g <= 100; g += 25) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + g + '%</text>';
+      var layers = [['nw', '#0a7fd1', 'New'], ['oc', '#e8710a', 'Occasional'], ['rg', '#2a9d5c', 'Regular']];
+      var base = pts.map(function(){ return 0; });
+      layers.forEach(function(L2){ var top2 = pts.map(function(p, j){ return base[j] + p[L2[0]]; });
+        o += '<polygon fill="' + L2[1] + '" fill-opacity=".85" points="' + pts.map(function(p, j){ return x(p) + ',' + y(top2[j]); }).concat(pts.slice().reverse().map(function(p, j2){ var j = pts.length - 1 - j2; return x(p) + ',' + y(base[j]); })).join(' ') + '"/>';
+        base = top2; });
+      pts.forEach(function(p){ o += '<circle cx="' + x(p) + '" cy="' + y(100) + '" r="0"><title>' + dayName(p.k) + ': ' + num(p.nw, 1) + '% new, ' + num(p.oc, 1) + '% occasional, ' + num(p.rg, 1) + '% regular</title></circle>'; });
+      pts.forEach(function(p){ o += '<rect x="' + (x(p) - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + h + '" fill="transparent"><title>' + dayName(p.k) + ': ' + num(p.nw, 1) + '% new, ' + num(p.oc, 1) + '% occasional, ' + num(p.rg, 1) + '% regular</title></rect>'; });
+      list.forEach(function(k, i){ o += xlab(k, i); });
+      $('rv-chart').innerHTML = o + '</svg>';
+      $('rv-leg').innerHTML = layers.map(function(L2){ return '<span><i style="background:' + L2[1] + '"></i>' + L2[2] + ' viewers</span>'; }).join('') + '<span>Percentages of the views of the videos released that day; days without a release are skipped.</span>';
+      return;
+    }
+    var dayv = list.map(function(k){ return by[k] ? rval(f, by[k]) : 0; }), max = Math.max.apply(null, dayv.concat(1));
+    if(cf.pct) max = Math.max(max, 1);
+    var st = step(max), top = Math.ceil(max / st) * st, y2 = function(v){ return T + h - v / top * h; };
+    $('rv-note').textContent = vids.length + ' long videos released ' + dayName(list[0]) + ' to ' + dayName(list[n - 1]) + ' · all videos together: ' + num(tot, d) + cf.u + (stacked ? ' · average per video ' + num(tot / vids.length, d) : '') + read;
+    o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + cf.t + '">';
+    for(var g2 = 0; g2 <= top + st / 2; g2 += st) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y2(g2) + '" y2="' + y2(g2) + '"/><text x="' + (L - 8) + '" y="' + (y2(g2) + 4) + '" text-anchor="end">' + num(g2, st < 1 ? 1 : 0) + (cf.pct ? '%' : '') + '</text>';
     var shade = ['#0a7fd1', '#5aaee6', '#0b5a96', '#9cc9ec'];
     list.forEach(function(k, i){
-      var x = L + slot * i + (slot - bw) / 2, cx = x + bw / 2, vs = (by[k] || []).slice().sort(function(a, b){ return b[f] - a[f]; }), acc = 0, sum = 0;
-      vs.forEach(function(v, j){ var val = Number(v[f]); sum += val; o += '<rect class="col" style="fill:' + shade[j % 4] + '" x="' + x + '" y="' + y(acc + val) + '" width="' + bw + '" height="' + (y(acc) - y(acc + val)) + '"><title>' + v.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' (' + dayName(k) + '): ' + num(val, d) + '</title></rect>'; acc += val; });
-      if(sum){ var yy = y(sum); o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (yy - 5) + ') rotate(-90)">' + num(sum, d) + (vs.length > 1 ? ' (' + vs.length + ')' : '') + '</text>' : '<text class="vl" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + num(sum, d) + '</text>'; }
-      if((n - 1 - i) % every === 0) o += '<text x="' + cx + '" y="' + (H - 10) + '" text-anchor="middle">' + dayName(k) + '</text>';
+      var x = L + slot * i + (slot - bw) / 2, cx = x + bw / 2, vs = (by[k] || []).slice().sort(function(a, b){ return b.views - a.views; }), val = dayv[i];
+      if(stacked){ var acc = 0; vs.forEach(function(v, j){ var q = Number(v[f]); o += '<rect class="col" style="fill:' + shade[j % 4] + '" x="' + x + '" y="' + y2(acc + q) + '" width="' + bw + '" height="' + (y2(acc) - y2(acc + q)) + '"><title>' + v.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' (' + dayName(k) + '): ' + num(q, d) + '</title></rect>'; acc += q; }); }
+      else if(vs.length){ o += '<rect class="col" x="' + x + '" y="' + y2(val) + '" width="' + bw + '" height="' + (y2(0) - y2(val)) + '" rx="2"><title>' + dayName(k) + ': ' + num(val, d) + (cf.pct ? '%' : '') + ' (' + vs.length + ' video' + (vs.length > 1 ? 's' : '') + ')</title></rect>'; }
+      if(vs.length){ var yy = y2(val), lab = num(val, d) + (cf.pct ? '%' : '') + (stacked && vs.length > 1 ? ' (' + vs.length + ')' : ''); o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (yy - 5) + ') rotate(-90)">' + lab + '</text>' : '<text class="vl" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + lab + '</text>'; }
+      o += xlab(k, i);
     });
     $('rv-chart').innerHTML = o + '</svg>';
+    $('rv-leg').textContent = stacked ? 'Each bar is one release day; several videos released the same day are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.' : 'Each bar is one release day, computed on all the videos released that day (totals to Dec 16). Hover a bar for the number of videos.';
   }
   var MS = [{ f:'subs', t:500, l:'500 subscribers' }, { f:'subs', t:1000, l:'1,000 subscribers' }, { f:'hours', t:4000, l:'4,000 watch hours' }, { f:'hours', t:8000, l:'8,000 watch hours' }];
   function addDays(iso, k){ return new Date(new Date(iso + 'T12:00:00').getTime() + k * 864e5).toISOString().slice(0, 10); }
