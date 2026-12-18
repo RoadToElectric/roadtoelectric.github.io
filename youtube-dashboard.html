@@ -96,6 +96,9 @@
           <button type="button" class="st-btn" data-m="members">Members</button>
           <button type="button" class="st-btn" data-m="subv">% subscriber views</button>
           <button type="button" class="st-btn" data-m="subh">% subscriber hours</button>
+          <button type="button" class="st-btn" data-m="vph">Views per hour</button>
+          <button type="button" class="st-btn" data-m="agev">Views by release age</button>
+          <button type="button" class="st-btn" data-m="ageh">Hours by release age</button>
           <button type="button" class="st-btn" data-m="mix">New / occasional / regular</button>
         </div>
       </div>
@@ -125,7 +128,8 @@
         <h2 id="ea-title"></h2>
         <div class="st-bar" id="ea-metric"><button type="button" class="st-btn" data-m="views">Views</button><button type="button" class="st-btn" data-m="hours">Nb of hours</button></div>
       </div>
-      <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d10">10 days</button><button type="button" class="st-btn" data-h="d15">15 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button></div>
+      <div class="st-bar" id="ea-mode" style="margin-bottom:6px"><button type="button" class="st-btn" data-o="video">Video</button><button type="button" class="st-btn" data-o="subject">Subject</button></div>
+      <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d10">10 days</button><button type="button" class="st-btn" data-h="d15">15 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button><span style="width:14px"></span><button type="button" class="st-btn" data-h="l1">Last 1 day</button><button type="button" class="st-btn" data-h="l2">Last 2 days</button><button type="button" class="st-btn" data-h="l5">Last 5 days</button></div>
       <p class="st-note" id="ea-note"></p>
       <div class="yt-scroll"><div id="ea-chart"></div></div>
       <div class="yt-leg" id="ea-leg"></div>
@@ -153,7 +157,7 @@
   'use strict';
   var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/youtube_dashboard', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
   var $ = function(id){ return document.getElementById(id); };
-  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5';
+  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5', emode = 'video';
   try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; pmetric = localStorage.getItem('rte-yt-pmetric') || 'members'; g1 = localStorage.getItem('rte-yt-g1') || 'd'; g2 = localStorage.getItem('rte-yt-g2') || 'd'; }catch(e){}
   try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
 
@@ -174,7 +178,10 @@
     hours:   { f:'long_hours', title:'Watch hours per day, long videos', d:1 },
     subv:    { f:'subv', title:'Share of views from subscribers per day', d:1, pct:1, nu:'sub_views', de:'long_views' },
     subh:    { f:'subh', title:'Share of watch hours from subscribers per day', d:1, pct:1, nu:'sub_hours', de:'long_hours' },
-    mix:     { f:'mix', title:'New vs occasional vs regular viewers (share of views) per day', d:1 },
+    vph:     { f:'vph', title:'Views per hour watched per day', d:1, ratio:1, nu:'long_views', de:'long_hours' },
+    agev:    { f:'agev', title:'Views by release age per day', d:0, age:0 },
+    ageh:    { f:'ageh', title:'Watch hours by release age per day', d:1, age:1 },
+    mix:     { f:'mix', title:'Monthly audience: new vs occasional vs regular viewers per day', d:0 },
     members: { f:'all_subs',   title:'New subscribers per day', d:0 }
   };
   function num(v, d){ return Number(v).toLocaleString('en-US', { minimumFractionDigits:d, maximumFractionDigits:d }); }
@@ -185,14 +192,26 @@
   function bkey(iso, g){ if(g === 'm') return iso.slice(0, 7) + '-01'; if(g === 'w'){ var dt = new Date(iso + 'T12:00:00'); return new Date(dt.getTime() - ((dt.getDay() + 6) % 7) * 864e5).toISOString().slice(0, 10); } return iso; }
   function lab(iso, g){ return g === 'm' ? new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month:'short', year:'2-digit' }) : dayName(iso); }
   function setG(id, g){ Array.prototype.forEach.call(document.querySelectorAll('#' + id + ' [data-g]'), function(b){ b.classList.toggle('on', b.dataset.g === g); }); }
+  var AF = ['long_views', 'long_hours', 'long_subs', 'all_subs', 'sub_views', 'sub_hours', 'new_views', 'occ_views', 'reg_views'], LAST = ['aud_new', 'aud_occ', 'aud_reg'];
   function groupRows(rs, g){
     if(g === 'd') return rs;
     var out = [], idx = {};
-    rs.forEach(function(r){ var k = bkey(r.day, g), o = idx[k]; if(!o){ o = idx[k] = { day:k, long_views:0, long_hours:0, long_subs:0, all_subs:0, sub_views:0, sub_hours:0, new_views:0, occ_views:0, reg_views:0 }; out.push(o); } ['long_views', 'long_hours', 'long_subs', 'all_subs', 'sub_views', 'sub_hours', 'new_views', 'occ_views', 'reg_views'].forEach(function(f){ o[f] += Number(r[f] || 0); }); });
+    rs.forEach(function(r){ var k = bkey(r.day, g), o = idx[k];
+      if(!o){ o = idx[k] = { day:k, aud_new:null, aud_occ:null, aud_reg:null, b:[0, 0, 0, 0, 0, 0, 0] }; AF.forEach(function(f){ o[f] = 0; }); out.push(o); }
+      AF.forEach(function(f){ o[f] += Number(r[f] || 0); });
+      LAST.forEach(function(f){ if(r[f] != null) o[f] = Number(r[f]); });
+      if(r.b) r.b.forEach(function(v, i){ o.b[i] += v; }); });
     return out;
   }
+  var AGE = [['0-1 day', '#0a7fd1'], ['1-2 days', '#2a9d5c'], ['2-5 days', '#e8710a'], ['5-10 days', '#f1c40f'], ['10-15 days', '#8e44ad'], ['15-30 days', '#c0392b'], ['30 days +', '#7f8c8d']];
+  function ageBand(a){ return a < 1 ? 0 : a < 2 ? 1 : a < 5 ? 2 : a < 10 ? 3 : a < 15 ? 4 : a < 30 ? 5 : 6; }
+  function withBands(ix){
+    var by = {}; rows.forEach(function(r){ by[r.day] = [0, 0, 0, 0, 0, 0, 0]; });
+    vids.forEach(function(v){ var dl = v.daily || {}; Object.keys(dl).forEach(function(d){ if(!by[d]) return; var a = Math.max(0, Math.round((new Date(d + 'T12:00:00') - new Date(v.published + 'T12:00:00')) / 864e5)); by[d][ageBand(a)] += Number(dl[d][ix]); }); });
+    return rows.map(function(r){ var o = {}; for(var k in r) o[k] = r[k]; o.b = by[r.day]; return o; });
+  }
   function draw(){
-    var m = M[metric] || M.views, mem = m.f === 'all_subs', pct = !!m.pct, bk = groupRows(rows, g1), unit = UNIT[g1];
+    var m = M[metric] || M.views, mem = m.f === 'all_subs', pct = !!m.pct, ratio = !!m.ratio, bk = groupRows(m.age != null ? withBands(m.age) : rows, g1), unit = UNIT[g1];
     Array.prototype.forEach.call(document.querySelectorAll('#yt-toggle [data-m]'), function(b){ b.classList.toggle('on', M[b.dataset.m] === m); });
     setG('g1-toggle', g1);
     $('yt-title').textContent = m.title.replace(' per day', ' per ' + unit);
@@ -200,44 +219,61 @@
     var n = bk.length, read = ' · read from YouTube Studio on ' + new Date(readAt).toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
     var W = 1360, H = 540, L = 56, R = 64, T = 46, B = 34, w = W - L - R, h = H - T - B, slot = w / n, every = Math.ceil(44 / slot), vert = slot < 34, bw = Math.max(2, slot * .72);
     var xl = function(r, i){ return (n - 1 - i) % every === 0 ? '<text x="' + (L + slot * i + slot / 2) + '" y="' + (H - 10) + '" text-anchor="middle">' + lab(r.day, g1) + '</text>' : ''; };
-    var o;
+    var o, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     if(m.f === 'mix'){
-      var pts = [], tn = 0, to = 0, tr = 0;
-      bk.forEach(function(r, i){ var tt = r.new_views + r.occ_views + r.reg_views; tn += r.new_views; to += r.occ_views; tr += r.reg_views; if(tt) pts.push({ i:i, r:r, nw:r.new_views / tt * 100, oc:r.occ_views / tt * 100, rg:r.reg_views / tt * 100 }); });
-      var t3 = tn + to + tr || 1;
-      $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · overall ' + num(tn / t3 * 100, 1) + '% new, ' + num(to / t3 * 100, 1) + '% occasional, ' + num(tr / t3 * 100, 1) + '% regular viewers (Studio audience types, share of the views of each ' + unit + '). Regular viewers: none yet on this young channel.' + read;
-      var xx = function(p){ return L + slot * p.i + slot / 2; }, yy2 = function(v){ return T + h - v / 100 * h; };
+      var pts = bk.map(function(r, i){ return { i:i, r:r, a:Number(r.aud_new || 0), b:Number(r.aud_occ || 0), c:Number(r.aud_reg || 0) }; }).filter(function(p){ return p.a + p.b + p.c > 0; });
+      if(!pts.length){ $('yt-note').textContent = 'No audience data yet.'; $('yt-chart').innerHTML = ''; return; }
+      var lp = pts[pts.length - 1], tt = lp.a + lp.b + lp.c, mx0 = Math.max.apply(null, pts.map(function(p){ return p.a + p.b + p.c; })), st0 = step(mx0), top0 = Math.ceil(mx0 / st0) * st0;
+      $('yt-note').textContent = 'Monthly audience = distinct viewers over the 28 days before each date (Studio, Audience, "monthly audience by viewing behaviour"), so it is not a count of views. On ' + lab(lp.r.day, g1) + ': ' + num(tt, 0) + ' viewers, ' + num(lp.a, 0) + ' new, ' + num(lp.b, 0) + ' occasional, ' + num(lp.c, 0) + ' regular. Per ' + unit + ' the value on its last day is shown.' + read;
+      var xx = function(p){ return L + slot * p.i + slot / 2; }, yy2 = function(v){ return T + h - v / top0 * h; };
       o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
-      for(var g = 0; g <= 100; g += 25) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy2(g) + '" y2="' + yy2(g) + '"/><text x="' + (L - 8) + '" y="' + (yy2(g) + 4) + '" text-anchor="end">' + g + '%</text>';
-      var layers = [['nw', '#0a7fd1', 'New'], ['oc', '#e8710a', 'Occasional'], ['rg', '#2a9d5c', 'Regular']], base = pts.map(function(){ return 0; });
+      for(var g = 0; g <= top0 + st0 / 2; g += st0) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + yy2(g) + '" y2="' + yy2(g) + '"/><text x="' + (L - 8) + '" y="' + (yy2(g) + 4) + '" text-anchor="end">' + num(g, 0) + '</text>';
+      var layers = [['a', '#0a7fd1', 'New viewers'], ['b', '#e8710a', 'Occasional viewers'], ['c', '#2a9d5c', 'Regular viewers']], base = pts.map(function(){ return 0; });
       layers.forEach(function(L2){ var top2 = pts.map(function(p, j){ return base[j] + p[L2[0]]; });
         o += '<polygon fill="' + L2[1] + '" fill-opacity=".85" points="' + pts.map(function(p, j){ return xx(p) + ',' + yy2(top2[j]); }).concat(pts.slice().reverse().map(function(p, j2){ var j = pts.length - 1 - j2; return xx(p) + ',' + yy2(base[j]); })).join(' ') + '"/>'; base = top2; });
-      pts.forEach(function(p){ o += '<rect x="' + (xx(p) - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + h + '" fill="transparent"><title>' + lab(p.r.day, g1) + ': ' + num(p.nw, 1) + '% new, ' + num(p.oc, 1) + '% occasional, ' + num(p.rg, 1) + '% regular</title></rect>'; });
+      pts.forEach(function(p){ o += '<rect x="' + (xx(p) - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + h + '" fill="transparent"><title>' + lab(p.r.day, g1) + ': ' + num(p.a, 0) + ' new, ' + num(p.b, 0) + ' occasional, ' + num(p.c, 0) + ' regular</title></rect>'; });
+      o += '<text class="vl" x="' + (xx(lp) - 6) + '" y="' + (yy2(tt) - 8) + '" text-anchor="end">' + num(tt, 0) + ' viewers</text>';
       bk.forEach(function(r, i){ o += xl(r, i); });
       $('yt-chart').innerHTML = o + '</svg>';
-      $('yt-leg').innerHTML = layers.map(function(L2){ return '<span><i style="background:' + L2[1] + '"></i>' + L2[2] + ' viewers</span>'; }).join('') + '<span>' + unit.charAt(0).toUpperCase() + unit.slice(1) + 's without views are skipped.</span>';
+      $('yt-leg').innerHTML = layers.map(function(L2){ return '<span><i style="background:' + L2[1] + '"></i>' + L2[2] + '</span>'; }).join('');
       return;
     }
-    var share = function(r){ return r[m.de] ? r[m.nu] / r[m.de] * 100 : 0; };
-    var vals = bk.map(function(r){ return pct ? share(r) : Number(r[m.f]); }), sum = vals.reduce(function(a, b){ return a + b; }, 0);
+    if(m.age != null){
+      var tots = bk.map(function(r){ return r.b.reduce(function(a, c){ return a + c; }, 0); }), mxa = Math.max.apply(null, tots.concat(1)), sta = step(mxa), topa = Math.ceil(mxa / sta) * sta, dd = m.d;
+      var ya = function(v){ return T + h - v / topa * h; }, sumA = tots.reduce(function(a, c){ return a + c; }, 0);
+      var bandTot = [0, 0, 0, 0, 0, 0, 0]; bk.forEach(function(r){ r.b.forEach(function(v, i){ bandTot[i] += v; }); });
+      $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · each ' + unit + ' is split by how old the video was when it was watched (age on that day). Total ' + num(sumA, dd) + ': ' + AGE.map(function(a, i){ return a[0] + ' ' + num(sumA ? bandTot[i] / sumA * 100 : 0, 0) + '%'; }).join(', ') + '. Counts only the long videos known to the dashboard.' + read;
+      o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
+      for(var g = 0; g <= topa + sta / 2; g += sta) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + ya(g) + '" y2="' + ya(g) + '"/><text x="' + (L - 8) + '" y="' + (ya(g) + 4) + '" text-anchor="end">' + num(g, 0) + '</text>';
+      bk.forEach(function(r, i){
+        var x = L + slot * i + (slot - bw) / 2, cx = x + bw / 2, acc = 0;
+        r.b.forEach(function(v, k){ if(v <= 0) return; var y1 = ya(acc + v), y0 = ya(acc); o += '<rect class="seg" x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + Math.max(y0 - y1, .5) + '" fill="' + AGE[k][1] + '"><title>' + lab(r.day, g1) + ' · ' + AGE[k][0] + ': ' + num(v, dd) + '</title></rect>'; acc += v; });
+        if(acc) o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (ya(acc) - 5) + ') rotate(-90)">' + num(acc, dd) + '</text>' : '<text class="vl" x="' + cx + '" y="' + (ya(acc) - 6) + '" text-anchor="middle">' + num(acc, dd) + '</text>';
+        o += xl(r, i); });
+      $('yt-chart').innerHTML = o + '</svg>';
+      $('yt-leg').innerHTML = AGE.map(function(a){ return '<span><i style="background:' + a[1] + '"></i>' + a[0] + '</span>'; }).join('');
+      return;
+    }
+    var share = function(r){ return r[m.de] ? r[m.nu] / r[m.de] * (pct ? 100 : 1) : 0; };
+    var vals = bk.map(function(r){ return (pct || ratio) ? share(r) : Number(r[m.f]); }), sum = vals.reduce(function(a, b){ return a + b; }, 0);
     var fromLong = bk.reduce(function(a, r){ return a + Number(r.long_subs); }, 0);
-    var nuT = pct ? bk.reduce(function(a, r){ return a + r[m.nu]; }, 0) : 0, deT = pct ? bk.reduce(function(a, r){ return a + r[m.de]; }, 0) : 0;
-    $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · ' + (pct ? 'overall ' + num(deT ? nuT / deT * 100 : 0, 1) + '% (' + num(nuT, m.nu === 'sub_hours' ? 1 : 0) + ' of ' + num(deT, m.nu === 'sub_hours' ? 1 : 0) + ' ' + (m.nu === 'sub_hours' ? 'hours' : 'views') + ', long videos only); the orange line is the share since the start' : 'total ' + num(sum, m.d) + (mem ? ' net new subscribers (whole channel), ' + num(fromLong, 0) + ' of them from long videos' : ' (long videos only, no Shorts)') + ' · average ' + num(sum / n, 1) + ' a ' + unit) + read;
+    var nuT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.nu]; }, 0) : 0, deT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.de]; }, 0) : 0, dn = m.nu === 'sub_hours' || m.nu === 'long_hours' ? 1 : 0;
+    $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · ' + (ratio ? 'overall ' + num(deT ? nuT / deT : 0, 1) + ' views per watch hour (' + num(nuT, 0) + ' views, ' + num(deT, 1) + ' hours, long videos only); the orange line is the average since the start' : pct ? 'overall ' + num(deT ? nuT / deT * 100 : 0, 1) + '% (' + num(nuT, dn) + ' of ' + num(deT, dn) + ' ' + (m.nu === 'sub_hours' ? 'hours' : 'views') + ', long videos only); the orange line is the share since the start' : 'total ' + num(sum, m.d) + (mem ? ' net new subscribers (whole channel), ' + num(fromLong, 0) + ' of them from long videos' : ' (long videos only, no Shorts)') + ' · average ' + num(sum / n, 1) + ' a ' + unit) + read;
     var mx = Math.max.apply(null, vals.concat(1)), st = step(mx), top = Math.ceil(mx / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
     var y = function(v){ return T + h - (v - low) / (top - low) * h; };
     o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
-    for(var g1v = low; g1v <= top + st / 2; g1v += st) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g1v) + '" y2="' + y(g1v) + '"/><text x="' + (L - 8) + '" y="' + (y(g1v) + 4) + '" text-anchor="end">' + num(g1v, 0) + (pct ? '%' : '') + '</text>';
     var sfx = pct ? '%' : '';
+    for(var g1v = low; g1v <= top + st / 2; g1v += st) o += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g1v) + '" y2="' + y(g1v) + '"/><text x="' + (L - 8) + '" y="' + (y(g1v) + 4) + '" text-anchor="end">' + num(g1v, 0) + sfx + '</text>';
     bk.forEach(function(r, i){
       var v = vals[i], x = L + slot * i + (slot - bw) / 2, cx = x + bw / 2, yy = y(Math.max(v, 0));
       o += '<rect class="col" x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + Math.abs(y(v) - y(0)) + '" rx="2"><title>' + lab(r.day, g1) + ': ' + num(v, m.d) + sfx + '</title></rect>';
       if(v) o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (yy - 5) + ') rotate(-90)">' + num(v, m.d) + sfx + '</text>' : '<text class="vl" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + num(v, m.d) + sfx + '</text>';
       o += xl(r, i);
     });
-    if(pct){
-      var cn = 0, cd = 0, cum = bk.map(function(r){ cn += r[m.nu]; cd += r[m.de]; return cd ? cn / cd * 100 : 0; });
+    if(pct || ratio){
+      var cn = 0, cd = 0, cum = bk.map(function(r){ cn += r[m.nu]; cd += r[m.de]; return cd ? cn / cd * (pct ? 100 : 1) : 0; });
       o += '<polyline class="tot" points="' + cum.map(function(v, i){ return (L + slot * (i + .5)) + ',' + y(v); }).join(' ') + '"/>';
-      o += '<text class="tl" x="' + (L + slot * (n - .5)) + '" y="' + (y(cum[n - 1]) - 10) + '" text-anchor="end">' + num(cum[n - 1], 1) + '% overall</text>';
+      o += '<text class="tl" x="' + (L + slot * (n - .5)) + '" y="' + (y(cum[n - 1]) - 10) + '" text-anchor="end">' + num(cum[n - 1], 1) + (pct ? '% overall' : ' overall') + '</text>';
     } else {
       var run = 0, tot = vals.map(function(v){ run += v; return run; }), t2 = step(Math.max(run, 1)), max2 = Math.ceil(Math.max(run, 1) / t2) * t2;
       var y2 = function(v){ return y(0) - v / max2 * (y(0) - T); };
@@ -246,7 +282,7 @@
       o += '<text class="tl" x="' + (L + slot * (n - .5)) + '" y="' + (y2(run) - 10) + '" text-anchor="end">' + num(run, m.d) + ' total</text>';
     }
     $('yt-chart').innerHTML = o + '</svg>';
-    $('yt-leg').innerHTML = pct ? '<span><i style="background:var(--accent)"></i>Share in that ' + unit + '</span><span><i style="background:#e8710a"></i>Share since ' + lab(bk[0].day, g1) + ' (running)</span>' : '<span><i style="background:var(--accent)"></i>' + (mem ? 'New that ' + unit : m.f === 'long_hours' ? 'Hours that ' + unit : 'Views that ' + unit) + ' (left scale)</span><span><i style="background:#e8710a"></i>Running total since ' + lab(bk[0].day, g1) + ' (right scale)</span>';
+    $('yt-leg').innerHTML = (pct || ratio) ? '<span><i style="background:var(--accent)"></i>' + (ratio ? 'Views per watch hour in that ' : 'Share in that ') + unit + '</span><span><i style="background:#e8710a"></i>' + (ratio ? 'Average' : 'Share') + ' since ' + lab(bk[0].day, g1) + ' (running)</span>' : '<span><i style="background:var(--accent)"></i>' + (mem ? 'New that ' + unit : m.f === 'long_hours' ? 'Hours that ' + unit : 'Views that ' + unit) + ' (left scale)</span><span><i style="background:#e8710a"></i>Running total since ' + lab(bk[0].day, g1) + ' (right scale)</span>';
   }
   var RV = {
     views:{ t:'Views by release day (long videos)', d:0, u:' views' },
@@ -292,46 +328,75 @@
     $('rv-leg').textContent = stacked ? 'Each bar is one release ' + unit + '; several videos released in it are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.' : 'Each bar is one release ' + unit + ', computed on all the videos released in it (totals to Dec 16). Hover a bar for the number of videos.';
   }
   var EK = [['d1', '0-1 day', '#0a7fd1'], ['d2', '1-2 days', '#2a9d5c'], ['d5', '2-5 days', '#e8710a'], ['d10', '5-10 days', '#f1c40f'], ['d15', '10-15 days', '#8e44ad'], ['d30', '15 days-1 month', '#c0392b'], ['tot', 'after 1 month / total', '#7f8c8d']];
+  var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK'];
+  function subjectOf(t){
+    if(/^(Europe|Americas|Asia|Latin America|Africa|Middle East|The battle for #1 in Europe)/i.test(t)) return 'Regions';
+    if(/gasoline|coal|oil\b|energy|electricity|clean power|renewable/i.test(t)) return 'Energy';
+    for(var i = 0; i < CTRY.length; i++) if(t.indexOf(CTRY[i]) > -1) return CTRY[i];
+    return 'Other';
+  }
+  var DCOL = ['#0a7fd1', '#2a9d5c', '#e8710a', '#8e44ad', '#c0392b'];
   function drawEarly(){
-    var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0;
+    var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0, last = /^l\d$/.test(eh), subj = emode === 'subject';
     Array.prototype.forEach.call(document.querySelectorAll('#ea-metric [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === emetric); });
     Array.prototype.forEach.call(document.querySelectorAll('#ea-toggle [data-h]'), function(b){ b.classList.toggle('on', b.dataset.h === eh); });
-    var hi = EK.map(function(k){ return k[0]; }).indexOf(eh), names = { d1:'1 day', d2:'2 days', d5:'5 days', d10:'10 days', d15:'15 days', d30:'1 month', tot:'the total' };
-    $('ea-title').textContent = (hrs ? 'Watch hours' : 'Views') + ' per video ' + (eh === 'tot' ? 'in total' : 'after ' + names[eh]) + ', by release date';
+    Array.prototype.forEach.call(document.querySelectorAll('#ea-mode [data-o]'), function(b){ b.classList.toggle('on', b.dataset.o === emode); });
+    var names = { d1:'1 day', d2:'2 days', d5:'5 days', d10:'10 days', d15:'15 days', d30:'1 month', tot:'the total', l1:'the last day', l2:'the last 2 days', l5:'the last 5 days' };
+    $('ea-title').textContent = (hrs ? 'Watch hours' : 'Views') + ' per ' + (subj ? 'subject' : 'video') + ' ' + (last ? 'in ' + names[eh] : eh === 'tot' ? 'in total' : 'after ' + names[eh]) + (subj ? '' : ', by release date');
     if(!vids.length){ $('ea-note').textContent = 'No data yet.'; $('ea-chart').innerHTML = ''; return; }
+    var allDays = []; vids.forEach(function(v){ Object.keys(v.daily || {}).forEach(function(k){ if(allDays.indexOf(k) < 0) allDays.push(k); }); }); allDays.sort();
+    var nl = last ? Number(eh.slice(1)) : 0, lastDays = allDays.slice(-nl).reverse(), KEYS, hi = 0;
+    if(last) KEYS = lastDays.map(function(dk, i){ return [dk, dayName(dk), DCOL[i % DCOL.length]]; });
+    else { KEYS = EK; hi = EK.map(function(k){ return k[0]; }).indexOf(eh); }
     var list = vids.map(function(v){
-      var e = v.early || {}, tot = Number(hrs ? v.hours : v.views), cum = {}, last = 0;
-      EK.forEach(function(k){ if(k[0] !== 'tot' && e[k[0]]){ cum[k[0]] = Number(e[k[0]][ix]); } });
-      EK.forEach(function(k){ if(cum[k[0]] != null) last = Math.max(last, cum[k[0]]); });
-      cum.tot = Math.max(tot, last);
-      var segs = [], prev = 0, reached = eh === 'tot' || cum[eh] != null;
-      if(reached) for(var q = 0; q <= hi; q++){ var kk = EK[q][0], c = cum[kk]; if(c == null){ if(kk === 'tot') c = prev; else continue; } if(kk === 'tot' && eh !== 'tot') continue; segs.push({ k:q, v:Math.max(c - prev, 0) }); prev = Math.max(c, prev); }
-      return { v:v, segs:segs, sum:prev, reached:reached };
+      var segs = [], reached = true, sum = 0;
+      if(last){ KEYS.forEach(function(k, q){ var val = v.daily && v.daily[k[0]] ? Number(v.daily[k[0]][ix]) : 0; segs.push({ k:q, v:val }); sum += val; }); }
+      else {
+        var e = v.early || {}, tot = Number(hrs ? v.hours : v.views), cum = {}, lastv = 0;
+        EK.forEach(function(k){ if(k[0] !== 'tot' && e[k[0]]) cum[k[0]] = Number(e[k[0]][ix]); });
+        EK.forEach(function(k){ if(cum[k[0]] != null) lastv = Math.max(lastv, cum[k[0]]); });
+        cum.tot = Math.max(tot, lastv);
+        var prev = 0; reached = eh === 'tot' || cum[eh] != null;
+        if(reached) for(var q = 0; q <= hi; q++){ var kk = EK[q][0], c = cum[kk]; if(c == null){ if(kk === 'tot') c = prev; else continue; } if(kk === 'tot' && eh !== 'tot') continue; segs.push({ k:q, v:Math.max(c - prev, 0) }); prev = Math.max(c, prev); }
+        sum = prev;
+      }
+      return { v:v, segs:segs, sum:sum, reached:reached, subject:subjectOf(v.title) };
     });
+    if(subj){
+      var gm = {}, order = [];
+      list.forEach(function(r){ if(!r.reached) return; var g = gm[r.subject]; if(!g){ g = gm[r.subject] = { name:r.subject, n:0, segs:{}, sum:0, reached:true, titles:[] }; order.push(g); } g.n++; g.sum += r.sum; g.titles.push(r.v.title); r.segs.forEach(function(sg){ g.segs[sg.k] = (g.segs[sg.k] || 0) + sg.v; }); });
+      var special = { Energy:1, Regions:2, Other:3 };
+      order.sort(function(a, b){ return (special[a.name] || 0) - (special[b.name] || 0) || b.sum - a.sum; });
+      list = order.map(function(g){ return { name:g.name, n:g.n, sum:g.sum, reached:true, titles:g.titles, segs:Object.keys(g.segs).map(function(k){ return { k:Number(k), v:g.segs[k] }; }).sort(function(a, b){ return a.k - b.k; }) }; });
+    }
     var shown = list.filter(function(r){ return r.reached; }), mx = Math.max.apply(null, shown.map(function(r){ return r.sum; }).concat(1)), st = step(mx), top = Math.ceil(mx / st) * st;
-    $('ea-note').textContent = shown.length + ' of ' + list.length + ' long videos have reached ' + (eh === 'tot' ? 'today' : names[eh]) + '; the others are not shown yet. ' + (eh === 'tot' ? 'The last block is whatever came after the last full window we have for that video. ' : '') + 'Each colour is the part earned between two ages (hover a block). 12 hours is missing: Studio keeps no hourly history for videos already online.';
-    var n = list.length, rowH = 26, W = 1360, L = 360, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + v / top * w; };
+    var cnt = subj ? vids.length : shown.length;
+    $('ea-note').textContent = (last ? 'Views of the day(s) ' + KEYS.map(function(k){ return k[1]; }).reverse().join(', ') + ' only, split by day: this shows which videos, old ones included, bring the traffic of the last days. ' : subj ? 'Videos grouped by subject (one line per country, then Energy, Regions and Other, sorted from the title), up to ' + (eh === 'tot' ? 'today' : names[eh]) + '; videos that have not reached that age yet are left out. ' : shown.length + ' of ' + list.length + ' long videos have reached ' + (eh === 'tot' ? 'today' : names[eh]) + '; the others are not shown yet. ' + (eh === 'tot' ? 'The last block is whatever came after the last full window we have for that video. ' : '') + 'Each colour is the part earned between two ages (hover a block). ') + '12 hours is missing: Studio keeps no hourly history for videos already online.';
+    var n = list.length, rowH = 26, W = 1360, L = 360, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + v / top * w; }, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('ea-title').textContent + '">';
     for(var g = 0; g <= top + st / 2; g += st) o += '<line class="gl" x1="' + x(g) + '" x2="' + x(g) + '" y1="' + (T - 6) + '" y2="' + (H - B) + '"/><text x="' + x(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + num(g, 0) + '</text>';
     list.forEach(function(r, i){
-      var y = T + i * rowH, ttl = r.v.title.length > 46 ? r.v.title.slice(0, 45) + '…' : r.v.title;
-      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end">' + dayName(r.v.published) + ' · ' + ttl.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>';
+      var y = T + i * rowH, nm;
+      if(subj) nm = r.name + ' · ' + r.n + ' video' + (r.n > 1 ? 's' : '');
+      else nm = dayName(r.v.published) + ' · ' + (r.v.title.length > 46 ? r.v.title.slice(0, 45) + '…' : r.v.title);
+      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj ? ' style="font-weight:800"' : '') + '>' + esc(nm) + (subj ? '<title>' + esc(r.titles.join('\n')) + '</title>' : '') + '</text>';
       if(!r.reached){ o += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 4) + '" font-style="italic">not yet ' + names[eh] + ' old</text>'; return; }
       var acc = 0;
-      r.segs.forEach(function(sg){ if(!sg.v) return; var k = EK[sg.k]; o += '<rect class="seg" x="' + x(acc) + '" y="' + (y + 3) + '" width="' + Math.max(x(acc + sg.v) - x(acc), 1) + '" height="' + (rowH - 6) + '" fill="' + k[2] + '"><title>' + r.v.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · ' + k[1] + ': ' + num(sg.v, d) + ' ' + unit + '</title></rect>'; acc += sg.v; });
+      r.segs.forEach(function(sg){ if(!sg.v) return; var k = KEYS[sg.k]; o += '<rect class="seg" x="' + x(acc) + '" y="' + (y + 3) + '" width="' + Math.max(x(acc + sg.v) - x(acc), 1) + '" height="' + (rowH - 6) + '" fill="' + k[2] + '"><title>' + esc(subj ? r.name : r.v.title) + ' · ' + k[1] + ': ' + num(sg.v, d) + ' ' + unit + '</title></rect>'; acc += sg.v; });
       o += '<text class="vl" x="' + (x(acc) + 6) + '" y="' + (y + rowH / 2 + 4) + '">' + num(acc, d) + '</text>';
     });
     $('ea-chart').innerHTML = o + '</svg>';
-    $('ea-leg').innerHTML = EK.slice(0, hi + 1).map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('');
+    $('ea-leg').innerHTML = (last ? KEYS : KEYS.slice(0, hi + 1)).map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('');
   }
   function drawCards(){
     var n = rows.length, g = $('kp-grid');
     if(!n){ g.innerHTML = ''; return; }
     var S = function(a, f){ return a.reduce(function(t, r){ return t + Number(r[f]); }, 0); }, l7 = rows.slice(-7), p7 = n >= 14 ? rows.slice(-14, -7) : null, bef = n > 7 ? rows.slice(0, n - 7) : null;
     var V7 = S(l7, 'long_views'), H7 = S(l7, 'long_hours'), M7 = S(l7, 'all_subs'), VT = S(rows, 'long_views'), HT = S(rows, 'long_hours'), MT = S(rows, 'all_subs');
-    var arrow = function(cur, prev, pct, d, what){
+    var arrow = function(cur, prev, pct, d, what, inv){
       if(prev == null) return '<div class="kd fl">no previous week yet</div>';
       var diff = cur - prev, cls = Math.abs(diff) < 1e-9 ? 'fl' : diff > 0 ? 'up' : 'dn', a = cls === 'up' ? '▲' : cls === 'dn' ? '▼' : '■', txt;
+      if(inv && cls !== 'fl') cls = cls === 'up' ? 'dn' : 'up'; /* inverted metric: lower is good (green), higher is bad (red); the arrow still shows the direction */
       if(pct) txt = prev ? (diff > 0 ? '+' : '') + num(diff / prev * 100, 0) + '%' : 'new';
       else txt = (diff > 0 ? '+' : '') + num(diff, d);
       return '<div class="kd ' + cls + '">' + a + ' ' + txt + ' <span style="font-weight:600;color:var(--text-muted)">' + what + '</span></div>';
@@ -346,7 +411,7 @@
     g.innerHTML =
       '<div class="kp-col">' + card('Views · last 7 days', num(V7, 0), arrow(V7, p7 && S(p7, 'long_views'), true, 0, 'vs the week before'), 'long videos, ' + dayName(l7[0].day) + ' to ' + dayName(l7[l7.length - 1].day)) + card('Views · total', num(VT, 0), '', 'long videos since ' + dayName(rows[0].day)) + '</div>' +
       '<div class="kp-col">' + card('Watch hours · last 7 days', num(H7, 1), arrow(H7, p7 && S(p7, 'long_hours'), true, 1, 'vs the week before'), 'long videos') + card('Watch hours · total', num(HT, 1), '', 'since ' + dayName(rows[0].day) + '') + '</div>' +
-      '<div class="kp-col">' + card('Views per hour watched · 7 days', num(vph7, 1), arrow(vph7, vphP, false, 1, 'vs the week before'), 'views ÷ watch hours') + card('Views per hour watched · total', num(vphT, 1), arrow(vphT, vphB, false, 1, 'vs 7 days ago'), 'views ÷ watch hours, all days') + '</div>' +
+      '<div class="kp-col">' + card('Views per hour watched · 7 days', num(vph7, 1), arrow(vph7, vphP, false, 1, 'vs the week before', true), 'views ÷ watch hours') + card('Views per hour watched · total', num(vphT, 1), arrow(vphT, vphB, false, 1, 'vs 7 days ago', true), 'views ÷ watch hours, all days') + '</div>' +
       '<div class="kp-col">' + card('Members added · last 7 days', (M7 > 0 ? '+' : '') + num(M7, 0), arrow(M7, p7 && S(p7, 'all_subs'), false, 0, 'vs the week before'), 'net new subscribers') + card('Members · total', num(MT, 0), '', 'net since ' + dayName(rows[0].day) + ' (Studio may show a few more)') + '</div>' +
       '<div class="kp-col">' + ms('subs', 1000, 'Days left · 1,000 members') + ms('hours', 8000, 'Days left · 8,000 hours') + '</div>';
   }
@@ -407,6 +472,7 @@
   $('g1-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; g1 = b.dataset.g; try{ localStorage.setItem('rte-yt-g1', g1); }catch(e2){} draw(); });
   $('g2-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; g2 = b.dataset.g; try{ localStorage.setItem('rte-yt-g2', g2); }catch(e2){} drawRel(); });
   $('ea-metric').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; emetric = b.dataset.m; drawEarly(); });
+  $('ea-mode').addEventListener('click', function(e){ var b = e.target.closest('[data-o]'); if(!b) return; emode = b.dataset.o; drawEarly(); });
   $('ea-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-h]'); if(!b || b.disabled) return; eh = b.dataset.h; drawEarly(); });
   $('rv-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; rmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-rmetric', rmetric); }catch(e2){} drawRel(); });
   $('yt-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; metric = b.dataset.m; try{ localStorage.setItem('rte-yt-metric', metric); }catch(e2){} draw(); });
