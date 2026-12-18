@@ -38,6 +38,12 @@
   #yt-chart .col{ fill:var(--accent); }
   #rv-chart .col{ fill:var(--accent); stroke:var(--surface); stroke-width:1.5; }
   #rv-chart .col:hover, #yt-chart .col:hover{ opacity:.7; }
+  #ea-chart svg{ display:block; width:100%; min-width:900px; height:auto; }
+  #ea-chart text{ fill:var(--text-muted); font-size:12px; }
+  #ea-chart text.vl{ fill:var(--text); font-weight:800; }
+  #ea-chart .gl{ stroke:var(--border); }
+  #ea-chart .seg:hover{ opacity:.7; }
+  .st-btn[disabled]{ opacity:.45; cursor:not-allowed; }
   #yt-chart .tot{ fill:none; stroke:#e8710a; stroke-width:2.5; }
   .yt-leg{ display:flex; flex-wrap:wrap; gap:4px 18px; font-size:12.5px; margin-top:6px; }
   #pj-chart svg{ display:block; width:100%; min-width:900px; height:auto; }
@@ -106,6 +112,17 @@
 
     <section class="st-card">
       <div class="yt-head">
+        <h2 id="ea-title"></h2>
+        <div class="st-bar" id="ea-metric"><button type="button" class="st-btn" data-m="views">Views</button><button type="button" class="st-btn" data-m="hours">Nb of hours</button></div>
+      </div>
+      <div class="st-bar" id="ea-toggle" style="margin-bottom:6px"><button type="button" class="st-btn" data-h="12h" disabled title="Studio gives no hour-level history for videos already published">12 hours</button><button type="button" class="st-btn" data-h="d1">1 day</button><button type="button" class="st-btn" data-h="d2">2 days</button><button type="button" class="st-btn" data-h="d5">5 days</button><button type="button" class="st-btn" data-h="d14">14 days</button><button type="button" class="st-btn" data-h="d30">1 month</button><button type="button" class="st-btn" data-h="tot">Total</button></div>
+      <p class="st-note" id="ea-note"></p>
+      <div class="yt-scroll"><div id="ea-chart"></div></div>
+      <div class="yt-leg" id="ea-leg"></div>
+    </section>
+
+    <section class="st-card">
+      <div class="yt-head">
         <h2 id="pj-title"></h2>
         <div class="st-bar" id="pj-toggle">
           <button type="button" class="st-btn" data-m="members">Members</button>
@@ -126,7 +143,7 @@
   'use strict';
   var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/youtube_dashboard', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
   var $ = function(id){ return document.getElementById(id); };
-  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd';
+  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5';
   try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; pmetric = localStorage.getItem('rte-yt-pmetric') || 'members'; g1 = localStorage.getItem('rte-yt-g1') || 'd'; g2 = localStorage.getItem('rte-yt-g2') || 'd'; }catch(e){}
   try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
 
@@ -138,7 +155,7 @@
         if(!d || d.error){ lockUI(d && d.error === 'locked' ? 'Wrong passphrase.' : 'Could not check the passphrase.'); return; }
         try{ localStorage.setItem('rte-stats-key', key); localStorage.setItem('rte-notrack', '1'); }catch(e){}
         $('lock').hidden = true; $('dash').hidden = false; $('st-bar').hidden = false;
-        rows = d.days || []; vids = d.videos || []; readAt = d.read_at; draw(); drawRel(); drawProj();
+        rows = d.days || []; vids = d.videos || []; readAt = d.read_at; draw(); drawRel(); drawEarly(); drawProj();
       })
       .catch(function(e){ $('lock').hidden = false; $('err').textContent = 'Could not reach the database (' + e.message + ').'; });
   }
@@ -264,6 +281,39 @@
     $('rv-chart').innerHTML = o + '</svg>';
     $('rv-leg').textContent = stacked ? 'Each bar is one release ' + unit + '; several videos released in it are stacked (hover a block for the title). Numbers are totals to Dec 16, so recent videos are still climbing.' : 'Each bar is one release ' + unit + ', computed on all the videos released in it (totals to Dec 16). Hover a bar for the number of videos.';
   }
+  var EK = [['d1', '0-1 day', '#0a7fd1'], ['d2', '1-2 days', '#2a9d5c'], ['d5', '2-5 days', '#e8710a'], ['d14', '5-14 days', '#8e44ad'], ['d30', '14 days-1 month', '#c0392b'], ['tot', 'after 1 month / total', '#7f8c8d']];
+  function drawEarly(){
+    var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0;
+    Array.prototype.forEach.call(document.querySelectorAll('#ea-metric [data-m]'), function(b){ b.classList.toggle('on', b.dataset.m === emetric); });
+    Array.prototype.forEach.call(document.querySelectorAll('#ea-toggle [data-h]'), function(b){ b.classList.toggle('on', b.dataset.h === eh); });
+    var hi = EK.map(function(k){ return k[0]; }).indexOf(eh), names = { d1:'1 day', d2:'2 days', d5:'5 days', d14:'14 days', d30:'1 month', tot:'the total' };
+    $('ea-title').textContent = (hrs ? 'Watch hours' : 'Views') + ' per video ' + (eh === 'tot' ? 'in total' : 'after ' + names[eh]) + ', by release date';
+    if(!vids.length){ $('ea-note').textContent = 'No data yet.'; $('ea-chart').innerHTML = ''; return; }
+    var list = vids.map(function(v){
+      var e = v.early || {}, tot = Number(hrs ? v.hours : v.views), cum = {}, last = 0;
+      EK.forEach(function(k){ if(k[0] !== 'tot' && e[k[0]]){ cum[k[0]] = Number(e[k[0]][ix]); } });
+      EK.forEach(function(k){ if(cum[k[0]] != null) last = Math.max(last, cum[k[0]]); });
+      cum.tot = Math.max(tot, last);
+      var segs = [], prev = 0, reached = eh === 'tot' || cum[eh] != null;
+      if(reached) for(var q = 0; q <= hi; q++){ var kk = EK[q][0], c = cum[kk]; if(c == null){ if(kk === 'tot') c = prev; else continue; } if(kk === 'tot' && eh !== 'tot') continue; segs.push({ k:q, v:Math.max(c - prev, 0) }); prev = Math.max(c, prev); }
+      return { v:v, segs:segs, sum:prev, reached:reached };
+    });
+    var shown = list.filter(function(r){ return r.reached; }), mx = Math.max.apply(null, shown.map(function(r){ return r.sum; }).concat(1)), st = step(mx), top = Math.ceil(mx / st) * st;
+    $('ea-note').textContent = shown.length + ' of ' + list.length + ' long videos have reached ' + (eh === 'tot' ? 'today' : names[eh]) + '; the others are not shown yet. ' + (eh === 'tot' ? 'The last block is whatever came after the last full window we have for that video. ' : '') + 'Each colour is the part earned between two ages (hover a block). 12 hours is missing: Studio keeps no hourly history for videos already online.';
+    var n = list.length, rowH = 26, W = 1360, L = 360, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + v / top * w; };
+    var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('ea-title').textContent + '">';
+    for(var g = 0; g <= top + st / 2; g += st) o += '<line class="gl" x1="' + x(g) + '" x2="' + x(g) + '" y1="' + (T - 6) + '" y2="' + (H - B) + '"/><text x="' + x(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + num(g, 0) + '</text>';
+    list.forEach(function(r, i){
+      var y = T + i * rowH, ttl = r.v.title.length > 46 ? r.v.title.slice(0, 45) + '…' : r.v.title;
+      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end">' + dayName(r.v.published) + ' · ' + ttl.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>';
+      if(!r.reached){ o += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 4) + '" font-style="italic">not yet ' + names[eh] + ' old</text>'; return; }
+      var acc = 0;
+      r.segs.forEach(function(sg){ if(!sg.v) return; var k = EK[sg.k]; o += '<rect class="seg" x="' + x(acc) + '" y="' + (y + 3) + '" width="' + Math.max(x(acc + sg.v) - x(acc), 1) + '" height="' + (rowH - 6) + '" fill="' + k[2] + '"><title>' + r.v.title.replace(/&/g, '&amp;').replace(/</g, '&lt;') + ' · ' + k[1] + ': ' + num(sg.v, d) + ' ' + unit + '</title></rect>'; acc += sg.v; });
+      o += '<text class="vl" x="' + (x(acc) + 6) + '" y="' + (y + rowH / 2 + 4) + '">' + num(acc, d) + '</text>';
+    });
+    $('ea-chart').innerHTML = o + '</svg>';
+    $('ea-leg').innerHTML = EK.slice(0, hi + 1).map(function(k){ return '<span><i style="background:' + k[2] + '"></i>' + k[1] + '</span>'; }).join('');
+  }
   var MS = [{ f:'subs', t:500, l:'500 subscribers' }, { f:'subs', t:1000, l:'1,000 subscribers' }, { f:'hours', t:4000, l:'4,000 watch hours' }, { f:'hours', t:8000, l:'8,000 watch hours' }];
   function addDays(iso, k){ return new Date(new Date(iso + 'T12:00:00').getTime() + k * 864e5).toISOString().slice(0, 10); }
   function drawProj(){
@@ -318,6 +368,8 @@
   $('pj-presets').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; $('pj-g').value = b.dataset.g; drawProj(); });
   $('g1-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; g1 = b.dataset.g; try{ localStorage.setItem('rte-yt-g1', g1); }catch(e2){} draw(); });
   $('g2-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-g]'); if(!b) return; g2 = b.dataset.g; try{ localStorage.setItem('rte-yt-g2', g2); }catch(e2){} drawRel(); });
+  $('ea-metric').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; emetric = b.dataset.m; drawEarly(); });
+  $('ea-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-h]'); if(!b || b.disabled) return; eh = b.dataset.h; drawEarly(); });
   $('rv-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; rmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-rmetric', rmetric); }catch(e2){} drawRel(); });
   $('yt-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; metric = b.dataset.m; try{ localStorage.setItem('rte-yt-metric', metric); }catch(e2){} draw(); });
 
