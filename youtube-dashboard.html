@@ -284,11 +284,20 @@
     if(g === 'd') return rs;
     var out = [], idx = {};
     rs.forEach(function(r){ var k = bkey(r.day, g), o = idx[k];
-      if(!o){ o = idx[k] = { day:k, aud_new:null, aud_occ:null, aud_reg:null, b:[0, 0, 0, 0, 0, 0, 0] }; AF.forEach(function(f){ o[f] = 0; }); out.push(o); }
+      if(!o){ o = idx[k] = { day:k, _n:0, aud_new:null, aud_occ:null, aud_reg:null, b:[0, 0, 0, 0, 0, 0, 0] }; AF.forEach(function(f){ o[f] = 0; }); out.push(o); }
+      o._n++;
       AF.forEach(function(f){ o[f] += Number(r[f] || 0); });
       LAST.forEach(function(f){ if(r[f] != null) o[f] = Number(r[f]); });
       if(r.b) r.b.forEach(function(v, i){ o.b[i] += v; }); });
     return out;
+  }
+  function projExtra(bk, g, curVal){
+    if(g === 'd' || !bk.length || curVal <= 0) return 0;
+    var last = bk[bk.length - 1], have = last._n || 0;
+    if(!have) return 0;
+    var full = g === 'w' ? 7 : new Date(Number(last.day.slice(0, 4)), Number(last.day.slice(5, 7)), 0).getDate();
+    if(have >= full) return 0;
+    return curVal * (full / have - 1);
   }
   var AGE = [['0-1 day', '#0a7fd1'], ['1-2 days', '#2a9d5c'], ['2-5 days', '#e8710a'], ['5-10 days', '#f1c40f'], ['10-15 days', '#8e44ad'], ['15-30 days', '#c0392b'], ['30 days +', '#7f8c8d']];
   function ageBand(a){ return a < 1 ? 0 : a < 2 ? 1 : a < 5 ? 2 : a < 10 ? 3 : a < 15 ? 4 : a < 30 ? 5 : 6; }
@@ -375,7 +384,7 @@
       return;
     }
     if(m.age != null){
-      var tots = bk.map(function(r){ return r.b.reduce(function(a, c, k){ return a + (legOff.yt['age_' + k] ? 0 : c); }, 0); }), mxa = truncTop(tots), sta = step(mxa), topa = Math.ceil(mxa / sta) * sta, dd = m.d;
+      var tots = bk.map(function(r){ return r.b.reduce(function(a, c, k){ return a + (legOff.yt['age_' + k] ? 0 : c); }, 0); }), pExA = projExtra(bk, g1, tots[tots.length - 1]), mxa = truncTop(tots.concat(pExA ? [tots[tots.length - 1] + pExA] : [])), sta = step(mxa), topa = Math.ceil(mxa / sta) * sta, dd = m.d;
       var ya = function(v){ return T + h - Math.min(v, topa) / topa * h; }, sumA = tots.reduce(function(a, c){ return a + c; }, 0);
       var bandTot = [0, 0, 0, 0, 0, 0, 0]; bk.forEach(function(r){ r.b.forEach(function(v, i){ if(!legOff.yt['age_' + i]) bandTot[i] += v; }); });
       $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · each ' + unit + ' is split by how old the video was when it was watched (age on that day). Total ' + num(sumA, dd) + ': ' + AGE.map(function(a, i){ return a[0] + ' ' + num(sumA ? bandTot[i] / sumA * 100 : 0, 0) + '%'; }).join(', ') + '. Counts only the long videos known to the dashboard.' + read;
@@ -385,6 +394,11 @@
         var x = L + slot * i + (slot - bw) / 2, cx = x + bw / 2, acc = 0;
         r.b.forEach(function(v, k){ if(v <= 0 || legOff.yt['age_' + k]) return; var y1 = ya(acc + v), y0 = ya(acc); o += '<rect class="seg" x="' + x + '" y="' + y1 + '" width="' + bw + '" height="' + Math.max(y0 - y1, .5) + '" fill="' + AGE[k][1] + '"><title>' + lab(r.day, g1) + ' · ' + AGE[k][0] + ': ' + num(v, dd) + '</title></rect>'; acc += v; });
         if(acc) o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (ya(acc) - 5) + ') rotate(-90)">' + num(acc, dd) + '</text>' : '<text class="vl" x="' + cx + '" y="' + (ya(acc) - 6) + '" text-anchor="middle">' + num(acc, dd) + '</text>';
+        if(i === n - 1 && pExA > 0){
+          var py1 = ya(acc + pExA), py0 = ya(acc);
+          o += '<rect x="' + x + '" y="' + py1 + '" width="' + bw + '" height="' + Math.max(py0 - py1, 1) + '" fill="rgba(42,157,92,0.22)" stroke="#2a9d5c" stroke-width="2" stroke-dasharray="4 3"><title>Projected full ' + unit + ': ' + num(acc + pExA, dd) + '</title></rect>';
+          o += '<text class="vl" style="fill:#2a9d5c" x="' + cx + '" y="' + (py1 - 6) + '" text-anchor="middle">→ ' + num(acc + pExA, dd) + '</text>';
+        }
         o += xl(r, i); });
       $('yt-chart').innerHTML = o + '</svg>';
       renderLeg('yt-leg', 'yt', AGE.map(function(a, i){ return ['age_' + i, a[1], a[0]]; }), draw);
@@ -395,7 +409,8 @@
     var fromLong = bk.reduce(function(a, r){ return a + Number(r.long_subs); }, 0);
     var nuT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.nu]; }, 0) : 0, deT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.de]; }, 0) : 0, dn = m.nu === 'sub_hours' || m.nu === 'long_hours' ? 1 : 0;
     $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · ' + (ratio ? 'overall ' + num(deT ? nuT / deT : 0, 1) + ' views per watch hour (' + num(nuT, 0) + ' views, ' + num(deT, 1) + ' hours, long videos only); the orange line is the average since the start' : pct ? 'overall ' + num(deT ? nuT / deT * 100 : 0, 1) + '% (' + num(nuT, dn) + ' of ' + num(deT, dn) + ' ' + (m.nu === 'sub_hours' ? 'hours' : 'views') + ', long videos only); the orange line is the share since the start' : 'total ' + num(sum, m.d) + (mem ? ' net new members (whole channel), ' + num(fromLong, 0) + ' of them from long videos' : ' (long videos only, no Shorts)') + ' · average ' + num(sum / n, 1) + ' a ' + unit) + read;
-    var mx = truncTop(vals), st = step(mx), top = Math.ceil(mx / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
+    var pEx = (!pct && !ratio) ? projExtra(bk, g1, vals[vals.length - 1]) : 0;
+    var mx = truncTop(vals.concat(pEx ? [vals[vals.length - 1] + pEx] : [])), st = step(mx), top = Math.ceil(mx / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
     var y = function(v){ return T + h - (Math.min(v, top) - low) / (top - low) * h; };
     o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
     var sfx = pct ? '%' : '';
@@ -405,6 +420,11 @@
       if(!legOff.yt.bar){
         o += '<rect class="col" x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + Math.abs(y(v) - y(0)) + '" rx="2"><title>' + lab(r.day, g1) + ': ' + num(v, m.d) + sfx + '</title></rect>';
         if(v) o += vert ? '<text class="vl" transform="translate(' + (cx + 4) + ' ' + (yy - 5) + ') rotate(-90)">' + num(v, m.d) + sfx + '</text>' : '<text class="vl" x="' + cx + '" y="' + (yy - 6) + '" text-anchor="middle">' + num(v, m.d) + sfx + '</text>';
+        if(i === n - 1 && pEx > 0){
+          var py = y(v + pEx);
+          o += '<rect x="' + x + '" y="' + py + '" width="' + bw + '" height="' + Math.max(yy - py, 1) + '" fill="rgba(42,157,92,0.22)" stroke="#2a9d5c" stroke-width="2" stroke-dasharray="4 3" rx="2"><title>Projected full ' + unit + ': ' + num(v + pEx, m.d) + sfx + '</title></rect>';
+          o += '<text class="vl" style="fill:#2a9d5c" x="' + cx + '" y="' + (py - 6) + '" text-anchor="middle">→ ' + num(v + pEx, m.d) + sfx + '</text>';
+        }
       }
       o += xl(r, i);
     });
