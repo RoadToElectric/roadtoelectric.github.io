@@ -526,6 +526,17 @@
   }
   var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb' };
   function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
+  function shortTitle(t){
+    var sj = subjectOf(t), tr = /truck/i.test(t);
+    if(ISO[sj]) return sj + ': ' + (tr ? 'Trucks' : 'Cars');
+    if(/oil\b/i.test(t)) return 'Energy: Oil';
+    if(/coal/i.test(t)) return 'Energy: Coal';
+    if(/clean power|renewable/i.test(t)) return 'Energy: Clean Power';
+    if(/electricity|gasoline/i.test(t)) return 'Energy: Power';
+    if(/lost decade/i.test(t)) return 'Lost Decade';
+    if(sj === 'Regions') return tr ? 'Regions: Trucks' : 'Regions: Cars';
+    return t.length > 26 ? t.slice(0, 25) + '…' : t;
+  }
   var DCOL = ['#0a7fd1', '#2a9d5c', '#e8710a', '#8e44ad', '#c0392b'];
   function drawEarly(){
     var hrs = emetric === 'hours', ix = hrs ? 1 : 0, unit = hrs ? 'hours' : 'views', d = hrs ? 1 : 0, last = /^l\d$/.test(eh), subj = emode === 'subject';
@@ -565,15 +576,15 @@
     var shown = list.filter(function(r){ return r.reached; }), mx = truncTop(shown.map(function(r){ return r.sum; })), st = (!hrs && mx >= 2000) ? 1000 : step(mx), top = Math.ceil(mx / st) * st;
     var cnt = subj ? vids.length : shown.length;
     $('ea-note').textContent = (last ? 'Views of the day(s) ' + KEYS.map(function(k){ return k[1]; }).reverse().join(', ') + ' only, split by day: this shows which videos, old ones included, bring the traffic of the last days. ' : subj ? 'Videos grouped by subject (one line per country, then Energy, Regions and Other, sorted from the title), up to ' + (eh === 'tot' ? 'today' : names[eh]) + '; videos that have not reached that age yet are left out. ' : shown.length + ' of ' + list.length + ' long videos have reached ' + (eh === 'tot' ? 'today' : names[eh]) + '; the others are not shown yet. ' + (eh === 'tot' ? 'The last block is whatever came after the last full window we have for that video. ' : '') + 'Each colour is the part earned between two ages (hover a block). ') + '12 hours is missing: Studio keeps no hourly history for videos already online.';
-    var n = list.length, rowH = 26, W = 1360, L = 392, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + Math.min(v, top) / top * w; }, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var n = list.length, rowH = 26, W = 1360, L = 210, R = 70, T = 30, B = 10, H = T + n * rowH + B, w = W - L - R, x = function(v){ return L + Math.min(v, top) / top * w; }, esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
     var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + $('ea-title').textContent + '">';
     for(var g = 0; g <= top + st / 2; g += st) o += '<line class="gl" x1="' + x(g) + '" x2="' + x(g) + '" y1="' + (T - 6) + '" y2="' + (H - B) + '"/><text x="' + x(g) + '" y="' + (T - 12) + '" text-anchor="middle">' + num(g, 0) + '</text>';
     list.forEach(function(r, i){
       var y = T + i * rowH, nm;
       var fl = subj ? (ISO[r.name] || '') : flagOf(r.v.title);
       if(subj) nm = r.name + ' · ' + r.n + ' video' + (r.n > 1 ? 's' : '');
-      else nm = dayName(r.v.published) + ' · ' + (r.v.title.length > 46 ? r.v.title.slice(0, 45) + '…' : r.v.title);
-      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj ? ' style="font-weight:800"' : '') + '>' + esc(nm) + (subj ? '<title>' + esc(r.titles.join('\n')) + '</title>' : '') + '</text>';
+      else nm = dayName(r.v.published) + ' · ' + shortTitle(r.v.title);
+      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj ? ' style="font-weight:800"' : '') + '>' + esc(nm) + '<title>' + esc(subj ? r.titles.join('\n') : r.v.title) + '</title></text>';
       if(fl) o += '<image class="fg" href="https://flagcdn.com/w20/' + fl + '.png" x="8" y="' + (y + rowH / 2 - 7) + '" width="20" height="14"/>';
       if(!r.reached){ o += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 4) + '" font-style="italic">not yet ' + names[eh] + ' old</text>'; return; }
       var acc = 0;
