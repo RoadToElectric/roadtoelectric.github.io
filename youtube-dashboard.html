@@ -387,7 +387,7 @@
       return;
     }
     if(m.age != null){
-      var tots = bk.map(function(r){ return r.b.reduce(function(a, c, k){ return a + (legOff.yt['age_' + k] ? 0 : c); }, 0); }), pExA = projExtra(bk, g1, tots[tots.length - 1]), allA = tots.concat(pExA ? [tots[tots.length - 1] + pExA] : []), mxa = g1 === 'd' ? truncTop(allA) : Math.max.apply(null, allA.concat(1)), sta = step(mxa), topa = Math.ceil(mxa / sta) * sta, dd = m.d;
+      var tots = bk.map(function(r){ return r.b.reduce(function(a, c, k){ return a + (legOff.yt['age_' + k] ? 0 : c); }, 0); }), pExA = projExtra(bk, g1, tots[tots.length - 1]), allA = tots.concat(pExA ? [tots[tots.length - 1] + pExA] : []), mxa = Math.max.apply(null, allA.concat(1)), sta = step(mxa), topa = Math.ceil(mxa / sta) * sta, dd = m.d;
       var ya = function(v){ return T + h - Math.min(v, topa) / topa * h; }, sumA = tots.reduce(function(a, c){ return a + c; }, 0);
       var bandTot = [0, 0, 0, 0, 0, 0, 0]; bk.forEach(function(r){ r.b.forEach(function(v, i){ if(!legOff.yt['age_' + i]) bandTot[i] += v; }); });
       $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · each ' + unit + ' is split by how old the video was when it was watched (age on that day). Total ' + num(sumA, dd) + ': ' + AGE.map(function(a, i){ return a[0] + ' ' + num(sumA ? bandTot[i] / sumA * 100 : 0, 0) + '%'; }).join(', ') + '. Counts only the long videos known to the dashboard.' + read;
@@ -413,7 +413,7 @@
     var nuT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.nu]; }, 0) : 0, deT = (pct || ratio) ? bk.reduce(function(a, r){ return a + r[m.de]; }, 0) : 0, dn = m.nu === 'sub_hours' || m.nu === 'long_hours' ? 1 : 0;
     $('yt-note').textContent = lab(bk[0].day, g1) + ' to ' + lab(bk[n - 1].day, g1) + ' · ' + (ratio ? 'overall ' + num(deT ? nuT / deT : 0, 1) + ' views per watch hour (' + num(nuT, 0) + ' views, ' + num(deT, 1) + ' hours, long videos only); the orange line is the average since the start' : pct ? 'overall ' + num(deT ? nuT / deT * 100 : 0, 1) + '% (' + num(nuT, dn) + ' of ' + num(deT, dn) + ' ' + (m.nu === 'sub_hours' ? 'hours' : 'views') + ', long videos only); the orange line is the share since the start' : 'total ' + num(sum, m.d) + (mem ? ' net new members (whole channel), ' + num(fromLong, 0) + ' of them from long videos' : ' (long videos only, no Shorts)') + ' · average ' + num(sum / n, 1) + ' a ' + unit) + read;
     var pEx = (!pct && !ratio) ? projExtra(bk, g1, vals[vals.length - 1]) : 0;
-    var allV = vals.concat(pEx ? [vals[vals.length - 1] + pEx] : []), mx = g1 === 'd' ? truncTop(allV) : Math.max.apply(null, allV.concat(1)), st = step(mx), top = Math.ceil(mx / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
+    var allV = vals.concat(pEx ? [vals[vals.length - 1] + pEx] : []), mx = Math.max.apply(null, allV.concat(1)), st = step(mx), top = Math.ceil(mx / st) * st, low = Math.floor(Math.min.apply(null, vals.concat(0)) / st) * st;
     var y = function(v){ return T + h - (Math.min(v, top) - low) / (top - low) * h; };
     o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
     var sfx = pct ? '%' : '';
