@@ -75,6 +75,9 @@
   #pj-table th, #vt-table th{ text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
   #pj-table td, #vt-table td{ padding:6px 8px; border-bottom:1px solid var(--border); font-variant-numeric:tabular-nums; }
   #vt-table th.num, #vt-table td.num{ text-align:right; }
+  #vt-table th[data-col]{ cursor:pointer; user-select:none; }
+  #vt-table th[data-col]:hover{ color:var(--text); }
+  #vt-table th.on{ color:var(--accent); }
   #vt-table tbody tr:hover{ background:var(--bg); }
   #vt-table .vt-vid{ display:flex; align-items:center; gap:6px; min-width:220px; }
   #vt-table .vt-vid img{ width:20px; height:14px; flex:0 0 auto; border-radius:2px; }
@@ -237,7 +240,7 @@
   'use strict';
   var RPC = 'https://rtmlxvjpjxcvjdykrkvm.supabase.co/rest/v1/rpc/youtube_dashboard', API = 'sb_publishable_RU6wsMy6kxytGFfsMR4l6w_uSSntvgP';
   var $ = function(id){ return document.getElementById(id); };
-  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5', emode = 'video', esort = 'date', vh = 'tot', vmode = 'video', vsort = 'date', fCountry = 'all', fDur = 'tot', fPeriod = 'all', fMem = 'all', legOff = { yt:{}, rv:{}, ag:{}, ea:{}, pj:{} };
+  var key = '', rows = [], vids = [], readAt = null, metric = 'views', rmetric = 'views', pmetric = 'members', g1 = 'd', g2 = 'd', emetric = 'views', eh = 'd5', emode = 'video', esort = 'date', vh = 'tot', vmode = 'video', vsort = 'date', vcol = 'date', vdir = -1, fCountry = 'all', fDur = 'tot', fPeriod = 'all', fMem = 'all', legOff = { yt:{}, rv:{}, ag:{}, ea:{}, pj:{} };
   try{ metric = localStorage.getItem('rte-yt-metric') || 'views'; rmetric = localStorage.getItem('rte-yt-rmetric') || 'views'; pmetric = localStorage.getItem('rte-yt-pmetric') || 'members'; g1 = localStorage.getItem('rte-yt-g1') || 'd'; g2 = localStorage.getItem('rte-yt-g2') || 'd'; }catch(e){}
   try{ key = localStorage.getItem('rte-stats-key') || ''; }catch(e){}
 
@@ -624,7 +627,7 @@
   }
   var drawProjBase = drawProj;
   drawProj = function(){ drawProjBase(); drawCards(); };
-  var MS = [{ f:'subs', t:500, l:'500 members' }, { f:'subs', t:1000, l:'1,000 members' }, { f:'hours', t:4000, l:'4,000 watch hours' }, { f:'hours', t:8000, l:'8,000 watch hours' }];
+  var MS = [{ f:'subs', t:500, l:'500 members' }, { f:'subs', t:1000, l:'1,000 members' }, { f:'hours', t:3000, l:'3,000 watch hours' }, { f:'hours', t:4000, l:'4,000 watch hours' }, { f:'hours', t:8000, l:'8,000 watch hours' }];
   function addDays(iso, k){ return new Date(new Date(iso + 'T12:00:00').getTime() + k * 864e5).toISOString().slice(0, 10); }
   function drawProj(){
     var n = rows.length, f = pmetric;
@@ -691,8 +694,16 @@
   $('f-durations').addEventListener('click', function(e){ var b = e.target.closest('[data-d]'); if(!b) return; fDur = b.dataset.d; Array.prototype.forEach.call(document.querySelectorAll('#f-durations [data-d]'), function(x){ x.classList.toggle('on', x.dataset.d === fDur); }); if(fDur !== 'l7'){ eh = fDur; vh = fDur; } drawAll(); });
   $('f-periods').addEventListener('click', function(e){ var b = e.target.closest('[data-p]'); if(!b) return; fPeriod = b.dataset.p; Array.prototype.forEach.call(document.querySelectorAll('#f-periods [data-p]'), function(x){ x.classList.toggle('on', x.dataset.p === fPeriod); }); drawAll(); });
   $('f-members').addEventListener('click', function(e){ var b = e.target.closest('[data-mv]'); if(!b) return; fMem = b.dataset.mv; Array.prototype.forEach.call(document.querySelectorAll('#f-members [data-mv]'), function(x){ x.classList.toggle('on', x.dataset.mv === fMem); }); drawAll(); });
-  $('vt-mode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(b.dataset.o) vmode = b.dataset.o; if(b.dataset.s) vsort = b.dataset.s; drawTable(); });
+  $('vt-mode').addEventListener('click', function(e){ var b = e.target.closest('button'); if(!b) return; if(b.dataset.o) vmode = b.dataset.o; if(b.dataset.s){ vsort = b.dataset.s; vcol = vsort === 'nb' ? 'hours' : 'date'; vdir = -1; } drawTable(); });
   $('vt-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-h]'); if(!b || b.disabled) return; vh = b.dataset.h; drawTable(); });
+  $('vt-table').addEventListener('click', function(e){
+    var th = e.target.closest('th[data-col]'); if(!th) return;
+    var c = th.dataset.col;
+    if(vcol === c) vdir = -vdir;
+    else { vcol = c; vdir = c === 'title' ? 1 : -1; }
+    vsort = vcol === 'date' ? 'date' : 'nb';
+    drawTable();
+  });
   function winVal(v, h, ix, lastDays){
     if(/^l\d$/.test(h)){
       var s = 0; lastDays.forEach(function(dk){ if(v.daily && v.daily[dk]) s += Number(v.daily[dk][ix] || 0); });
@@ -742,29 +753,57 @@
       order.sort(function(a, b){ return (vsort === 'nb' ? 0 : (special[a.title] || 0) - (special[b.title] || 0)) || b.hours - a.hours; });
       list = order.map(function(g){
         return {
-          date:g.n + ' video' + (g.n > 1 ? 's' : ''), title:g.title, flag:g.flag, reached:true,
+          date:g.n + ' video' + (g.n > 1 ? 's' : ''), n:g.n, title:g.title, flag:g.flag, reached:true,
           views:g.views, hours:g.hours, sub_hours:g.sub_hours, occ_hours:g.hasOcc ? g.occ_hours : null,
           ctr:g.ctrN ? g.ctrSum / g.ctrN : null, impressions:g.hasImp ? g.impressions : null,
           likes:g.hasLikes ? g.likes : null, subs:g.hasSubs ? g.subs : null, comments:g.hasCom ? g.comments : null
         };
       });
-    } else if(vsort === 'nb'){
-      list.sort(function(a, b){ return (b.reached ? 1 : 0) - (a.reached ? 1 : 0) || b.hours - a.hours; });
-    } else {
-      list.sort(function(a, b){ return b.date.localeCompare(a.date); });
     }
-    var esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    list.forEach(function(r){
+      r.vph = r.hours ? r.views / r.hours : null;
+      r.subPct = r.hours ? r.sub_hours / r.hours * 100 : null;
+      r.occPct = r.hours && r.occ_hours != null ? r.occ_hours / r.hours * 100 : null;
+      r.dispTitle = subj ? r.title : shortTitle(r.title);
+    });
+    list.sort(function(a, b){
+      if(!subj && vcol !== 'date' && vcol !== 'title' && a.reached !== b.reached) return (b.reached ? 1 : 0) - (a.reached ? 1 : 0);
+      if(vcol === 'date') return subj ? (a.n - b.n) * vdir : a.date.localeCompare(b.date) * vdir;
+      if(vcol === 'title') return a.dispTitle.localeCompare(b.dispTitle) * vdir;
+      var av = a[vcol], bv = b[vcol];
+      if(av == null && bv == null) return 0;
+      if(av == null) return 1;
+      if(bv == null) return -1;
+      return (av - bv) * vdir;
+    });
+    var esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
     var dash = function(v, d, sfx){ return v == null ? '—' : num(v, d) + (sfx || ''); };
     $('vt-note').textContent = (subj ? list.length + ' subjects' : list.length + ' long videos') + ' · showing ' + names[vh] + ' for hours and views; lifetime columns show total video values when available in the database.';
-    var head = '<thead><tr><th>' + (subj ? 'Videos' : 'Date') + '</th><th>' + (subj ? 'Subject' : 'Video') + '</th><th class="num">NB HOURS</th><th class="num">VIEWS</th><th class="num">NB VIEWS / 1 HOUR OF VIEWING</th><th class="num">CLICK %</th><th class="num">NB OF THUMBNAILS IMPRESSIONS</th><th class="num">% OCCASIONAL HOURS</th><th class="num">% MEMBERS HOURS</th><th class="num">NB LIKES</th><th class="num">NB MEMBERS</th><th class="num">NB COMMENTS</th></tr></thead>';
+    var cols = [
+      ['date', subj ? 'Videos' : 'Date', 0],
+      ['title', subj ? 'Subject' : 'Video', 0],
+      ['hours', 'NB HOURS', 1],
+      ['views', 'VIEWS', 1],
+      ['vph', 'NB VIEWS / 1 HOUR OF VIEWING', 1],
+      ['ctr', 'CLICK %', 1],
+      ['impressions', 'NB OF THUMBNAILS IMPRESSIONS', 1],
+      ['occPct', '% OCCASIONAL HOURS', 1],
+      ['subPct', '% MEMBERS HOURS', 1],
+      ['likes', 'NB LIKES', 1],
+      ['subs', 'NB MEMBERS', 1],
+      ['comments', 'NB COMMENTS', 1]
+    ];
+    var head = '<thead><tr>' + cols.map(function(c){
+      var cls = (c[2] ? 'num' : '') + (vcol === c[0] ? ' on' : '');
+      var arr = vcol === c[0] ? (vdir > 0 ? ' ▲' : ' ▼') : '';
+      return '<th' + (cls ? ' class="' + cls.trim() + '"' : '') + ' data-col="' + c[0] + '">' + c[1] + arr + '</th>';
+    }).join('') + '</tr></thead>';
     var body = list.map(function(r){
-      var vph = r.hours ? r.views / r.hours : 0;
-      var subPct = r.hours ? r.sub_hours / r.hours * 100 : null;
-      var occPct = r.hours && r.occ_hours != null ? r.occ_hours / r.hours * 100 : null;
       var fl = r.flag ? '<img src="https://flagcdn.com/w20/' + r.flag + '.png" alt="">' : '';
       var dt = subj ? r.date : dayName(r.date);
-      if(!r.reached) return '<tr><td>' + dt + '</td><td><div class="vt-vid">' + fl + '<span>' + esc(r.title) + '</span></div></td><td colspan="10" style="color:var(--text-muted);font-style:italic">not yet ' + names[vh] + ' old</td></tr>';
-      return '<tr><td>' + dt + '</td><td><div class="vt-vid">' + fl + '<span>' + esc(r.title) + '</span></div></td><td class="num">' + num(r.hours, 1) + '</td><td class="num">' + num(r.views, 0) + '</td><td class="num">' + num(vph, 1) + '</td><td class="num">' + dash(r.ctr, 1, '%') + '</td><td class="num">' + dash(r.impressions, 0) + '</td><td class="num">' + dash(occPct, 1, '%') + '</td><td class="num">' + dash(subPct, 1, '%') + '</td><td class="num">' + dash(r.likes, 0) + '</td><td class="num">' + dash(r.subs, 0) + '</td><td class="num">' + dash(r.comments, 0) + '</td></tr>';
+      var ttl = '<div class="vt-vid" title="' + esc(r.title) + '">' + fl + '<span>' + esc(r.dispTitle) + '</span></div>';
+      if(!r.reached) return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td colspan="10" style="color:var(--text-muted);font-style:italic">not yet ' + names[vh] + ' old</td></tr>';
+      return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td class="num">' + num(r.hours, 1) + '</td><td class="num">' + num(r.views, 0) + '</td><td class="num">' + dash(r.vph, 1) + '</td><td class="num">' + dash(r.ctr, 1, '%') + '</td><td class="num">' + dash(r.impressions, 0) + '</td><td class="num">' + dash(r.occPct, 1, '%') + '</td><td class="num">' + dash(r.subPct, 1, '%') + '</td><td class="num">' + dash(r.likes, 0) + '</td><td class="num">' + dash(r.subs, 0) + '</td><td class="num">' + dash(r.comments, 0) + '</td></tr>';
     }).join('');
     $('vt-table').innerHTML = head + '<tbody>' + body + '</tbody>';
   }
