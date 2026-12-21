@@ -530,7 +530,7 @@
   var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb' };
   function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
   function shortTitle(t){
-    var sj = subjectOf(t), tr = /truck/i.test(t);
+    var sj = subjectOf(t), tr = /truck|vans?\b/i.test(t);
     if(ISO[sj]) return sj + ': ' + (tr ? 'Trucks' : 'Cars');
     if(/oil\b/i.test(t)) return 'Energy: Oil';
     if(/coal/i.test(t)) return 'Energy: Coal';
