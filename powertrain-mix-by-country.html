@@ -589,8 +589,8 @@ const MONTHLY_DATA = {
       "Norway": [20196,45,313,0,18,97,20669],
       // AAA DATA / PFA 2026-12-01, new passenger cars, total 150,187: electric 70,773 (also PFA's YTD difference); PHEV 9,665; HEV = full 27,712 + micro 20,937; petrol 13,592; diesel 2,150 (as reported by Journal Auto); others = LPG 3,975 + EREV 1,383, EREV derived as the remainder (re-check against the AAA DATA release)
       "France": [70773,9665,48649,5358,13592,2150,150187],
-      // PROVISIONAL: BOVAG / RAI Vereniging / RDC 2026-12-01: total 36,286, BEV 20,915, petrol 1,991, diesel 120, LPG 87 (others 88 with 1 unlisted) exact; hybrids 13,172 published as one figure, split PHEV 6,121 / HEV 7,051 with the ratio in the RDW open register pulled 2026-12-01 (OVC-HEV 6,128, NOVC-HEV 7,059). TO CORRECT with ACEA (2026-12-22)
-      "Netherlands": [20915,6121,7051,88,1991,120,36286],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 20,915; PHEV 6,137; HEV (full + mild) 7,035; Petrol 1,991; Diesel 120; Others 88. Replaces the PROVISIONAL row with ACEA exact counts.
+      "Netherlands": [20915,6137,7035,88,1991,120,36286],
       // ANFAC 2026-12-01 (DGT data via IEA): turismos 103,489; gasolina 19,117 and diesel 2,126 (NP-Matriculaciones-Noviembre-2026, pp. 9-10); BEV 18,641 and PHEV 14,253 exact (electrificados release); HEV = the stated 44.02% share (45,556); others = remainder (gas 3.67% and other, 3,796)
       "Spain": [18641,14253,45556,3796,19117,2126,103489],
       // auto-schweiz MOFIS xlsx MOFISPW2026_11 (sheet Nov., published 2026-12-01): BEV=Elektrisch, PHEV=Plug-In PHEV+REX, HEV=Hybrid HEV+MHEV, others=CNG 0 + Wasserstoff 0 + Diverse 2; sums exactly to the sheet total 20,886; temporary pending ACEA (2026-12-22)
@@ -601,8 +601,8 @@ const MONTHLY_DATA = {
       "Italy": [9760,16708,63521,0,35397,7088,132474],
       // FENALCO-ANDI joint bulletin 'Vehiculos nuevos Noviembre 2026' (RUNT registrations, andi.com.co/Uploads/11. INFORME SECTOR AUTOMOTOR NOV2026_PRENSA.pdf, posted 2026-12-02): total 33,452 (+40.6% vs Nov 2025), electric 4,274, hybrids 12,654; petrol = residual (total - BEV - HEV); PHEV/diesel not reported. Jan-Nov per the bulletin 312,839 total / 48,661 electric (monthly sums match)
       "Colombia": [4274,0,12654,0,16524,0,33452],
-      // PROVISIONAL (estimated 2026-12-02 at the user's request; to be corrected with ACEA 2026-12-22): FEBIAC/FPS Mobility release of 2026-12-01: total 29,559 (+5.3%) exact; BEV 51.7% (15,282), petrol 26.2% (7,744), diesel about 1% (296) and LPG 1.21% (358, in others) from the stated shares; the remaining 5,879 hybrids are split PHEV 2,280 / HEV 3,599 with the August-October ACEA ratio (38.8% plug-in)
-      "Belgium": [15282,2280,3599,358,7744,296,29559],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 15,295; PHEV 1,989; HEV (full + mild) 3,098; Petrol 8,269; Diesel 471; Others 437. Replaces the PROVISIONAL row with ACEA exact counts.
+      "Belgium": [15295,1989,3098,437,8269,471,29559],
       // SMMT press release 4 Dec 2026 (Record EV share in November as manufacturers push to hit targets), NOVEMBER CAR REGISTRATION BY FUEL TYPE table (Cars_11_2026 zip): total 159,681 (+5.6%), BEV 54,711 (34.3%, record share), PHEV 24,524, HEV 19,206, petrol 55,187, diesel 6,053; petrol and diesel include mild hybrids (MHEV) as SMMT prints them, same mapping as October; sums exactly to the published total. SMMT's own Jan-Nov BEV 558,516 vs this site's monthly sum: SMMT revises earlier months.
       "United Kingdom": [54711,24524,19206,0,55187,6053,159681],
       // source: KBA (Kraftfahrt-Bundesamt) Pressemitteilung Nr. 48/2026 of 2026-12-03 (Fahrzeugzulassungen im November 2026): total 261,709, BEV 99,389 (38.0%), hybrid total 97,229 of which PHEV 31,578 -> HEV = 97,229-31,578 = 65,651; LPG 1,896. Petrol 39,360 and diesel 23,823 are not printed in the PM (shares only, 15.0% / 9.1%); counts taken from a press report of the KBA release (cleanthinking.de) and cross-checked against KBA's stated year-on-year changes vs Nov 2025 (-35.5% / -19.2%); Others = LPG 1,896 + 12 residual to KBA's total. FZ 10 / FZ 28 tables not online on 2026-12-04: re-check petrol/diesel/others against them.
@@ -621,8 +621,8 @@ const MONTHLY_DATA = {
       "Poland": [3193,5406,27003,2049,14937,3367,55955],
       // ANFAVEA Carta 487 (Dec 2026) page 6, light vehicles by fuel, November column: Eletrico 22,814; Hibrido Plugin 22,011; Hibrido 19,283; petrol = Gasolina 5,620 + Etanol 987 + Flex 173,664; Diesel 18,476; total 262,855 (October column equals the loaded Carta 486 figures)
       "Brazil": [22814,22011,19283,0,180271,18476,262855],
-      // PROVISIONAL until ACEA (22 Dec 2026). Statistik Austria Kfz-Neuzulassungen November 2026 (10 Dec): 25,669 cars; Elektro 9,485; Benzin 4,201; Diesel 2,006; Andere 2; hybrids Benzin/Elektro 9,122 + Diesel/Elektro 853 = 9,975 split PHEV/HEV with ACEA's October ratio (3,420 : 6,380)
-      "Austria": [9485,3481,6494,2,4201,2006,25669],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 9,485; PHEV 2,813; HEV (full + mild) 7,162; Petrol 4,201; Diesel 2,006; Others 2. Replaces the PROVISIONAL row with ACEA exact counts.
+      "Austria": [9485,2813,7162,2,4201,2006,25669],
       // JPJ new registrations, data.gov.my cars_2026.parquet read 2026-12-11 (rows to 2026-11-30): 71,649; BEV = electric 3,798; HEV = hybrid_petrol 5,736 + hybrid_diesel 3 (PHEV inside hybrid); petrol 57,966; diesel = diesel 118 + greendiesel 4,028. Late registrations will still add a little.
       "Malaysia": [3798,0,5739,0,57966,4146,71649],
       // naamsa Industry Total, November 2026 = 57,659 (1 Dec 2026 release, all segments; passenger cars 41,363) is REAL. PROVISIONAL powertrain split: naamsa gives the NEV split one month late, so BEV/PHEV/HEV are October's split scaled to November's total -- TO CORRECT from the December release (~5 Jan 2027, Jan-Nov NEV minus Jan-Oct 25,861). Petrol = residual.
@@ -653,19 +653,47 @@ const MONTHLY_DATA = {
       "Kazakhstan": [236,862,238,0,21592,0,22928],
       // ProAuto (17 Dec 2026): 827 new passenger cars; EV 27, PHEV 58, MHEV 226 + FHEV 69; petrol/diesel not split -> Others.
       "Bosnia-Herzegovina": [27,58,295,447,0,0,827],
-      // PROVISIONAL: SDA via evstats.org November edition: total 18630, BEV 1812, PHEV 1028; HEV/petrol/diesel/others split with October shares until ACEA (22 Dec).
-      "Czechia": [1812,1028,4803,506,7629,2852,18630],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 1,812; PHEV 1,028; HEV (full + mild) 5,232; Petrol 6,945; Diesel 3,043; Others 570. Replaces the PROVISIONAL row with ACEA exact counts.
+      "Czechia": [1812,1028,5232,570,6945,3043,18630],
       // LTA DataMall M03, November 2026 (read 2026-12-17): 4529 new cars, exact.
       "Singapore": [2946,212,1098,0,273,0,4529],
       // DNA customs open data 2026_NOVIEMBRE_Nivel_Item.csv, HS 8703 new imports: 5786. Same method as earlier months.
       "Paraguay": [308,454,1461,102,2917,544,5786],
-      // SEAA (seaa.gr) November 2026: total, BEV and PHEV exact; HEV/petrol/diesel/others PROVISIONAL at October shares until ACEA.
-      "Greece": [1751,1174,6643,585,1319,113,11585]
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 1,751; PHEV 1,174; HEV (full + mild) 6,767; Petrol 1,221; Diesel 75; Others 597. Replaces the PROVISIONAL row with ACEA exact counts.
+      "Greece": [1751,1174,6767,597,1221,75,11585],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 869; PHEV 571; HEV (full + mild) 377; Petrol 2,859; Diesel 382; Others 0.
+      "Bulgaria": [869,571,377,0,2859,382,5058],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 352; PHEV 465; HEV (full + mild) 1,619; Petrol 1,011; Diesel 476; Others 47.
+      "Croatia": [352,465,1619,47,1011,476,3970],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 67; PHEV 104; HEV (full + mild) 572; Petrol 280; Diesel 2; Others 0.
+      "Cyprus": [67,104,572,0,280,2,1025],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 188; PHEV 174; HEV (full + mild) 616; Petrol 201; Diesel 157; Others 0.
+      "Estonia": [188,174,616,0,201,157,1336],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 1,158; PHEV 1,382; HEV (full + mild) 6,055; Petrol 2,451; Diesel 1,052; Others 173.
+      "Hungary": [1158,1382,6055,173,2451,1052,12271],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 333; PHEV 28; HEV (full + mild) 54; Petrol 7; Diesel 16; Others 0.
+      "Iceland": [333,28,54,0,7,16,438],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 480; PHEV 332; HEV (full + mild) 169; Petrol 126; Diesel 255; Others 0.
+      "Ireland": [480,332,169,0,126,255,1362],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 399; PHEV 305; HEV (full + mild) 0; Petrol 772; Diesel 186; Others 84. ACEA reports no separate hybrid-electric figure for Latvia (dash), so HEV = 0.
+      "Latvia": [399,305,0,84,772,186,1746],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 519; PHEV 554; HEV (full + mild) 1,689; Petrol 376; Diesel 269; Others 91.
+      "Lithuania": [519,554,1689,91,376,269,3498],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 273; PHEV 61; HEV (full + mild) 182; Petrol 72; Diesel 22; Others 0.
+      "Malta": [273,61,182,0,72,22,610],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 8,364; PHEV 2,757; HEV (full + mild) 3,289; Petrol 1,827; Diesel 456; Others 1,722.
+      "Portugal": [8364,2757,3289,1722,1827,456,18415],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 2,079; PHEV 0; HEV (full + mild) 8,448; Petrol 1,471; Diesel 606; Others 2,681. ACEA reports no separate plug-in-hybrid figure for Romania (dash), so PHEV = 0.
+      "Romania": [2079,0,8448,2681,1471,606,15285],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 853; PHEV 474; HEV (full + mild) 2,454; Petrol 2,447; Diesel 750; Others 188.
+      "Slovakia": [853,474,2454,188,2447,750,7166],
+      // ACEA press release 'New car registrations: +5.6% in November 2026 year-to-date; battery-electric 24.2% market share' (acea.auto, 22 Dec 2026, data from national associations / Mobility Global), MONTHLY table, passenger cars -- exact counts: BEV 1,221; PHEV 230; HEV (full + mild) 752; Petrol 1,976; Diesel 410; Others 244.
+      "Slovenia": [1221,230,752,244,1976,410,4833]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17192,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232,      "Paraguay":84,      "Greece":790},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17086,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232,      "Paraguay":84,      "Greece":790,      "Bulgaria":228,      "Croatia":157,      "Cyprus":63,      "Estonia":65,      "Hungary":852,      "Iceland":879,      "Ireland":348,      "Latvia":102,      "Lithuania":248,      "Malta":288,      "Portugal":5341,      "Romania":1052,      "Slovakia":472,      "Slovenia":629,      "Czechia":1143},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35601,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395,      "Paraguay":2761,      "Greece":10458}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35251,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395,      "Paraguay":2761,      "Greece":10458,      "Bulgaria":4062,      "Croatia":4070,      "Cyprus":990,      "Estonia":1184,      "Hungary":10754,      "Iceland":1404,      "Ireland":838,      "Latvia":1721,      "Lithuania":3585,      "Malta":600,      "Portugal":16459,      "Romania":13882,      "Slovakia":8608,      "Slovenia":4860,      "Czechia":21317}
   },
   "2026-10": {
     label: "October 2026",
@@ -1995,35 +2023,35 @@ const MONTHLY_DATA = {
       "Ecuador": [13713,0,30142,0,71098,40377,155330],
       "Malaysia": [61928,0,50954,1,638626,36904,788413],
       // source: world_auto_sales_annual, period_type='YTD' — each country summed only through its own latest available month/quarter (see asOf below), not a fixed common cutoff
-      "Austria": [81091,34127,83625,4,65979,26125,290951],
-      "Belgium": [156020,22491,48749,3554,141622,9446,381882],
-      "Bulgaria": [4359,1627,2896,5,32550,3676,45113],
+      "Austria": [81091,33459,84293,4,65979,26125,290951],
+      "Belgium": [156002,23124,42924,3756,146454,9622,381882],
+      "Bulgaria": [5267,2199,3273,5,34538,4889,50171],
       // source: FENALCO-ANDI, Colombia — Jan-Jul 2026 cumulative (dedicated monthly EV/Hybrid reports + ANDI monthly totals); PHEV folded into HEV; Petrol is the undifferentiated combustion remainder (Diesel=0). Total corrected 2026-09-02: 166,677 (an uncorroborated user-supplied figure) was wrong; 186,253 = confirmed H1 2026 total (157,620) + confirmed July total (28,633).
       "Colombia": [48661,0,97735,0,166443,0,312839],
-      "Croatia": [2643,4977,25537,636,22789,7533,64115],
-      "Cyprus": [1243,749,6061,0,3511,172,11736],
-      "Czechia": [17438,11492,55660,5211,95768,39193,224762],
+      "Croatia": [2995,5442,27156,683,23800,8009,68085],
+      "Cyprus": [1253,896,6689,0,3657,167,12662],
+      "Czechia": [17438,11492,56089,5275,95084,39384,224762],
       "Denmark": [160361,706,11702,2,17287,2327,192385],
-      "Estonia": [1341,1428,9167,0,2494,1853,16283],
+      "Estonia": [1529,1602,9783,0,2695,2010,17619],
       "Finland": [36074,8133,17927,0,5380,2139,69653],
       "France": [520073,91346,634943,56976,197834,33308,1534480],
       "Germany": [797619,307566,765778,15179,533789,318068,2737999],
-      "Greece": [11976,10096,81767,4936,29342,2671,140788],
-      "Hungary": [11480,11076,59514,808,24555,11349,118782],
-      "Iceland": [6321,1994,2275,0,548,513,11651],
-      "Ireland": [36268,20139,32811,0,25408,16089,130715],
+      "Greece": [11976,10096,81891,4948,29244,2633,140788],
+      "Hungary": [12641,12460,65568,981,27008,12401,131059],
+      "Iceland": [6650,2021,2329,0,555,529,12084],
+      "Ireland": [36743,20489,32979,0,25534,16343,132088],
       "Italy": [120110,159299,760349,0,411179,96606,1547543],
-      "Latvia": [2254,2700,0,554,11804,2081,19393],
-      "Lithuania": [3647,5492,20644,740,6502,3503,40528],
+      "Latvia": [2653,3005,0,638,12576,2267,21139],
+      "Lithuania": [4166,6046,22333,831,6878,3772,44026],
       "Luxembourg": [15052,2796,14553,51,9821,3427,45700],
-      "Malta": [2678,643,1913,1,1086,277,6598],
-      "Netherlands": [148819,70873,89342,1435,23605,2881,336955],
+      "Malta": [2951,704,2095,1,1158,299,7208],
+      "Netherlands": [147814,70797,86522,1189,23263,2994,332579],
       "Norway": [148550,703,1075,0,218,1037,151583],
       "Poland": [31040,51673,288352,16482,160862,33961,582370],
-      "Portugal": [62178,30948,52192,13977,39158,7054,205507],
-      "Romania": [9384,0,62059,13078,18475,6330,109326],
-      "Slovakia": [5291,3653,25021,1483,27924,7770,71142],
-      "Slovenia": [11587,2250,10066,853,26371,6627,57754],
+      "Portugal": [70542,33705,55481,15699,40985,7510,223922],
+      "Romania": [11463,0,70507,15759,19946,6936,124611],
+      "Slovakia": [6144,4127,27475,1671,30371,8520,78308],
+      "Slovenia": [12808,2480,10818,1097,28347,7037,62587],
       "Spain": [135936,145626,516534,40752,239627,35559,1114034],
       "Sweden": [116497,61103,21028,850,46807,14504,260789],
       "Switzerland": [59352,26147,75360,9,41409,11132,213409],
@@ -2100,13 +2128,13 @@ const MONTHLY_DATA = {
       "Ecuador":"through Nov 2026",
       "Tunisia":"through Oct 2026",
       "Georgia":"through Sep 2026",
-      "Austria":"through Nov 2026","Belgium":"through Nov 2026","Bulgaria":"through Oct 2026","Croatia":"through Oct 2026",
-      "Cyprus":"through Oct 2026","Czechia":"through Nov 2026","Denmark":"through Nov 2026","Estonia":"through Oct 2026",
+      "Austria":"through Nov 2026","Belgium":"through Nov 2026","Bulgaria":"through Nov 2026","Croatia":"through Nov 2026",
+      "Cyprus":"through Nov 2026","Czechia":"through Nov 2026","Denmark":"through Nov 2026","Estonia":"through Nov 2026",
       "Finland":"through Nov 2026","France":"through Nov 2026","Germany":"through Nov 2026","Greece":"through Nov 2026",
-      "Hungary":"through Oct 2026","Iceland":"through Oct 2026","Ireland":"through Oct 2026","Italy":"through Nov 2026",
-      "Latvia":"through Oct 2026","Lithuania":"through Oct 2026","Luxembourg":"through Nov 2026","Malta":"through Oct 2026",
-      "Netherlands":"through Nov 2026","Norway":"through Nov 2026","Poland":"through Nov 2026","Portugal":"through Oct 2026",
-      "Romania":"through Oct 2026","Slovakia":"through Oct 2026","Slovenia":"through Oct 2026","Spain":"through Nov 2026",
+      "Hungary":"through Nov 2026","Iceland":"through Nov 2026","Ireland":"through Nov 2026","Italy":"through Nov 2026",
+      "Latvia":"through Nov 2026","Lithuania":"through Nov 2026","Luxembourg":"through Nov 2026","Malta":"through Nov 2026",
+      "Netherlands":"through Nov 2026","Norway":"through Nov 2026","Poland":"through Nov 2026","Portugal":"through Nov 2026",
+      "Romania":"through Nov 2026","Slovakia":"through Nov 2026","Slovenia":"through Nov 2026","Spain":"through Nov 2026",
       "Sweden":"through Nov 2026","Switzerland":"through Nov 2026","United Kingdom":"through Nov 2026",
       "Canada":"through Oct 2026",
       "Colombia":"through Nov 2026",
@@ -2144,10 +2172,10 @@ const MONTHLY_DATA = {
     priorYearBev: {
       "Nepal":11341,
       "Ecuador":3142,
-      "Austria":56030,"Belgium":132516,"Bulgaria":1955,"Croatia":925,"Cyprus":1286,"Czechia":11444,"Denmark":111587,
-      "Estonia":735,"Finland":23788,"France":284711,"Germany":490368,"Greece":6953,"Hungary":8968,"Iceland":4118,
-      "Ireland":23082,"Italy":82604,"Latvia":1378,"Lithuania":2478,"Luxembourg":10318,"Malta":1918,"Netherlands":125608,
-      "Norway":137884,"Poland":35626,"Portugal":41325,"Romania":6443,"Slovakia":3372,"Slovenia":5111,"Spain":90482,
+      "Austria":56030,"Belgium":132516,"Bulgaria":2188,"Croatia":1082,"Cyprus":1349,"Czechia":12587,"Denmark":111587,
+      "Estonia":800,"Finland":23788,"France":284711,"Germany":490368,"Greece":7743,"Hungary":9820,"Iceland":4997,
+      "Ireland":23430,"Italy":82604,"Latvia":1480,"Lithuania":2726,"Luxembourg":10318,"Malta":2206,"Netherlands":124809,
+      "Norway":137884,"Poland":35626,"Portugal":46666,"Romania":7495,"Slovakia":3844,"Slovenia":5740,"Spain":90482,
       "Sweden":89433,"Switzerland":44666,"United Kingdom":426209,
       "Canada":94868,"Mexico":18997,"New Zealand":5608,"United States":1109566,"India":160825,"South Korea":211128,"Taiwan":25192,
       "Israel":52910,
@@ -2175,7 +2203,7 @@ const MONTHLY_DATA = {
     priorYearTotal: {
       "Nepal":16611,
       "Ecuador":99948,
-      "Austria":262602,"Belgium":385894,"Bulgaria":41140,"Croatia":61891,"Cyprus":12951,"Czechia":205735,"Denmark":166166,"Estonia":10688,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":122995,"Hungary":106756,"Iceland":11436,"Ireland":123855,"Italy":1417957,"Latvia":19397,"Lithuania":35428,"Luxembourg":40294,"Malta":5317,"Netherlands":342298,"Norway":144443,"Poland":529657,"Portugal":187701,"Romania":121609,"Slovakia":75669,"Slovenia":49302,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1554172,"Taiwan":320879,
+      "Austria":262602,"Belgium":385893,"Bulgaria":45202,"Croatia":65961,"Cyprus":13941,"Czechia":227052,"Denmark":166166,"Estonia":11872,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":133453,"Hungary":117510,"Iceland":12840,"Ireland":124693,"Italy":1417957,"Latvia":21118,"Lithuania":39013,"Luxembourg":40294,"Malta":5917,"Netherlands":339379,"Norway":144443,"Poland":529657,"Portugal":204160,"Romania":135491,"Slovakia":84277,"Slovenia":54162,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1554172,"Taiwan":320879,
       "Israel":268465,
       "Peru":172087,
       "Chile":255401,
@@ -2211,39 +2239,39 @@ const MONTHLY_DATA = {
       "Argentina": [8116, 0, 81682, 0, 467001, 0, 556799],
       "Australia": [257499, 119895, 217286, 0, 343405, 306941, 1245026],
       "China": [7685333, 3574667, 0, 0, 7188000, 0, 18448000],
-      "Austria": [90305, 37425, 91227, 5, 71977, 28500, 319439],
-      "Belgium": [171723, 24580, 53181, 3877, 154497, 10305, 418163],
+      "Austria": [90305, 36534, 91956, 5, 71977, 28500, 319277],
+      "Belgium": [171710, 25226, 46826, 4097, 159768, 10497, 418124],
       "Brazil": [232816, 200348, 189421, 0, 2055335, 259472, 2937392],
-      "Bulgaria": [5609, 2283, 3521, 9, 39060, 4411, 54893],
+      "Bulgaria": [6039, 2633, 3590, 7, 37678, 5333, 55280],
       "Canada": [175594, 63522, 311318, 0, 1325375, 76955, 1952764],
-      "Croatia": [3172, 6055, 30644, 763, 27347, 9040, 77021],
-      "Cyprus": [1492, 917, 7273, 0, 4213, 206, 14101],
-      "Czechia": [19362, 12537, 60720, 5711, 104474, 42756, 245560],
+      "Croatia": [3267, 6014, 29625, 745, 25964, 8737, 74352],
+      "Cyprus": [1367, 1000, 7298, 0, 3989, 182, 13836],
+      "Czechia": [19362, 12537, 61188, 5796, 103728, 42964, 245575],
       "Denmark": [178393, 770, 12766, 2, 19463, 2539, 213933],
-      "Estonia": [1706, 1714, 11000, 0, 2993, 2224, 19637],
+      "Estonia": [1716, 1762, 10672, 0, 2940, 2193, 19283],
       "Finland": [39986, 8872, 19557, 0, 5881, 2333, 76629],
       "France": [586064, 101411, 692665, 62849, 215819, 36336, 1695144],
       "Germany": [891644, 336819, 835394, 17045, 582315, 346983, 3010200],
-      "Greece": [13693, 11294, 89316, 5566, 32009, 2914, 154792],
-      "Hungary": [13776, 13533, 71417, 1021, 29466, 13619, 142832],
-      "Iceland": [8004, 2393, 2730, 0, 658, 616, 14401],
-      "Ireland": [43522, 24167, 39373, 156, 30490, 19307, 157015],
+      "Greece": [13693, 11294, 89481, 5582, 31903, 2872, 154825],
+      "Hungary": [13790, 13805, 71529, 1100, 29463, 13528, 143215],
+      "Iceland": [7422, 2205, 2541, 0, 605, 577, 13350],
+      "Ireland": [40083, 22352, 35977, 0, 27855, 17829, 144096],
       "Italy": [131029, 175761, 829472, 0, 448559, 105388, 1690209],
       "Japan": [121106, 49623, 1607543, 479, 745944, 99196, 2623891],
-      "Latvia": [2960, 3435, 0, 680, 14165, 2497, 23737],
-      "Lithuania": [4574, 6727, 24773, 888, 7802, 4204, 48968],
+      "Latvia": [3036, 3367, 0, 707, 13719, 2473, 23302],
+      "Lithuania": [4694, 6641, 24363, 912, 7503, 4115, 48228],
       "Luxembourg": [16641, 3050, 15876, 58, 10714, 3739, 50078],
-      "Malta": [3237, 799, 2296, 1, 1303, 344, 7980],
+      "Malta": [3221, 778, 2285, 1, 1263, 327, 7875],
       "Mexico": [32297, 38699, 139086, 0, 1360330, 0, 1570412],
-      "Netherlands": [168255, 77316, 97464, 1565, 25751, 3143, 373494],
+      "Netherlands": [167250, 77233, 94388, 1297, 25378, 3266, 368812],
       "New Zealand": [19071, 13166, 42870, 889, 34049, 6828, 116873],
       "Norway": [166631, 767, 1230, 0, 238, 1131, 169997],
       "Philippines": [42845, 38456, 47064, 0, 334956, 0, 463321],
       "Poland": [34411, 56708, 315639, 18438, 176147, 37103, 638446],
-      "Portugal": [77279, 37138, 62630, 16772, 46990, 9481, 250290],
-      "Romania": [11409, 0, 74471, 16524, 22170, 7596, 132170],
-      "Slovakia": [6666, 4529, 30025, 1807, 33509, 9324, 85860],
-      "Slovenia": [14257, 2721, 12079, 1066, 31645, 7952, 69720],
+      "Portugal": [79187, 36769, 60525, 17152, 44711, 8661, 247005],
+      "Romania": [12945, 0, 77582, 17961, 21759, 7567, 137814],
+      "Slovakia": [6947, 4603, 30015, 1848, 33132, 9295, 85840],
+      "Slovenia": [14000, 2714, 11801, 1266, 30924, 7677, 68382],
       "Spain": [153413, 160110, 563492, 44602, 261411, 38792, 1221820],
       "Sweden": [129717, 66682, 22940, 927, 51153, 15823, 287242],
       "Switzerland": [66592, 28626, 82211, 10, 45173, 12144, 234756],
@@ -3199,7 +3227,7 @@ let selectedRankTiers = new Set(RANK_TIER_KEYS);
 // default = the newest month with full (Europe-included) coverage. ACEA's October release (24 Nov 2026)
 // completed 2026-10 (63 markets), so October is now the default; earlier months stay selectable.
 // (When a newer month only has the non-ACEA markets, keep the previous full-coverage month as the default.)
-const DEFAULT_MONTH = MONTHLY_DATA['2026-10'] ? '2026-10' : (MONTHLY_DATA['2026-09'] ? '2026-09' : ALL_MONTHS[0]);
+const DEFAULT_MONTH = MONTHLY_DATA['2026-11'] ? '2026-11' : (MONTHLY_DATA['2026-10'] ? '2026-10' : ALL_MONTHS[0]);
 let selectedMonths = new Set([DEFAULT_MONTH]); // single-select (radio), always exactly one entry
 
 // --- build filter panel ---
