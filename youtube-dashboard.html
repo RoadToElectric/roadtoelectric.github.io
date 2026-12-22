@@ -522,6 +522,8 @@
   }
   var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK'];
   function subjectOf(t){
+    // about trucks worldwide, although the title names China
+    if(/China's new heavy trucks/i.test(t)) return 'World Trucks';
     if(/^(Europe|Americas|Asia|Latin America|Africa|Middle East|The battle for #1 in Europe)/i.test(t)) return 'Regions';
     if(/gasoline|coal|oil\b|energy|electricity|clean power|renewable/i.test(t)) return 'Energy';
     for(var i = 0; i < CTRY.length; i++) if(t.indexOf(CTRY[i]) > -1) return CTRY[i];
@@ -532,6 +534,7 @@
   function shortTitle(t){
     var sj = subjectOf(t), tr = /truck|vans?\b/i.test(t);
     if(ISO[sj]) return sj + ': ' + (tr ? 'Trucks' : 'Cars');
+    if(sj === 'World Trucks') return 'World: Trucks';
     if(/oil\b/i.test(t)) return 'Energy: Oil';
     if(/coal/i.test(t)) return 'Energy: Coal';
     if(/clean power|renewable/i.test(t)) return 'Energy: Clean Power';
