@@ -696,12 +696,14 @@ const MONTHLY_DATA = {
       // AAP Informe Estadistico Automotor November 2026 (SUNARP): total light + heavy 25,364; BEV 79 / PHEV 344 / HEV 1,316 (HEV includes MHEV); petrol = remainder (diesel folded in)
       "Peru": [79,344,1316,0,23625,0,25364],
       // Nepal Department of Customs, Foreign Trade Statistics, HS 8703 quantities (imports, three-wheelers excluded), Bikram Sambat months day-weighted into calendar months. November = Kartik 2083 (16 of 30 days) + Mangsir 2083 (14 of 29 days), file FTS upto Mangsir 2083/84: total 3,087, BEV 2,442.
-      "Nepal": [2442,15,19,1,539,71,3087]
+      "Nepal": [2442,15,19,1,539,71,3087],
+      // Argonne National Laboratory (Wards Auto), history PDF updated through November 2026: BEV 74,422 / PHEV 16,243 / HEV 192,757, total light vehicles 1,198,349; others = 22 Toyota Mirai (fuel cell); petrol = remainder, diesel folded in
+      "United States": [74422,16243,192757,22,914905,0,1198349]
     },
     priorYearBev: {
-          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17086,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232,      "Paraguay":84,      "Greece":790,      "Bulgaria":228,      "Croatia":157,      "Cyprus":63,      "Estonia":65,      "Hungary":852,      "Iceland":879,      "Ireland":348,      "Latvia":102,      "Lithuania":248,      "Malta":288,      "Portugal":5341,      "Romania":1052,      "Slovakia":472,      "Slovenia":629,      "Czechia":1143,      "Philippines":1159,      "Chile":453,      "Peru":62,      "Nepal":599},
+          "Sweden":8496,      "Finland":2336,      "Denmark":11730,      "Norway":19427,      "France":34293,      "Netherlands":17086,      "Spain":9316,      "Switzerland":4766,      "South Korea":20186,      "Italy":15302,      "Colombia":2034,      "Belgium":11935,      "United Kingdom":39965,      "Germany":55741,      "Japan":4209,      "Australia":9081,      "Turkey":17892,      "China":827000,      "India":17622,      "Poland":4986,      "Brazil":7290,      "Austria":4714,      "Malaysia":5417,      "Mexico":1555,      "Uruguay":1356,      "Vietnam":23186,      "Ecuador":572,      "New Zealand":635,      "Luxembourg":1130,      "Indonesia":13352,      "Israel":2849,      "Taiwan":1926,      "Bosnia-Herzegovina":8,      "Singapore":2232,      "Paraguay":84,      "Greece":790,      "Bulgaria":228,      "Croatia":157,      "Cyprus":63,      "Estonia":65,      "Hungary":852,      "Iceland":879,      "Ireland":348,      "Latvia":102,      "Lithuania":248,      "Malta":288,      "Portugal":5341,      "Romania":1052,      "Slovakia":472,      "Slovenia":629,      "Czechia":1143,      "Philippines":1159,      "Chile":453,      "Peru":62,      "Nepal":599,      "United States":54759},
     priorYearTotal: {
-          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35251,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395,      "Paraguay":2761,      "Greece":10458,      "Bulgaria":4062,      "Croatia":4070,      "Cyprus":990,      "Estonia":1184,      "Hungary":10754,      "Iceland":1404,      "Ireland":838,      "Latvia":1721,      "Lithuania":3585,      "Malta":600,      "Portugal":16459,      "Romania":13882,      "Slovakia":8608,      "Slovenia":4860,      "Czechia":21317,      "Philippines":39587,      "Chile":25620,      "Peru":19193,      "Nepal":1020}
+          "Sweden":21016,      "Finland":6175,      "Denmark":15908,      "Norway":19898,      "France":132927,      "Netherlands":35251,      "Spain":94124,      "Switzerland":19615,      "South Korea":145077,      "Italy":125723,      "Colombia":23791,      "Belgium":28071,      "United Kingdom":151154,      "Germany":250671,      "Japan":201999,      "Australia":96097,      "Turkey":104795,      "China":2225000,      "India":422546,      "Poland":49021,      "Brazil":227443,      "Austria":23008,      "Malaysia":77876,      "Mexico":148362,      "Uruguay":4552,      "Vietnam":62338,      "Ecuador":12189,      "New Zealand":10196,      "Luxembourg":3482,      "Indonesia":74252,      "Israel":22484,      "Taiwan":32163,      "Bosnia-Herzegovina":824,      "Singapore":4395,      "Paraguay":2761,      "Greece":10458,      "Bulgaria":4062,      "Croatia":4070,      "Cyprus":990,      "Estonia":1184,      "Hungary":10754,      "Iceland":1404,      "Ireland":838,      "Latvia":1721,      "Lithuania":3585,      "Malta":600,      "Portugal":16459,      "Romania":13882,      "Slovakia":8608,      "Slovenia":4860,      "Czechia":21317,      "Philippines":39587,      "Chile":25620,      "Peru":19193,      "Nepal":1020,      "United States":1279640}
   },
   "2026-10": {
     label: "October 2026",
@@ -786,8 +788,8 @@ const MONTHLY_DATA = {
       "Paraguay": [350,402,969,71,2616,683,5091],
       // GAIKINDO wholesales October 2026: total 81,482 (Kontan/databoks), BEV 16,805 (20.6%, gebrak.id citing GAIKINDO; Jan-Oct 134,571), PHEV 1,725 (CNN Indonesia 17 Nov / Kompas 15 Nov), HEV 7,294 = the LOWER of the two conflicting press figures (7,504 journalarta vs 7,294 moladin; user decision 2026-11-17), rest (55,658) -> Petrol (no petrol/diesel split published, same convention as earlier months).
       "Indonesia": [16805,1725,7294,0,55658,0,81482],
-      // Argonne National Laboratory October 2026: BEV 82,780, PHEV 18,347, HEV 210,057; PEV share 7.64% of LDV sales -> total 1,323,652 derived from that share (Wards final total not yet public; forecasts J.D. Power 1,327,100, Omdia 1.331M). Petrol = remainder (diesel and FCEV not split out).
-      "United States": [82780,18347,210057,0,1012468,0,1323652],
+      // Argonne National Laboratory (Wards Auto), October 2026 as revised in the history PDF of November 2026: BEV 90,260 / PHEV 15,852 / HEV 224,972, total 1,330,796 (first release was 82,780 / 18,347 / 210,057, total derived); petrol = remainder, diesel folded in
+      "United States": [90260,15852,224972,0,999712,0,1330796],
       // KAO (kao.kz/ru/novosti/103, 17 Nov 2026): October 21,912 new passenger + commercial cars (September revised to 19,370); powertrain split PROVISIONAL = August/September mix scaled (no Jan-Oct NEV ranking yet).
       "Kazakhstan": [226,825,228,0,20673,0,21952],
       // ProAuto (proauto.ba) "Trziste novih automobila u BiH - Oktobar 2026" (16 Nov 2026): 951 new passenger cars; BEV = EV 17, PHEV 58, HEV = MHEV 260 + FHEV 97; petrol/diesel not split -> Others.
@@ -838,9 +840,9 @@ const MONTHLY_DATA = {
       "Hong Kong": [1264,0,0,0,750,0,2014]
     },
     priorYearBev: {
-          "Sweden":8707,      "Chile":392,      "Italy":6280,      "Finland":2225,      "Norway":10852,      "France":34108,      "Spain":9065,      "Switzerland":4175,      "Denmark":11405,      "Poland":4812,      "South Korea":20046,      "Germany":52425,      "Iceland":367,      "United Kingdom":36830,      "Netherlands":13899,      "Portugal":4618,      "Ireland":706,      "Belgium":12360,      "Austria":5165,      "Brazil":8011,      "Mexico":2073,      "China":812000,      "Japan":3908,      "Malaysia":4345,      "India":20981,      "Luxembourg":922,      "Uruguay":1748,      "Colombia":2090,      "New Zealand":502,      "Singapore":2081,      "Ecuador":448,      "Taiwan":1260,      "Vietnam":20388,      "Paraguay":135,      "Indonesia":13899,      "United States":83292,      "Kazakhstan":277,      "Bosnia-Herzegovina":13,      "Bulgaria":282,      "Croatia":212,      "Cyprus":137,      "Czechia":1264,      "Estonia":77,      "Greece":799,      "Hungary":943,      "Latvia":126,      "Lithuania":307,      "Malta":377,      "Romania":1019,      "Slovakia":403,      "Slovenia":687,      "Philippines":1341,      "Thailand":8517,      "Israel":3149,      "Peru":48,      "Nepal":1442,      "Canada":10286,      "Hong Kong":3969},
+          "Sweden":8707,      "Chile":392,      "Italy":6280,      "Finland":2225,      "Norway":10852,      "France":34108,      "Spain":9065,      "Switzerland":4175,      "Denmark":11405,      "Poland":4812,      "South Korea":20046,      "Germany":52425,      "Iceland":367,      "United Kingdom":36830,      "Netherlands":13899,      "Portugal":4618,      "Ireland":706,      "Belgium":12360,      "Austria":5165,      "Brazil":8011,      "Mexico":2073,      "China":812000,      "Japan":3908,      "Malaysia":4345,      "India":20981,      "Luxembourg":922,      "Uruguay":1748,      "Colombia":2090,      "New Zealand":502,      "Singapore":2081,      "Ecuador":448,      "Taiwan":1260,      "Vietnam":20388,      "Paraguay":135,      "Indonesia":13899,      "United States":81596,      "Kazakhstan":277,      "Bosnia-Herzegovina":13,      "Bulgaria":282,      "Croatia":212,      "Cyprus":137,      "Czechia":1264,      "Estonia":77,      "Greece":799,      "Hungary":943,      "Latvia":126,      "Lithuania":307,      "Malta":377,      "Romania":1019,      "Slovakia":403,      "Slovenia":687,      "Philippines":1341,      "Thailand":8517,      "Israel":3149,      "Peru":48,      "Nepal":1442,      "Canada":10286,      "Hong Kong":3969},
     priorYearTotal: {
-          "Sweden":24078,      "Chile":23531,      "Italy":125961,      "Finland":6219,      "Norway":11138,      "France":139514,      "Spain":96785,      "Switzerland":18452,      "Denmark":16156,      "Poland":52728,      "South Korea":124296,      "Germany":250133,      "Iceland":755,      "United Kingdom":144945,      "Netherlands":34244,      "Portugal":16137,      "Ireland":2180,      "Belgium":33954,      "Austria":24479,      "Brazil":248082,      "Mexico":132674,      "China":2242000,      "Japan":214454,      "Malaysia":81413,      "India":591282,      "Luxembourg":3800,      "Uruguay":5056,      "Colombia":25254,      "New Zealand":10676,      "Singapore":3956,      "Ecuador":11613,      "Taiwan":30292,      "Vietnam":57484,      "Paraguay":3627,      "Indonesia":74014,      "United States":1281615,      "Kazakhstan":20205,      "Bosnia-Herzegovina":961,      "Bulgaria":4931,      "Croatia":5200,      "Cyprus":1147,      "Czechia":23298,      "Estonia":1266,      "Greece":10763,      "Hungary":10803,      "Latvia":1831,      "Lithuania":4055,      "Malta":684,      "Romania":12839,      "Slovakia":8215,      "Slovenia":4885,      "Philippines":42409,      "Thailand":47032,      "Israel":20250,      "Peru":18881,      "Nepal":2091,      "Canada":154939,      "Hong Kong":4468}
+          "Sweden":24078,      "Chile":23531,      "Italy":125961,      "Finland":6219,      "Norway":11138,      "France":139514,      "Spain":96785,      "Switzerland":18452,      "Denmark":16156,      "Poland":52728,      "South Korea":124296,      "Germany":250133,      "Iceland":755,      "United Kingdom":144945,      "Netherlands":34244,      "Portugal":16137,      "Ireland":2180,      "Belgium":33954,      "Austria":24479,      "Brazil":248082,      "Mexico":132674,      "China":2242000,      "Japan":214454,      "Malaysia":81413,      "India":591282,      "Luxembourg":3800,      "Uruguay":5056,      "Colombia":25254,      "New Zealand":10676,      "Singapore":3956,      "Ecuador":11613,      "Taiwan":30292,      "Vietnam":57484,      "Paraguay":3627,      "Indonesia":74014,      "United States":1286826,      "Kazakhstan":20205,      "Bosnia-Herzegovina":961,      "Bulgaria":4931,      "Croatia":5200,      "Cyprus":1147,      "Czechia":23298,      "Estonia":1266,      "Greece":10763,      "Hungary":10803,      "Latvia":1831,      "Lithuania":4055,      "Malta":684,      "Romania":12839,      "Slovakia":8215,      "Slovenia":4885,      "Philippines":42409,      "Thailand":47032,      "Israel":20250,      "Peru":18881,      "Nepal":2091,      "Canada":154939,      "Hong Kong":4468}
   },
   "2026-09": {
     label: "September 2026",
@@ -953,8 +955,8 @@ const MONTHLY_DATA = {
       "Iceland": [771,71,91,0,5,7,945],
       // uvoznicivozila.rs (Serbian Association of Vehicle and Parts Importers), report 'Prodaja novih vozila u Srbiji nastavlja da raste' (8 Oct 2026, MUP first-registration data) -- Q3 2026 delta (Jan-Sep minus H1) split evenly across Jul-Sep (no finer intra-quarter split published); Jan-Sep exact: petrol 11,929, diesel 2,746, hybrid 13,141 (petrol-hybrid 11,325 + diesel-hybrid 1,816), electric 1,166, LPG 461; PHEV not separately reported (folded into HEV/others); Others = LPG 461 + 74 units the report's shares leave unclassified
       "Serbia": [210,0,1544,75,1254,251,3334],
-      // Argonne National Laboratory monthly EV data (anl.gov, September 2026 update: BEV 90,213, PHEV 18,172, HEV 205,034; PEV 8.21% of LDV sales) + MarkLines preliminary US total of 1,321,668 new vehicles (Argonne's own 8.21% share implies ~1.32M, consistent) -- diesel folded into petrol per the existing US convention, others = 24 fuel-cell vehicles (Toyota Mirai) as in August; total is PRELIMINARY, replace with Wards' final when published
-      "United States": [90213,18172,205034,24,1008225,0,1321668],
+      // Argonne National Laboratory (Wards Auto), September 2026 as revised in the history PDF of November 2026: BEV 91,953 / PHEV 15,530 / HEV 215,115, total 1,321,919 (first release was 90,213 / 18,172 / 205,034, preliminary total); others = 24 fuel-cell vehicles; petrol = remainder, diesel folded in
+      "United States": [91953,15530,215115,24,999297,0,1321919],
       // DesRosiers Automotive Q3 2026 estimate (493,352 new light vehicles) via BestSellingCarsBlog -- Q3 divided evenly across Jul-Sep (same figure repeated each month; Statistics Canada's Q3 table is expected ~8 Dec 2026 and will replace these numbers). BEV = sum of the all-electric nameplates in BSCB's Q3 model table (Tesla is BSCB's own estimate); PHEV / HEV / petrol / diesel = Statistics Canada's Q2 2026 shares of the non-BEV volume applied to the remainder, because the model table cannot separate hybrid variants of a nameplate
       "Canada": [22285,5838,27602,0,110086,6307,172118],
       // FTI Automotive Industry Club via mreport.co.th (541, 2026-10-27), replaces the car250 DLT row: passenger 39,907 = BEV 16,404 + HEV 14,113 + PHEV 1,497 + REEV 117 + ICE 7,776; plus pickup BEV 203 and double-cab HEV 3; REEV = others; petrol = passenger ICE; diesel = commercial remainder (19 truck BEV left inside)
@@ -980,8 +982,8 @@ const MONTHLY_DATA = {
       // GEOSTAT ex-trade API, HS 8703 import quantity, queried 2026-11-25, PRELIMINARY (recent months are still revised upward): BEV 870380, PHEV 870360+870370, HEV 870340+870350, petrol 87032x, diesel 87033x, others 870310+870390
       "Georgia": [1488,57,3636,914,6929,601,13625]
     },
-    priorYearBev: {      "Finland":2591,      "Belgium":11966,      "Netherlands":12008,      "Poland":4452,      "Brazil":8195,      "Mexico":2041,      "United Kingdom":72779,      "Luxembourg":1245,      "Switzerland":5182,      "India":18549,      "Taiwan":3837,      "Ireland":1734,      "Ecuador":481,      "Paraguay":38,      "Uruguay":1943,      "China":826000,      "Austria":5383,      "Bulgaria":226,      "Croatia":178,      "Cyprus":151,      "Czechia":1360,      "Estonia":68,      "Greece":850,      "Hungary":905,      "Latvia":175,      "Lithuania":517,      "Malta":283,      "Romania":746,      "Slovakia":324,      "Slovenia":742,      "Iceland":625,      "United States":140579,      "Canada":10729,      "Thailand":9155,      "Hong Kong":3539,      "Singapore":2336,      "Chile":461,      "Bosnia-Herzegovina":3,      "New Zealand":605,      "Vietnam":13927,      "Georgia":765,      "Colombia":1858},
-    priorYearTotal: {      "Finland":5996,      "Belgium":31519,      "Netherlands":32199,      "Poland":49853,      "Brazil":231479,      "Mexico":119766,      "United Kingdom":312891,      "Luxembourg":3779,      "Switzerland":20031,      "India":322414,      "Taiwan":28257,      "Ireland":5611,      "Ecuador":11219,      "Paraguay":2541,      "Uruguay":5239,      "China":2241000,      "Austria":25745,      "Bulgaria":3813,      "Croatia":4723,      "Cyprus":1432,      "Czechia":21370,      "Estonia":1179,      "Greece":12273,      "Hungary":10380,      "Latvia":2087,      "Lithuania":3793,      "Malta":544,      "Romania":12463,      "Slovakia":7188,      "Slovenia":4903,      "Iceland":868,      "United States":1241581,      "Canada":159248,      "Thailand":48350,      "Hong Kong":3972,      "Singapore":4704,      "Chile":31871,      "Bosnia-Herzegovina":851,      "New Zealand":10312,      "Vietnam":44501,      "Georgia":21349,      "Colombia":24862}
+    priorYearBev: {      "Finland":2591,      "Belgium":11966,      "Netherlands":12008,      "Poland":4452,      "Brazil":8195,      "Mexico":2041,      "United Kingdom":72779,      "Luxembourg":1245,      "Switzerland":5182,      "India":18549,      "Taiwan":3837,      "Ireland":1734,      "Ecuador":481,      "Paraguay":38,      "Uruguay":1943,      "China":826000,      "Austria":5383,      "Bulgaria":226,      "Croatia":178,      "Cyprus":151,      "Czechia":1360,      "Estonia":68,      "Greece":850,      "Hungary":905,      "Latvia":175,      "Lithuania":517,      "Malta":283,      "Romania":746,      "Slovakia":324,      "Slovenia":742,      "Iceland":625,      "United States":160166,      "Canada":10729,      "Thailand":9155,      "Hong Kong":3539,      "Singapore":2336,      "Chile":461,      "Bosnia-Herzegovina":3,      "New Zealand":605,      "Vietnam":13927,      "Georgia":765,      "Colombia":1858},
+    priorYearTotal: {      "Finland":5996,      "Belgium":31519,      "Netherlands":32199,      "Poland":49853,      "Brazil":231479,      "Mexico":119766,      "United Kingdom":312891,      "Luxembourg":3779,      "Switzerland":20031,      "India":322414,      "Taiwan":28257,      "Ireland":5611,      "Ecuador":11219,      "Paraguay":2541,      "Uruguay":5239,      "China":2241000,      "Austria":25745,      "Bulgaria":3813,      "Croatia":4723,      "Cyprus":1432,      "Czechia":21370,      "Estonia":1179,      "Greece":12273,      "Hungary":10380,      "Latvia":2087,      "Lithuania":3793,      "Malta":544,      "Romania":12463,      "Slovakia":7188,      "Slovenia":4903,      "Iceland":868,      "United States":1266026,      "Canada":159248,      "Thailand":48350,      "Hong Kong":3972,      "Singapore":4704,      "Chile":31871,      "Bosnia-Herzegovina":851,      "New Zealand":10312,      "Vietnam":44501,      "Georgia":21349,      "Colombia":24862}
   },
   "2026-08": {
     label: "August 2026",
@@ -996,7 +998,7 @@ const MONTHLY_DATA = {
       "Indonesia": [17413,1993,7667,0,54683,0,81756],
       "Taiwan": [3226,0,10599,0,11361,379,25565],
       "Malaysia": [8834,0,4964,0,60281,3327,77406],
-      "United States": [86186,20103,216324,36,1057729,0,1380378],
+      "United States": [85058,16904,226311,36,1051740,0,1380049],
       "Ukraine": [510,0,1645,15,1955,875,5000],
       // source: AAA DATA (communique-de-presse-du-1er-septembre-2026, aaa-data.fr) -- see July comment for methodology. MHEV(18,849)+HEV(16,837) combined into hev; Others=Essence-GPL(3,361) + a small unitemized residual against AAA DATA's own 94,351 total.
       "France": [36159,5824,35686,3963,10903,1816,94351],
@@ -1090,7 +1092,7 @@ const MONTHLY_DATA = {
       "Israel":6888,
       "Albania":490,
       "Paraguay":43,
-          "Japan":2649,      "New Zealand":382,      "Brazil":7643,      "Mexico":2439,      "Uruguay":1363,      "China":686000,      "Canada":9187,      "Hong Kong":2897,      "Bosnia-Herzegovina":4,      "Vietnam":10922,      "Taiwan":2941,      "Colombia":1647,      "Ecuador":336},
+          "Japan":2649,      "New Zealand":382,      "Brazil":7643,      "Mexico":2439,      "Uruguay":1363,      "China":686000,      "Canada":9187,      "Hong Kong":2897,      "Bosnia-Herzegovina":4,      "Vietnam":10922,      "Taiwan":2941,      "Colombia":1647,      "Ecuador":336,      "United States":148234},
     // Total (all powertrains) units for the same month a year prior — source: world_auto_sales, for the "Total Car Registrations" stat's YoY
     // Australia omitted — no matching August 2025 monthly figure sourced
     priorYearTotal: {
@@ -1098,7 +1100,7 @@ const MONTHLY_DATA = {
       "Israel":25847,
       "Albania":7658,
       "Paraguay":2441,
-          "Japan":159854,      "New Zealand":8049,      "Brazil":214744,      "Mexico":126545,      "Uruguay":3886,      "China":1995000,      "Canada":157249,      "Hong Kong":3410,      "Bosnia-Herzegovina":924,      "Vietnam":36311,      "Taiwan":25209,      "Colombia":21285,      "Ecuador":10264}
+          "Japan":159854,      "New Zealand":8049,      "Brazil":214744,      "Mexico":126545,      "Uruguay":3886,      "China":1995000,      "Canada":157249,      "Hong Kong":3410,      "Bosnia-Herzegovina":924,      "Vietnam":36311,      "Taiwan":25209,      "Colombia":21285,      "Ecuador":10264,      "United States":1466105}
   },
   "2026-07": {
     label: "July 2026",
@@ -1149,7 +1151,7 @@ const MONTHLY_DATA = {
       // source: NZTA Waka Kotahi (monthly, light vehicles only)
       "New Zealand": [1946,1258,2887,122,2088,435,8736],
       // source: Argonne National Laboratory (Wards Auto), monthly — Total = all light-duty vehicles; no Petrol/Diesel split published, Diesel=0
-      "United States": [73443,19769,205949,0,1064878,0,1364039],
+      "United States": [75530,17710,217480,0,1054979,0,1365699],
       // source: CPCA (China Passenger Car Association) via CnEVPost — DOMESTIC passenger-vehicle RETAIL sales (sedans, SUVs, MPVs); excludes exports, heavy/commercial vehicles and light commercial vehicles. BEV exact; PHEV = PHEV + EREV; petrol = remainder (includes non-plug-in hybrids); HEV=0, Diesel=0 (not published)
       "China": [647000,304000,0,0,510000,0,1461000],
       // source: ANFAVEA, Brazil (monthly)
@@ -1293,7 +1295,7 @@ const MONTHLY_DATA = {
       // source: NZTA Waka Kotahi (monthly, light vehicles only)
       "New Zealand": [2601,1164,2965,101,2530,574,9935],
       // source: Argonne National Laboratory (Wards Auto), monthly — Total = all light-duty vehicles; no Petrol/Diesel split published, Diesel=0
-      "United States": [84622,16815,222226,0,1043772,0,1367435],
+      "United States": [98327,16866,222226,0,1044829,0,1382248],
       // source: CPCA (China Passenger Car Association) via CnEVPost — DOMESTIC passenger-vehicle RETAIL sales (sedans, SUVs, MPVs); excludes exports, heavy/commercial vehicles and light commercial vehicles. BEV exact; PHEV = PHEV + EREV; petrol = remainder (includes non-plug-in hybrids); HEV=0, Diesel=0 (not published)
       "China": [685000,323000,0,0,594000,0,1602000],
       // source: ANFAVEA, Brazil (monthly)
@@ -2085,7 +2087,7 @@ const MONTHLY_DATA = {
       // source: NZTA Waka Kotahi — light passenger vehicles (cars/vans) only, excludes commercial vehicles
       "New Zealand": [17246,11771,38048,815,30794,6225,104899],
       // source: Argonne National Laboratory (Wards Auto), monthly, Jan-Jul 2026 summed — no Petrol/Diesel split published, Diesel=0
-      "United States": [813334,162840,2060324,60,10267153,0,13303711],
+      "United States": [911640,168739,2299595,82,11145543,0,14525599],
       // source: CPCA (China Passenger Car Association) via CnEVPost — DOMESTIC passenger-vehicle RETAIL sales (sedans, SUVs, MPVs); excludes exports, heavy/commercial vehicles and light commercial vehicles. BEV exact; PHEV = PHEV + EREV; petrol = remainder (includes non-plug-in hybrids); HEV=0, Diesel=0 (not published)
       "China": [6874000,3239000,0,0,6589000,0,16702000],
       // source: world_auto_sales_annual, period_type='YTD' — FTI Automotive Industry Club, Jan-Oct 2026 summed; Total includes pickups/PPV, not passenger-cars-only; Diesel is a residual
@@ -2155,7 +2157,7 @@ const MONTHLY_DATA = {
       "Turkey":"through Nov 2026",
       "Philippines":"through Nov 2026",
       "New Zealand":"through Nov 2026",
-      "United States":"through Oct 2026",
+      "United States":"through Nov 2026",
       "China":"through Nov 2026",
       "South Korea":"through Nov 2026",
       "Singapore":"through Nov 2026",
@@ -2185,7 +2187,7 @@ const MONTHLY_DATA = {
       "Ireland":23430,"Italy":82604,"Latvia":1480,"Lithuania":2726,"Luxembourg":10318,"Malta":2206,"Netherlands":124809,
       "Norway":137884,"Poland":35626,"Portugal":46666,"Romania":7495,"Slovakia":3844,"Slovenia":5740,"Spain":90482,
       "Sweden":89433,"Switzerland":44666,"United Kingdom":426209,
-      "Canada":94868,"Mexico":18997,"New Zealand":5608,"United States":1109566,"India":160825,"South Korea":211128,"Taiwan":25192,
+      "Canada":94868,"Mexico":18997,"New Zealand":5608,"United States":1181681,"India":160825,"South Korea":211128,"Taiwan":25192,
       "Israel":52910,
       "Peru":680,
       "Chile":4264,
@@ -2211,7 +2213,7 @@ const MONTHLY_DATA = {
     priorYearTotal: {
       "Nepal":17631,
       "Ecuador":99948,
-      "Austria":262602,"Belgium":385893,"Bulgaria":45202,"Croatia":65961,"Cyprus":13941,"Czechia":227052,"Denmark":166166,"Estonia":11872,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":133453,"Hungary":117510,"Iceland":12840,"Ireland":124693,"Italy":1417957,"Latvia":21118,"Lithuania":39013,"Luxembourg":40294,"Malta":5917,"Netherlands":339379,"Norway":144443,"Poland":529657,"Portugal":204160,"Romania":135491,"Slovakia":84277,"Slovenia":54162,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":13491500,"India":3804936,"South Korea":1554172,"Taiwan":320879,
+      "Austria":262602,"Belgium":385893,"Bulgaria":45202,"Croatia":65961,"Cyprus":13941,"Czechia":227052,"Denmark":166166,"Estonia":11872,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":133453,"Hungary":117510,"Iceland":12840,"Ireland":124693,"Italy":1417957,"Latvia":21118,"Lithuania":39013,"Luxembourg":40294,"Malta":5917,"Netherlands":339379,"Norway":144443,"Poland":529657,"Portugal":204160,"Romania":135491,"Slovakia":84277,"Slovenia":54162,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":14799651,"India":3804936,"South Korea":1554172,"Taiwan":320879,
       "Israel":268465,
       "Peru":191280,
       "Chile":255401,
@@ -2286,7 +2288,7 @@ const MONTHLY_DATA = {
       "Turkey": [166401, 5225, 271278, 11709, 345155, 39240, 839008],
       "United Kingdom": [626078, 327782, 594508, 173, 679815, 66088, 2294444],
       // source: Argonne National Laboratory — each fuel trended from the last 3 actual months' average (or the 7-mo YTD average if higher), applied to the remaining 5 months
-      "United States": [986120, 200588, 2481267, 100, 12320584, 0, 15988659],
+      "United States": [997185, 184614, 2510543, 97, 12158774, 0, 15851213],
       // source: Vahan Dashboard — each fuel trended from the last 3 actual months' average (or the 8-mo YTD average if higher), applied to the remaining 4 months
       "India": [371057, 39, 482014, 1291734, 2361486, 964240, 5470570],
       // source: world_auto_sales_annual, period_type='PROJECTED' — Jan-Oct actuals plus 2 months at the higher of the last-3-month and YTD averages, per fuel (FTI Automotive Industry Club); Total includes pickups/PPV, not passenger-cars-only
@@ -2362,7 +2364,7 @@ const MONTHLY_DATA = {
     // BEV units for full-year 2025 (actual), to compare the projection against real prior-year performance
     priorYearBev: {
       "Ecuador":4276,
-      "Argentina":1332,"Australia":103270,"Austria":60651,"Belgium":143849,"Brazil":80381,"Bulgaria":2506,"Canada":116067,"China":7859000,"Croatia":1266,"Cyprus":1474,"Czechia":13806,"Denmark":126542,"Estonia":868,"Finland":26743,"France":326922,"Germany":545142,"Greece":8892,"Hungary":11003,"Iceland":6066,"India":196237,"Ireland":23616,"Italy":94678,"Japan":39885,"Latvia":1602,"Lithuania":3150,"Luxembourg":12663,"Malta":1711,"Mexico":20923,"Netherlands":156931,"New Zealand":6818,"Norway":172230,"Poland":43310,"Portugal":52256,"Romania":8849,"Slovakia":4376,"Slovenia":6419,"Spain":101661,"Sweden":99723,"Switzerland":53250,"Turkey":189868,"United Kingdom":473348,"United States":1240040,"South Korea":221389,"Taiwan":32358,
+      "Argentina":1332,"Australia":103270,"Austria":60651,"Belgium":143849,"Brazil":80381,"Bulgaria":2506,"Canada":116067,"China":7859000,"Croatia":1266,"Cyprus":1474,"Czechia":13806,"Denmark":126542,"Estonia":868,"Finland":26743,"France":326922,"Germany":545142,"Greece":8892,"Hungary":11003,"Iceland":6066,"India":196237,"Ireland":23616,"Italy":94678,"Japan":39885,"Latvia":1602,"Lithuania":3150,"Luxembourg":12663,"Malta":1711,"Mexico":20923,"Netherlands":156931,"New Zealand":6818,"Norway":172230,"Poland":43310,"Portugal":52256,"Romania":8849,"Slovakia":4376,"Slovenia":6419,"Spain":101661,"Sweden":99723,"Switzerland":53250,"Turkey":189868,"United Kingdom":473348,"United States":1257521,"South Korea":221389,"Taiwan":32358,
       "Israel":58396,
       "Peru":751,
       "Uruguay":13788,
@@ -2376,7 +2378,7 @@ const MONTHLY_DATA = {
     // Total (all powertrains) units for the same period a year prior — source: world_auto_sales_annual, for the "Total Car Registrations" stat's YoY
     priorYearTotal: {
       "Ecuador":124505,
-      "Argentina":612291,"Australia":1195771,"Austria":284978,"Belgium":414771,"Brazil":2552201,"Bulgaria":48294,"Canada":1867797,"China":23678576,"Croatia":69839,"Cyprus":14636,"Czechia":248719,"Denmark":184641,"Estonia":13055,"Finland":71872,"France":1632152,"Germany":2857591,"Greece":144199,"Hungary":129420,"Iceland":14821,"India":4631965,"Ireland":124954,"Italy":1526032,"Japan":2533523,"Latvia":22506,"Lithuania":41968,"Luxembourg":47161,"Malta":6269,"Mexico":1524638,"Netherlands":390883,"New Zealand":97462,"Norway":179631,"Poland":597435,"Portugal":225039,"Romania":156803,"Slovakia":93043,"Slovenia":57250,"Spain":1148581,"Sweden":272998,"Switzerland":233740,"Turkey":1084496,"United Kingdom":2020523,"United States":16230606,"South Korea":1699779,"Taiwan":363653,
+      "Argentina":612291,"Australia":1195771,"Austria":284978,"Belgium":414771,"Brazil":2552201,"Bulgaria":48294,"Canada":1867797,"China":23678576,"Croatia":69839,"Cyprus":14636,"Czechia":248719,"Denmark":184641,"Estonia":13055,"Finland":71872,"France":1632152,"Germany":2857591,"Greece":144199,"Hungary":129420,"Iceland":14821,"India":4631965,"Ireland":124954,"Italy":1526032,"Japan":2533523,"Latvia":22506,"Lithuania":41968,"Luxembourg":47161,"Malta":6269,"Mexico":1524638,"Netherlands":390883,"New Zealand":97462,"Norway":179631,"Poland":597435,"Portugal":225039,"Romania":156803,"Slovakia":93043,"Slovenia":57250,"Spain":1148581,"Sweden":272998,"Switzerland":233740,"Turkey":1084496,"United Kingdom":2020523,"United States":16259379,"South Korea":1699779,"Taiwan":363653,
       "Israel":300131,
       "Peru":211776,
       "Uruguay":48588,
@@ -2406,7 +2408,7 @@ const MONTHLY_DATA = {
       "Malaysia": [30848, 0, 38515, 0, 703285, 48104, 820752],
       // source: world_auto_sales_annual — full-year 2025 figures, several different national sources (see footer). Diesel not tracked/negligible for these markets except India.
       "India": [196237,73,368555,980869,2243933,842298,4631965],
-      "United States": [1240040,268897,2070038,0,12651631,0,16230606],
+      "United States": [1257521,271339,2082126,0,12648393,0,16259379],
       "China": [7859000,4921000,0,0,10898576,0,23678576],
       "Mexico": [20923,13684,112117,0,1377914,0,1524638],
       "South Africa": [1088,2810,12818,0,580102,0,596818],
