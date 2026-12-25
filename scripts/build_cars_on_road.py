@@ -8,8 +8,10 @@ Method (v2, 2026-10-16)
      cars (scripts/data/china_domestic_pc_2005_2020.json), 2021+ = CPCA retail already in MARKETS.
      Cohorts before 2005 are back-cast: R(y) = R(2005) * exp(-g*(2005-y)), g = own 2005-2010 growth clamped to [0, 25%].
   2. Survival curve per country = the country's own curve in cars_duration_rate when real statistics exist
-     (Germany, Norway, United Kingdom, Netherlands, Japan, China, United States), otherwise its region average
+     (Germany, Norway, Sweden, Denmark, Finland, United Kingdom, Netherlands, Japan, China, United States), otherwise its region average
      (scripts/data/cars_duration_curves.json mirrors the DB table; CURVE_KEY below maps country -> curve).
+     Norway, Sweden, Denmark, Finland (2026-12-25): cars on the road by age at end-2025 (table fleet_by_age) / new cars sold in the
+     same years, so exports count as leaving and used imports still in the count make the curve run a little high.
      Curves give the share of a cohort still on the road at age 1..25; age 0 = 100%; cars older than 25 are not counted.
   3. Modelled stock(t) = sum_y R(y) * S(t - y), BEV and non-BEV separately.
   4. Real fleet anchors (scripts/data/fleet_real_anchors.json: Eurostat road_eqs_carage / road_eqs_carpda 2013-2025,
@@ -33,7 +35,7 @@ DATA = ROOT / 'scripts' / 'data'
 FIRST, END = 2005, 2041
 
 CURVE_KEY = {}
-for c in ('Germany', 'Norway', 'United Kingdom', 'Netherlands', 'Japan', 'China', 'United States'):
+for c in ('Germany', 'Norway', 'Sweden', 'Denmark', 'Finland', 'United Kingdom', 'Netherlands', 'Japan', 'China', 'United States'):
     CURVE_KEY[c] = c
 CURVE_KEY['Canada'] = 'North America'
 for c in ('Australia', 'New Zealand'): CURVE_KEY[c] = 'Oceania'
@@ -41,9 +43,9 @@ for c in ('Argentina', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Mexico', 'Peru
 for c in ('Morocco', 'South Africa'): CURVE_KEY[c] = 'Africa'
 for c in ('Israel', 'Turkey'): CURVE_KEY[c] = 'Middle East'
 for c in ('Czechia', 'Hungary', 'Poland', 'Romania', 'Russian Federation', 'Slovakia'): CURVE_KEY[c] = 'East Europe'
-for c in ('Austria', 'Belgium', 'Denmark', 'Finland', 'France', 'Greece', 'Iceland', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Sweden', 'Switzerland'): CURVE_KEY[c] = 'West Europe'
+for c in ('Austria', 'Belgium', 'France', 'Greece', 'Iceland', 'Ireland', 'Italy', 'Portugal', 'Spain', 'Switzerland'): CURVE_KEY[c] = 'West Europe'
 for c in ('India', 'Indonesia', 'Kazakhstan', 'Malaysia', 'Philippines', 'Singapore', 'South Korea', 'Taiwan', 'Thailand', 'Uzbekistan', 'Vietnam'): CURVE_KEY[c] = 'Asia (rest)'
-EUROPE_GROUP = {'West Europe', 'East Europe', 'Middle East', 'Germany', 'Norway', 'United Kingdom', 'Netherlands'}
+EUROPE_GROUP = {'West Europe', 'East Europe', 'Middle East', 'Germany', 'Norway', 'Sweden', 'Denmark', 'Finland', 'United Kingdom', 'Netherlands'}
 
 
 def load_markets():
@@ -225,8 +227,8 @@ HEADER = """// On-road passenger-car fleet estimates (BEV vs non-BEV), by countr
 //   MODEL_STOCK_CONSTANT_WITH_FUTURE_REG = 2027-2041 projection: total fleet held at its 2026 level, new
 //                          registrations replace vehicles ageing out, BEV share follows a dampened logistic trend.
 // Survival curves (table cars_duration_rate): country-specific where real statistics exist (Germany KBA,
-// Norway SSB, United Kingdom DfT, Netherlands RDW/CBS, Japan AIRIA, China Zheng 2019, United States NHTSA/Greene &
-// Leard), otherwise the region average (North America, West Europe, East Europe, Latin America, Africa, Middle East,
+// United Kingdom DfT, Netherlands RDW/CBS, Japan AIRIA, China Zheng 2019, United States NHTSA/Greene &
+// Leard; Norway SSB, Sweden Mobility Sweden, Denmark DST and Finland Traficom = end-2025 fleet by age / new cars sold), otherwise the region average (North America, West Europe, East Europe, Latin America, Africa, Middle East,
 // Oceania, Asia (rest)); East Europe, Middle East, Oceania and Africa are proxies without own data.
 // BEV counts are real (Eurostat/DfT) where available, otherwise modelled with the same curve.
 """
