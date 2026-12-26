@@ -2,7 +2,7 @@
 assets/ev-trucks-monthly.js (EVTM) for the "Monthly tracker" card of ev-trucking.html.
 
 Each row holds total/el (trucks over 3.5 t), heavy_*, van_* and bus_* where the source has them. "Heavy" is NOT the same class everywhere:
-semi-tractors only in DE, DK and CH (manual.json heavyDef = tractor: shown dashed, never ranked), N3 in NL and ES, 16 t+ in SE, over 12 t in IN.
+semi-tractors only in DE, DK, CH and MY (manual.json heavyDef = tractor: shown dashed, never ranked), N3 in NL and ES, 16 t+ in SE, over 12 t in IN.
 
 Sources (all free, no key, re-run any time; each one only adds months, nothing is estimated):
   Denmark      Statistics Denmark StatBank BIL53 (api.statbank.dk): new lorries + road tractors by propellant, monthly 2018+
@@ -22,6 +22,7 @@ Sources (all free, no key, re-run any time; each one only adds months, nothing i
                first registration in NL in the month AND first admission no earlier than the previous month (= new,
                not a used import). Electric = only fuel "Elektriciteit". The registry only holds vehicles still
                registered, so trucks exported since are missing: older months read a little low.
+  Malaysia     JPJ registration transactions, data.gov.my parquet (lorries + tractor units, vans, buses).
   Singapore    LTA monthly goods vehicles and buses by make and fuel; New Zealand: Motor Vehicle Register; Israel: Ministry of Transport registry
                (see the function docstrings).
 India (BROWSER STEP, not downloaded by this script): the VAHAN dashboard JSON answers only from a page on its own
@@ -37,7 +38,7 @@ Run from the repo root:  python scripts/ev_trucks/fetch_monthly.py            (a
                          python scripts/ev_trucks/fetch_monthly.py --skip nl   (reuse the saved NL pull)
                          python scripts/ev_trucks/fetch_monthly.py --build     (no download, rebuild the asset only)
 """
-import json, os, re, sys, io, collections, urllib.request, urllib.parse
+import json, os, re, sys, io, collections, urllib.request, urllib.parse, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -526,6 +527,33 @@ def fetch_kr():
     save('kr', out)
 
 
+# ---------- Malaysia ----------
+def fetch_my():
+    """JPJ registration transactions (storage.data.gov.my, one row per vehicle, no key, needs pyarrow), out about 10 days after the month.
+    Trucks = category 'lorry' (every weight, no weight field) + the tractor units, which JPJ files under 'other': penggerak_utama (prime mover) and
+    articulated_vehicle; heavy = those tractor units only. Do NOT use the ready-made registrations_type_fuel CSV: its 'lorry' misses the tractor units and its
+    'other' is mostly machines (about 1,300 electric forklifts a year). Electric = battery + hydrogen."""
+    import datetime
+    import pyarrow.parquet as pq
+    out = collections.defaultdict(lambda: {p + f: 0 for p in ('', 'heavy_', 'van_', 'bus_') for f in ('total', 'el')})
+    for y in range(int(START[:4]), datetime.date.today().year + 1):
+        try:
+            blob = get(f'https://storage.data.gov.my/transportation/vehicles_{y}.parquet')
+        except urllib.error.HTTPError as ex:
+            if ex.code in (403, 404) and y == datetime.date.today().year:
+                continue        # January: the new year's file is not there yet
+            raise
+        t = pq.read_table(io.BytesIO(blob), columns=['date_reg', 'category', 'type', 'fuel'], filters=[('category', 'in', ['lorry', 'van', 'bus', 'other'])])
+        for d, c, typ, fu in zip(*(t.column(i).to_pylist() for i in range(4))):
+            tractor = typ in ('penggerak_utama', 'articulated_vehicle')
+            if c == 'other' and not tractor:
+                continue
+            el = fu in ('electric', 'hydrogen'); e = out[ym(d.year, d.month)]
+            for p in {'van': ['van_'], 'bus': ['bus_']}.get(c, ['', 'heavy_'] if tractor else ['']):
+                e[p + 'total'] += 1; e[p + 'el'] += el
+    save('my', out)
+
+
 # ---------- build ----------
 def build():
     import datetime
@@ -557,7 +585,7 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     if '--build' not in args:
         skip = set(args[args.index('--skip') + 1].split(',')) if '--skip' in args else set()
-        for code, fn in (('kr', fetch_kr), ('sg', fetch_sg), ('nz', fetch_nz), ('il', fetch_il), ('de', fetch_de), ('ch', fetch_ch), ('es', fetch_es), ('dk', fetch_dk), ('no', fetch_no), ('fi', fetch_fi), ('se', fetch_se), ('nl', fetch_nl)):
+        for code, fn in (('my', fetch_my), ('kr', fetch_kr), ('sg', fetch_sg), ('nz', fetch_nz), ('il', fetch_il), ('de', fetch_de), ('ch', fetch_ch), ('es', fetch_es), ('dk', fetch_dk), ('no', fetch_no), ('fi', fetch_fi), ('se', fetch_se), ('nl', fetch_nl)):
             if code in skip:
                 continue
             try:

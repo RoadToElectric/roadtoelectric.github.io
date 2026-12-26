@@ -140,6 +140,17 @@
     "bus_"
    ],
    "hideWhy": "seunghap = 11 seats and more, so it mixes buses with people-carriers (electric count 104 in April, 663 in June 2026); not comparable with buses elsewhere"
+  },
+  "my": {
+   "name": "Malaysia",
+   "color": "#0d9488",
+   "basis": "New registrations of lorries of every weight (the register has no weight field, so some small ones up to 3.5 t are in) plus tractor units; electric = battery + hydrogen. Heavy = tractor units. Forklifts and machines left out",
+   "source": "Road Transport Department (JPJ), data.gov.my",
+   "url": "https://data.gov.my/data-catalogue/registration_transactions_all",
+   "lag": "~10 days",
+   "heavyDef": "tractor",
+   "vanBasis": "panel vans and other goods vans",
+   "busBasis": "all buses"
   }
  },
  "china": {
