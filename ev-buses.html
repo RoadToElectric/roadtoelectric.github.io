@@ -333,6 +333,15 @@
         <p class="tk-note" id="mo-tnote"></p>
       </div>
 
+      <div class="card chart-card" id="eafo-card" data-pg="bus">
+        <div class="tk-head2"><h2 id="eafo-title">Europe, year by year</h2><select class="tk-sel" id="eafo-sel" aria-label="Country"></select></div>
+        <p class="note" style="display:block">Official European Commission counts for the EU countries, Norway, Iceland, Switzerland and the United Kingdom<span class="only-van">, plus Turkey and Liechtenstein</span>. Pick a country in the list or in the table.</p>
+        <div class="tk-seg" id="eafo-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap;margin-bottom:8px"></div>
+        <div class="tk-chart" id="eafo-chart"></div>
+        <div class="tk-tw"><table class="tk-t tk-mo-t" id="eafo-table"></table></div>
+        <p class="tk-note" id="eafo-foot"></p>
+      </div>
+
       <div class="card chart-card" id="more-markets" data-pg="bus">
         <div class="tk-head2"><h2 id="more-h">More bus markets</h2>
           <div class="tk-seg" id="more-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap"></div></div>
@@ -403,11 +412,13 @@
             <li><strong>2026 so far.</strong> DVV Media Group (battery-electric buses above 8 tonnes in the EU27, UK, Iceland, Norway and Switzerland; city bus segment counted separately), ACEA (EU27 buses and coaches, electrically-chargeable = battery-electric + plug-in hybrid + fuel cell) and the ICCT (EU zero-emission buses and coaches) measure different things and do not add up. Numbers are in <code>assets/bus-2026-data.js</code>.</li>
             <li><strong>ICCT.</strong> Zero-emission buses sold per country (battery-electric and fuel cell), from the ICCT Global ZE Market Monitor (34 countries including the United States, India, Brazil and Mexico), a separate count from the IEA's.</li>
             <li><strong>Fleet.</strong> "Share of fleet" is the IEA's electric share of all buses on the road. China's electric buses are mostly city buses, so its fleet share is far higher than anywhere else.</li>
-            <li><strong>2026 projection.</strong> Not IEA data. Where a country has reported 2026 figures (the monthly tracker, or ACEA January–September), the change against the same months of 2025 is applied to the IEA's 2025 figure: growth for units, points for shares. Elsewhere, China included, growth is half of 2025's, kept between −20% and +50%. National counts can differ from the IEA's: for new Dutch buses in 2025, the IEA gives 19% electric and ACEA 61% (January–September). To be replaced when full-year data arrive.</li>
+            <li><strong>2026 projection.</strong> Not IEA data. Where a country has reported 2026 figures (the monthly tracker, or ACEA January–September), the change against the same months of 2025 is applied to the IEA's 2025 figure: growth for units, points for shares. Elsewhere, China included, growth is half of 2025's, kept between −20% and +50%.  To be replaced when full-year data arrive.</li>
+            <li><strong>Dutch buses, 2025.</strong> Corrected: the IEA gives 210 electric buses sold (19%). The Dutch vehicle registry and EAFO both give 784 (71.9% of 1,091), and ACEA had already counted 421 after nine months. This page uses the registry figure for the Netherlands and leaves the IEA totals for Europe and the world as they are.</li>
             <li><strong>Non-electric fleet.</strong> IEA electric stock ÷ electric share of the fleet. The share is rounded, so the result is a range, shown on the map.</li>
             <li><strong>Vans.</strong> Light commercial vehicles, IEA. "Electric" = battery-electric + plug-in hybrid + fuel cell, so shares read higher than battery-only counts. Definitions differ between sources: the large US delivery vans count as medium-duty trucks at the IEA and the ICCT. The Dutch share jumped from 9.3% in 2024 to 84% in 2025; the Dutch vehicle registry gives 81% for the same year.</li>
             <li><strong>Shares above 100%.</strong> The IEA publishes UAE electric van shares of 200% (2021) to 310% (2023) and 210% (2025): its count of electric vans sold exceeds the total van market it uses for the UAE (about 2,100 vans in 2025 against 4,500 electric vans), so the share is impossible. The page hides those values, and the UAE share of the van fleet, rather than show them.</li>
             <li><strong>Monthly tracker.</strong> Official monthly registrations by fuel: <a href="https://www.ssb.no/en/statbank/table/14020" target="_blank" rel="noopener">Statistics Norway</a>, <a href="https://www.statbank.dk/BIL53" target="_blank" rel="noopener">Statistics Denmark</a>, <a href="https://mobilitysweden.se/statistik/Nyregistreringar_per_manad_1" target="_blank" rel="noopener">Mobility Sweden</a>, <a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/" target="_blank" rel="noopener">Traficom</a> and the <a href="https://opendata.rdw.nl/" target="_blank" rel="noopener">RDW</a> vehicle registry. EU and other European countries: ACEA quarterly press releases (Q1, H1, Q1–Q3 2026). Refreshed with <code>scripts/ev_trucks/fetch_monthly.py</code>.</li>
+            <li><strong>Europe, year by year.</strong> European Commission, <a href="https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/european-union-eu27/country-comparison" target="_blank" rel="noopener">European Alternative Fuels Observatory (EAFO)</a>, CC BY 4.0, read on 26 December 2026. Buses and coaches (M2 and M3), vans up to 3.5 tonnes (N1). Each country was compared with ACEA and the IEA; series that did not hold are left out and named under the table. For 2026, EAFO's truck and bus sales are mostly the same numbers as ACEA's, so they are not a second confirmation.</li>
             <li><strong>More markets.</strong> Sources that publish quarterly, half-yearly or yearly: Cox Automotive, the UK Department for Transport, Colombia's RUNT registry, Fenabrave, ANAC, Nepal customs, UN Comtrade (HS 870240 buses, 870460 goods vehicles), CALSTART, WRI, E-Bus Radar, BITRE (Australia) and Statistics Canada. UN Comtrade rows whose average price points to tricycles or parts are left out.</li>
             <li><strong>Trucks.</strong> They have their own page: <a href="ev-trucking.html">EV Trucking</a>.</li>
             <li><strong>Sources:</strong> <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-other-ev-modes" target="_blank" rel="noopener">IEA Global EV Outlook 2026</a> · <a href="https://www.sustainable-bus.com/news/electric-buses-city-2025-europe-transport-environment/" target="_blank" rel="noopener">Transport &amp; Environment city bus data (DVV Media), via Sustainable Bus, Feb 2026</a> · <a href="https://theicct.org/global-ev-market-monitor/" target="_blank" rel="noopener">ICCT Global EV Market Monitor</a>.</li>
@@ -429,12 +440,16 @@
 <script src="assets/ev-trucks-data.js"></script>
 <script src="assets/ev-trucks-monthly.js"></script>
 <script src="assets/ev-monthly-card.js?v=1"></script>
+<script src="assets/ev-eafo-data.js?v=1"></script>
+<script src="assets/ev-eafo-card.js?v=1"></script>
 <script src="assets/ev-trucks-more.js?v=2"></script>
 <script src="assets/ev-trucks-more-card.js?v=2"></script>
 <script src="assets/notes-toggle.js"></script>
 <script>
 (function(){
 const R = EVT.regions, ICCT = EVT.icct || {}, Y = EVT.years, LAST = Y.indexOf(2025);
+// Dutch buses 2025: the IEA gives 210 sold (19%). The vehicle registry (RDW) and EAFO both give 784 of 1,091 (71.9%), and ACEA had 421 after nine months, so the registry figure replaces it here. Regional totals stay the IEA's.
+{ const n = R.Netherlands.Buses; n.sales[LAST] = 784; n.bev[LAST] = 759; n.sShare[LAST] = 71.9; }
 const AGG = new Set(['World', 'Advanced Economies', 'Developing Economies excl. China', 'Asia Pacific', 'Europe', 'European Union', 'Latin America', 'Africa', 'Middle East and Caspian', 'Southeast Asia']);
 const CONT = { 'China':'Asia', 'Japan':'Asia', 'Korea':'Asia', 'Malaysia':'Asia', 'Philippines':'Asia', 'Singapore':'Asia', 'India':'Asia', 'Viet Nam':'Asia', 'Uzbekistan':'Asia', 'Israel':'Middle East', 'Jordan':'Middle East',
   'United Arab Emirates':'Middle East', 'USA':'North America', 'Canada':'North America', 'Mexico':'North America', 'Uruguay':'South America', 'Chile':'South America', 'Colombia':'South America', 'Brazil':'South America',
@@ -743,7 +758,7 @@ function showVeh(v){
   document.querySelectorAll('#seg-veh button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
   document.querySelectorAll('.vw').forEach(e => { e.textContent = lo(); }); document.querySelectorAll('.vw1').forEach(e => { e.textContent = one(); });
   document.getElementById('more-h').textContent = v === 'Vans' ? 'More van markets: USA, UK, Canada, Australia, Colombia, Nepal, Ethiopia' : 'More bus markets: USA, UK, Australia, Latin America, Nepal, Ethiopia, Africa';
-  hero(); insights(); spotlight(); picked = document.getElementById('sp-sel').value; rank(); takeoff(); EVMonthly.setScope(one()); EVMore.setPage(one());
+  hero(); insights(); spotlight(); picked = document.getElementById('sp-sel').value; rank(); takeoff(); EVMonthly.setScope(one()); EVMore.setPage(one()); EVEafo.setPage(one());
   if(v === 'Vans') vanMakers();
 }
 function vanMakers(){

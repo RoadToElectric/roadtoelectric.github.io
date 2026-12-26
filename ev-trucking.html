@@ -266,6 +266,15 @@
         <p class="tk-note" id="mo-tnote"></p>
       </div>
 
+      <div class="card chart-card" id="eafo-card" data-pg="truck">
+        <div class="tk-head2"><h2 id="eafo-title">Europe, year by year</h2><select class="tk-sel" id="eafo-sel" aria-label="Country"></select></div>
+        <p class="note" style="display:block">Official European Commission counts for the EU countries, Norway, Iceland, Switzerland and the United Kingdom. Pick a country in the list or in the table.</p>
+        <div class="tk-seg" id="eafo-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap;margin-bottom:8px"></div>
+        <div class="tk-chart" id="eafo-chart"></div>
+        <div class="tk-tw"><table class="tk-t tk-mo-t" id="eafo-table"></table></div>
+        <p class="tk-note" id="eafo-foot"></p>
+      </div>
+
       <div class="card chart-card" id="more-markets" data-pg="truck">
         <div class="tk-head2"><h2>More truck markets: USA, Canada, UK, Australia, Latin America</h2>
           <div class="tk-seg" id="more-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap"></div></div>
@@ -423,6 +432,7 @@
             <li><strong>2026 projection.</strong> Not IEA data. China electric truck sales +20% (the IEA's first-quarter 2026 reading); EU markets +47.7% and Germany +88.5% (ACEA, first half of 2026, applied to the full year); every other market grows by half of its 2025 growth, kept between −20% and +50%. Fleet = 2025 stock + projected sales; share of sales assumes the 2025 market total (EU +9.8%); share of fleet = 2025 share × stock growth. Treat it as a scenario to be replaced when full-year data arrive.</li>
             <li><strong>ICCT.</strong> Zero-emission medium- and heavy-duty trucks and buses by country (34 countries incl. the United States, India, Brazil, Mexico), <a href="https://theicct.org/global-ev-market-monitor-trucks-buses/" target="_blank" rel="noopener">Global EV Market Monitor</a>, August 2026. Definitions differ from the IEA's (US medium-duty = Class 2b-6, 8,501–26,000 lb; the ICCT total includes buses), so those rows are hatched and never mixed with IEA bars.</li>
             <li><strong>Manufacturers.</strong> The IEA publishes market shares by manufacturer group only as a chart; this page quotes its text (incumbent top-5, new entrants, battery supply, trade). No free source gives unit sales for each electric truck brand.</li>
+            <li><strong>Europe, year by year.</strong> European Commission, <a href="https://alternative-fuels-observatory.ec.europa.eu/transport-mode/road/european-union-eu27/country-comparison" target="_blank" rel="noopener">European Alternative Fuels Observatory (EAFO)</a>, CC BY 4.0, read on 26 December 2026. Trucks over 3.5 tonnes (N2 and N3). Each country was compared with ACEA and the IEA; series that did not hold are left out and named under the table. For 2026, EAFO's truck and bus sales are mostly the same numbers as ACEA's, so they are not a second confirmation.</li>
             <li><strong>More truck markets.</strong> The card gathers sources that publish quarterly, half-yearly or yearly: the ICCT, the UK Department for Transport, Colombia's RUNT registry, the ICCT for Brazil, ANAC, BITRE (Australia) and Statistics Canada. ICCT rows count battery-electric and hydrogen vehicles over 3.5 t, buses included. Goods vehicles counted at customs, mostly light ones, are with the vans on <a href="ev-buses.html">EV Vans &amp; Buses</a>.</li>
             <li><strong>Monthly tracker.</strong> Official monthly registrations by fuel: <a href="https://www.ssb.no/en/statbank/table/14020" target="_blank" rel="noopener">Statistics Norway</a>, <a href="https://www.statbank.dk/BIL53" target="_blank" rel="noopener">Statistics Denmark</a>, <a href="https://mobilitysweden.se/statistik/Nyregistreringar_per_manad_1" target="_blank" rel="noopener">Mobility Sweden</a>, <a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/" target="_blank" rel="noopener">Traficom</a> and the <a href="https://opendata.rdw.nl/" target="_blank" rel="noopener">RDW</a> vehicle registry (new N2/N3 trucks; trucks exported since are no longer in it). China: heavy-truck new-energy share from compulsory-insurance registrations as reported by the Chinese trade press. EU and other European countries: ACEA quarterly press releases (Q1, H1, Q1–Q3 2026). Refreshed with <code>scripts/ev_trucks/fetch_monthly.py</code>.</li>
             <li><strong>Sources:</strong> <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-other-ev-modes" target="_blank" rel="noopener">IEA Global EV Outlook 2026</a> · <a href="https://electrive.com/2026/07/29/acea-reports-strong-growth-for-electric-trucks-and-buses-in-the-eu" target="_blank" rel="noopener">ACEA via electrive, H1 2026</a> · <a href="https://theicct.org/publication/zero-emission-medium-and-heavy-duty-vehicle-market-in-china-a-2025-update-may26/" target="_blank" rel="noopener">ICCT, zero-emission trucks in China</a>.</li>
@@ -442,6 +452,8 @@
 <script src="assets/ev-trucks-data.js"></script>
 <script src="assets/ev-trucks-monthly.js"></script>
 <script src="assets/ev-monthly-card.js?v=1"></script>
+<script src="assets/ev-eafo-data.js?v=1"></script>
+<script src="assets/ev-eafo-card.js?v=1"></script>
 <script src="assets/ev-trucks-more.js?v=2"></script>
 <script src="assets/ev-trucks-more-card.js?v=2"></script>
 <script src="assets/notes-toggle.js"></script>
