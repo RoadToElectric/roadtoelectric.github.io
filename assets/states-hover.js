@@ -1,7 +1,7 @@
 // Electrification by Country: hovering the United States or Canada shows a small map of its states / provinces in the tooltip,
 // and a button to states-provinces.html once the country is selected. The data files load after the page, so they never slow the map down.
 (function(){
-  const KEY = { 'United States':'US', 'Canada':'CA' }, FILES = ['assets/na-admin1-geo.js?v=1', 'assets/us-states-data.js?v=1', 'assets/canada-province-data.js', 'assets/states-lib.js?v=1'];
+  const KEY = { 'United States':'US', 'Canada':'CA' }, FILES = ['assets/na-admin1-geo.js?v=1', 'assets/us-states-data.js?v=1', 'assets/canada-province-data.js', 'assets/states-lib.js?v=3'];
   let ready = false, started = false; const memo = {};
   const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   function load(){ if(started) return; started = true; Promise.all(FILES.slice(0, 3).map(add)).then(() => add(FILES[3])).then(() => { ready = true; }).catch(() => { started = false; }); }
@@ -13,11 +13,11 @@
   document.head.appendChild(css);
   function html(name){
     const k = KEY[name]; if(!k) return ''; if(!ready){ load(); return ''; } if(memo[k]) return memo[k];
-    const R = StatesLib.region(k), i = R.quarters.length - 1, W = 300, H = k === 'US' ? 186 : 230, g = StatesLib.shapes(k, W, H);
-    const l = Object.values(R.rows).filter(r => r.q[i]).sort((a, b) => b.q[i].bev - a.q[i].bev), mx = l[0].q[i].bev, c = d3.interpolateLab('#e3f6e8', '#0f5132'), n = 3;
+    const R = StatesLib.region(k), i = R.quarters.length - 1, W = 300, H = k === 'US' ? 186 : 160, g = StatesLib.shapes(k, W, H);
+    const l = Object.values(R.rows).filter(r => r.q[i]).sort((a, b) => b.q[i].bev - a.q[i].bev), mx = l[0].q[i].bev, c = d3.interpolateLab('#e3f6e8', '#0f5132'), n = k === 'US' ? 5 : 4;   // Canada: 8 provinces with data, so 4 + 4 shows each one once
     const row = r => `<span>${r.name}<strong>${r.q[i].bev.toFixed(1)}%</strong></span>`;
     memo[k] = `<svg class="st-mini" viewBox="0 0 ${W} ${H}">${Object.keys(g.d).map(id => { const r = R.rows[id], q = r && r.q[i]; return `<path d="${g.d[id]}" fill="${q ? c(Math.pow(q.bev / mx, .65)) : '#8b97a6'}"/>`; }).join('')}</svg>` +
-      `<span style="opacity:.75">BEV share by ${R.unit}, ${StatesLib.qLabel(R.quarters[i])}${k === 'CA' ? ' (grey: no data)' : ''}</span><div class="st-cols"><div><em>Highest</em>${l.slice(0, n).map(row).join('')}</div><div><em>Lowest</em>${l.slice(-n).reverse().map(row).join('')}</div></div>`;
+      `<span style="opacity:.75">BEV share by ${R.unit}, ${StatesLib.qLabel(R.quarters[i])}${k === 'CA' ? ' (grey: no data)' : ''}</span><div class="st-cols"><div><em>Top ${n}</em>${l.slice(0, n).map(row).join('')}</div><div><em>Bottom ${n}</em>${l.slice(-n).reverse().map(row).join('')}</div></div>`;
     return memo[k];
   }
   function link(a, country){ const k = KEY[country]; a.classList.toggle('hidden', !k); if(k){ a.href = 'states-provinces.html?country=' + k; a.textContent = k === 'US' ? 'See all the US states →' : 'See the Canadian provinces →'; } }

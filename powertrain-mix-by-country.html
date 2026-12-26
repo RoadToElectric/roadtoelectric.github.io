@@ -572,7 +572,7 @@
 <script src="assets/rte-private.js"></script>
 <script src="assets/model-class-data.js"></script>
 <script src="assets/manufacturer-holdings-data.js"></script>
-<script src="assets/states-hover.js?v=1"></script>
+<script src="assets/states-hover.js?v=3"></script>
 <script src="assets/electrification-bars.js?v=9"></script>
 <script src="assets/country-cars-on-road-data.js"></script>
 <script src="assets/country-ev-regulations-data.js"></script>
@@ -4178,7 +4178,7 @@ function mapTooltipHTML(entry, name){
   let base;
   if(entry){
     base = `${entry.country}<br><strong>${entry.bevPct}%</strong> BEV share · ${entry.total.toLocaleString('en-US')} registrations${momTooltipLine(entry.country)}${entry.bevYoyPct == null ? '' : `<br>BEV YoY: <strong>${entry.bevYoyPct > 0 ? '+' : ''}${entry.bevYoyPct}%</strong>`}` +
-      (entry.country === 'Canada' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months; Jul-Sep 2026 is a DesRosiers estimate until StatCan publishes Q3</span>` : '') +
+      (entry.country === 'Canada' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months</span>` : '') +
       (COUNTRIES_WITH_TREND.has(name) ? `<br><span style="opacity:.75">Click to focus trend →</span>` : '');
   } else if(LAST_AVAILABLE_PERIOD[name]){
     const total = WORLD_MARKET_TOTALS_2025[name];
@@ -4540,7 +4540,7 @@ function renderTrendsChart(){
         : d.label;
       trendsTooltip.innerHTML = `<strong>${trendsPointTitle}</strong><br>` +
         activeKeys.map(k => d[k] == null || isNaN(d[k]) ? '' : `${FUEL_LABELS[k]}: <strong>${d[k].toFixed(1)}%</strong>`).filter(Boolean).join('<br>') +
-        (focusedCountry === 'Canada' && granularity === 'monthly' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months; Jul-Sep 2026 is a DesRosiers estimate until StatCan publishes Q3</span>` : '');
+        (focusedCountry === 'Canada' && granularity === 'monthly' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months</span>` : '');
     })
     .on('pointerleave', () => { guide.style('opacity', 0); trendsTooltip.style.opacity = 0; });
 }
@@ -4883,7 +4883,7 @@ rankRows.addEventListener('pointermove', e => {
     tooltip.style.top = (e.clientY - cardRect.top - 10) + 'px';
     tooltip.style.opacity = 1;
     tooltip.innerHTML = `${seg.dataset.country} — ${FUEL_LABELS[key]}<br><strong>${Number(seg.dataset.units).toLocaleString('en-US')}</strong> units (${seg.dataset.pct}%)` +
-      (seg.dataset.country === 'Canada' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months; Jul-Sep 2026 is a DesRosiers estimate until StatCan publishes Q3</span>` : '');
+      (seg.dataset.country === 'Canada' ? `<br><span style="opacity:.7">quarterly StatCan data spread evenly across months</span>` : '');
     return;
   }
   // hovering the row itself (country name, rank badge, etc.) rather than a specific fuel

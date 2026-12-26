@@ -42,9 +42,15 @@
   .sp-t th{ background:var(--surface-alt); color:var(--text-muted); font-size:11.5px; padding:9px 10px; text-align:right; cursor:pointer; white-space:nowrap; } .sp-t th.on{ color:var(--accent); } .sp-t td{ padding:6px 10px; text-align:right; border-top:1px solid var(--border); white-space:nowrap; } .sp-t th:first-child, .sp-t td:first-child{ text-align:left; font-weight:700; }
   .sp-t .up{ color:var(--sp-up); font-weight:800; } .sp-t .dn{ color:var(--sp-dn); font-weight:800; }
   .sp-method{ margin:12px 0 4px; padding:12px 16px; border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); font-size:13px; line-height:1.55; } .sp-method summary{ cursor:pointer; font-weight:800; font-size:14px; } .sp-method li{ margin:6px 0; }
+  .mx-play{ display:flex; align-items:center; gap:14px; padding:10px 14px; margin-bottom:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); } .mx-play b{ font-size:22px; min-width:110px; } .mx-play input{ flex:1; min-width:0; }
+  .mx-play button{ width:44px; height:44px; flex:none; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:17px; cursor:pointer; }
+  .mx-leg{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; } .mx-leg button{ border:1px solid var(--border); border-radius:999px; background:var(--surface); color:var(--text); font:inherit; font-size:12.5px; font-weight:700; padding:6px 12px; cursor:pointer; } .mx-leg button.off{ opacity:.4; } .mx-leg i{ display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; box-shadow:0 0 0 1px rgba(140,150,165,.6); }
+  .mx-row{ display:grid; grid-template-columns:150px minmax(0,1fr) 70px 70px; gap:10px; align-items:center; padding:3px 0; font-size:13px; } .mx-row .nm{ text-align:right; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .mx-row.avg{ background:var(--surface-alt); border-radius:6px; } .mx-row.avg .nm{ font-weight:900; }
+  .mx-head{ font-size:11.5px; font-weight:800; color:var(--text-muted); } .mx-row > span:nth-child(n+3){ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; } .mx-row .up{ color:var(--sp-up); } .mx-row .dn{ color:var(--sp-dn); }
+  .mx-bar{ position:relative; display:flex; height:21px; border-radius:5px; overflow:hidden; } .sp-page{ --mx-line:var(--border); } .mx-bar i{ display:block; height:100%; font-style:normal; font-size:11.5px; font-weight:800; line-height:21px; text-align:center; overflow:hidden; white-space:nowrap; transition:width .35s; cursor:pointer; } .mx-bar em{ font-style:normal; font-size:11.5px; font-weight:800; line-height:21px; padding-left:6px; }
   @media (max-width:1100px){ .sp-four{ grid-template-columns:1fr 1fr; } }
   @media (max-width:900px){ .sp-grid, .sp-two{ grid-template-columns:1fr; } .sp-rank{ min-height:0; height:380px; } }
-  @media (max-width:560px){ .sp-four{ grid-template-columns:1fr; } .sp-mapbox text{ display:none; } .sp-linebox .ax, .sp-linebox .en{ font-size:15px; } #sp-rb .en{ font-size:14px; } .sp-seg button{ padding:10px 11px; } .sp-time{ width:100%; } .sp-time input{ flex:1; width:auto; } .sp-time button{ width:42px; height:42px; } }
+  @media (max-width:560px){ .mx-row{ grid-template-columns:86px minmax(0,1fr) 48px 50px; gap:6px; font-size:11.5px; } .mx-play b{ font-size:18px; min-width:80px; } .sp-four{ grid-template-columns:1fr; } .sp-mapbox text{ display:none; } .sp-linebox .ax, .sp-linebox .en{ font-size:15px; } #sp-rb .en{ font-size:14px; } .sp-seg button{ padding:10px 11px; } .sp-time{ width:100%; } .sp-time input{ flex:1; width:auto; } .sp-time button{ width:42px; height:42px; } }
 </style>
 </head>
 <body>
@@ -150,6 +156,18 @@
         <div class="sp-tw"><table class="sp-t" id="sp-t"></table></div>
       </div>
 
+      <div class="card chart-card" id="sp-mix-card">
+        <h2 id="sp-mx-h"></h2>
+        <p class="note" id="sp-mx-n"></p>
+        <div class="sp-ctl" data-nocapture>
+          <div class="sp-seg" id="sp-mxs"><button type="button" data-v="bev" class="active">% BEV</button><button type="button" data-v="ice">% no plug</button><button type="button" data-v="nBev">Nb BEV</button><button type="button" data-v="tot">Nb vehicles</button><button type="button" data-v="yoy">YoY %</button><button type="button" data-v="y3">3Y %</button></div>
+          <div class="sp-seg" id="sp-mxu"><button type="button" data-v="p" class="active">%</button><button type="button" data-v="n"># of units</button></div>
+        </div>
+        <div class="mx-play" data-nocapture><button type="button" id="sp-mxp" aria-label="Play the quarters">▶</button><b id="sp-mxl"></b><input type="range" id="sp-mxq" min="0" max="1" step="1" data-nofm aria-label="Quarter"></div>
+        <div class="mx-leg" id="sp-mxg" data-nocapture></div>
+        <div class="sp-linebox" id="sp-mxbox"><div class="mx-row mx-head"><span></span><span></span><span>YoY %</span><span>3Y %</span></div><div id="sp-mx"></div><div class="sp-tip" id="sp-tip3"></div></div>
+      </div>
+
       <details class="sp-method" id="method" open>
         <summary>Sources and limits: read before quoting these numbers</summary>
         <ul>
@@ -157,7 +175,7 @@
           <li><b>US sales by state are our estimate.</b> The reports give shares, not numbers. Estimate = new vehicles sold in the US that quarter (Argonne National Laboratory) × the state's portion of the US market × its published share. The portion starts from the dealers' association split for 2025 (NADA) and is adjusted so that all states together give back the published US average. It is held constant over time, so read small states as orders of magnitude. For the size of the California market, the result is within about 3% of what the state's own figures imply.</li>
           <li><b>California's own count is lower:</b> the California Energy Commission reports 19.1% and 86,857 cars for Q2 2026, against 21.2% here. The two define a new sale differently.</li>
           <li><b>US cars on the road:</b> <a href="https://afdc.energy.gov/vehicle-registration" rel="noopener">Alternative Fuels Data Center</a>, light-duty registrations by state, year-end 2016 to 2025.</li>
-          <li><b>Canada:</b> Statistics Canada, table 20-10-0025-01, new registrations by quarter, actual counts. Alberta and Newfoundland and Labrador do not appear in it, so the Canadian average leaves them out too.</li>
+          <li><b>Canada:</b> Statistics Canada, table 20-10-0025-01, new registrations by quarter, actual counts. By province, it does not publish Alberta or Newfoundland and Labrador (grey on the map). The Canada line is the official national figure, which includes them. The three territories are not shown.</li>
           <li><b>Watch out for fleet deals and deadlines.</b> In Q2 2026, Indiana (3,080 fleet cars against 128 the quarter before) and the District of Columbia were lifted by unusual fleet registrations. In Q3 2025, American buyers rushed to buy before the federal tax credit ended on 30 September; the next quarters look weak in comparison.</li>
         </ul>
       </details>
@@ -174,7 +192,8 @@
 <script src="assets/na-admin1-geo.js?v=1"></script>
 <script src="assets/us-states-data.js?v=1"></script>
 <script src="assets/canada-province-data.js"></script>
-<script src="assets/states-lib.js?v=1"></script>
+<script src="assets/country-monthly-data.js"></script>
+<script src="assets/states-lib.js?v=3"></script>
 <script>
 (function(){
 const $ = id => document.getElementById(id), L = StatesLib, W = 900, H = 560;
@@ -226,7 +245,7 @@ function drawMap(S){
     .on('pointermove', show)
     .on('pointerleave', () => { tip.style.opacity = 0; }).on('click', (e, d) => { if(rows[d]) toggle(d); show(e, d); });   // a tap on a phone also shows the figures
   const lab = Object.keys(g.cen).filter(d => g.cen[d].a > (st.c === "CA" ? 3000 : 1500) && rows[d] && val(rows[d], i) != null);
-  const nud = { US:{ FL:[14, 6], LA:[-8, -6], MI:[14, 26], ID:[0, 14], AK:[4, -4] }, CA:{ BC:[4, 6], ON:[0, 6], QC:[0, 20], NU:[-40, 50], NT:[0, 20], NS:[0, 0] } }[st.c];
+  const nud = { US:{ FL:[14, 6], LA:[-8, -6], MI:[14, 26], ID:[0, 14], AK:[4, -4] }, CA:{ BC:[4, 6], ON:[0, 6], QC:[-10, 20] } }[st.c];
   svg.selectAll('text').data(lab, d => st.c + d).join('text').attr('x', d => g.cen[d].c[0] + (nud[d] || [0, 0])[0]).attr('y', d => g.cen[d].c[1] + (nud[d] || [0, 0])[1]).attr('fill', d => text(S.f(val(rows[d], i))))
     .html(d => { const x = g.cen[d].c[0] + (nud[d] || [0, 0])[0], v = val(rows[d], i); const t = st.m === 'n' ? (v >= 1000 ? Math.round(v / 1000) + 'k' : sig(v)) : st.m === 'yoy' ? sgn(v) : v.toFixed(v < 10 ? 1 : 0) + '%'; return `<tspan x="${x}" dy="-3">${d}</tspan><tspan x="${x}" dy="12">${t}</tspan>`; });
   svg.selectAll('text').raise();
@@ -244,13 +263,13 @@ function drawRank(S){
 
 // ---------- leaders and laggards ----------
 function drawFour(){
-  const i = qi(), a = sorted('ev', i), y = sorted('yoy', i), k = st.c === 'US' ? 5 : 3, u = R().units;
-  const li = (t, l, f, s) => `<div class="fb"><h3>${t}</h3>` + (l.length ? l.map(x => `<div class="fr"><span>${x.r.name}</span><b>${f(x.v)}</b><em>${s(x.r)}</em></div>`).join('') : '<p>No earlier year to compare with.</p>') + '</div>';
+  const i = qi(), a = sorted('ev', i), y = sorted('yoy', i), k = st.c === 'US' ? 5 : 4, u = R().units;
+  const li = (t, l, f, s) => `<div class="fb"><h3>${t}</h3>` + (l.length ? l.map(x => `<div class="fr"><span>${x.r.name}</span><b>${f(x.v)}</b><em>${s(x.r)}</em></div>`).join('') : `<p>${y.length ? 'None this quarter.' : 'No earlier year to compare with.'}</p>`) + '</div>';
   const chg = r => pts(yoy(r.q, i)) + ' over a year', now = r => 'now ' + pct(r.q[i].ev);
-  $('sp-four').innerHTML = li('Leaders', a.slice(0, k), pct, chg) + li('Laggards', a.slice(-k).reverse(), pct, chg) + li('Most improved over a year', y.slice(0, k).filter(x => x.v > 0), pts, now) + li('Biggest falls over a year', y.slice(-k).reverse().filter(x => x.v < 0), pts, now);
+  $('sp-four').innerHTML = li('Top ' + k, a.slice(0, k), pct, chg) + li('Bottom ' + k, a.slice(-k).reverse(), pct, chg) + li('Most improved over a year', y.slice(0, k).filter(x => x.v > 0), pts, now) + li('Biggest falls over a year', y.slice(-k).reverse().filter(x => x.v < 0), pts, now);
   const up = y.filter(x => r1(x.v) > 0).length, dn = y.filter(x => r1(x.v) < 0).length, av = R().avg[i], above = a.filter(x => x.v > av.ev).length;
-  $('sp-lead-h').textContent = `2 · Leaders and laggards, ${L.qLabel(R().quarters[i])}`;
-  $('sp-lead-n').textContent = `${R().country}: ${pct(av.ev)} of new vehicles were electric. ${above} of ${st.c === 'US' ? 'the 50 states and DC' : 'the ' + a.length + ' ' + u + ' with data'} are above that average.` + (y.length ? ` Compared with a year earlier, the share rose in ${up}, fell in ${dn}${y.length > up + dn ? ` and did not move in ${y.length - up - dn}` : ''}.` : '');
+  $('sp-lead-h').textContent = `2 · Leaders and laggards: top and bottom ${st.c === 'US' ? 5 : 4}, ${L.qLabel(R().quarters[i])}`;
+  $('sp-lead-n').textContent = `${R().country}: ${pct(av.ev)} of new vehicles were electric. ${above} of ${st.c === 'US' ? 'the 50 states and DC' : 'the ' + a.length + ' ' + u + ' with data'} are above that average.` + (y.length ? ` Compared with a year earlier, the share rose in ${up === y.length ? 'all ' + up : up + ', fell in ' + dn}${y.length > up + dn ? ` and did not move in ${y.length - up - dn}` : ''}.` : '');
 }
 
 // ---------- trend lines ----------
@@ -305,17 +324,49 @@ function drawTable(){
   $('sp-tb-h').textContent = `${us ? 5 : 4} · All ${R().units}, ${L.qLabel(R().quarters[i])}`;
 }
 
+// ---------- electrified share by state / province: the bars of Electrification by Country ----------
+const MX = { US:[['nBev', 'Battery Electric', '#1f9463', '#fff'], ['nPhev', 'Plug-in Hybrid', '#2563eb', '#fff'], ['nRest', 'No plug: petrol, hybrid, diesel', '#1f2328', '#fff']],
+  CA:[['nBev', 'Battery Electric', '#1f9463', '#fff'], ['nPhev', 'Plug-in Hybrid', '#2563eb', '#fff'], ['nHev', 'Hybrid', '#f2a33a', '#1b1b1b'], ['nPetrol', 'Petrol', '#1f2328', '#fff'], ['nDiesel', 'Diesel', '#6b7280', '#fff'], ['nOther', 'Others', '#8b5cf6', '#fff']] };
+const mx = { s:'bev', u:'p', only:null, t:null };
+const mxv = (c, k) => !c ? null : k === 'nRest' ? c.tot - c.n : c[k];
+const gr = (q, i, b) => q[i] && q[i - b] && q[i - b].nBev >= 5 ? (q[i].nBev / q[i - b].nBev - 1) * 100 : null;
+const gt = v => v == null ? '<span>–</span>' : `<span class="${Math.round(v) > 0 ? 'up' : Math.round(v) < 0 ? 'dn' : ''}">${Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}%</span>`;
+function drawMix(){
+  const reg = R(), i = qi(), K = MX[st.c], ks = mx.only && K.some(k => k[0] === mx.only) ? K.filter(k => k[0] === mx.only) : K, u = mx.u === 'n';
+  const key = r => { const c = r.q[i]; return !c ? null : mx.s === 'bev' ? c.bev : mx.s === 'ice' ? 100 - c.ev : mx.s === 'yoy' ? gr(r.q, i, 4) : mx.s === 'y3' ? gr(r.q, i, 12) : c[mx.s]; };
+  const l = Object.values(reg.rows).filter(r => r.q[i]).map(r => ({ r, v:key(r) })).sort((a, b) => (b.v == null ? -1e9 : b.v) - (a.v == null ? -1e9 : a.v)), A = { r:{ name:reg.country, q:reg.avg, avg:true }, v:key({ q:reg.avg }) };
+  if(!u && mx.s !== 'nBev' && mx.s !== 'tot'){ const at = l.findIndex(x => x.v == null || x.v < A.v); l.splice(at < 0 ? l.length : at, 0, A); }
+  const sum = x => d3.sum(ks, k => mxv(x.r.q[i], k[0])), top = d3.max(l, sum), one = ks.length === 1, mp = one ? d3.max(l, x => sum(x) / x.r.q[i].tot) : 1;
+  $('sp-mx').innerHTML = l.map((x, n) => { const c = x.r.q[i];
+    const seg = ks.map(k => { const v = mxv(c, k[0]) || 0, p = v / c.tot * 100, w = u ? v / top * 86 : p / mp * (one ? .86 : 1); return `<i data-k="${k[0]}" style="width:${w}%;background:${k[2]};color:${k[3]}">${!u && !one && p >= (phone() ? 11 : 5) ? Math.round(p) + '%' : ''}</i>`; }).join('');
+    return `<div class="mx-row${x.r.avg ? ' avg' : ''}" data-n="${n}"><span class="nm">${x.r.name}</span><div class="mx-bar">${seg}${u ? `<em>${num(sum(x))}</em>` : one ? `<em>${pct(sum(x) / c.tot * 100)}</em>` : ''}</div>${gt(gr(x.r.q, i, 4))}${gt(gr(x.r.q, i, 12))}</div>`; }).join('');
+  mx.list = l; mx.K = K;
+  $('sp-mxg').innerHTML = K.map(k => `<button type="button" data-k="${k[0]}" class="${mx.only && ks.length === 1 && ks[0] !== k ? 'off' : ''}"><i style="background:${k[2]}"></i>${k[1]}</button>`).join('');
+  $('sp-mxs').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.v === mx.s)); $('sp-mxu').querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.v === mx.u));
+  $('sp-mxq').max = reg.quarters.length - 1; $('sp-mxq').value = i; $('sp-mxl').textContent = L.qLabel(reg.quarters[i]); $('sp-mxp').textContent = mx.t ? '❚❚' : '▶';
+  $('sp-mx-h').textContent = `${st.c === 'US' ? 6 : 5} · Electrified Share by ${st.c === 'US' ? 'State' : 'Province'}, ${L.qLabel(reg.quarters[i])}`;
+  $('sp-mx-n').textContent = `Each bar is 100% of the new vehicles of that ${reg.unit}. YoY and 3Y are the growth of battery-electric sales against the same quarter one and three years earlier. Click a colour to show only that powertrain; press play to run the quarters.` + (reg.est ? ' State reports do not separate hybrids from petrol cars, so everything without a plug is one block. Unit numbers and growth are our estimates.' : '');
+}
+function mxStop(){ clearInterval(mx.t); mx.t = null; }
+function mxPlay(){ if(mx.t){ mxStop(); drawMix(); return; } if(qi() === R().quarters.length - 1) st.qi[st.c] = 0; mx.t = setInterval(() => { if(qi() >= R().quarters.length - 1){ mxStop(); draw(); return; } st.qi[st.c]++; if(qi() === R().quarters.length - 1) mxStop(); mx.t ? drawMix() : draw(); }, st.c === 'US' ? 900 : 450); drawMix(); }
+
 function draw(){
   const reg = R(), i = qi(), S = scale(), q = L.qLabel(reg.quarters[i]);
   ['sp-country', 'sp-metric', 'sp-rm'].forEach(id => { const v = { 'sp-country':st.c, 'sp-metric':st.m, 'sp-rm':st.rm }[id]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.v === v)); });
   $('sp-q').max = reg.quarters.length - 1; $('sp-q').value = i; $('sp-ql').textContent = q; $('sp-prev').disabled = i === 0; $('sp-next').disabled = i === reg.quarters.length - 1;
   $('sp-h2').textContent = `1 · ${reg.country}, ${q}: ${NAME[st.m].toLowerCase().replace('bev', 'BEV').replace('phev', 'PHEV').replace('electric share', 'electric share of new vehicles')} by ${reg.unit}`;
   $('sp-note').textContent = st.m === 'yoy' ? `Percentage points of electric share gained or lost against the same quarter a year earlier. Green = gained, red = lost.` : st.m === 'n' ? (reg.est ? 'Our estimates, not published counts: see the method at the bottom of the page.' : 'New electric vehicles registered in the quarter (Statistics Canada).') : `Darker green = more electric. Move the slider to go back in time; hover a ${reg.unit} for its figures, click it to follow it in the chart below.`;
-  drawMap(S); drawRank(S); drawFour(); drawLine(); drawRoad(); drawTable();
+  drawMap(S); drawRank(S); drawFour(); drawLine(); drawRoad(); drawTable(); drawMix();
 }
 document.addEventListener('pointerdown', e => { if(!e.target.closest('#sp-svg path')) tip.style.opacity = 0; });
 const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if(b){ fn(b.dataset.v); draw(); } });
-seg('sp-country', v => { st.c = v; }); seg('sp-metric', v => { st.m = v; }); seg('sp-rm', v => { st.rm = v; });
+seg('sp-mxs', v => { mx.s = v; }); seg('sp-mxu', v => { mx.u = v; });
+const only = k => { mx.only = mx.only === k ? null : k; drawMix(); };
+$('sp-mxg').addEventListener('click', e => { const b = e.target.closest('button'); if(b) only(b.dataset.k); }); $('sp-mx').addEventListener('click', e => { if(e.target.dataset.k) only(e.target.dataset.k); });
+$('sp-mxp').addEventListener('click', mxPlay); $('sp-mxq').addEventListener('input', e => { mxStop(); st.qi[st.c] = +e.target.value; draw(); });
+$('sp-mx').addEventListener('pointermove', e => { const w = e.target.closest('.mx-row'); if(!w) return; const r = mx.list[+w.dataset.n].r, c = r.q[qi()]; $('sp-tip3').innerHTML = `<h4>${r.name}, ${L.qLabel(R().quarters[qi()])}</h4>` + mx.K.map(k => `<div class="r"><span><i style="background:${k[2]}"></i>${k[1].split(':')[0]}</span><b>${pct(mxv(c, k[0]) / c.tot * 100)} · ${num(mxv(c, k[0]))}</b></div>`).join('') + `<div class="r"><span>All new vehicles</span><b>${num(c.tot)}</b></div>`; place($('sp-tip3'), $('sp-mxbox'), e); });
+$('sp-mx').addEventListener('pointerleave', () => { $('sp-tip3').style.opacity = 0; });
+seg('sp-country', v => { mxStop(); st.c = v; }); seg('sp-metric', v => { st.m = v; }); seg('sp-rm', v => { st.rm = v; });
 $('sp-q').addEventListener('input', e => { st.qi[st.c] = +e.target.value; draw(); }); $('sp-ry').max = US_STATES.years.length - 1; $('sp-ry').addEventListener('input', e => { st.ry = +e.target.value; drawRoad(); });
 $('sp-prev').addEventListener('click', () => { st.qi[st.c]--; draw(); }); $('sp-next').addEventListener('click', () => { st.qi[st.c]++; draw(); });
 $('sp-rs').innerHTML = '<option value="ALL">All states</option>' + Object.values(L.region('US').rows).sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${r.name}</option>`).join('');
@@ -324,8 +375,8 @@ $('sp-rank').addEventListener('click', e => { const b = e.target.closest('.br');
 $('sp-chips').addEventListener('click', e => { const b = e.target.closest('button'); if(b) toggle(b.dataset.id); }); $('sp-chips').addEventListener('change', e => { if(e.target.id === 'sp-add' && e.target.value) toggle(e.target.value); });
 $('sp-t').addEventListener('click', e => { const h = e.target.closest('th'); if(!h) return; if(st.sort === h.dataset.k) st.dir *= -1; else { st.sort = h.dataset.k; st.dir = h.dataset.k === 'name' ? 1 : -1; } drawTable(); });
 const ask = new URLSearchParams(location.search).get('country');
-FilterMemory.auto({ exclude:['sp-q', 'sp-ry', 'sp-add'], extra:[
-  { key:'spq', type:'fn', get:() => ['US', 'CA'].filter(c => st.qi[c] !== L.region(c).quarters.length - 1).map(c => c + L.region(c).quarters[st.qi[c]]).join('_'), set:v => { String(v || '').split('_').forEach(s => { const c = s.slice(0, 2); if(c !== 'US' && c !== 'CA') return; const k = L.region(c).quarters.indexOf(s.slice(2)); if(k >= 0) st.qi[c] = k; }); draw(); } },
+FilterMemory.auto({ exclude:['sp-q', 'sp-ry', 'sp-add', 'sp-mxq', 'sp-mxg'], extra:[
+  { key:'spq', type:'fn', get:() => mx.t ? '' : ['US', 'CA'].filter(c => st.qi[c] !== L.region(c).quarters.length - 1).map(c => c + L.region(c).quarters[st.qi[c]]).join('_'), set:v => { String(v || '').split('_').forEach(s => { const c = s.slice(0, 2); if(c !== 'US' && c !== 'CA') return; const k = L.region(c).quarters.indexOf(s.slice(2)); if(k >= 0) st.qi[c] = k; }); draw(); } },
   { key:'spsel', type:'fn', get:() => ({ US:st.sel.US.slice(), CA:st.sel.CA.slice() }), set:v => { ['US', 'CA'].forEach(c => { if(v && Array.isArray(v[c])) st.sel[c] = v[c].filter(x => L.region(c).rows[x]).slice(0, 6); }); draw(); } } ] });
 draw(); FilterMemory.restore();
 if(ask === 'US' || ask === 'CA'){ st.c = ask; draw(); }
