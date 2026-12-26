@@ -141,6 +141,16 @@
    ],
    "hideWhy": "seunghap = 11 seats and more, so it mixes buses with people-carriers (electric count 104 in April, 663 in June 2026); not comparable with buses elsewhere"
   },
+  "pl": {
+   "name": "Poland",
+   "color": "#be185d",
+   "basis": "New trucks over 3.5 t; electric = battery + hydrogen. Heavy = 12 t and over, from January 2026 (the reports used 6 t before)",
+   "source": "PZPM eRejestracje (from the CEPiK register)",
+   "url": "https://www1.pzpm.org.pl/pl/Elektromobilnosc/eRejestracje",
+   "lag": "~2 weeks",
+   "vanBasis": "vans up to 3.5 t, battery + hydrogen; plug-in hybrids left out (ACEA counts them, so its figure is higher)",
+   "busBasis": "all buses, battery + hydrogen"
+  },
   "my": {
    "name": "Malaysia",
    "color": "#0d9488",

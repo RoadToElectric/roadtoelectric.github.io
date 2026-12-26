@@ -12,7 +12,10 @@ const EVTX = {
     dft:    { n:'UK Department for Transport, VEH1153', u:'https://www.gov.uk/government/statistical-data-sets/vehicle-licensing-statistics-data-tables' },
     runt:   { n:'Colombia Ministry of Transport, RUNT', u:'https://www.datos.gov.co/d/ntxy-q9ix' },
     fena:   { n:'Fenabrave via Diário do Transporte', u:'https://diariodotransporte.com.br/2026/12/04/caio-eletra-lideram-eplacamentos-de-onibus-eletricos-no-brasil-em-2026-com-byd-a-apenas-11-unidades-de-distancia/amp/' },
-    anac:   { n:'ANAC Chile, July 2026', u:'https://www.anac.cl/wp-content/uploads/2026/08/07-ANAC-Informe-Cero-y-Bajas-Emisiones-Julio-2026.pdf' },
+    anac:   { n:'ANAC Chile, November 2026, via PressLatam', u:'https://presslatam.cl/2026/12/anac-informe-cero-y-bajas-emisiones-noviembre-2026/' },
+    mtt:    { n:'Chile Ministry of Transport, 2 December 2026', u:'https://mtt.gob.cl/chile-alcanza-los-5-000-buses-electricos-biministro-de-grange-destaca-hito-tras-llegada-de-91-nuevas-unidades/' },
+    anpact: { n:'ANPACT / INEGI, November 2026', u:'https://www.anpact.com.mx/documentos/reportes/Reporte_INEGI_ultimo_mes.pdf' },
+    ntd:    { n:'US Federal Transit Administration, National Transit Database 2025', u:'https://data.transportation.gov/d/ifzt-j53d' },
     nepal:  { n:'Nepal Department of Customs, research copy', u:'https://data.mendeley.com/datasets/89cjvbr8hx/1' },
     un:     { n:'UN Comtrade', u:'https://comtradeplus.un.org' },
     zet:    { n:'CALSTART, June 2026', u:'https://calstart.org/wp-content/uploads/2026/06/ZIO-ZET-June-2026.pdf' },
@@ -31,6 +34,7 @@ const EVTX = {
         { pg:'truck', t:'Trucks and buses together, over 3.5 t', rows: [
           { c:'United States', v:'Trucks, large vans, buses', p:'Jan–Jun 2026', el:11649, p0:'Jan–Jun 2025', el0:14204, s:'icct', s2:'icctus', n:'April–June alone: 9,166 of 205,939 (4.5%), of which 8,920 medium trucks and large vans, 177 buses and only 69 heavy trucks. City transit buses are not counted.' },
           { c:'Chile', v:'Trucks and buses', p:'Jan–Jun 2026', el:411, p0:'Jan–Jun 2025', el0:193, s:'icct', n:'58% of new buses were electric.' },
+          { c:'Mexico', v:'Heavy trucks and buses', p:'Jan–Nov 2026', el:297, tot:31829, p0:'Jan–Nov 2025', el0:51, tot0:36526, s:'anpact', n:'Mostly buses: 241 from Yutong and Volvo, and 42 Auteco trucks; the other 14 are not split. ICCT counts far more electric trucks for 2025 (260) on another basis: do not mix the two.' },
           { c:'Canada', v:'Trucks and buses', p:'Jan–Jun 2026', el:326, p0:'Jan–Jun 2025', el0:156, s:'icct', s2:'tc', n:'In 2025, 392 of the 471 were buses. S&P Global counts far more heavy trucks (506 against 35 in 2025); the reason is not explained. Transport Canada, on S&P registrations, puts the zero-emission share of new medium and heavy vehicles at 1.39% in 2024, down from 1.92% in 2023.' },
           { c:'Thailand', v:'Trucks and buses', p:'Jan–Jun 2026', el:230, p0:'Jan–Jun 2025', el0:266, s:'icct' },
           { c:'Indonesia', v:'Trucks and buses', p:'Jan–Jun 2026', el:45, p0:'Jan–Jun 2025', el0:30, s:'icct' },
@@ -42,13 +46,14 @@ const EVTX = {
         { pg:'bus', t:'Buses', rows: [
           { c:'Brazil', v:'Buses', p:'Jan–Nov 2026', el:1138, tot:24744, p0:'Jan–Nov 2025', el0:667, tot0:26304, s:'fena' },
           { c:'United Kingdom', v:'Buses and coaches', p:'Jan–Jun 2026', el:1101, tot:3756, p0:'Jan–Jun 2025', el0:1339, tot0:6062, h:[['2024', 1724], ['2025', 2600]], s:'dft', n:'Battery-electric only.' },
-          { c:'Chile', v:'Buses, zero and low emission', p:'Jan–Jul 2026', el:382, s:'anac', n:'May include hybrids.' },
+          { c:'Chile', v:'Electric buses', p:'Jan–Nov 2026', el:517, s:'anac', n:'Down 72.8% on the same months of 2025, a year of very large orders; 338 of the 517 are for city transport.' },
+          { c:'Mexico', v:'Buses', p:'Jan–Nov 2026', el:241, more:1, tot:4791, s:'anpact', n:'Yutong 239 and Volvo 2. Dina, Foton and Scania sold 14 more electric vehicles, trucks or buses, not split.' },
           { c:'Colombia', v:'Buses, all sizes', p:'Jan–late Nov 2026', el:304, h:[['2022', 1006], ['2023', 16], ['2024', 1], ['2025', 12]], s:'runt', n:'Registrations come in waves, when a city receives a fleet order.' } ] },
         { pg:'truck', t:'Trucks', rows: [
           { c:'United Kingdom', v:'Heavy goods vehicles, over 3.5 t', p:'Jan–Jun 2026', el:180, tot:19931, p0:'Jan–Jun 2025', el0:214, tot0:21699, h:[['2024', 270], ['2025', 632]], s:'dft', n:'Battery-electric only.' },
           { c:'Brazil', v:'Trucks', p:'Jan–Jun 2026', el:168, p0:'Jan–Jun 2025', el0:219, s:'icctbr' },
           { c:'Colombia', v:'Trucks', p:'Jan–late Nov 2026', el:56, h:[['2022', 151], ['2023', 49], ['2024', 126], ['2025', 22]], s:'runt' },
-          { c:'Chile', v:'Trucks, zero and low emission', p:'Jan–Jul 2026', el:44, s:'anac', n:'May include hybrids.' } ] }
+          { c:'Chile', v:'Electric trucks', p:'Jan–Nov 2026', el:76, p0:'Jan–Nov 2025', el0:89, s:'anac' } ] }
       ]
     },
     trade: {
@@ -87,7 +92,10 @@ const EVTX = {
           { c:'United States', v:'Trucks and vans put on the road', p:'End of 2025', el:72309, s:'zet', n:'Mostly cargo vans. California 12,874; Florida 6,179; Texas 5,953; New York 3,923; New Jersey 3,079.' } ] },
         { pg:'bus', t:'United States', rows: [
           { c:'United States', v:'School buses', p:'June 2026', el:8500, more:1, s:'wri', n:'"More than 8,500" operating; 14,146 committed in all.' },
-          { c:'United States', v:'City transit buses', p:'July 2025', el:8116, s:'zeb', n:'Includes buses funded or ordered but not yet delivered. 7,261 battery, 855 hydrogen.' } ] },
+          { c:'United States', v:'City transit buses in active service', p:'2025', el:3050, tot:64704, s:'ntd', n:'2,848 battery and 202 hydrogen: standard, articulated, coach and double-deck buses. Trolleybuses (535) are not included.' },
+          { c:'United States', v:'City transit buses, ordered ones included', p:'July 2025', el:8116, s:'zeb', n:'Do not compare with the row above: includes buses funded or ordered but not yet delivered. 7,261 battery, 855 hydrogen.' } ] },
+        { pg:'bus', t:'Chile: all electric buses', rows: [
+          { c:'Chile', v:'Electric buses, whole country', p:'2 December 2026', el:5000, s:'mtt', n:'Ministry figure: 4,500 in the Santiago region and 500 elsewhere. E-Bus Radar, below, counts 4,725.' } ] },
         { pg:'bus', t:'City buses in Latin America and the Caribbean (trolleybuses included)', sum:'Total of the 13 countries', rows: [
           ['Chile', 4725], ['Brazil', 1728], ['Colombia', 1658], ['Mexico', 1101], ['Uruguay', 229], ['Ecuador', 166], ['Argentina', 93], ['Barbados', 49], ['Venezuela', 45], ['Paraguay', 33], ['Guatemala', 32], ['Costa Rica', 25], ['Peru', 1]
         ].map(([c, el]) => ({ c, v:'City buses', p:'Dec 2026', el, s:'radar' })) },

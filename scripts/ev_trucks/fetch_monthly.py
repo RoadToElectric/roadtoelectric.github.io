@@ -16,6 +16,7 @@ Sources (all free, no key, re-run any time; each one only adds months, nothing i
                (Electricity + Hydrogen). Published ~1st week.
   Germany      KBA FZ28 monthly xlsx (new vehicles with alternative drive): semi-tractors (Sattelzugmaschinen) only,
                battery-electric + fuel cell; heavy view only (KBA's truck row includes vans). Row exists from May 2026.
+  Poland       PZPM eRejestracje, one Excel per month: vans, trucks over 3.5 t (heavy = 12 t and over, 2026+), buses. ~2 weeks after the month.
   Switzerland  BFS monthly SDMX (disseminate.stats.swiss, DF_IVS_0_GENERAL_M): new Lastwagen + semi-tractors by fuel; heavy = semi-tractors.
   Spain        DGT monthly registration microdata (export_mensual_mat_YYYYMM.zip): new N2/N3; heavy = N3.
   Netherlands  RDW open data (SODA m9d7-ebf2 registry + 8ys7-d773 fuel): EU category N2 (3.5-12 t) and N3 (> 12 t),
@@ -554,6 +555,61 @@ def fetch_my():
     save('my', out)
 
 
+def pl_parse(blob):
+    """One eRejestracje edition -> (YYYY-MM, month counts, year-to-date counts), first sheet 'Ogolem'."""
+    import openpyxl
+    w = openpyxl.load_workbook(io.BytesIO(blob), data_only=True); rows = [list(r) for r in w[w.sheetnames[0]].iter_rows(values_only=True)]
+    cols = next([i for i, c in enumerate(r) if str(c).strip().lower() == 'liczba'] for r in rows if any(str(c).strip().lower() == 'liczba' for c in r))
+    heads = {'SAMOCHODY DOSTAWCZE': 'van_', 'SAMOCHODY CIĘŻAROWE POW. 3,5T': '', 'SAMOCHODY CIĘŻAROWE OD 12T': 'heavy_', 'AUTOBUSY': 'bus_'}
+    mon, ytd, cur = {}, {}, None
+    for r in rows:
+        lab = ' '.join(str(next((c for c in r if c is not None), '')).split()); num = lambda k: int(str(r[cols[k]] or 0).strip().replace('-', '') or 0)      # '-' = none
+        if lab.isupper() and lab not in ('LPG', 'CNG', 'CNG / LNG'):        # a new vehicle class
+            cur = heads.get(lab.upper())
+            if cur is not None:
+                for d, k in ((mon, 0), (ytd, 1)):
+                    d[cur + 'total'] = num(k); d[cur + 'el'] = 0
+        elif cur is not None and lab.lower() in ('elektryczne', 'wodorowe'):
+            for d, k in ((mon, 0), (ytd, 1)):
+                d[cur + 'el'] += num(k)
+    assert len(mon) in (6, 8), f'PZPM layout changed: {sorted(mon)}'
+    return mon, ytd
+
+
+def fetch_pl():
+    """PZPM eRejestracje (Polish Automotive Industry Association, from the CEPiK register): one Excel per month, found on the index pages, out ~2 weeks after
+    the month. Electric = battery + hydrogen. The register's own API (api.cepik.gov.pl) works on and off, limits connections and has ~380 vehicle classes."""
+    import datetime, html
+    root = 'https://www1.pzpm.org.pl'; base = '/pl/Elektromobilnosc/eRejestracje'
+    page = lambda u: html.unescape(get(root + urllib.parse.quote(u, safe='/%')).decode('utf8', 'replace'))
+    names = ['STYCZEN', 'LUTY', 'MARZEC', 'KWIECIEN', 'MAJ', 'CZERWIEC', 'LIPIEC', 'SIERPIEN', 'WRZESIEN', 'PAZDZIERNIK', 'LISTOPAD', 'GRUDZIEN']
+    eds = {}
+    for y in [''] + [f'/{y}' for y in range(int(START[:4]), datetime.date.today().year)]:
+        try:
+            idx = page(base + y)
+        except urllib.error.HTTPError as ex:
+            if ex.code == 404:      # January: last year's folder is not there yet, its months are still on the main page
+                continue
+            raise
+        for u, m, yy in re.findall(r'href="(%s/(?:20\d\d/)?([A-Z]+)-(20\d\d)\d?)"' % base, idx):
+            if m in names:
+                eds[ym(int(yy), names.index(m) + 1)] = u
+    out, ytds = {}, {}
+    for k in sorted(eds):
+        if k < START:
+            continue
+        x = sorted(set(re.findall(r'href="([^"]+/file/[^"]+\.xlsx)"', page(eds[k]))), key=lambda u: int(re.search(r'download/(\d+)', u).group(1)))
+        if x:
+            out[k], ytds[k] = pl_parse(get(root + urllib.parse.quote(x[-1], safe='/%')))
+            if k < '2026-01':       # the 12 t row starts with November 2025 (6 t before): keep whole years only
+                for d in (out[k], ytds[k]):
+                    d.pop('heavy_total', None); d.pop('heavy_el', None)
+    for y in sorted({k[:4] for k in out}):        # the edition's own year-to-date against the sum of the months: later corrections show here
+        ks = [k for k in out if k[:4] == y]
+        print('  pl', y, len(ks), 'months, sum / published:', ' '.join(f"{f} {sum(out[k][f] for k in ks)}/{ytds[max(ks)][f]}" for f in ytds[max(ks)]))
+    save('pl', out)
+
+
 # ---------- build ----------
 def build():
     import datetime
@@ -585,7 +641,7 @@ if __name__ == '__main__':
     args = sys.argv[1:]
     if '--build' not in args:
         skip = set(args[args.index('--skip') + 1].split(',')) if '--skip' in args else set()
-        for code, fn in (('my', fetch_my), ('kr', fetch_kr), ('sg', fetch_sg), ('nz', fetch_nz), ('il', fetch_il), ('de', fetch_de), ('ch', fetch_ch), ('es', fetch_es), ('dk', fetch_dk), ('no', fetch_no), ('fi', fetch_fi), ('se', fetch_se), ('nl', fetch_nl)):
+        for code, fn in (('pl', fetch_pl), ('my', fetch_my), ('kr', fetch_kr), ('sg', fetch_sg), ('nz', fetch_nz), ('il', fetch_il), ('de', fetch_de), ('ch', fetch_ch), ('es', fetch_es), ('dk', fetch_dk), ('no', fetch_no), ('fi', fetch_fi), ('se', fetch_se), ('nl', fetch_nl)):
             if code in skip:
                 continue
             try:
