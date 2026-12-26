@@ -371,7 +371,7 @@
     if(m.f === 'mix'){
       var pts = bk.map(function(r, i){ return { i:i, r:r, a:Number(r.aud_new || 0), b:Number(r.aud_occ || 0), c:Number(r.aud_reg || 0) }; }).filter(function(p){ return p.a + p.b + p.c > 0; });
       if(!pts.length){ $('yt-note').textContent = 'No audience data yet.'; $('yt-chart').innerHTML = ''; return; }
-      var lp = pts[pts.length - 1], tt = lp.a + lp.b + lp.c, mx0 = Math.max.apply(null, pts.map(function(p){ return p.a + p.b + p.c; })), st0 = step(mx0), top0 = Math.ceil(mx0 / st0) * st0;
+      var lp = pts[pts.length - 1], tt = lp.a + lp.b + lp.c, seen = function(p){ return ['a', 'b', 'c'].reduce(function(t, k){ return t + (legOff.yt['mix_' + k] ? 0 : p[k]); }, 0); }, vis = seen(lp), mx0 = Math.max.apply(null, pts.map(seen).concat(1)), st0 = step(mx0), top0 = Math.ceil(mx0 / st0) * st0;
       $('yt-note').textContent = 'Monthly audience = distinct viewers over the 28 days before each date (Studio, Audience, "monthly audience by viewing behaviour"), so it is not a count of views. On ' + lab(lp.r.day, g1) + ': ' + num(tt, 0) + ' viewers, ' + num(lp.a, 0) + ' new, ' + num(lp.b, 0) + ' occasional, ' + num(lp.c, 0) + ' regular. Per ' + unit + ' the value on its last day is shown.' + read;
       var xx = function(p){ return L + slot * p.i + slot / 2; }, yy2 = function(v){ return T + h - v / top0 * h; };
       o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + m.title + '">';
@@ -380,7 +380,7 @@
       layers.forEach(function(L2){ var top2 = pts.map(function(p, j){ return base[j] + p[L2[0]]; });
         o += '<polygon fill="' + L2[1] + '" fill-opacity=".85" points="' + pts.map(function(p, j){ return xx(p) + ',' + yy2(top2[j]); }).concat(pts.slice().reverse().map(function(p, j2){ var j = pts.length - 1 - j2; return xx(p) + ',' + yy2(base[j]); })).join(' ') + '"/>'; base = top2; });
       pts.forEach(function(p){ o += '<rect x="' + (xx(p) - slot / 2) + '" y="' + T + '" width="' + slot + '" height="' + h + '" fill="transparent"><title>' + lab(p.r.day, g1) + ': ' + num(p.a, 0) + ' new, ' + num(p.b, 0) + ' occasional, ' + num(p.c, 0) + ' regular</title></rect>'; });
-      o += '<text class="vl" x="' + (xx(lp) - 6) + '" y="' + (yy2(tt) - 8) + '" text-anchor="end">' + num(tt, 0) + ' viewers</text>';
+      if(layers.length) o += '<text class="vl" x="' + (xx(lp) - 6) + '" y="' + (yy2(vis) - 8) + '" text-anchor="end">' + num(vis, 0) + ' viewers</text>';
       bk.forEach(function(r, i){ o += xl(r, i); });
       $('yt-chart').innerHTML = o + '</svg>';
       renderLeg('yt-leg', 'yt', [['mix_a', '#0a7fd1', 'New viewers'], ['mix_b', '#e8710a', 'Occasional viewers'], ['mix_c', '#2a9d5c', 'Regular viewers']], draw);
