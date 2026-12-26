@@ -266,6 +266,14 @@
         <p class="tk-note" id="mo-tnote"></p>
       </div>
 
+      <div class="card chart-card" id="more-markets">
+        <div class="tk-head2"><h2>More markets: USA, UK, Latin America, Nepal, Ethiopia</h2>
+          <div class="tk-seg" id="more-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap"></div></div>
+        <p class="note" style="display:block" id="more-intro"></p>
+        <div class="tk-tw"><table class="tk-t tk-mo-t" id="more-table"></table></div>
+        <p class="tk-note">Sales, customs and fleet figures measure different things: do not add them together. A dash means the source does not publish the figure.</p>
+      </div>
+
       <div class="tk-bar" id="tk-bar">
         <div class="tk-seg" id="seg-mode" role="group" aria-label="Vehicle class">
           <button type="button" data-v="Trucks" class="active">🚛 Trucks</button>
@@ -420,6 +428,7 @@
             <li><strong>Shares above 100%.</strong> The IEA publishes UAE electric van shares of 200% (2021) to 310% (2023) and 210% (2025): its count of electric vans sold exceeds the total van market it uses for the UAE (about 2,100 vans in 2025 against 4,500 electric vans), so the share is impossible. The page hides those five values rather than show them.</li>
             <li><strong>ICCT.</strong> Zero-emission medium- and heavy-duty trucks and buses by country (34 countries incl. the United States, India, Brazil, Mexico), <a href="https://theicct.org/global-ev-market-monitor-trucks-buses/" target="_blank" rel="noopener">Global EV Market Monitor</a>, August 2026. Definitions differ from the IEA's (US medium-duty = Class 2b-6, 8,501–26,000 lb; the ICCT total includes buses), so those rows are hatched and never mixed with IEA bars.</li>
             <li><strong>Manufacturers.</strong> The IEA publishes market shares by manufacturer group only as a chart; this page quotes its text (incumbent top-5, new entrants, battery supply, trade). No free source gives unit sales for each electric truck brand.</li>
+            <li><strong>More markets.</strong> The card "More markets" gathers sources that publish quarterly, half-yearly or yearly: the ICCT, Cox Automotive, the UK Department for Transport, Colombia's RUNT registry, Fenabrave, ANAC, Nepal customs, UN Comtrade (HS 870240 buses, 870460 goods vehicles), CALSTART, WRI and E-Bus Radar. ICCT rows count battery-electric and hydrogen vehicles over 3.5 t. UN Comtrade rows whose average price points to tricycles or parts are left out.</li>
             <li><strong>Monthly tracker.</strong> Official monthly registrations by fuel: <a href="https://www.ssb.no/en/statbank/table/14020" target="_blank" rel="noopener">Statistics Norway</a>, <a href="https://www.statbank.dk/BIL53" target="_blank" rel="noopener">Statistics Denmark</a>, <a href="https://mobilitysweden.se/statistik/Nyregistreringar_per_manad_1" target="_blank" rel="noopener">Mobility Sweden</a>, <a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/" target="_blank" rel="noopener">Traficom</a> and the <a href="https://opendata.rdw.nl/" target="_blank" rel="noopener">RDW</a> vehicle registry (new N2/N3 trucks; trucks exported since are no longer in it). China: heavy-truck new-energy share from compulsory-insurance registrations as reported by the Chinese trade press. EU and other European countries: ACEA quarterly press releases (Q1, H1, Q1–Q3 2026). Refreshed with <code>scripts/ev_trucks/fetch_monthly.py</code>.</li>
             <li><strong>Sources:</strong> <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-other-ev-modes" target="_blank" rel="noopener">IEA Global EV Outlook 2026</a> · <a href="https://electrive.com/2026/07/29/acea-reports-strong-growth-for-electric-trucks-and-buses-in-the-eu" target="_blank" rel="noopener">ACEA via electrive, H1 2026</a> · <a href="https://theicct.org/publication/zero-emission-medium-and-heavy-duty-vehicle-market-in-china-a-2025-update-may26/" target="_blank" rel="noopener">ICCT, zero-emission trucks in China</a>.</li>
           </ul>
@@ -437,6 +446,8 @@
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="assets/ev-trucks-data.js"></script>
 <script src="assets/ev-trucks-monthly.js"></script>
+<script src="assets/ev-trucks-more.js?v=1"></script>
+<script src="assets/ev-trucks-more-card.js?v=1"></script>
 <script src="assets/notes-toggle.js"></script>
 <script>
 (function(){
@@ -1191,7 +1202,7 @@ hero(); insights(); monthly(); fillSelect(); spotlight(); takeoff(); compare(); 
 <script>
 FilterMemory.auto({ extra: [
   { key:'mode', sel:'#seg-mode', type:'seg' }, { key:'metric', sel:'#seg-metric', type:'seg' }, { key:'year', sel:'#year', type:'range' },
-  { key:'hide', sel:'#hide-china', type:'check' }, { key:'mos', sel:'#mo-scope', type:'seg' }, { key:'mov', sel:'#mo-view', type:'seg' }, { key:'stk', sel:'#stk-sel', type:'select' }, { key:'sp', sel:'#sp-sel', type:'select' }, { key:'shift', sel:'#shift', type:'check' }
+  { key:'hide', sel:'#hide-china', type:'check' }, { key:'mos', sel:'#mo-scope', type:'seg' }, { key:'mov', sel:'#mo-view', type:'seg' }, { key:'more', sel:'#more-seg', type:'seg' }, { key:'stk', sel:'#stk-sel', type:'select' }, { key:'sp', sel:'#sp-sel', type:'select' }, { key:'shift', sel:'#shift', type:'check' }
   ,{ key:'country', type:'fn', get:() => selected, set:v => { pick(v); return true; } }
   ,{ key:'wf', type:'fn', get:() => wfSel, set:v => { wfSel = v; waffle(); return true; } }
 ] });
