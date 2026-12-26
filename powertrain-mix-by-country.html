@@ -30,6 +30,7 @@
       <a href="world-car-sales.html"><span class="dot"></span>World Car Sales</a>
       <a href="powertrain-mix-by-country.html" aria-current="page"><span class="dot"></span>Electrification by Country</a>
       <a href="country-one-pager.html"><span class="dot"></span>Single Country One Pager</a>
+      <a href="states-provinces.html"><span class="dot"></span>US States &amp; Provinces</a>
       <a href="manufacturers.html"><span class="dot"></span>Manufacturers</a>
       <a href="ev-trucking.html"><span class="dot"></span>EV Trucking</a>
       <a href="ev-buses.html"><span class="dot"></span>EV Vans &amp; Buses</a>
@@ -171,6 +172,7 @@
               <button type="button" class="map-zoom-btn" id="zoom-reset" title="Reset view">⟲</button>
             </div>
             <a href="#" id="map-clear" class="map-clear-btn hidden">✕ Clear Selection</a>
+            <a href="#" id="map-states-link" class="map-states-link hidden"></a>
             <div class="tooltip" id="map-tooltip"></div>
           </div>
           <div class="map-legend" id="map-legend"></div>
@@ -570,6 +572,7 @@
 <script src="assets/rte-private.js"></script>
 <script src="assets/model-class-data.js"></script>
 <script src="assets/manufacturer-holdings-data.js"></script>
+<script src="assets/states-hover.js?v=1"></script>
 <script src="assets/electrification-bars.js?v=9"></script>
 <script src="assets/country-cars-on-road-data.js"></script>
 <script src="assets/country-ev-regulations-data.js"></script>
@@ -4189,7 +4192,8 @@ function mapTooltipHTML(entry, name){
     base = `${name}<br>No data`;
   }
   const rankBadgeHTML = worldRankBadgeHTML(name, {phrase: true});
-  return base + dataQualityTooltipHTML(name) + (rankBadgeHTML ? `<br>${rankBadgeHTML}` : '');
+  const statesHTML = window.StatesHover ? StatesHover.html(name) : '';   // small map of the US states / Canadian provinces
+  return base + (statesHTML || dataQualityTooltipHTML(name)) + (rankBadgeHTML ? `${statesHTML ? '' : '<br>'}${rankBadgeHTML}` : '');
 }
 
 function positionMapTooltip(e){
@@ -4205,6 +4209,7 @@ function hasBrandData(name){
 
 function renderMap(){
   if(!geoFeatures) return;
+  if(window.StatesHover) StatesHover.link(document.getElementById('map-states-link'), focusedCountry);
   mapG.selectAll('path').data(geoFeatures).join('path')
     .attr('class', d => {
       const entry = mapEntry(d);

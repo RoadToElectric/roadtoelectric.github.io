@@ -44,6 +44,14 @@ const STATS_CATALOG = [
     url: "charging-stations.html#map-card"
   },
   {
+    title: "US States & Canadian Provinces",
+    subject: "United States and Canada · Electric cars by state and province",
+    keywords: ["usa", "us", "united states", "states", "state", "california", "texas", "florida", "new york", "canada", "province", "provinces", "quebec", "ontario", "british columbia", "ev share", "map", "leaders", "laggards", "fleet", "on the road"],
+    description: "Electric share of new cars in every US state and in the Canadian provinces, quarter by quarter, on a map: leaders and laggards, who gained or lost ground over a year, estimated sales, and electric cars on the road by state since 2016.",
+    tag: "2016–2026",
+    url: "states-provinces.html#sp-map-card"
+  },
+  {
     title: "EV Trucking",
     subject: "World · Electric trucks",
     keywords: ["truck", "trucks", "ev trucks", "electric trucks", "trucking", "freight", "heavy-duty", "diesel", "china", "europe", "oil", "iea", "semi", "logistics", "fleet"],

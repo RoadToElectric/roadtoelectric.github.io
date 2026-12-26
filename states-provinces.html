@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Cars by US State and Canadian Province — Road to Electric</title>
+<meta name="description" content="Electric car share, sales and fleet by US state and Canadian province, quarter by quarter: leaders, laggards, and who gained or lost ground.">
+<link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/mobile.css?v=12">
+<script src="assets/view-mode.js?v=8"></script>
+<script src="assets/page-views.js?v=6" defer></script>
+<script src="assets/section-link.js?v=4" defer></script>
+<script src="assets/deeplink.js?v=2"></script>
+<style>
+  .sp-page{ --sp-na:#d5dee8; --sp-mid:#f3f4f6; --sp-avg:#334155; --sp-up:#15803d; --sp-dn:#b91c1c; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .sp-page{ --sp-na:#24364d; --sp-mid:#e5e7eb; --sp-avg:#cbd5e1; --sp-up:#4ade80; --sp-dn:#f87171; } }
+  :root[data-theme="dark"] .sp-page{ --sp-na:#24364d; --sp-mid:#e5e7eb; --sp-avg:#cbd5e1; --sp-up:#4ade80; --sp-dn:#f87171; }
+  .sp-ctl{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:6px 0 12px; }
+  .sp-seg{ display:inline-flex; flex-wrap:wrap; border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--surface); }
+  .sp-seg button{ appearance:none; border:0; background:none; color:var(--text-muted); font:inherit; font-size:13px; font-weight:700; padding:8px 13px; cursor:pointer; }
+  .sp-seg button.active{ background:var(--accent); color:#fff; }
+  .sp-time{ display:flex; align-items:center; gap:8px; } .sp-time input{ width:190px; } .sp-time b{ min-width:64px; font-variant-numeric:tabular-nums; }
+  .sp-time button{ border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--text); width:32px; height:32px; font-size:18px; cursor:pointer; } .sp-time button:disabled{ opacity:.35; cursor:default; }
+  .sp-lab{ font-size:13px; font-weight:700; color:var(--text-muted); } .sp-lab select, .sp-chips select{ border:1px solid var(--border); border-radius:10px; padding:7px 10px; font:inherit; font-size:13px; background:var(--surface); color:var(--text); }
+  .sp-grid{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:16px; } .sp-two{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:20px; } .sp-two h3{ font-size:14px; margin:4px 0 8px; }
+  .sp-mapbox, .sp-linebox{ position:relative; min-width:0; } .sp-mapbox svg, .sp-linebox svg{ width:100%; height:auto; display:block; }
+  .sp-mapbox .st{ stroke:var(--surface); stroke-width:1; cursor:pointer; } .sp-mapbox .st:hover{ stroke:var(--text); stroke-width:1.8; } .sp-mapbox .st.on{ stroke:var(--text); stroke-width:1.6; }
+  .sp-mapbox text{ font-size:11px; font-weight:800; text-anchor:middle; pointer-events:none; }
+  .sp-tip{ position:absolute; z-index:6; pointer-events:none; opacity:0; min-width:190px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:10px; box-shadow:0 10px 28px rgba(0,16,40,.22); padding:9px 12px; font-size:12px; line-height:1.55; }
+  .sp-tip h4{ margin:0 0 4px; font-size:13.5px; } .sp-tip .r{ display:flex; justify-content:space-between; gap:14px; } .sp-tip b{ font-variant-numeric:tabular-nums; } .sp-tip i, .sp-chips i{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; }
+  .sp-rank{ position:relative; min-height:440px; } .sp-rank-in{ position:absolute; inset:0; overflow-y:auto; padding-right:6px; } .sp-rank-s{ min-height:300px; }
+  .br{ display:grid; grid-template-columns:22px 104px minmax(0,1fr) 78px; align-items:center; gap:6px; padding:3px 4px; font-size:12px; border-radius:6px; cursor:pointer; } .br:hover, .br.on{ background:var(--surface-alt); } .br.on .n{ font-weight:900; }
+  .br .p{ color:var(--text-muted); font-weight:800; text-align:right; } .br .n{ font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .br .t{ height:11px; border-radius:4px; background:var(--surface-alt); overflow:hidden; } .br .t i{ display:block; height:100%; border-radius:4px; box-shadow:inset 0 0 0 1px rgba(0,40,20,.15); } .br .v{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .br.avg{ cursor:default; border:1px dashed var(--border); } .br.avg .n{ grid-column:1 / 3; font-weight:900; } .br.avg .p{ display:none; }
+  .sp-leg{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:12px; color:var(--text-muted); } .sp-leg .k i{ display:inline-block; width:18px; height:12px; border-radius:3px; margin-right:5px; vertical-align:-2px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+  .sp-four{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; } .fb{ border:1px solid var(--border); border-radius:12px; padding:12px 14px; } .fb h3{ margin:0 0 8px; font-size:13.5px; }
+  .fr{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 8px; padding:5px 0; border-top:1px solid var(--border); font-size:13px; } .fr b{ font-variant-numeric:tabular-nums; } .fr em{ grid-column:1 / 3; font-style:normal; font-size:11.5px; color:var(--text-muted); }
+  .sp-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; } .sp-chips button{ border:1.5px solid; border-radius:999px; background:var(--surface); color:var(--text); font:inherit; font-size:12.5px; font-weight:700; padding:5px 11px; cursor:pointer; }
+  .sp-linebox .gr{ stroke:var(--border); } .sp-linebox .cur{ stroke:var(--text-muted); stroke-dasharray:2 4; opacity:.6; } .sp-linebox .hv{ stroke:var(--text); opacity:.5; } .sp-linebox .ax{ fill:var(--text-muted); font-size:12px; } .sp-linebox .en{ font-size:12.5px; font-weight:800; }
+  .sp-tw{ overflow-x:auto; border:1px solid var(--border); border-radius:12px; } .sp-t{ width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  .sp-t th{ background:var(--surface-alt); color:var(--text-muted); font-size:11.5px; padding:9px 10px; text-align:right; cursor:pointer; white-space:nowrap; } .sp-t th.on{ color:var(--accent); } .sp-t td{ padding:6px 10px; text-align:right; border-top:1px solid var(--border); white-space:nowrap; } .sp-t th:first-child, .sp-t td:first-child{ text-align:left; font-weight:700; }
+  .sp-t .up{ color:var(--sp-up); font-weight:800; } .sp-t .dn{ color:var(--sp-dn); font-weight:800; }
+  .sp-method{ margin:12px 0 4px; padding:12px 16px; border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); font-size:13px; line-height:1.55; } .sp-method summary{ cursor:pointer; font-weight:800; font-size:14px; } .sp-method li{ margin:6px 0; }
+  @media (max-width:1100px){ .sp-four{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:900px){ .sp-grid, .sp-two{ grid-template-columns:1fr; } .sp-rank{ min-height:0; height:380px; } }
+  @media (max-width:560px){ .sp-four{ grid-template-columns:1fr; } .sp-mapbox text{ display:none; } .sp-linebox .ax, .sp-linebox .en{ font-size:15px; } #sp-rb .en{ font-size:14px; } .sp-seg button{ padding:10px 11px; } .sp-time{ width:100%; } .sp-time input{ flex:1; width:auto; } .sp-time button{ width:42px; height:42px; } }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="index.html">
+      <img src="assets/road-to-electric-logo.webp" alt="Road to Electric — analyzing the current shift to EVs" width="204" height="91">
+      <span class="wordmark sr-only"><span class="brand">Road to Electric</span> <span class="sub">Analyzing the current shift to EVs</span></span>
+    </a>
+
+    <nav class="sidebar-nav">
+      <a href="index.html"><span class="dot"></span>Home</a>
+
+      <div class="nav-heading">Overview</div>
+      <a href="world-car-sales.html"><span class="dot"></span>World Car Sales</a>
+      <a href="powertrain-mix-by-country.html"><span class="dot"></span>Electrification by Country</a>
+      <a href="country-one-pager.html"><span class="dot"></span>Single Country One Pager</a>
+      <a href="states-provinces.html" aria-current="page"><span class="dot"></span>US States &amp; Provinces</a>
+      <a href="manufacturers.html"><span class="dot"></span>Manufacturers</a>
+      <a href="ev-trucking.html"><span class="dot"></span>EV Trucking</a>
+      <a href="ev-buses.html"><span class="dot"></span>EV Vans &amp; Buses</a>
+      <a href="autonomy-vehicles.html"><span class="dot"></span>Autonomy Vehicles</a>
+
+      <div class="nav-heading">Markets</div>
+      <a href="world-oil.html"><span class="dot"></span>World Oil</a>
+      <a href="oil-demand.html"><span class="dot"></span>Monthly Oil Demand</a>
+      <a href="population-energy.html"><span class="dot"></span>Population &amp; Energy</a>
+      <a href="charging-stations.html"><span class="dot"></span>EV Charging</a>
+      <a href="world-population.html"><span class="dot"></span>World Population</a>
+      <a href="energy-mix.html"><span class="dot"></span>Energy Mix</a>
+      <a href="coal-vs-clean.html"><span class="dot"></span>Coal vs Clean Power</a>
+      <a href="gas-electricity-costs.html"><span class="dot"></span>Electricity &amp; Gas Costs per Country</a>
+
+      <div class="nav-heading">Trends</div>
+      <a class="nav-hot" href="eu-fsd-vote.html"><span class="dot"></span>EU Vote on Tesla FSD</a>
+      <a href="ev-vs-ice-cost.html"><span class="dot"></span>EV vs ICE Costs Simulator</a>
+      <a href="biggest-movers.html"><span class="dot"></span>Biggest Movers</a>
+
+      <div class="nav-heading nav-about">About</div>
+      <a class="nav-about" href="contact.html"><span class="dot"></span>Contact</a>
+      <a class="nav-about" href="comments.html"><span class="dot"></span>Comments</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      Monthly worldwide car sales &amp; powertrain stats — built for video &amp; social.
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="page sp-page">
+      <header class="page-header">
+        <div class="eyebrow">Overview · US States &amp; Canadian Provinces</div>
+        <h1>Electric cars by US state and Canadian province</h1>
+        <p class="subtitle">Where electric cars lead, where they lag, and where they gained or lost ground over a year, quarter by quarter. For the United States, also how many electric cars are on the road in each state since 2016.</p>
+      </header>
+
+      <div class="card chart-card" id="sp-map-card">
+        <h2 id="sp-h2"></h2>
+        <p class="note" id="sp-note"></p>
+        <div class="sp-ctl" data-nocapture>
+          <div class="sp-seg" id="sp-country"><button type="button" data-v="US" class="active">United States</button><button type="button" data-v="CA">Canada</button></div>
+          <div class="sp-seg" id="sp-metric"><button type="button" data-v="ev" class="active">Electric share (BEV + PHEV)</button><button type="button" data-v="bev">BEV share</button><button type="button" data-v="n">Electric sales</button><button type="button" data-v="yoy">Change over a year</button></div>
+          <div class="sp-time"><button type="button" id="sp-prev" aria-label="Previous quarter">‹</button><input type="range" id="sp-q" min="0" max="1" step="1" data-nofm aria-label="Quarter"><button type="button" id="sp-next" aria-label="Next quarter">›</button><b id="sp-ql"></b></div>
+        </div>
+        <div class="sp-grid">
+          <div class="sp-mapbox" id="sp-map"><svg id="sp-svg" data-rte-nofit viewBox="0 0 900 560" role="img" aria-label="Map of electric car share by state or province"></svg><div class="sp-tip" id="sp-tip"></div></div>
+          <div class="sp-rank"><div class="sp-rank-in" id="sp-rank"></div></div>
+        </div>
+        <div class="sp-leg" id="sp-leg"></div>
+      </div>
+
+      <div class="card chart-card" id="sp-lead-card">
+        <h2 id="sp-lead-h"></h2>
+        <p class="note" id="sp-lead-n"></p>
+        <div class="sp-four" id="sp-four"></div>
+      </div>
+
+      <div class="card chart-card" id="sp-trend-card">
+        <h2 id="sp-trend-h"></h2>
+        <p class="note">Share of new vehicles that are electric (BEV + PHEV), by quarter. Click a state or province on the map or in the list to add or remove its line (up to 6).</p>
+        <div class="sp-chips" id="sp-chips" data-nocapture></div>
+        <div class="sp-linebox"><svg id="sp-line" data-rte-nofit viewBox="0 0 900 380" role="img" aria-label="Electric share by quarter"></svg><div class="sp-tip" id="sp-tip2"></div></div>
+      </div>
+
+      <div class="card chart-card" id="sp-road-card">
+        <h2 id="sp-road-h"></h2>
+        <p class="note">Electric cars registered at the end of each year (US Department of Energy, from Experian data). Counts are rounded at the source.</p>
+        <div class="sp-ctl" data-nocapture>
+          <div class="sp-seg" id="sp-rm"><button type="button" data-v="n" class="active">Number of cars</button><button type="button" data-v="p">Share of all vehicles</button></div>
+          <label class="sp-lab">State <select id="sp-rs"></select></label>
+          <div class="sp-time"><input type="range" id="sp-ry" min="0" max="9" step="1" data-nofm aria-label="Year"><b id="sp-ryl"></b></div>
+        </div>
+        <div class="sp-two">
+          <div><h3 id="sp-rb-h"></h3><div class="sp-linebox"><svg id="sp-rb" data-rte-nofit viewBox="0 0 520 330" role="img" aria-label="Electric cars on the road by year"></svg></div></div>
+          <div><h3 id="sp-rr-h"></h3><div class="sp-rank sp-rank-s"><div class="sp-rank-in" id="sp-rr"></div></div></div>
+        </div>
+      </div>
+
+      <div class="card chart-card" id="sp-table-card">
+        <h2 id="sp-tb-h"></h2>
+        <p class="note">Click a column to sort.</p>
+        <div class="sp-tw"><table class="sp-t" id="sp-t"></table></div>
+      </div>
+
+      <details class="sp-method" id="method" open>
+        <summary>Sources and limits: read before quoting these numbers</summary>
+        <ul>
+          <li><b>US shares</b> are published figures: Alliance for Automotive Innovation, <a href="https://www.autosinnovate.org/posts/papers-reports/Get%20Connected%20EV%20Quarterly%20Report%202026%20Q2.pdf" rel="noopener">Get Connected EV Quarterly Reports</a>, from S&amp;P Global Mobility registrations, retail and fleet. They come out about three months after the quarter ends. Electric = BEV + PHEV, plus a few hydrogen cars in California.</li>
+          <li><b>US sales by state are our estimate.</b> The reports give shares, not numbers. Estimate = new vehicles sold in the US that quarter (Argonne National Laboratory) × the state's portion of the US market × its published share. The portion starts from the dealers' association split for 2025 (NADA) and is adjusted so that all states together give back the published US average. It is held constant over time, so read small states as orders of magnitude. For the size of the California market, the result is within about 3% of what the state's own figures imply.</li>
+          <li><b>California's own count is lower:</b> the California Energy Commission reports 19.1% and 86,857 cars for Q2 2026, against 21.2% here. The two define a new sale differently.</li>
+          <li><b>US cars on the road:</b> <a href="https://afdc.energy.gov/vehicle-registration" rel="noopener">Alternative Fuels Data Center</a>, light-duty registrations by state, year-end 2016 to 2025.</li>
+          <li><b>Canada:</b> Statistics Canada, table 20-10-0025-01, new registrations by quarter, actual counts. Alberta and Newfoundland and Labrador do not appear in it, so the Canadian average leaves them out too.</li>
+          <li><b>Watch out for fleet deals and deadlines.</b> In Q2 2026, Indiana (3,080 fleet cars against 128 the quarter before) and the District of Columbia were lifted by unusual fleet registrations. In Q3 2025, American buyers rushed to buy before the federal tax credit ended on 30 September; the next quarters look weak in comparison.</li>
+        </ul>
+      </details>
+
+      <footer class="page-footer">
+        Data: Alliance for Automotive Innovation / S&amp;P Global Mobility, Argonne National Laboratory, NADA, Alternative Fuels Data Center, Statistics Canada; map: Natural Earth. Road to Electric — analyzing the current shift to EVs.
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="assets/filter-memory.js?v=5"></script>
+<script src="assets/na-admin1-geo.js?v=1"></script>
+<script src="assets/us-states-data.js?v=1"></script>
+<script src="assets/canada-province-data.js"></script>
+<script src="assets/states-lib.js?v=1"></script>
+<script>
+(function(){
+const $ = id => document.getElementById(id), L = StatesLib, W = 900, H = 560;
+const DEF = { US:['CA','TX','FL','CO','OK'], CA:['QC','BC','ON','SK'] };
+const st = { c:'US', m:'ev', qi:{ US:L.region('US').quarters.length - 1, CA:L.region('CA').quarters.length - 1 }, sel:{ US:DEF.US.slice(), CA:DEF.CA.slice() }, rm:'n', rs:'ALL', ry:US_STATES.years.length - 1, sort:'ev', dir:-1 };
+const PAL = ['#2563eb','#ea580c','#7c3aed','#db2777','#0891b2','#a16207'];
+const pct = (v, d = 1) => v == null ? '–' : v.toFixed(d) + '%';
+const r1 = v => Math.round(v * 10) / 10, sgn = v => (r1(v) > 0 ? '+' : r1(v) < 0 ? '−' : '') + Math.abs(r1(v)).toFixed(1), pts = v => v == null ? '–' : sgn(v) + ' pts', phone = () => innerWidth <= 560;
+const sig = v => { if(v == null) return '–'; const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math.max(1, v))) - 2)); return (Math.round(v / p) * p).toLocaleString('en-US'); };
+const R = () => L.region(st.c), qi = () => st.qi[st.c];
+const num = v => v == null ? '–' : R().est ? '≈ ' + sig(v) : Math.round(v).toLocaleString('en-US');
+const yoy = (q, i) => q[i] && q[i - 4] ? q[i].ev - q[i - 4].ev : null;
+const val = (r, i, m = st.m) => m === 'yoy' ? yoy(r.q, i) : r.q[i] ? r.q[i][m] : null;
+const fmt = (v, m = st.m) => m === 'n' ? num(v) : m === 'yoy' ? pts(v) : pct(v);
+const NAME = { ev:'Electric share (BEV + PHEV)', bev:'BEV share', n:'Electric sales (BEV + PHEV)', yoy:'Change in electric share over a year' };
+const css = v => getComputedStyle(document.querySelector('.sp-page')).getPropertyValue(v).trim();
+const text = c => d3.lab(c).l > 60 ? '#06182e' : '#fff';
+
+// one scale per country and metric, the same for every quarter, so that moving the slider shows real change
+function scale(){
+  const all = Object.values(R().rows).flatMap(r => r.q.map((_, i) => val(r, i))).filter(v => v != null);
+  const g = d3.interpolateLab('#e3f6e8', '#0f5132'), gi = d3.interpolateLab(css('--sp-mid'), '#15803d'), ri = d3.interpolateLab(css('--sp-mid'), '#b91c1c');
+  if(st.m === 'yoy'){ const mx = 8; return { f:v => v >= 0 ? gi(Math.min(1, Math.pow(v / mx, .7))) : ri(Math.min(1, Math.pow(-v / mx, .7))), ticks:[-8, -4, -2, 0, 2, 4, 8] }; }
+  const mx = d3.max(all), p = st.m === 'n' ? .4 : .65;
+  return { f:v => g(Math.min(1, Math.pow(v / mx, p))), ticks:st.m === 'n' ? [0, .02, .08, .25, .5, 1].map(t => t * mx) : (mx > 25 ? [0, 2, 5, 10, 15, 20, 30] : [0, 2, 5, 10, 15, 20]).filter(t => t <= mx * 1.1) };
+}
+const sorted = (m, i, dir = -1) => Object.values(R().rows).map(r => ({ r, v:val(r, i, m) })).filter(x => x.v != null).sort((a, b) => dir * (a.v - b.v));
+
+// ---------- map ----------
+const svg = d3.select('#sp-svg'), tip = $('sp-tip'), geo = {};
+function tipHTML(r){
+  const i = qi(), c = r.q[i], rk = sorted('ev', i).findIndex(x => x.r === r) + 1, n = sorted('ev', i).length;
+  if(!c) return `<h4>${r.name}</h4>No data`;
+  const last = r.road ? r.road[r.road.length - 1] : null;
+  return `<h4>${r.name}</h4><div class="r"><span>Electric share</span><b>${pct(c.ev)}</b></div><div class="r"><span>BEV / PHEV</span><b>${pct(c.bev)} / ${pct(c.phev)}</b></div>` +
+    `<div class="r"><span>Electric sales</span><b>${num(c.n)}</b></div><div class="r"><span>Over a year</span><b>${pts(yoy(r.q, i))}</b></div><div class="r"><span>Rank</span><b>${rk} of ${n}</b></div>` +
+    (last ? `<div class="r"><span>On the road, end of ${US_STATES.years[US_STATES.years.length - 1]}</span><b>${(last[0] + last[1]).toLocaleString('en-US')}</b></div>` : '');
+}
+function place(el, box, e){
+  el.style.opacity = 1; const b = box.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight; let x = e.clientX - b.left + 14, y = e.clientY - b.top + 14;
+  if(x + w > b.width) x = Math.max(0, e.clientX - b.left - w - 14); if(y + h > b.height) y = Math.max(0, e.clientY - b.top - h - 14); el.style.left = x + 'px'; el.style.top = y + 'px';
+}
+function toggle(id){ const s = st.sel[st.c], k = s.indexOf(id); if(k >= 0) s.splice(k, 1); else { if(s.length >= 6) s.shift(); s.push(id); } draw(); if(window.FilterMemory && FilterMemory.sync) FilterMemory.sync(); }
+function drawMap(S){
+  const g = geo[st.c] || (geo[st.c] = L.shapes(st.c, W, H)), rows = R().rows, i = qi();
+  const show = (e, d) => { tip.innerHTML = rows[d] ? tipHTML(rows[d]) : `<h4>${d === 'AB' ? 'Alberta' : 'Newfoundland and Labrador'}</h4>Not published by Statistics Canada`; place(tip, $('sp-map'), e); };
+  svg.selectAll('path').data(Object.keys(g.d), d => st.c + d).join('path').attr('class', d => 'st' + (st.sel[st.c].includes(d) ? ' on' : '')).attr('d', d => g.d[d])
+    .attr('fill', d => { const v = rows[d] ? val(rows[d], i) : null; return v == null ? css('--sp-na') : S.f(v); })
+    .on('pointermove', show)
+    .on('pointerleave', () => { tip.style.opacity = 0; }).on('click', (e, d) => { if(rows[d]) toggle(d); show(e, d); });   // a tap on a phone also shows the figures
+  const lab = Object.keys(g.cen).filter(d => g.cen[d].a > (st.c === "CA" ? 3000 : 1500) && rows[d] && val(rows[d], i) != null);
+  const nud = { US:{ FL:[14, 6], LA:[-8, -6], MI:[14, 26], ID:[0, 14], AK:[4, -4] }, CA:{ BC:[4, 6], ON:[0, 6], QC:[0, 20], NU:[-40, 50], NT:[0, 20], NS:[0, 0] } }[st.c];
+  svg.selectAll('text').data(lab, d => st.c + d).join('text').attr('x', d => g.cen[d].c[0] + (nud[d] || [0, 0])[0]).attr('y', d => g.cen[d].c[1] + (nud[d] || [0, 0])[1]).attr('fill', d => text(S.f(val(rows[d], i))))
+    .html(d => { const x = g.cen[d].c[0] + (nud[d] || [0, 0])[0], v = val(rows[d], i); const t = st.m === 'n' ? (v >= 1000 ? Math.round(v / 1000) + 'k' : sig(v)) : st.m === 'yoy' ? sgn(v) : v.toFixed(v < 10 ? 1 : 0) + '%'; return `<tspan x="${x}" dy="-3">${d}</tspan><tspan x="${x}" dy="12">${t}</tspan>`; });
+  svg.selectAll('text').raise();
+  $('sp-leg').innerHTML = `<span>${NAME[st.m]}</span>` + S.ticks.map(t => `<span class="k"><i style="background:${S.f(t)}"></i>${st.m === 'n' ? sig(t) : st.m === 'yoy' ? (t > 0 ? '+' : t < 0 ? '−' : '') + Math.abs(t) : t + '%'}</span>`).join('') + (st.c === 'CA' ? `<span class="k"><i style="background:var(--sp-na)"></i>not published</span>` : '');
+}
+function bars(el, list, max, f, col, avg){
+  el.innerHTML = list.map((x, k) => `<div class="br${x.avg ? ' avg' : ''}${!x.avg && st.sel[st.c].includes(x.r.id) ? ' on' : ''}" data-id="${x.avg ? '' : x.r.id}"><span class="p">${x.avg ? '' : x.k}</span><span class="n">${x.r.name}</span><span class="t"><i style="width:${Math.max(.6, Math.abs(x.v) / max * 100)}%;background:${col(x.v)}"></i></span><span class="v">${f(x.v)}</span></div>`).join('');
+}
+function drawRank(S){
+  const i = qi(), l = sorted(st.m, i).map((x, k) => ({ ...x, k:k + 1 }));
+  if(st.m !== 'n' && l.length){ const a = { r:{ name:R().country + ' average' }, v:st.m === 'yoy' ? yoy(R().avg, i) : R().avg[i][st.m], avg:true }, at = l.findIndex(x => x.v < a.v); if(a.v != null) l.splice(at < 0 ? l.length : at, 0, a); }
+  if(!l.length){ $('sp-rank').innerHTML = '<p class="note" style="display:block">No earlier year to compare with for this quarter.</p>'; return; }
+  bars($('sp-rank'), l, d3.max(l, x => Math.abs(x.v)), v => fmt(v), v => S.f(v));
+}
+
+// ---------- leaders and laggards ----------
+function drawFour(){
+  const i = qi(), a = sorted('ev', i), y = sorted('yoy', i), k = st.c === 'US' ? 5 : 3, u = R().units;
+  const li = (t, l, f, s) => `<div class="fb"><h3>${t}</h3>` + (l.length ? l.map(x => `<div class="fr"><span>${x.r.name}</span><b>${f(x.v)}</b><em>${s(x.r)}</em></div>`).join('') : '<p>No earlier year to compare with.</p>') + '</div>';
+  const chg = r => pts(yoy(r.q, i)) + ' over a year', now = r => 'now ' + pct(r.q[i].ev);
+  $('sp-four').innerHTML = li('Leaders', a.slice(0, k), pct, chg) + li('Laggards', a.slice(-k).reverse(), pct, chg) + li('Most improved over a year', y.slice(0, k).filter(x => x.v > 0), pts, now) + li('Biggest falls over a year', y.slice(-k).reverse().filter(x => x.v < 0), pts, now);
+  const up = y.filter(x => r1(x.v) > 0).length, dn = y.filter(x => r1(x.v) < 0).length, av = R().avg[i], above = a.filter(x => x.v > av.ev).length;
+  $('sp-lead-h').textContent = `2 · Leaders and laggards, ${L.qLabel(R().quarters[i])}`;
+  $('sp-lead-n').textContent = `${R().country}: ${pct(av.ev)} of new vehicles were electric. ${above} of ${st.c === 'US' ? 'the 50 states and DC' : 'the ' + a.length + ' ' + u + ' with data'} are above that average.` + (y.length ? ` Compared with a year earlier, the share rose in ${up}, fell in ${dn}${y.length > up + dn ? ` and did not move in ${y.length - up - dn}` : ''}.` : '');
+}
+
+// ---------- trend lines ----------
+const line = d3.select('#sp-line');
+function drawLine(){
+  const reg = R(), Q = reg.quarters, ph = phone(), M = { l:44, r:ph ? 112 : 128, t:14, b:34 }, w = ph ? 480 : 900, h = 380, ser = st.sel[st.c].map((id, k) => ({ id, name:reg.rows[id].name, q:reg.rows[id].q, col:PAL[k] })).concat([{ id:'AVG', name:reg.country, q:reg.avg, col:css('--sp-avg'), avg:true }]);
+  const x = d3.scalePoint().domain(d3.range(Q.length)).range([M.l, w - M.r]), y = d3.scaleLinear().domain([0, d3.max(ser, s => d3.max(s.q, c => c ? c.ev : 0)) * 1.06]).nice().range([h - M.b, M.t]);
+  line.attr('viewBox', `0 0 ${w} ${h}`).selectAll('*').remove();
+  y.ticks(6).forEach(t => { line.append('line').attr('class', 'gr').attr('x1', M.l).attr('x2', w - M.r).attr('y1', y(t)).attr('y2', y(t)); line.append('text').attr('class', 'ax').attr('x', M.l - 7).attr('y', y(t) + 4).attr('text-anchor', 'end').text(t + '%'); });
+  const step = ph ? 5 : 2; Q.forEach((q, i) => { if(Q.length > 20 ? q.endsWith('Q1') && (!ph || q[3] % 2) : i % step === 0) line.append('text').attr('class', 'ax').attr('x', x(i)).attr('y', h - 12).attr('text-anchor', 'middle').text(Q.length > 20 ? q.slice(0, 4) : L.qLabel(q)); });
+  line.append('line').attr('class', 'cur').attr('x1', x(qi())).attr('x2', x(qi())).attr('y1', M.t).attr('y2', h - M.b);
+  const gen = d3.line().defined(c => c != null).x((c, i) => x(i)).y(c => y(c.ev));
+  const ends = ser.map(s => ({ s, y:y(s.q[s.q.length - 1].ev) })).sort((a, b) => a.y - b.y); for(let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 15);
+  const over = ends.length ? ends[ends.length - 1].y - (h - M.b) : 0; if(over > 0) for(let i = ends.length - 1, lim = h - M.b; i >= 0; i--){ ends[i].y = Math.min(ends[i].y, lim); lim = ends[i].y - 15; }
+  ser.forEach(s => line.append('path').attr('d', gen(s.q)).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', s.avg ? 3 : 2.3).attr('stroke-dasharray', s.avg ? '6 4' : null).attr('stroke-linejoin', 'round'));
+  ends.forEach(e => line.append('text').attr('class', 'en').attr('x', w - M.r + 8).attr('y', e.y + 4).attr('fill', e.s.col).text((e.s.avg ? (ph ? { US:'US avg', CA:'Canada' }[st.c] : e.s.name) : e.s.id) + ' ' + pct(e.s.q[e.s.q.length - 1].ev)));
+  const dot = line.append('line').attr('class', 'hv').style('opacity', 0);
+  line.append('rect').attr('x', M.l - 10).attr('y', 0).attr('width', w - M.l - M.r + 20).attr('height', h).attr('fill', 'transparent').on('pointermove', e => {
+    const px = d3.pointer(e, line.node())[0], i = d3.minIndex(d3.range(Q.length), k => Math.abs(x(k) - px)); dot.attr('x1', x(i)).attr('x2', x(i)).attr('y1', M.t).attr('y2', h - M.b).style('opacity', 1);
+    $('sp-tip2').innerHTML = `<h4>${L.qLabel(Q[i])}</h4>` + ser.filter(s => s.q[i]).sort((a, b) => b.q[i].ev - a.q[i].ev).map(s => `<div class="r"><span><i style="background:${s.col}"></i>${s.name}</span><b>${pct(s.q[i].ev)}</b></div>`).join(''); place($('sp-tip2'), line.node().parentNode, e);
+  }).on('pointerleave', () => { dot.style('opacity', 0); $('sp-tip2').style.opacity = 0; });
+  $('sp-chips').innerHTML = ser.filter(s => !s.avg).map(s => `<button type="button" data-id="${s.id}" style="border-color:${s.col}"><i style="background:${s.col}"></i>${s.name} ✕</button>`).join('') + `<select id="sp-add" data-nofm aria-label="Add a ${reg.unit}"><option value="">+ Add a ${reg.unit}</option>${Object.values(reg.rows).filter(r => !st.sel[st.c].includes(r.id)).sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</select>`;
+  $('sp-trend-h').textContent = `3 · ${reg.country}: electric share by quarter, ${L.qLabel(Q[0])} to ${L.qLabel(Q[Q.length - 1])}`;
+}
+
+// ---------- on the road (US) ----------
+function drawRoad(){
+  $('sp-road-card').style.display = st.c === 'US' ? '' : 'none'; if(st.c !== 'US') return;
+  const Y = US_STATES.years, rows = R().rows, p = st.rm === 'p', sum = Y.map((_, i) => [0, 1, 2].map(k => d3.sum(Object.values(rows), r => r.road[i][k]))), D = st.rs === 'ALL' ? sum : rows[st.rs].road, nm = st.rs === 'ALL' ? 'United States' : rows[st.rs].name;
+  const v = (r, k) => p ? r[k] / r[2] * 100 : r[k], ff = t => p ? t.toFixed(t < 1 ? 2 : 1) + '%' : t >= 1e6 ? (t / 1e6).toFixed(2) + 'M' : t >= 1e4 ? Math.round(t / 1e3) + 'k' : t >= 1e3 ? (t / 1e3).toFixed(1) + 'k' : String(t);
+  const s = d3.select('#sp-rb'), w = 520, h = 330, M = { l:8, r:8, t:40, b:26 }; s.selectAll('*').remove();
+  const x = d3.scaleBand().domain(Y).range([M.l, w - M.r]).padding(.24), y = d3.scaleLinear().domain([0, d3.max(D, r => v(r, 0) + v(r, 1))]).range([h - M.b, M.t]);
+  s.append('text').attr('class', 'ax').attr('x', M.l).attr('y', 14).html('<tspan fill="#15803d">■</tspan> BEV  <tspan fill="#86c79b">■</tspan> PHEV');
+  Y.forEach((yr, i) => { const b = v(D[i], 0), ph = v(D[i], 1), g = s.append('g').attr('opacity', i === st.ry ? 1 : .72);
+    g.append('rect').attr('x', x(yr)).attr('width', x.bandwidth()).attr('y', y(b)).attr('height', y(0) - y(b)).attr('fill', '#15803d'); g.append('rect').attr('x', x(yr)).attr('width', x.bandwidth()).attr('y', y(b + ph)).attr('height', y(b) - y(b + ph)).attr('fill', '#86c79b');
+    s.append('text').attr('class', 'en').attr('fill', 'currentColor').attr('text-anchor', 'middle').attr('x', x(yr) + x.bandwidth() / 2).attr('y', y(b + ph) - 6).text(ff(b + ph)); s.append('text').attr('class', 'ax').attr('text-anchor', 'middle').attr('x', x(yr) + x.bandwidth() / 2).attr('y', h - 8).text(yr); });
+  const l = Object.values(rows).map(r => ({ r, v:v(r.road[st.ry], 0) + v(r.road[st.ry], 1) })).sort((a, b) => b.v - a.v).map((q, k) => ({ ...q, k:k + 1 })), g = d3.interpolateLab('#bfe5ca', '#0f5132'), mx = l[0].v;
+  bars($('sp-rr'), l, mx, t => p ? t.toFixed(2) + '%' : t.toLocaleString('en-US'), t => g(Math.sqrt(t / mx)));
+  const t0 = sum[0][0] + sum[0][1], t1 = sum[sum.length - 1][0] + sum[sum.length - 1][1];
+  $('sp-road-h').textContent = `4 · Electric cars on the road in the US: from ${(t0 / 1e6).toFixed(1)} to ${(t1 / 1e6).toFixed(1)} million in ${Y[Y.length - 1] - Y[0]} years`;
+  $('sp-rb-h').textContent = `${nm}: BEV + PHEV on the road, end of year`; $('sp-rr-h').textContent = `All states, end of ${Y[st.ry]}`; $('sp-ryl').textContent = Y[st.ry]; $('sp-ry').value = st.ry;
+}
+
+// ---------- table ----------
+function drawTable(){
+  const i = qi(), us = st.c === 'US', C = [['name', us ? 'State' : 'Province'], ['ev', 'Electric share'], ['bev', 'BEV'], ['phev', 'PHEV'], ['yoy', 'Over a year'], ['n', us ? 'Electric sales (est.)' : 'Electric sales'], ...(us ? [['road', 'On the road, end of ' + US_STATES.years[US_STATES.years.length - 1]], ['rp', '% of vehicles on the road']] : [])];
+  const g = (r, k) => k === 'name' ? r.name : k === 'yoy' ? yoy(r.q, i) : k === 'road' ? r.road[r.road.length - 1][0] + r.road[r.road.length - 1][1] : k === 'rp' ? (z => (z[0] + z[1]) / z[2] * 100)(r.road[r.road.length - 1]) : r.q[i] ? r.q[i][k] : null;
+  if(!C.some(c => c[0] === st.sort)) st.sort = 'ev';
+  const l = Object.values(R().rows).sort((a, b) => { const x = g(a, st.sort), y = g(b, st.sort); if(x == null) return 1; if(y == null) return -1; return st.dir * (typeof x === 'string' ? x.localeCompare(y) : x - y); });
+  const f = (k, v) => k === 'name' ? v : k === 'yoy' ? `<span class="${r1(v) > 0 ? 'up' : r1(v) < 0 ? 'dn' : ''}">${pts(v)}</span>` : k === 'n' ? num(v) : k === 'road' ? v.toLocaleString('en-US') : pct(v, k === 'rp' ? 2 : 1);
+  $('sp-t').innerHTML = `<thead><tr>${C.map(c => `<th data-k="${c[0]}" class="${c[0] === st.sort ? 'on' : ''}">${c[1]}${c[0] === st.sort ? (st.dir < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('')}</tr></thead><tbody>${l.map(r => `<tr>${C.map(c => `<td>${f(c[0], g(r, c[0]))}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('sp-tb-h').textContent = `${us ? 5 : 4} · All ${R().units}, ${L.qLabel(R().quarters[i])}`;
+}
+
+function draw(){
+  const reg = R(), i = qi(), S = scale(), q = L.qLabel(reg.quarters[i]);
+  ['sp-country', 'sp-metric', 'sp-rm'].forEach(id => { const v = { 'sp-country':st.c, 'sp-metric':st.m, 'sp-rm':st.rm }[id]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.v === v)); });
+  $('sp-q').max = reg.quarters.length - 1; $('sp-q').value = i; $('sp-ql').textContent = q; $('sp-prev').disabled = i === 0; $('sp-next').disabled = i === reg.quarters.length - 1;
+  $('sp-h2').textContent = `1 · ${reg.country}, ${q}: ${NAME[st.m].toLowerCase().replace('bev', 'BEV').replace('phev', 'PHEV').replace('electric share', 'electric share of new vehicles')} by ${reg.unit}`;
+  $('sp-note').textContent = st.m === 'yoy' ? `Percentage points of electric share gained or lost against the same quarter a year earlier. Green = gained, red = lost.` : st.m === 'n' ? (reg.est ? 'Our estimates, not published counts: see the method at the bottom of the page.' : 'New electric vehicles registered in the quarter (Statistics Canada).') : `Darker green = more electric. Move the slider to go back in time; hover a ${reg.unit} for its figures, click it to follow it in the chart below.`;
+  drawMap(S); drawRank(S); drawFour(); drawLine(); drawRoad(); drawTable();
+}
+document.addEventListener('pointerdown', e => { if(!e.target.closest('#sp-svg path')) tip.style.opacity = 0; });
+const seg = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if(b){ fn(b.dataset.v); draw(); } });
+seg('sp-country', v => { st.c = v; }); seg('sp-metric', v => { st.m = v; }); seg('sp-rm', v => { st.rm = v; });
+$('sp-q').addEventListener('input', e => { st.qi[st.c] = +e.target.value; draw(); }); $('sp-ry').max = US_STATES.years.length - 1; $('sp-ry').addEventListener('input', e => { st.ry = +e.target.value; drawRoad(); });
+$('sp-prev').addEventListener('click', () => { st.qi[st.c]--; draw(); }); $('sp-next').addEventListener('click', () => { st.qi[st.c]++; draw(); });
+$('sp-rs').innerHTML = '<option value="ALL">All states</option>' + Object.values(L.region('US').rows).sort((a, b) => a.name.localeCompare(b.name)).map(r => `<option value="${r.id}">${r.name}</option>`).join('');
+$('sp-rs').addEventListener('change', e => { st.rs = e.target.value; drawRoad(); });
+$('sp-rank').addEventListener('click', e => { const b = e.target.closest('.br'); if(b && b.dataset.id) toggle(b.dataset.id); }); $('sp-rr').addEventListener('click', e => { const b = e.target.closest('.br'); if(b){ st.rs = $('sp-rs').value = b.dataset.id; drawRoad(); } });
+$('sp-chips').addEventListener('click', e => { const b = e.target.closest('button'); if(b) toggle(b.dataset.id); }); $('sp-chips').addEventListener('change', e => { if(e.target.id === 'sp-add' && e.target.value) toggle(e.target.value); });
+$('sp-t').addEventListener('click', e => { const h = e.target.closest('th'); if(!h) return; if(st.sort === h.dataset.k) st.dir *= -1; else { st.sort = h.dataset.k; st.dir = h.dataset.k === 'name' ? 1 : -1; } drawTable(); });
+const ask = new URLSearchParams(location.search).get('country');
+FilterMemory.auto({ exclude:['sp-q', 'sp-ry', 'sp-add'], extra:[
+  { key:'spq', type:'fn', get:() => ['US', 'CA'].filter(c => st.qi[c] !== L.region(c).quarters.length - 1).map(c => c + L.region(c).quarters[st.qi[c]]).join('_'), set:v => { String(v || '').split('_').forEach(s => { const c = s.slice(0, 2); if(c !== 'US' && c !== 'CA') return; const k = L.region(c).quarters.indexOf(s.slice(2)); if(k >= 0) st.qi[c] = k; }); draw(); } },
+  { key:'spsel', type:'fn', get:() => ({ US:st.sel.US.slice(), CA:st.sel.CA.slice() }), set:v => { ['US', 'CA'].forEach(c => { if(v && Array.isArray(v[c])) st.sel[c] = v[c].filter(x => L.region(c).rows[x]).slice(0, 6); }); draw(); } } ] });
+draw(); FilterMemory.restore();
+if(ask === 'US' || ask === 'CA'){ st.c = ask; draw(); }
+let wasPhone = phone(); addEventListener('resize', () => { if(phone() !== wasPhone){ wasPhone = phone(); draw(); } });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); new MutationObserver(draw).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+})();
+</script>
+<script src="assets/notes-toggle.js"></script>
+</body>
+</html>
