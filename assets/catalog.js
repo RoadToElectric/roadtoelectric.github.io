@@ -45,18 +45,18 @@ const STATS_CATALOG = [
   },
   {
     title: "EV Trucking",
-    subject: "World · Electric trucks, vans & buses",
-    keywords: ["truck", "trucks", "ev trucks", "electric trucks", "trucking", "freight", "heavy-duty", "diesel", "vans", "buses", "china", "europe", "oil", "iea", "semi", "logistics", "fleet"],
-    description: "How many electric trucks, vans and buses each country sells and keeps on the road, their share of new sales, an animated race, trucks versus cars, a 2026 projection, and what electric trucks keep out of the diesel tank.",
+    subject: "World · Electric trucks",
+    keywords: ["truck", "trucks", "ev trucks", "electric trucks", "trucking", "freight", "heavy-duty", "diesel", "china", "europe", "oil", "iea", "semi", "logistics", "fleet"],
+    description: "How many electric trucks each country sells and keeps on the road, their share of new sales, an animated race, trucks versus cars, a 2026 projection, and what electric trucks keep out of the diesel tank.",
     tag: "2012–2026",
     url: "ev-trucking.html#race-title"
   },
   {
-    title: "EV Buses",
-    subject: "World · Electric buses and city buses",
-    keywords: ["bus", "buses", "ev buses", "electric buses", "city buses", "transit", "public transport", "zero-emission", "china", "europe", "t&e", "transport and environment", "hydrogen", "fleet"],
-    description: "How many electric buses each country sells and runs, their share of new buses and of the fleet, the regional takeoff, which European countries sell only zero-emission city buses (Transport & Environment), and the ICCT's zero-emission bus counts.",
-    tag: "2012–2025",
+    title: "EV Vans & Buses",
+    subject: "World · Electric vans, buses and city buses",
+    keywords: ["van", "vans", "ev vans", "electric vans", "delivery van", "light commercial vehicle", "bus", "buses", "ev buses", "electric buses", "city buses", "transit", "public transport", "zero-emission", "china", "europe", "t&e", "transport and environment", "hydrogen", "fleet"],
+    description: "How many electric vans and buses each country sells and runs, on a world map and in an animated ranking, their share of new sales and of the fleet, monthly registrations, the regional takeoff, a 2026 projection, which European countries sell only zero-emission city buses (Transport & Environment), and the ICCT's zero-emission bus counts.",
+    tag: "2012–2026",
     url: "ev-buses.html#rank-card"
   },
   {

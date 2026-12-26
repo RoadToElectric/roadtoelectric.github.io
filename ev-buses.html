@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EV Buses — The Electric Bus Race</title>
+<title>EV Vans &amp; Buses — The Electric Van and Bus Race</title>
 <link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/mobile.css?v=12">
@@ -174,7 +174,20 @@
   .tk-sel{ padding:7px 12px; border-radius:12px; border:1.5px solid var(--border); background:var(--surface); color:var(--text); font-weight:800; font-size:13px; }
   .tk-toggle{ display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:700; color:var(--text-muted); cursor:pointer; margin:4px 0; }
 
-  /* EV Buses page */
+  .tk-mo-ctl{ display:flex; flex-wrap:wrap; gap:8px 12px; margin:6px 0 10px; }
+  .tk-mo-ctl .tk-seg{ flex-wrap:wrap; }
+  .tk-mo-h3{ font-size:15px; margin:18px 0 6px; }
+  .tk-lg span.off{ opacity:.35; text-decoration:line-through; }
+  .tk-lg span.tg{ cursor:pointer; user-select:none; }
+  table.tk-mo-t th{ cursor:default; }
+  table.tk-mo-t td.src{ text-align:left; color:var(--text-muted); font-size:11.5px; white-space:normal; min-width:150px; }
+  table.tk-mo-t tr.grp td{ font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-muted); font-weight:800; padding-top:14px; text-align:left; }
+  .tk-up{ color:#16a34a; font-weight:800; } .tk-dn{ color:#dc2626; font-weight:800; }
+  .veh-bar{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin:0 0 16px; }
+  .veh-bar .tk-seg button{ font-size:16px; padding:10px 24px; }
+  .veh-bar span{ font-size:13px; color:var(--text-muted); font-weight:600; }
+  .tk-page.is-van .only-bus, .tk-page:not(.is-van) .only-van{ display:none; }
+  /* EV Vans & Buses page */
   .tk-page.bus{ --tk-a:#16a34a; --tk-b:#0ea5e9; --tk-c:#f59e0b; }
   .tk-page.bus .tk-hero{ background:radial-gradient(1200px 400px at 85% -10%, rgba(22,163,74,.55), transparent 60%), radial-gradient(900px 500px at -10% 110%, rgba(14,165,233,.5), transparent 60%), linear-gradient(135deg,#0b1d2e,#0e2a3d 55%,#12354a); }
   .tk-page.bus .tk-hero .tk-eyebrow{ color:#86efac; }
@@ -201,7 +214,7 @@
       <a href="country-one-pager.html"><span class="dot"></span>Single Country One Pager</a>
       <a href="manufacturers.html"><span class="dot"></span>Manufacturers</a>
       <a href="ev-trucking.html"><span class="dot"></span>EV Trucking</a>
-      <a href="ev-buses.html" aria-current="page"><span class="dot"></span>EV Buses</a>
+      <a href="ev-buses.html" aria-current="page"><span class="dot"></span>EV Vans &amp; Buses</a>
       <a href="autonomy-vehicles.html"><span class="dot"></span>Autonomy Vehicles</a>
 
       <div class="nav-heading">Markets</div>
@@ -232,14 +245,16 @@
   <main class="main">
     <div class="page tk-page bus">
       <header class="page-header">
-        <div class="eyebrow">Markets · EV Buses</div>
-        <h1>The electric bus race</h1>
-        <p class="subtitle">Buses are where electrification is furthest along: China already runs most of the world's electric buses, and six out of ten new city buses in the European Union are zero-emission. Explore how many electric buses each country sells and keeps on the road, how fast their share is climbing, and who leads among European city buses.</p>
+        <div class="eyebrow">Markets · EV Vans &amp; Buses</div>
+        <h1>The electric van and bus race</h1>
+        <p class="subtitle">Buses electrified early: China already runs most of the world's electric buses, and six out of ten new city buses in the European Union are zero-emission. Vans started later but sell in far larger numbers. Pick one to see how many each country sells and keeps on the road, and how fast the share is climbing.</p>
       </header>
+
+      <div class="veh-bar"><div class="tk-seg" id="seg-veh" role="group" aria-label="Buses or vans"><button type="button" data-v="Buses" class="active">🚌 Buses</button><button type="button" data-v="Vans">🚐 Vans</button></div><span>The whole page follows this choice.</span></div>
 
       <section class="tk-hero" id="hero">
         <div>
-          <div class="tk-eyebrow">Electric buses sold worldwide in <span id="hero-year">2025</span></div>
+          <div class="tk-eyebrow">Electric <span class="vw">buses</span> sold worldwide in <span id="hero-year">2025</span></div>
           <div class="tk-big" id="hero-big">0</div>
           <div class="tk-hero-sub" id="hero-sub"></div>
           <svg id="hero-spark" viewBox="0 0 560 92" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -251,10 +266,11 @@
 
       <div class="tk-bar" id="tk-bar">
         <div class="tk-seg" id="seg-metric" role="group" aria-label="Metric">
-          <button type="button" data-v="sShare" class="active">Share of new buses</button>
+          <button type="button" data-v="sShare" class="active">Share of new sales</button>
           <button type="button" data-v="sales">Units sold</button>
           <button type="button" data-v="stock">On the road</button>
           <button type="button" data-v="tShare">Share of fleet</button>
+          <button type="button" data-v="ice">Non-electric fleet (est.)</button>
         </div>
         <div class="tk-year">
           <button type="button" class="tk-play" id="play" aria-label="Play through the years" title="Play">▶</button>
@@ -263,15 +279,32 @@
         </div>
       </div>
 
-      <div class="card chart-card" id="rank-card">
-        <h2 id="rank-title">Which countries lead</h2>
-        <p class="note" id="rank-note" style="display:block"></p>
-        <div class="tk-bars" id="rank-bars"></div>
-        <p class="tk-note" id="rank-foot"></p>
+      <p class="tk-note" id="proj-note" style="display:none"><b>2026 is a projection, not IEA data.</b> <span id="proj-txt"></span></p>
+
+      <div class="tk-two">
+        <div class="card chart-card" id="map-card">
+          <h2 id="map-title">World map</h2>
+          <p class="note" id="map-note" style="display:block"></p>
+          <div class="tk-map" id="tk-map">
+            <svg id="map-svg" viewBox="0 0 960 500" role="img" aria-label="World map shaded by electric share"></svg>
+            <div class="tk-zoom"><button type="button" id="z-in" title="Zoom in">+</button><button type="button" id="z-out" title="Zoom out">−</button><button type="button" id="z-reset" title="Reset view">⟲</button></div>
+            <div class="tk-leg" id="map-leg"></div>
+            <div class="tk-tip" id="map-tip"></div>
+          </div>
+          <p class="tk-note" id="map-foot"></p>
+        </div>
+        <div class="card chart-card" id="rank-card">
+          <h2 id="rank-title">Every market</h2>
+          <p class="note" id="rank-note" style="display:block"></p>
+          <div class="tk-lg" id="race-lg" style="margin:0 0 8px"></div>
+          <div class="tk-race" id="race"></div>
+          <label class="tk-chk" id="china-wrap"><input type="checkbox" id="hide-china"> Hide China (see the rest of the world)</label>
+          <p class="tk-note" id="rank-foot"></p>
+        </div>
       </div>
 
       <div class="card chart-card">
-        <div class="tk-head2"><h2>The takeoff: electric bus sales by region</h2></div>
+        <div class="tk-head2"><h2>The takeoff: electric <span class="vw1">bus</span> sales by region</h2></div>
         <p class="note" style="display:block" id="to-note"></p>
         <div class="tk-lg" id="to-lg"></div>
         <div class="tk-chart" id="takeoff"></div>
@@ -285,7 +318,37 @@
         <p class="tk-note" id="sp-note"></p>
       </div>
 
-      <div class="card chart-card" id="city-buses">
+      <div class="card chart-card" id="monthly" data-scope="bus">
+        <div class="tk-head2"><h2 id="mo-title">Month by month: electric <span class="vw">buses</span> in 2026</h2></div>
+        <p class="note" style="display:block" id="mo-sub">The yearly IEA figures stop at 2025. These are the markets, in Europe and beyond, that publish registrations by fuel every month, plus the EU's quarterly total, so 2026 can be followed as it happens.</p>
+        <div class="tk-mo-ctl">
+          <div class="tk-seg" id="mo-view" role="group" aria-label="View"><button type="button" data-v="share" class="active">Monthly share</button><button type="button" data-v="avg" id="mo-avg">3-month average</button><button type="button" data-v="units">Electric units</button></div>
+        </div>
+        <div class="tk-sp-kpis" id="mo-kpis"></div>
+        <div class="tk-lg" id="mo-lg"></div>
+        <div class="tk-chart" id="mo-chart"></div>
+        <p class="tk-note" id="mo-foot"></p>
+        <h3 class="tk-mo-h3">2026 so far, against the same months of 2025</h3>
+        <div class="tk-tw"><table class="tk-t tk-mo-t" id="mo-table"></table></div>
+        <p class="tk-note" id="mo-tnote"></p>
+      </div>
+
+      <div class="card chart-card" id="more-markets" data-pg="bus">
+        <div class="tk-head2"><h2 id="more-h">More bus markets</h2>
+          <div class="tk-seg" id="more-seg" role="group" aria-label="What is counted" style="flex-wrap:wrap"></div></div>
+        <p class="note" style="display:block" id="more-intro"></p>
+        <div class="tk-tw"><table class="tk-t tk-mo-t" id="more-table"></table></div>
+        <p class="tk-note">Sales, customs and fleet figures measure different things: do not add them together. A dash means the source does not publish the figure.</p>
+      </div>
+
+      <div class="card chart-card only-van" id="van-makers">
+        <h2>Who sells electric vans in the United States</h2>
+        <p class="note" style="display:block">Units sold January–September 2026, five models. Source: <a href="https://insideevs.com/news/813508/rivian-van-outsold-r1s-r1t-competitors-combined-q3-2026/" target="_blank" rel="noopener">Cox Automotive via InsideEVs</a>. The IEA counts only 5,800 electric vans in the US for all of 2025, because it puts the larger delivery vans with medium-duty trucks.</p>
+        <div class="tk-bars" id="van-us"></div>
+        <div class="tk-callout" id="van-hk"></div>
+      </div>
+
+      <div class="card chart-card only-bus" id="city-buses">
         <h2 id="bus-h">City buses</h2>
         <p class="note" style="display:block" id="bus-src"></p>
         <div class="tk-lg" id="bus-lg1"></div>
@@ -297,7 +360,7 @@
         <div class="tk-callout" id="bus-call"></div>
       </div>
 
-      <div class="card chart-card" id="bus-2026">
+      <div class="card chart-card only-bus" id="bus-2026">
         <h2 id="b26-h">Europe's buses in 2026 so far</h2>
         <p class="note" style="display:block" id="b26-note"></p>
         <div class="tk-kpis" id="b26-kpis" style="margin:10px 0"></div>
@@ -305,13 +368,13 @@
         <div class="tk-bars" id="b26-city"></div>
       </div>
 
-      <div class="card chart-card" id="bus-2026-countries">
+      <div class="card chart-card only-bus" id="bus-2026-countries">
         <h2>Battery-electric buses registered by country, first half of 2026</h2>
         <p class="note" style="display:block" id="b26-ctry-note"></p>
         <div class="tk-bars" id="b26-ctry"></div>
       </div>
 
-      <div class="card chart-card" id="bus-2026-makers">
+      <div class="card chart-card only-bus" id="bus-2026-makers">
         <h2>Who builds them: battery-electric bus registrations, first half of 2026</h2>
         <div class="tk-lg" id="b26-mk-lg"></div>
         <div class="tk-bars" id="b26-mk"></div>
@@ -319,14 +382,14 @@
         <div class="tk-callout" id="b26-call"></div>
       </div>
 
-      <div class="card chart-card" id="icct-card">
+      <div class="card chart-card only-bus" id="icct-card">
         <h2 id="icct-h">Zero-emission buses sold, country by country (ICCT)</h2>
         <p class="note" style="display:block" id="icct-note"></p>
         <div class="tk-bars" id="icct-bars"></div>
         <p class="tk-note" id="icct-foot"></p>
       </div>
 
-      <div class="card chart-card">
+      <div class="card chart-card only-bus">
         <h2>Three ways to count, three different numbers</h2>
         <div class="tk-callout" id="count-call" style="margin-top:6px"></div>
       </div>
@@ -340,23 +403,34 @@
             <li><strong>2026 so far.</strong> DVV Media Group (battery-electric buses above 8 tonnes in the EU27, UK, Iceland, Norway and Switzerland; city bus segment counted separately), ACEA (EU27 buses and coaches, electrically-chargeable = battery-electric + plug-in hybrid + fuel cell) and the ICCT (EU zero-emission buses and coaches) measure different things and do not add up. Numbers are in <code>assets/bus-2026-data.js</code>.</li>
             <li><strong>ICCT.</strong> Zero-emission buses sold per country (battery-electric and fuel cell), from the ICCT Global ZE Market Monitor (34 countries including the United States, India, Brazil and Mexico), a separate count from the IEA's.</li>
             <li><strong>Fleet.</strong> "Share of fleet" is the IEA's electric share of all buses on the road. China's electric buses are mostly city buses, so its fleet share is far higher than anywhere else.</li>
-            <li><strong>Trucks and vans.</strong> They have their own page: <a href="ev-trucking.html">EV Trucking</a>.</li>
+            <li><strong>2026 projection.</strong> Not IEA data. Where a country has reported 2026 figures (the monthly tracker, or ACEA January–September), the change against the same months of 2025 is applied to the IEA's 2025 figure: growth for units, points for shares. Elsewhere, China included, growth is half of 2025's, kept between −20% and +50%. National counts can differ from the IEA's: for new Dutch buses in 2025, the IEA gives 19% electric and ACEA 61% (January–September). To be replaced when full-year data arrive.</li>
+            <li><strong>Non-electric fleet.</strong> IEA electric stock ÷ electric share of the fleet. The share is rounded, so the result is a range, shown on the map.</li>
+            <li><strong>Vans.</strong> Light commercial vehicles, IEA. "Electric" = battery-electric + plug-in hybrid + fuel cell, so shares read higher than battery-only counts. Definitions differ between sources: the large US delivery vans count as medium-duty trucks at the IEA and the ICCT. The Dutch share jumped from 9.3% in 2024 to 84% in 2025; the Dutch vehicle registry gives 81% for the same year.</li>
+            <li><strong>Shares above 100%.</strong> The IEA publishes UAE electric van shares of 200% (2021) to 310% (2023) and 210% (2025): its count of electric vans sold exceeds the total van market it uses for the UAE (about 2,100 vans in 2025 against 4,500 electric vans), so the share is impossible. The page hides those values, and the UAE share of the van fleet, rather than show them.</li>
+            <li><strong>Monthly tracker.</strong> Official monthly registrations by fuel: <a href="https://www.ssb.no/en/statbank/table/14020" target="_blank" rel="noopener">Statistics Norway</a>, <a href="https://www.statbank.dk/BIL53" target="_blank" rel="noopener">Statistics Denmark</a>, <a href="https://mobilitysweden.se/statistik/Nyregistreringar_per_manad_1" target="_blank" rel="noopener">Mobility Sweden</a>, <a href="https://trafi2.stat.fi/PXWeb/pxweb/en/TraFi/" target="_blank" rel="noopener">Traficom</a> and the <a href="https://opendata.rdw.nl/" target="_blank" rel="noopener">RDW</a> vehicle registry. EU and other European countries: ACEA quarterly press releases (Q1, H1, Q1–Q3 2026). Refreshed with <code>scripts/ev_trucks/fetch_monthly.py</code>.</li>
+            <li><strong>More markets.</strong> Sources that publish quarterly, half-yearly or yearly: Cox Automotive, the UK Department for Transport, Colombia's RUNT registry, Fenabrave, ANAC, Nepal customs, UN Comtrade (HS 870240 buses, 870460 goods vehicles), CALSTART, WRI, E-Bus Radar, BITRE (Australia) and Statistics Canada. UN Comtrade rows whose average price points to tricycles or parts are left out.</li>
+            <li><strong>Trucks.</strong> They have their own page: <a href="ev-trucking.html">EV Trucking</a>.</li>
             <li><strong>Sources:</strong> <a href="https://www.iea.org/reports/global-ev-outlook-2026/trends-in-other-ev-modes" target="_blank" rel="noopener">IEA Global EV Outlook 2026</a> · <a href="https://www.sustainable-bus.com/news/electric-buses-city-2025-europe-transport-environment/" target="_blank" rel="noopener">Transport &amp; Environment city bus data (DVV Media), via Sustainable Bus, Feb 2026</a> · <a href="https://theicct.org/global-ev-market-monitor/" target="_blank" rel="noopener">ICCT Global EV Market Monitor</a>.</li>
           </ul>
         </div>
       </div>
 
       <footer class="page-footer">
-        Electric bus data: IEA Global EV Data Explorer (CC BY 4.0). City buses: Transport &amp; Environment / DVV Media. Zero-emission bus sales: ICCT.
+        Electric van and bus data: IEA Global EV Data Explorer (CC BY 4.0). City buses: Transport &amp; Environment / DVV Media. Zero-emission bus sales: ICCT. Map boundaries: Natural Earth via world-atlas (public domain).
       </footer>
     </div>
   </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <script src="assets/city-bus-data.js?v=2"></script>
 <script src="assets/bus-2026-data.js?v=2"></script>
 <script src="assets/ev-trucks-data.js"></script>
+<script src="assets/ev-trucks-monthly.js"></script>
+<script src="assets/ev-monthly-card.js?v=1"></script>
+<script src="assets/ev-trucks-more.js?v=2"></script>
+<script src="assets/ev-trucks-more-card.js?v=2"></script>
 <script src="assets/notes-toggle.js"></script>
 <script>
 (function(){
@@ -373,10 +447,41 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const fmt = n => n == null ? '–' : Math.round(n).toLocaleString('en-US');
 const compact = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(Math.round(n));
 const pct = n => n == null ? '–' : (n >= 10 ? Math.round(n) : n >= 1 ? n.toFixed(1).replace(/\.0$/, '') : n.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')) + '%';
-const B = reg => R[reg] && R[reg].Buses;
+let veh = 'Buses';                                       // the whole page shows Buses or Vans
+const lo = () => veh.toLowerCase(), one = () => veh === 'Vans' ? 'van' : 'bus';
+if(R['United Arab Emirates'] && R['United Arab Emirates'].Vans) delete R['United Arab Emirates'].Vans.tShare;   // built on a van market the IEA itself exceeds
+const B = reg => R[reg] && R[reg][veh], busAt = (reg, f, i) => { const b = R[reg] && R[reg].Buses; return b && b[f] ? b[f][i] : null; };
 const at = (reg, f, i) => { const b = B(reg); return b && b[f] ? b[f][i] : null; };
-const COUNTRIES = Object.keys(R).filter(r => B(r) && !AGG.has(r));
-const Y15 = Y.filter(y => y >= 2015);                    // the years offered by the slider
+const countriesOf = () => Object.keys(R).filter(r => B(r) && !AGG.has(r));
+// ---------- 2026 projection (ours, not the IEA's) ----------
+// Growth = what the country has reported for 2026 so far against the same months of 2025: the monthly tracker first, then ACEA January-September. Units move by the reported growth, shares by the reported change in points.
+// No 2026 figures: half of the 2025 growth, kept between -20% and +50%. World = China + Europe + the rest.
+const REPORTED = { Vans:new Set(), Buses:new Set() };
+(function project(){
+  const ACEA = { 'European Union':'EU', 'Europe':'EU + EFTA + UK' }, MON = { 'South Korea':'Korea' };
+  const real = (reg, m) => {
+    const k = m === 'Vans' ? 'van' : 'bus', a = EVTM.aceaQ3.rows[ACEA[reg] || reg], v = a && a[k];
+    const c = Object.values(EVTM.countries).find(q => (MON[q.name] || q.name) === reg);
+    let e6 = 0, e5 = 0, t6 = 0, t5 = 0; if(c) for(let i = 1; i <= 12; i++){ const mm = String(i).padStart(2, '0'), p = c.rows['2026-' + mm], q = c.rows['2025-' + mm]; if(p && q && p[k + '_total'] && q[k + '_total']){ e6 += p[k + '_el'] || 0; e5 += q[k + '_el'] || 0; t6 += p[k + '_total']; t5 += q[k + '_total']; } }
+    if(e5 >= 30 && t5) return { g:e6 / e5, dp:100 * (e6 / t6 - e5 / t5) };
+    return v && v[1] >= 30 && v[2] && v[3] ? { g:v[0] / v[1], dp:100 * (v[0] / v[2] - v[1] / v[3]) } : null;
+  };
+  const damp = (a, b) => a && b ? 1 + Math.max(-.2, Math.min(.5, .5 * (a / b - 1))) : 1;
+  ['Vans', 'Buses'].forEach(m => {
+    Object.keys(R).forEach(reg => { const o = R[reg][m]; if(!o) return; const r = real(reg, m), s = o.sales && o.sales[LAST], g = r ? r.g : damp(s, o.sales && o.sales[LAST - 1]);
+      if(r && s != null && !AGG.has(reg)) REPORTED[m].add(reg);
+      const st = o.stock && o.stock[LAST], old = f => o[f] ? o[f][LAST] : null, sh = old('sShare'), ts = old('tShare');
+      if(o.sales) o.sales.push(s != null ? s * g : null);
+      if(o.sShare) o.sShare.push(sh != null ? Math.max(0, Math.min(100, r ? sh + r.dp : sh * g)) : null);
+      if(o.stock) o.stock.push(st != null && s != null ? st + s * g : null);
+      if(o.tShare) o.tShare.push(ts != null && st && s != null ? Math.min(100, ts * (st + s * g) / st) : null); });
+    const w = R.World[m], c = R.China[m], e = R.Europe[m], N = LAST + 1, rest = i => w.sales[i] - c.sales[i] - e.sales[i];
+    const ws = c.sales[N] + e.sales[N] + rest(LAST) * damp(rest(LAST), rest(LAST - 1));
+    w.sShare[N] = w.sShare[LAST] * ws / w.sales[LAST]; w.sales[N] = ws; w.stock[N] = w.stock[LAST] + ws; w.tShare[N] = w.tShare[LAST] * w.stock[N] / w.stock[LAST];
+  });
+  Y.push(2026);
+})();
+const Y15 = Y.filter(y => y >= 2015 && y <= 2025), YS = Y15.concat(2026);                    // the years offered by the slider
 const W = 'World';
 
 // ---------- hero ----------
@@ -386,19 +491,25 @@ function hero(){
   const big = document.getElementById('hero-big'); let t0 = null;
   const step = ts => { if(t0 == null) t0 = ts; const k = Math.min(1, (ts - t0) / 1200); big.textContent = fmt(s * (1 - Math.pow(1 - k, 3))); if(k < 1) requestAnimationFrame(step); else big.textContent = fmt(s); };
   requestAnimationFrame(step);
-  document.getElementById('hero-sub').innerHTML = `<b>${pct(sh)}</b> of all new buses sold in ${Y[LAST]} were electric (IEA). China sold <b>${fmt(cn)}</b> of them — ${pct(100 * cn / s)} of the world total — and runs about <b>${compact(st)}</b> electric buses on the road, ${pct(100 * cs / st)} of them in China.`;
+  document.getElementById('hero-sub').innerHTML = `<b>${pct(sh)}</b> of all new ${lo()} sold in ${Y[LAST]} were electric (IEA). China sold <b>${fmt(cn)}</b> of them — ${pct(100 * cn / s)} of the world total — and about <b>${compact(st)}</b> electric ${lo()} are on the road, ${pct(100 * cs / st)} of them in China.`;
   // sparkline of world sales
-  const sv = d3.select('#hero-spark'), vals = Y15.map(y => at(W, 'sales', Y.indexOf(y))), mx = d3.max(vals) || 1, x = d3.scaleLinear([0, vals.length - 1], [4, 556]), yy = d3.scaleLinear([0, mx], [88, 6]);
+  d3.select('#hero-spark').html(''); const sv = d3.select('#hero-spark'), vals = Y15.map(y => at(W, 'sales', Y.indexOf(y))), mx = d3.max(vals) || 1, x = d3.scaleLinear([0, vals.length - 1], [4, 556]), yy = d3.scaleLinear([0, mx], [88, 6]);
   sv.append('path').attr('d', d3.area().x((d, i) => x(i)).y0(90).y1(d => yy(d || 0))(vals)).attr('fill', 'rgba(134,239,172,.22)');
   sv.append('path').attr('d', d3.line().x((d, i) => x(i)).y(d => yy(d || 0))(vals)).attr('fill', 'none').attr('stroke', '#4ade80').attr('stroke-width', 2.5);
   const eu = B('Europe'), c24 = at('Europe', 'sales', LAST - 1), c25 = at('Europe', 'sales', LAST), CB = CITY_BUS, zeEU = CB.countries.find(r => r[0] === 'EU27');
-  const kp = [[fmt(st), 'electric buses on the road'], [pct(100 * cs / st), 'of them in China'], [fmt(c25), `sold in Europe (${c24 ? (c25 >= c24 ? '+' : '') + Math.round(100 * (c25 / c24 - 1)) + '% vs ' + Y[LAST - 1] : ''})`], [zeEU ? (zeEU[1] + zeEU[2]) + '%' : '–', `of new EU city buses zero-emission (${CB.dataYear}, T&E)`]];
+  const kp = [[fmt(st), `electric ${lo()} on the road`], [pct(100 * cs / st), 'of them in China'], [fmt(c25), `sold in Europe (${c24 ? (c25 >= c24 ? '+' : '') + Math.round(100 * (c25 / c24 - 1)) + '% vs ' + Y[LAST - 1] : ''})`], [zeEU ? (zeEU[1] + zeEU[2]) + '%' : '–', `of new EU city buses zero-emission (${CB.dataYear}, T&E)`]];
+  if(veh === 'Vans'){ const e = EVTM.aceaQ3.rows.EU.van; kp[3] = [pct(100 * e[0] / e[2]), `of new EU vans, January–September 2026, up from ${pct(100 * e[1] / e[3])} (ACEA)`]; }
   document.getElementById('hero-kpis').innerHTML = kp.map(k => `<div class="tk-kpi"><div class="v">${k[0]}</div><div class="l">${k[1]}</div></div>`).join('');
 }
 function insights(){
   const S = c => at(c, 'sales', LAST), S0 = c => at(c, 'sales', LAST - 2), T = c => at(c, 'tShare', LAST), sh = c => at(c, 'sShare', LAST);
   const euAll = at('European Union', 'sShare', LAST), zeEU = CITY_BUS.countries.find(r => r[0] === 'EU27');
-  const tiles = [
+  const nl = at('Netherlands', 'sShare', LAST), no = at('Norway', 'sShare', LAST);
+  const tiles = veh === 'Vans' ? [
+    ['🌍', `Europe: ${fmt(S('Europe'))} electric vans in ${Y[LAST]}`, `${pct(sh('Europe'))} of new vans, up from ${pct(at('Europe', 'sShare', LAST - 1))} a year earlier. Germany, the United Kingdom and France sold ${fmt(S('Germany') + S('United Kingdom') + S('France'))} of them.`],
+    ['🏆', `Netherlands: ${pct(nl)} of new vans`, `Up from ${pct(at('Netherlands', 'sShare', LAST - 1))} in ${Y[LAST - 1]}, the highest share the IEA reports, ahead of Norway (${pct(no)}).`],
+    ['🚐', `China: ${fmt(S('China'))} sold`, `${pct(sh('China'))} of its new vans, from ${pct(at('China', 'sShare', LAST - 2))} two years earlier. South Korea went the other way: ${fmt(S0('Korea'))} in ${Y[LAST - 2]}, ${fmt(S('Korea'))} in ${Y[LAST]}.`]
+  ] : [
     ['🚌', `China: ${pct(T('China'))} of its buses are electric`, `${fmt(at('China', 'stock', LAST))} electric buses on the road and ${pct(sh('China'))} of new buses sold in ${Y[LAST]}, a share that swings with the yearly market (${pct(at('China', 'sShare', LAST - 1))} in ${Y[LAST - 1]}).`],
     ['🌍', `Europe: ${euAll != null ? pct(euAll) : '–'} of all new buses, ${zeEU ? zeEU[1] + zeEU[2] : '–'}% of city buses`, `The IEA counts every bus including coaches; T&E counts city buses only, where batteries and hydrogen have taken six out of ten sales.`],
     ['🚏', `India: ${fmt(S('India'))} sold in ${Y[LAST]}`, `Up from ${fmt(S0('India'))} two years earlier — ${S0('India') ? '+' + Math.round(100 * (S('India') / S0('India') - 1)) + '%' : ''}, led by city bus tenders; only ${pct(T('India'))} of the fleet is electric so far.`]
@@ -408,10 +519,11 @@ function insights(){
 
 // ---------- ranking ----------
 const METRIC = {
-  sShare:{ ttl:'Share of new buses that are electric', f:'sShare', fmt:pct, note:'Electric buses as a share of all new buses sold in the year (IEA).' },
-  sales:{ ttl:'Electric buses sold', f:'sales', fmt:fmt, note:'Electric buses sold in the year (IEA).' },
-  stock:{ ttl:'Electric buses on the road', f:'stock', fmt:fmt, note:'Electric buses in the national fleet at the end of the year (IEA).' },
-  tShare:{ ttl:'Share of the bus fleet that is electric', f:'tShare', fmt:pct, note:'Electric buses as a share of all buses on the road (IEA).' }
+  sShare:{ ttl:() => `Share of new ${lo()} that are electric`, f:'sShare', fmt:pct, note:() => `Electric ${lo()} as a share of all new ${lo()} sold in the year (IEA).` },
+  sales:{ ttl:() => `Electric ${lo()} sold`, f:'sales', fmt:compact, note:() => `Electric ${lo()} sold in the year (IEA).` },
+  stock:{ ttl:() => `Electric ${lo()} on the road`, f:'stock', fmt:compact, note:() => `Electric ${lo()} in the national fleet at the end of the year (IEA).` },
+  ice:{ ttl:() => `Non-electric ${lo()} on the road (estimate)`, f:'ice', fmt:v => '≈' + compact(v), note:() => `Estimated ${lo()} still burning fuel: IEA electric stock ÷ electric share of the fleet. Shares are rounded, so this is approximate; hover the map for the range.` },
+  tShare:{ ttl:() => `Share of the ${one()} fleet that is electric`, f:'tShare', fmt:pct, note:() => `Electric ${lo()} as a share of all ${lo()} on the road (IEA).` }
 };
 let metric = 'sShare', yi = LAST, timer = null;
 function bars(id, rowsData){
@@ -419,16 +531,73 @@ function bars(id, rowsData){
   el.innerHTML = rowsData.map(r => `<div class="tk-bar-row"><span class="bus-lbl">${r.l}</span><span class="tr"><i style="background:${r.c}" data-w="${(100 * r.v / mx).toFixed(1)}"></i></span><span class="v">${r.t}</span></div>`).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('i[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; })));
 }
-function rank(){
-  const M = METRIC[metric], y = Y[yi];
-  const rows = COUNTRIES.map(c => ({ c, v:at(c, M.f, yi) })).filter(r => r.v != null && r.v > 0).sort((a, b) => b.v - a.v);
-  const top = rows.slice(0, 24), w = at(W, M.f, yi), eu = at('European Union', M.f, yi);
-  document.getElementById('rank-title').textContent = `${M.ttl}, ${y}`;
-  document.getElementById('rank-note').textContent = `${M.note} ${rows.length} countries have data; the ${top.length} highest are shown.`;
-  bars('rank-bars', top.map(r => ({ l:esc(nm(r.c)), v:r.v, c:colOf(r.c), t:M.fmt(r.v) })));
-  document.getElementById('rank-foot').innerHTML = `World: <b>${M.fmt(w)}</b>${eu != null ? ` · European Union: <b>${M.fmt(eu)}</b>` : ''}. ` + Object.keys(CONT_COL).map(k => `<span class="tk-lg" style="display:inline-flex;margin:0 10px 0 0"><span><i class="sq" style="background:${CONT_COL[k]}"></i>${k}</span></span>`).join('') + `<span class="tk-lg" style="display:inline-flex"><span><i class="sq" style="background:${CONT_COL['Europe']}"></i>Europe (default)</span></span>`;
-  document.getElementById('year-lbl').textContent = y;
+// fleet = IEA stock / IEA share of the fleet; the rounding of the share gives the range
+function fleetEst(reg, i){ const k = Math.min(i, LAST), st = at(reg, 'stock', k), ts = at(reg, 'tShare', k); if(!st || !ts) return null; const err = ts >= 1 ? (Number.isInteger(ts) ? .5 : .05) : ts * .05; return { mid:100 * st / ts, lo:100 * st / (ts + err), hi:100 * st / Math.max(.0005, ts - err) }; }
+const val = (reg, i) => { if(metric !== 'ice') return at(reg, METRIC[metric].f, i); const f = fleetEst(reg, i); return f ? Math.max(0, f.mid - (at(reg, 'stock', i) || 0)) : null; };
+const proj = () => yi > LAST, yLbl = () => proj() ? Y[yi] + ' · projected' : String(Y[yi]), isShare = () => metric === 'sShare' || metric === 'tShare';
+let hideChina = false, picked = 'China';
+function pick(n){ picked = n; const s = document.getElementById('sp-sel'); s.value = n; s.dispatchEvent(new Event('change', { bubbles:true })); document.getElementById('spot-card').scrollIntoView({ behavior:'smooth', block:'center' }); }
+
+// ---------- world map ----------
+const MAP_NAME = { 'United States of America':'USA', 'South Korea':'Korea', 'Vietnam':'Viet Nam' }, INTERP = d3.interpolateRgbBasis(['#e3f7ea', '#9be0b4', '#34b36b', '#0f7a4a', '#063d2c']);
+const mapSvg = d3.select('#map-svg'), mapTip = document.getElementById('map-tip'), mapBox = document.getElementById('tk-map'), projection = d3.geoNaturalEarth1(), path = d3.geoPath(projection), gMap = mapSvg.append('g');
+let feats = null;
+const zoom = d3.zoom().scaleExtent([1, 14]).translateExtent([[-40, -30], [1000, 530]]).on('zoom', e => gMap.attr('transform', e.transform));
+mapSvg.call(zoom).on('dblclick.zoom', null);
+document.getElementById('z-in').onclick = () => mapSvg.transition().duration(220).call(zoom.scaleBy, 1.7);
+document.getElementById('z-out').onclick = () => mapSvg.transition().duration(220).call(zoom.scaleBy, 1 / 1.7);
+document.getElementById('z-reset').onclick = () => mapSvg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
+const nameOf = f => MAP_NAME[f.properties.name] || f.properties.name;
+function spark(reg){
+  const w = 200, h = 38, a = (B(reg).sShare || []).slice(0, LAST + 1), mx = d3.max(a); if(!mx) return '';
+  const x = d3.scaleLinear([0, LAST], [3, w - 3]), y = d3.scaleLinear([0, mx], [h - 4, 5]), k = Math.min(yi, LAST);
+  return '<svg width="' + w + '" height="' + h + '"><path d="' + (d3.line().defined(v => v != null).x((v, q) => x(q)).y(v => y(v))(a) || '') + '" fill="none" stroke="#16a34a" stroke-width="2"/>' + (a[k] != null ? '<circle cx="' + x(k) + '" cy="' + y(a[k]) + '" r="3.5" fill="#0ea5e9"/>' : '') + '</svg><br><span style="color:var(--text-muted);font-size:11px">electric share of sales, ' + Y[0] + '–' + Y[LAST] + '</span>';
 }
+function renderMap(){
+  if(!feats) return;
+  const M = METRIC[metric], cs = new Set(countriesOf()), vals = [...cs].map(c => val(c, yi)).filter(v => v > 0), mx = d3.max(vals) || 1;
+  const scale = isShare() ? d3.scaleSequentialSqrt(INTERP).domain([0, Math.max(metric === 'tShare' ? 3 : 10, mx)]) : d3.scaleSequentialLog(INTERP).domain([Math.max(10, d3.min(vals) || 10), Math.max(11, mx)]).clamp(true);
+  document.getElementById('map-leg').innerHTML = '<div style="font-weight:800">' + esc(M.ttl()) + ' · ' + yLbl() + '</div><div class="sc" style="background:linear-gradient(90deg,' + d3.range(0, 1.01, .1).map(INTERP).join(',') + ')"></div><div class="nm"><span>' + (isShare() ? '0%' : 'few') + '</span><span>' + M.fmt(isShare() ? scale.domain()[1] : mx) + '</span></div><div style="margin-top:4px;color:var(--text-muted)"><span class="sw" style="background:var(--surface-alt)"></span>no figure for this country</div>';
+  gMap.selectAll('path.c').data(feats, d => d.id || d.properties.name).join('path')
+    .attr('class', d => { const n = nameOf(d); return 'c ' + (cs.has(n) ? (val(n, yi) != null ? 'has' : 'nodata has') : 'nodata') + (n === picked ? ' sel' : ''); }).attr('d', path)
+    .attr('fill', d => { const n = nameOf(d), v = cs.has(n) ? val(n, yi) : null; return v == null ? null : v > 0 ? scale(v) : INTERP(0); })
+    .on('pointermove', (e, d) => {
+      const n = nameOf(d), r = mapBox.getBoundingClientRect(); mapTip.style.left = Math.max(4, Math.min(e.clientX - r.left + 14, r.width - 230)) + 'px'; mapTip.style.top = Math.max(4, e.clientY - r.top - 10) + 'px'; mapTip.style.opacity = 1;
+      if(!cs.has(n)){ mapTip.innerHTML = '<b>' + esc(n) + '</b><br><span style="color:var(--text-muted)">no separate IEA figure for ' + lo() + '</span>'; return; }
+      const f = fleetEst(n, yi), g = k => at(n, k, yi);
+      mapTip.innerHTML = '<b>' + esc(nm(n)) + '</b> · ' + yLbl() + '<br>sold <b>' + fmt(g('sales')) + '</b> · share <b>' + pct(g('sShare')) + '</b><br>on the road <b>' + fmt(g('stock')) + '</b> · fleet share <b>' + pct(g('tShare')) + '</b>' + (f ? '<br>all ' + lo() + ' ≈ <b>' + compact(f.mid) + '</b> (' + compact(f.lo) + '–' + compact(f.hi) + ')' : '') + '<br>' + spark(n);
+    }).on('pointerleave', () => { mapTip.style.opacity = 0; }).on('click', (e, d) => { const n = nameOf(d); if(cs.has(n)) pick(n); });
+  document.getElementById('map-title').textContent = M.ttl() + ' · ' + yLbl();
+  document.getElementById('map-note').textContent = (isShare() ? 'Darker = a bigger electric share.' : 'Darker = more ' + lo() + ' (log scale, so small markets stay visible).') + ' Use + / − to zoom, hover a country for its trend, click it for the spotlight.';
+  document.getElementById('map-foot').textContent = 'The IEA reports ' + cs.size + ' countries for ' + lo() + '. The rest are inside regional totals: grey does not mean zero.';
+}
+fetch('assets/countries-50m.json').then(r => r.json()).then(t => { feats = topojson.feature(t, t.objects.countries).features.filter(f => f.properties.name !== 'Antarctica'); projection.fitExtent([[6, 6], [954, 494]], { type:'FeatureCollection', features:feats }); renderMap(); });
+
+// ---------- ranking race ----------
+const raceEl = document.getElementById('race'), raceRows = {}, ROW = 31;
+function rank(){
+  const M = METRIC[metric], list = countriesOf().map(n => ({ n, v:val(n, yi) })).filter(r => r.v > 0 && !(hideChina && !isShare() && r.n === 'China')).sort((a, b) => b.v - a.v), mx = d3.max(list, r => r.v) || 1, N = list.length;
+  raceEl.style.height = N * ROW + 'px'; raceEl.classList.toggle('proj', proj());
+  Object.keys(raceRows).forEach(k => { if(!list.some(r => r.n === k)){ const s = raceRows[k].style; raceRows[k].dataset.on = ''; s.opacity = 0; s.pointerEvents = 'none'; s.transform = 'translateY(' + (N * ROW + 20) + 'px)'; } });
+  list.forEach((r, q) => {
+    let el = raceRows[r.n];
+    if(!el){ el = raceRows[r.n] = document.createElement('div'); el.className = 'tk-rr'; el.style.opacity = 0; el.style.transform = 'translateY(' + (N * ROW + 20) + 'px)'; el.innerHTML = '<span class="nm"></span><span class="tr"><i></i></span><span class="v"></span>'; el.onclick = () => pick(r.n); raceEl.appendChild(el); }
+    el.dataset.on = 1; el.classList.toggle('sel', r.n === picked); el.style.pointerEvents = ''; el.querySelector('.nm').textContent = nm(r.n);
+    const bar = el.querySelector('i'); bar.style.backgroundColor = colOf(r.n); bar.style.setProperty('--hc', colOf(r.n)); bar.style.width = Math.max(1.5, 100 * (isShare() ? r.v / mx : Math.sqrt(r.v / mx))) + '%';
+    el.querySelector('.v').textContent = M.fmt(r.v); requestAnimationFrame(() => { if(!el.dataset.on) return; el.style.transform = 'translateY(' + q * ROW + 'px)'; el.style.opacity = 1; });
+  });
+  const w = val(W, yi), eu = val('European Union', yi), used = new Set(list.map(r => CONT[r.n] || 'Europe'));
+  document.getElementById('rank-title').textContent = 'Every market, ' + yLbl();
+  document.getElementById('rank-note').textContent = M.note() + ' Press play: bars re-rank as the years pass.' + (isShare() ? '' : ' Bar lengths are compressed so small markets stay visible; read the numbers.');
+  document.getElementById('rank-foot').innerHTML = 'World: <b>' + M.fmt(w) + '</b>' + (eu != null ? ' · European Union: <b>' + M.fmt(eu) + '</b>' : '') + '.';
+  document.getElementById('race-lg').innerHTML = Object.keys(CONT_COL).filter(k => used.has(k)).map(k => '<span><i class="sq" style="background:' + CONT_COL[k] + '"></i>' + k + '</span>').join('');
+  document.getElementById('china-wrap').style.display = isShare() ? 'none' : '';
+  document.getElementById('year-lbl').innerHTML = proj() ? Y[yi] + '<small>projected</small>' : Y[yi];
+  document.getElementById('proj-note').style.display = proj() ? '' : 'none';
+  document.getElementById('proj-txt').textContent = REPORTED[veh].size + ' countries use the growth they have already reported for 2026 against the same months of 2025 (the monthly tracker below, or ACEA January–September): units by the growth, shares by the change in points. The others, China included, are grown by half of their 2025 growth, kept between −20% and +50%. The fleet adds the projected sales. Hatched bars mark projected values.';
+  renderMap();
+}
+document.getElementById('hide-china').addEventListener('change', e => { hideChina = e.target.checked; rank(); });
 
 // ---------- takeoff: sales by region ----------
 function takeoff(){
@@ -436,10 +605,11 @@ function takeoff(){
   const g = (reg, i) => at(reg, 'sales', i) || 0;
   const groups = [{ k:'China', c:'#dc2626', f:i => g('China', i) }, { k:'Europe', c:'#1e3a8a', f:i => g('Europe', i) }, { k:'India', c:'#f59e0b', f:i => g('India', i) },
     { k:'North America', c:'#16a34a', f:i => g('USA', i) + g('Canada', i) }];
+  if(veh === 'Vans') groups.splice(2, 0, { k:'South Korea', c:'#8b5cf6', f:i => g('Korea', i) });
   const named = groups.slice(); groups.push({ k:'Rest of the world', c:'#94a3b8', f:i => Math.max(0, g(W, i) - named.reduce((s, q) => s + q.f(i), 0)) });
   const data = years.map((y, j) => { const o = { y }; groups.forEach(q => { o[q.k] = q.f(idx[j]); }); o.total = g(W, idx[j]); return o; });
   document.getElementById('to-lg').innerHTML = groups.map(q => `<span><i class="sq" style="background:${q.c}"></i>${q.k}</span>`).join('');
-  const box = document.getElementById('takeoff'); box.innerHTML = '<svg viewBox="0 0 760 300" role="img" aria-label="Electric bus sales by region"></svg>';
+  const box = document.getElementById('takeoff'); box.innerHTML = '<svg viewBox="0 0 760 300" role="img" aria-label="Electric sales by region"></svg>';
   const Wd = 760, H = 300, m = { t:18, r:14, b:28, l:52 }, svg = d3.select(box.querySelector('svg'));
   const x = d3.scaleBand(years, [m.l, Wd - m.r]).padding(.2), mx = d3.max(data, d => d.total) || 1, y = d3.scaleLinear([0, mx], [H - m.b, m.t]).nice();
   y.ticks(5).forEach(t => svg.append('line').attr('class', 'grid').attr('x1', m.l).attr('x2', Wd - m.r).attr('y1', y(t)).attr('y2', y(t)).attr('stroke', 'var(--border)').attr('stroke-dasharray', '2 4'));
@@ -451,19 +621,19 @@ function takeoff(){
   data.forEach(d => svg.append('text').attr('x', x(d.y) + x.bandwidth() / 2).attr('y', y(d.total) - 5).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', 700).attr('fill', 'var(--text-muted)').text(compact(d.total)));
   const last = data[data.length - 1], first = data.find(d => d.total > 0);
   const dipY = data.filter((d, i) => i > 0 && d.total < data[i - 1].total).map(d => d.y), dip = dipY.length ? dipY[dipY.length - 1] : null;
-  document.getElementById('to-note').innerHTML = `Electric buses sold per year, IEA. ${Y[LAST]}: <b>${fmt(last.total)}</b> worldwide, of which China ${fmt(last.China)}, Europe ${fmt(last.Europe)}, India ${fmt(last.India)}, North America ${fmt(last['North America'])}.${dip ? ` The only recent dip was ${dip}, when China's market fell.` : ''}`;
+  document.getElementById('to-note').innerHTML = `Electric ${lo()} sold per year, IEA. ${Y[LAST]}: <b>${fmt(last.total)}</b> worldwide, of which China ${fmt(last.China)}, Europe ${fmt(last.Europe)}, ${veh === 'Vans' ? `South Korea ${fmt(last['South Korea'])}, ` : ''}India ${fmt(last.India)}, North America ${fmt(last['North America'])}.${dip && veh === 'Buses' ? ` The only recent dip was ${dip}, when China's market fell.` : ''}`;
 }
 
 // ---------- country spotlight ----------
 function spotlight(){
   const sel = document.getElementById('sp-sel'), c = sel.value || 'China';
-  const opts = COUNTRIES.slice().sort((a, b) => (at(b, 'sales', LAST) || 0) - (at(a, 'sales', LAST) || 0));
-  if(!sel.options.length){ sel.innerHTML = opts.map(n => `<option value="${esc(n)}">${esc(nm(n))}</option>`).join(''); sel.value = 'China'; }
+  const opts = countriesOf().sort((a, b) => (at(b, 'sales', LAST) || 0) - (at(a, 'sales', LAST) || 0));
+  if(sel.dataset.veh !== veh){ const keep = opts.includes(c) ? c : 'China'; sel.dataset.veh = veh; sel.innerHTML = opts.map(n => `<option value="${esc(n)}">${esc(nm(n))}</option>`).join(''); sel.value = keep; }
   const cur = sel.value;
-  const kp = [[fmt(at(cur, 'sales', LAST)), `electric buses sold in ${Y[LAST]}`], [pct(at(cur, 'sShare', LAST)), 'of new buses'], [fmt(at(cur, 'stock', LAST)), 'electric buses on the road'], [pct(at(cur, 'tShare', LAST)), 'of the fleet']];
+  const kp = [[fmt(at(cur, 'sales', LAST)), `electric ${lo()} sold in ${Y[LAST]}`], [pct(at(cur, 'sShare', LAST)), `of new ${lo()}`], [fmt(at(cur, 'stock', LAST)), `electric ${lo()} on the road`], [pct(at(cur, 'tShare', LAST)), 'of the fleet']];
   document.getElementById('sp-kpis').innerHTML = kp.map(k => `<div class="tk-kpi" style="background:var(--surface-alt);border-color:var(--border)"><div class="v">${k[0]}</div><div class="l" style="color:var(--text-muted)">${k[1]}</div></div>`).join('');
-  document.getElementById('sp-lg').innerHTML = `<span><i style="background:#16a34a"></i>Share of new buses</span><span><i style="background:#0ea5e9"></i>Share of the fleet</span>`;
-  const box = document.getElementById('spot'); box.innerHTML = '<svg viewBox="0 0 760 270" role="img" aria-label="Electric share of buses"></svg>';
+  document.getElementById('sp-lg').innerHTML = `<span><i style="background:#16a34a"></i>Share of new ${lo()}</span><span><i style="background:#0ea5e9"></i>Share of the fleet</span>`;
+  const box = document.getElementById('spot'); box.innerHTML = '<svg viewBox="0 0 760 270" role="img" aria-label="Electric share of sales and fleet"></svg>';
   const Wd = 760, H = 270, m = { t:16, r:20, b:28, l:44 }, svg = d3.select(box.querySelector('svg'));
   const x = d3.scaleLinear([Y15[0], Y15[Y15.length - 1]], [m.l, Wd - m.r]);
   const series = [['sShare', '#16a34a'], ['tShare', '#0ea5e9']].map(([f, col]) => ({ f, col, pts:Y15.map(yy => [yy, at(cur, f, Y.indexOf(yy))]).filter(p => p[1] != null) }));
@@ -473,7 +643,7 @@ function spotlight(){
   svg.append('g').attr('class', 'ax').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yv).ticks(5).tickFormat(d => d + '%'));
   series.forEach(s => { if(s.pts.length > 1) svg.append('path').attr('d', d3.line().x(p => x(p[0])).y(p => yv(p[1]))(s.pts)).attr('fill', 'none').attr('stroke', s.col).attr('stroke-width', 3);
     s.pts.forEach(p => svg.append('circle').attr('cx', x(p[0])).attr('cy', yv(p[1])).attr('r', 3.5).attr('fill', s.col).append('title').text(`${p[0]}: ${pct(p[1])}`)); });
-  document.getElementById('sp-note').textContent = `${nm(cur)}: IEA electric share of new bus sales and of the bus fleet, ${Y15[0]}–${Y[LAST]}. Where a line is missing the IEA does not publish that figure.`;
+  document.getElementById('sp-note').textContent = `${nm(cur)}: IEA electric share of new ${one()} sales and of the ${one()} fleet, ${Y15[0]}–${Y[LAST]}. Where a line is missing the IEA does not publish that figure.`;
 }
 
 // ---------- city buses (Europe): data in assets/city-bus-data.js ----------
@@ -503,7 +673,7 @@ function cityBuses(){
     return `<div class="tk-sb-row${r[0] === 'EU27' ? ' eu' : ''}" title="${esc(r[0] + ': ' + tip)}"><span class="n">${esc(r[0])}</span><span class="tr">${vals.map((v, i) => v ? `<i style="background:${COL[keys[i]]}" data-w="${(100 * v / tot).toFixed(2)}"></i>` : '').join('')}</span><span class="v">${ze(r)}%${r[6] ? '≈' : ''}</span></div>`;
   }).join('');
   requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('i[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; })));
-  const eu = at('European Union', 'sShare', LAST);
+  const eu = busAt('European Union', 'sShare', LAST);
   document.getElementById('bus-note').innerHTML = `Right-hand number = zero-emission share (battery-electric + hydrogen) of the country's new city buses in ${CB.dataYear}; ≈ marks a total that includes a thin segment the source chart does not label. Hybrid buses are not zero-emission. Shares are rounded as published.`;
   const NONEU = ['Norway', 'Iceland', 'Switzerland', 'United Kingdom'], C = Object.fromEntries(BUS25.map(r => [r[0], r])), E = C.EU27, zeOf = n => C[n] ? ze(C[n]) : null;
   const eus = BUS25.filter(r => r[0] !== 'EU27' && !NONEU.includes(r[0]));
@@ -548,31 +718,50 @@ function icct(){
   document.getElementById('icct-foot').textContent = `ICCT Global ZE Market Monitor, ${Object.keys(ICCT).length} countries. A different count from the IEA's: it covers zero-emission buses only (no plug-in hybrids) and its own country list.`;
 }
 function counting(){
-  const zeEU = CITY_BUS.countries.find(r => r[0] === 'EU27'), euAll = at('European Union', 'sShare', LAST), cn = at('China', 'sShare', LAST);
-  document.getElementById('count-call').innerHTML = `<b>The same bus market gives three numbers.</b> For the European Union in ${Y[LAST]}: <b>${zeEU ? zeEU[1] + zeEU[2] : '–'}%</b> of new <i>city</i> buses were zero-emission (T&amp;E / DVV Media), <b>${pct(euAll)}</b> of <i>all</i> new buses were electric (IEA, coaches and intercity buses included), and the ICCT counts the zero-emission buses sold in units. China sits at ${pct(cn)} of new buses in the IEA data, but ${pct(at('China', 'tShare', LAST))} of its fleet is already electric because it electrified city buses first. When two sources disagree, check what they count: city buses or all buses, battery-only or including plug-in hybrids, registrations or sales.`;
+  const zeEU = CITY_BUS.countries.find(r => r[0] === 'EU27'), euAll = busAt('European Union', 'sShare', LAST), cn = busAt('China', 'sShare', LAST);
+  document.getElementById('count-call').innerHTML = `<b>The same bus market gives three numbers.</b> For the European Union in ${Y[LAST]}: <b>${zeEU ? zeEU[1] + zeEU[2] : '–'}%</b> of new <i>city</i> buses were zero-emission (T&amp;E / DVV Media), <b>${pct(euAll)}</b> of <i>all</i> new buses were electric (IEA, coaches and intercity buses included), and the ICCT counts the zero-emission buses sold in units. China sits at ${pct(cn)} of new buses in the IEA data, but ${pct(busAt('China', 'tShare', LAST))} of its fleet is already electric because it electrified city buses first. When two sources disagree, check what they count: city buses or all buses, battery-only or including plug-in hybrids, registrations or sales.`;
 }
 
 // ---------- controls ----------
 document.getElementById('seg-metric').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; metric = b.dataset.v; document.querySelectorAll('#seg-metric button').forEach(x => x.classList.toggle('active', x === b)); rank(); });
-const yr = document.getElementById('year'); yr.max = Y15.length - 1; yr.value = Y15.length - 1;
-const setYear = i => { yi = Y.indexOf(Y15[i]); yr.value = i; rank(); };
+const yr = document.getElementById('year'); yr.max = YS.length - 1; yr.value = Y15.length - 1;
+const setYear = i => { yi = Y.indexOf(YS[i]); yr.value = i; rank(); };
 yr.addEventListener('input', () => { stop(); setYear(+yr.value); });
 const playBtn = document.getElementById('play');
 function stop(){ if(timer){ clearInterval(timer); timer = null; } playBtn.textContent = '▶'; }
 playBtn.addEventListener('click', () => {
   if(timer){ stop(); return; }
-  playBtn.textContent = '❚❚'; let i = +yr.value >= Y15.length - 1 ? -1 : +yr.value;
-  const tick = () => { i++; if(i >= Y15.length){ stop(); return; } setYear(i); }; tick();
+  playBtn.textContent = '❚❚'; let i = +yr.value >= YS.length - 1 ? -1 : +yr.value;
+  const tick = () => { i++; if(i >= YS.length){ stop(); return; } setYear(i); }; tick();
   timer = setInterval(tick, 900);
 });
-document.getElementById('sp-sel').addEventListener('change', spotlight);
+document.getElementById('sp-sel').addEventListener('change', e => { picked = e.target.value; spotlight(); rank(); });
 
-hero(); insights(); rank(); takeoff(); spotlight(); cityBuses(); so2026(); icct(); counting();
+// ---------- buses or vans: the whole page ----------
+function showVeh(v){
+  stop(); veh = v; document.querySelector('.tk-page').classList.toggle('is-van', v === 'Vans');
+  document.querySelectorAll('#seg-veh button').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  document.querySelectorAll('.vw').forEach(e => { e.textContent = lo(); }); document.querySelectorAll('.vw1').forEach(e => { e.textContent = one(); });
+  document.getElementById('more-h').textContent = v === 'Vans' ? 'More van markets: USA, UK, Canada, Australia, Colombia, Nepal, Ethiopia' : 'More bus markets: USA, UK, Australia, Latin America, Nepal, Ethiopia, Africa';
+  hero(); insights(); spotlight(); picked = document.getElementById('sp-sel').value; rank(); takeoff(); EVMonthly.setScope(one()); EVMore.setPage(one());
+  if(v === 'Vans') vanMakers();
+}
+function vanMakers(){
+  bars('van-us', [['Rivian delivery van', 15685], ['Chevrolet BrightDrop', 2300], ['Mercedes eSprinter', 913], ['Ford E-Transit', 677], ['Ram ProMaster EV', 490]].map(r => ({ l:r[0], v:r[1], c:'#16a34a', t:fmt(r[1]) })));
+  const c = ['🚐', 'Hyundai & Kia — vans', '#0ea5e9', ['Hyundai Staria Electric', 'Hyundai ST1', 'Kia PV5'], 'Yes, Hyundai builds electric vans: the Staria Electric (84 kWh, about 400 km WLTP, built in Ulsan) goes on sale in Korea and Europe in the first half of 2026, and the ST1 is its purpose-built electric work van. Sister brand Kia\'s PV5, on Hyundai\'s E-GMP.S platform, was named 2026 International Van of the Year. No sales figures are published yet. <a href="https://electrek.co/2026/01/09/hyundais-electric-van-seats-nine-this-ev-may-be-bigger-hit/" target="_blank" rel="noopener">Electrek</a>'];
+  document.getElementById('van-hk').innerHTML = '<b>Hyundai and Kia.</b> ' + c[4];
+}
+document.getElementById('seg-veh').addEventListener('click', e => { const b = e.target.closest('button'); if(b) showVeh(b.dataset.v); });
+cityBuses(); so2026(); icct(); counting(); showVeh('Buses');
+// a link to a bus-only section must land on it even if vans were the last choice
+const toHash = () => { const t = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if(t && t.classList.contains('only-bus') && veh !== 'Buses') showVeh('Buses'); if(t && t.classList.contains('only-van') && veh !== 'Vans') showVeh('Vans'); };
+window.addEventListener('hashchange', toHash); toHash(); window.addEventListener('load', () => setTimeout(toHash, 0));
 })();
 </script>
 <script src="assets/filter-memory.js?v=5"></script>
 <script>
 FilterMemory.auto({ extra: [
+  { key:'veh', sel:'#seg-veh', type:'seg' }, { key:'hide', sel:'#hide-china', type:'check' }, { key:'mov', sel:'#mo-view', type:'seg' }, { key:'more', sel:'#more-seg', type:'seg' },
   { key:'metric', sel:'#seg-metric', type:'seg' }, { key:'year', sel:'#year', type:'range' }, { key:'sp', sel:'#sp-sel', type:'select' }
 ] });
 FilterMemory.restore();
