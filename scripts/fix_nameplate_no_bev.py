@@ -20,6 +20,9 @@ NO_BEV = {
     ('isuzu', 'mu-x'), ('honda', 'vezel'), ('nissan', 'serena'), ('hyundai', 'grand i10'), ('kia', 'sonet'), ('volkswagen', 'virtus'),
     ('chevrolet', 'onix'), ('chevrolet', 'colorado'),
 }
+# Frank 2026-12-26: Toyota sells no electric Corolla or Yaris; their BEV units go to PETROL in full (no diesel share), hybrid or not.
+TO_PETROL = {('toyota', n) for n in ('corolla', 'corola', 'corolla cross', 'corolla altis', 'yaris', 'yaris cross', 'yaris/cross')}
+NO_BEV |= TO_PETROL
 FUELS = ('bev', 'phev', 'hev', 'petrol', 'diesel', 'others')
 
 
@@ -37,14 +40,14 @@ def fix_country(rows, key):
         return rows, 0, 0
     drop, moved, changed = set(), 0, 0
     for (per, brand, b), idxs in groups.items():
-        sib = [r for r in rows if r[key] == per and r['brand'] == brand and base(r['model']) == b and r['bev'] == 0 and (r['petrol'] + r['diesel'] + r['others']) > 0 and r['phev'] == 0 and r['hev'] == 0]
+        sib = [r for r in rows if r[key] == per and r['brand'] == brand and base(r['model']) == b and r['bev'] == 0 and (r['petrol'] + r['diesel'] + r.get('others', 0)) > 0 and r['phev'] == 0 and r['hev'] == 0]
         for i in idxs:
             r = rows[i]
             u = r['bev']
             if sib:
                 t = sib[0]
                 ice = t['petrol'] + t['diesel']
-                if ice > 0:
+                if ice > 0 and (brand.lower(), b) not in TO_PETROL:
                     dp = round(u * t['petrol'] / ice)
                     t['petrol'] += dp; t['diesel'] += u - dp
                 else:
