@@ -7,11 +7,12 @@ country rows are not touched (their BEV is the brand-level estimate, which can n
 
 NO_BEV below is a curated list (brand, nameplate), lower case, as of Nov 2026. Add a nameplate only when you are sure no BEV version is sold anywhere.
 (Toyota Hilux is NOT in the list: a Hilux BEV exists. Hyundai Creta, Kia Carens, Isuzu D-Max are not either: BEV versions exist.)
-Usage: python scripts/fix_nameplate_no_bev.py [--apply]   (dry run by default; idempotent)"""
+Usage: python scripts/fix_nameplate_no_bev.py [--brand=toyota] [--apply]   (dry run by default; idempotent)"""
 import json, os, re, sys, collections
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 FILES = [('manufacturer-model-monthly-data.js', 'year_month'), ('manufacturer-model-yearly-data.js', 'year')]
+ONLY = next((a.split('=')[1].lower() for a in sys.argv if a.startswith('--brand=')), None)
 SUF = re.compile(r'\s+(BEV|PHEV|ICE|HEV)$')
 NO_BEV = {
     ('ford', 'ranger'), ('ford', 'new ranger'), ('ford', 'everest'), ('ford', 'fusion'), ('ford', 'escape'),
@@ -22,7 +23,13 @@ NO_BEV = {
 }
 # Frank 2026-12-26: Toyota sells no electric Corolla or Yaris; their BEV units go to PETROL in full (no diesel share), hybrid or not.
 TO_PETROL = {('toyota', n) for n in ('corolla', 'corola', 'corolla cross', 'corolla altis', 'yaris', 'yaris cross', 'yaris/cross')}
+# Same day, other Toyotas with no electric version. Not listed on purpose: Hilux, Urban Cruiser, Ebella, C-HR, Proace (electric versions exist), Previa (unclear registry row).
+TO_PETROL |= {('toyota', n) for n in ('aygo', 'aygo 2', 'aygo x', 'camry', 'rav4', 'rav 4', 'auris', 'verso', 'supra', 'gr86', '4runner', 'avalon', 'passo', 'sienna', 'sienta',
+                                      'tacoma', 'venza', 'vitz', 'starlet', 'starlet cross', 'rumion', 'veloz cross', 'crown', 'wigo', 'town ace')}
 NO_BEV |= TO_PETROL
+# often sold as diesel: units follow the model's own petrol / diesel split
+NO_BEV |= {('toyota', n) for n in ('land cruiser', 'landcruiser', 'land cruiser 70', 'land cruiser fj', 'innova', 'hiace', 'tamaraw')}
+NO_BEV_UNTIL = {('toyota', 'highlander'): 2025}    # an electric Highlander was announced for the 2027 model year
 FUELS = ('bev', 'phev', 'hev', 'petrol', 'diesel', 'others')
 
 
@@ -34,13 +41,18 @@ def fix_country(rows, key):
     """returns (new rows, moved units, rows changed)"""
     groups = collections.defaultdict(list)
     for i, r in enumerate(rows):
-        if r['bev'] > 0 and (r['brand'].lower(), base(r['model'])) in NO_BEV:
+        k = (r['brand'].lower(), base(r['model']))
+        if ONLY and k[0] != ONLY:
+            continue
+        if r['bev'] > 0 and (k in NO_BEV or int(str(r[key])[:4]) <= NO_BEV_UNTIL.get(k, 0)):
             groups[(r[key], r['brand'], base(r['model']))].append(i)
     if not groups:
         return rows, 0, 0
     drop, moved, changed = set(), 0, 0
     for (per, brand, b), idxs in groups.items():
         sib = [r for r in rows if r[key] == per and r['brand'] == brand and base(r['model']) == b and r['bev'] == 0 and (r['petrol'] + r['diesel'] + r.get('others', 0)) > 0 and r['phev'] == 0 and r['hev'] == 0]
+        if not sib:                                  # an ICE row that also holds hybrids: merge into it, never create a second ICE row
+            sib = [r for r in rows if r[key] == per and r['brand'] == brand and base(r['model']) == b and r['bev'] == 0 and r['model'].endswith(' ICE')]
         for i in idxs:
             r = rows[i]
             u = r['bev']
