@@ -566,6 +566,7 @@
 <script src="assets/filter-memory.js?v=5"></script>
 <script src="assets/manufacturer-monthly-data.js"></script>
 <script src="assets/manufacturer-yearly-data.js"></script>
+<script src="assets/tesla-monthly-data.js"></script>
 <script src="assets/rte-private.js"></script>
 <script src="assets/manufacturer-holdings-data.js"></script>
 <script src="assets/model-class-data.js"></script>
@@ -578,6 +579,7 @@
 (function(){
 const COLORS = { bev:'#1e8f5f', phev:'#e0a21a', other:'#8a8f98' };
 // discrete rank-tier colors for single-manufacturer mode: #1 blue, #2 green, 3-5 orange, 6-10 yellow, 11+ gray
+const NO_RANK_COLOR = '#a78bfa';      // Tesla months without the other brands: sales known, rank unknown
 const RANK_COLORS = { r1:'#2563eb', r2:'#16a34a', top5:'#f97316', top10:'#eab308', rest:'#9ca3af' };
 function rankColor(rank){
   if(rank == null) return null;
@@ -854,7 +856,44 @@ function aggregateModels(country, p, raw){
   }
   return out;
 }
-function aggregate(country, p){ return kind === 'model' && MODEL_LABEL ? aggregateModels(country, p) : aggregateBrands(country, p); }
+function aggregate(country, p){
+  if(kind === 'model' && MODEL_LABEL) return aggregateModels(country, p);
+  const m = aggregateBrands(country, p);
+  if(teslaPicked()) addTeslaExtra(country, p, m);
+  return m;
+}
+// Tesla months and years that have no full brand table (assets/tesla-monthly-data.js): used only while Tesla alone is picked, never in the all-brands rankings.
+// The other brands of those months are unknown: the market total comes from the country page, and no rank is given (m.noRank).
+const TESLA_X = typeof TESLA_MONTHLY_EXTRA !== 'undefined' ? TESLA_MONTHLY_EXTRA : { months:{}, years:{} };
+const TESLA_X_MONTHS_BEFORE = [...new Set(Object.values(TESLA_X.months).flatMap(o => Object.keys(o)))].filter(m => m < FIRST_MONTH_SHOWN).sort().reverse();     // offered in the Period list only for Tesla
+const isTesla = n => n === 'Tesla' || n === 'Tesla, Inc.';
+function teslaPicked(){ return kind === 'brand' && isTesla(mfr) && (!mfr2 || mfr2 === mfr) && !clsSel.size && (!motSel.size || motSel.has('bev')); }
+const TESLA_REST = 'Other brands (split not published)';
+function addTeslaExtra(country, p, m){
+  const base = () => m.get(mfr) || { name:mfr, bev:0, phev:0, other:0, total:0 };
+  if(p.type === 'month'){
+    const x = (TESLA_X.months[country] || {})[p.ym];
+    if(!x || m.size) return;
+    m.set(mfr, { ...base(), bev:x[0], total:x[0], ...(x[4] ? { est:x[0] } : {}) });
+    m.noRank = true;
+    if(x[1] == null){ m.noShare = true; return; }
+    const bev = Math.max(0, x[2] - x[0]), u = rowUnits({ bev, phev:x[3], total:x[1] - x[0] });
+    m.set(TESLA_REST, { name:TESLA_REST, bev:u.bev, phev:u.phev, total:u.total, other:u.total - u.bev - u.phev });
+    m.market = x[1];
+    return;
+  }
+  const f = p.projected ? 12 / CUR_YEAR_MONTHS_ELAPSED : 1;
+  (p.years || [p.year]).forEach(y => {
+    const x = (TESLA_X.years[country] || {})[y]; if(!x) return;
+    const had = teslaYearRows(country, y), d = x[0] - had;
+    if(d <= 0) return;
+    const a = base(), t0 = a.baseTotal != null ? a.baseTotal : a.total;
+    m.set(mfr, { ...a, baseTotal:t0, bev:a.bev + d * f, total:a.total + d * f });
+    if(!had) m.noRank = true;
+    if(!p.years && x[1]) m.market = x[1] * f;
+  });
+}
+function teslaYearRows(country, year){ return (MANUFACTURER_YEARLY[country] || []).reduce((s, r) => s + (r.year === year && isTesla(canonicalBrand(r.brand)) ? r.total || 0 : 0), 0); }
 
 // ---------- filters ----------
 const selPeriod = document.getElementById('f-period'), selMfr = document.getElementById('f-mfr'), selMfr2 = document.getElementById('f-mfr2'), mfr2Label = document.getElementById('mfr2-label');
@@ -1066,16 +1105,17 @@ function compute(){
   scopedC().forEach(c => {
     const m = aggregate(c, period);
     if(!m.size) return;
-    const list = [...m.values()].sort((a, b) => (isOtherName(a.name) - isOtherName(b.name)) || b.total - a.total);     // "Other (unclassified)" last: it is never ranked
+    const list = [...m.values()].sort((a, b) => (isOtherName(a.name) - isOtherName(b.name)) || (b.baseTotal ?? b.total) - (a.baseTotal ?? a.total));     // "Other (unclassified)" last: it is never ranked
     const total = list.reduce((s, a) => s + a.total, 0);
     if(!total) return;
     const sel = mfr ? m.get(mfr) || null : null;
     const sel2 = mfr2 ? m.get(mfr2) || null : null;
     // shares are of the whole market: in model mode the listed models do not add up to it, so use the brand-level country total
-    const market = (kind === 'model' || filtersActive()) ? ([...aggregateBrands(c, period, true).values()].reduce((s, a) => s + a.total, 0) || total) : total;
+    const market = m.market ? m.market : (kind === 'model' || filtersActive()) ? ([...aggregateBrands(c, period, true).values()].reduce((s, a) => s + a.total, 0) || total) : total;
     byCountry[c] = {
       list, total, market, sel, sel2,
-      rank: sel ? list.indexOf(sel) + 1 : null,
+      noRank: !!m.noRank, noShare: !!m.noShare,
+      rank: sel && !m.noRank ? list.indexOf(sel) + 1 : null,
       rank2: sel2 ? list.indexOf(sel2) + 1 : null,
     };
   });
@@ -1084,7 +1124,7 @@ function valueOf(c){
   const d = byCountry[c]; if(!d) return null;
   if(!mfr) return d.total;
   const u = d.sel ? d.sel.total : 0;
-  return metric === 'share' ? 100 * u / (d.market || d.total) : u;
+  return metric === 'share' ? (d.noShare ? null : 100 * u / (d.market || d.total)) : u;
 }
 // per-country fill color for the map, branching on the active mode
 function countryColor(c){
@@ -1095,7 +1135,7 @@ function countryColor(c){
     if(!u1 && !u2) return 'var(--surface-alt)';
     return u1 >= u2 ? matchColor(1) : matchColor(2);
   }
-  if(md === 'rank') return d.sel ? rankColor(d.rank) : 'var(--surface-alt)';
+  if(md === 'rank') return d.sel ? (d.noRank ? NO_RANK_COLOR : rankColor(d.rank)) : 'var(--surface-alt)';
   return colorFn(valueOf(c));
 }
 
@@ -1131,6 +1171,7 @@ function renderLegend(sc){
     out.innerHTML =
       `<span class="legend-label">${mfr} · rank within each country's market</span>` +
       `<div class="legend-scale">${tiers.map(([r,l]) => `<div class="legend-step"><span class="legend-swatch" style="background:${rankColor(r)}"></span><span class="legend-num">${l}</span></div>`).join('')}</div>` +
+      (Object.values(byCountry).some(d => d.noRank) ? `<div class="legend-nodata"><span class="legend-swatch" style="background:${NO_RANK_COLOR}"></span>Sells here, rank unknown (other brands not published)</div>` : '') +
       `<div class="legend-nodata"><span class="legend-swatch" style="background:var(--surface-alt);border:1px solid var(--border)"></span>${mfr}: no sales</div>` + noDataSwatch + badgeNote;
     return;
   }
@@ -1192,7 +1233,7 @@ function computeGeoInfo(){
 }
 function isOtherName(n){ return /^(other|unknown|\(electric versions)/i.test(n); }
 function winnerOf(country){
-  const d = byCountry[country]; if(!d) return null;
+  const d = byCountry[country]; if(!d || d.noRank) return null;
   if(mode() === 'match'){
     const u1 = d.sel ? d.sel.total : 0, u2 = d.sel2 ? d.sel2.total : 0;
     return (u1 === u2) ? null : (u1 > u2 ? mfr : mfr2);
@@ -1393,12 +1434,12 @@ function renderSpotlight(){
     const ds = entries.filter(([, d]) => d.sel), t = sumOf(ds.map(([, d]) => d.sel));
     const mk = ds.reduce((s, [, d]) => s + (d.market || d.total), 0);
     const best = ds.slice().sort((a, b) => b[1].sel.total - a[1].sel.total)[0];
-    const wins = ds.filter(([, d]) => d.rank === 1).length, top5 = ds.filter(([, d]) => d.rank <= 5).length;
+    const wins = ds.filter(([, d]) => d.rank === 1).length, top5 = ds.filter(([, d]) => d.rank && d.rank <= 5).length;
     const col = brandColor(mfr);
     kpis = kpi('World units', compactN(t.total), `${periodLabel(period)}`, col) + kpi('Markets', ds.length, `of ${entries.length} with data`, '#6366f1') +
       kpi('Market share', (100 * t.total / (mk || 1)).toFixed(1) + '%', 'of the markets where it sells', '#0ea5e9') +
       kpi('#1 in', wins + (wins === 1 ? ' market' : ' markets'), `top 5 in ${top5} markets`, '#f59e0b') +
-      (best ? kpi('Best market', esc(best[0]), `${compactN(best[1].sel.total)} units · #${best[1].rank}`, '#ec4899') : '') +
+      (best ? kpi('Best market', esc(best[0]), `${compactN(best[1].sel.total)} units${best[1].rank ? ` · #${best[1].rank}` : ''}`, '#ec4899') : '') +
       kpi('BEV share', (100 * t.bev / (t.total || 1)).toFixed(1) + '%', `${compactN(t.bev)} electric units`, COLORS.bev);
     const fin = !filtersActive() ? finFor(mfr) : null;
     if(fin) kpis += kpi('Reported worldwide', compactN(fin.units), `financial reports · ${finBasisShort(fin)}`, '#334155') + kpi('All other countries', fin.units > t.total ? compactN(fin.units - t.total) : 'none', `${(100 * t.total / fin.units).toFixed(0)}% of the reported total sits in the tracked markets`, '#9ca3af');
@@ -1487,8 +1528,8 @@ function renderSpotlightCountry(){
   const allT = d.list.reduce((s, a) => ({ bev:s.bev + a.bev, phev:s.phev + a.phev, other:s.other + a.other, total:s.total + a.total }), { bev:0, phev:0, other:0, total:0 });
   const unit = kind === 'model' ? 'models' : groupMode === 'group' ? 'parent groups' : 'brands';
   const sideKpis = (sel, rank, name, col, worldUnits) => sel
-    ? kpi(`${esc(name)} · units`, compactN(sel.total), `${fmt(sel.total)} in ${esc(ctry)}`, col) + kpi('Rank here', '#' + rank, `of ${brands.length} ${unit}`, '#f59e0b') +
-      kpi('Market share', (100 * sel.total / (mk || 1)).toFixed(1) + '%', `of ${compactN(mk)} units`, '#0ea5e9') +
+    ? kpi(`${esc(name)} · units`, compactN(sel.total), `${fmt(sel.total)} in ${esc(ctry)}`, col) + kpi('Rank here', rank ? '#' + rank : '–', rank ? `of ${brands.length} ${unit}` : 'the other brands are not published', '#f59e0b') +
+      kpi('Market share', d.noShare ? '–' : (100 * sel.total / (mk || 1)).toFixed(1) + '%', d.noShare ? 'market total not known' : `of ${compactN(mk)} units`, '#0ea5e9') +
       kpi('BEV share', (100 * sel.bev / (sel.total || 1)).toFixed(1) + '%', `${compactN(sel.bev)} electric units`, COLORS.bev) +
       kpi('Share of its world volume', worldUnits ? (100 * sel.total / worldUnits).toFixed(1) + '%' : '–', `of ${compactN(worldUnits)} units in all covered markets`, '#6366f1')
     : kpi(`${esc(name)} · units`, '0', `no sales recorded in ${esc(ctry)} for this period`, col);
@@ -1506,7 +1547,7 @@ function renderSpotlightCountry(){
     series = [yearsOf(y => countryYearTotal(ctry, y), ctry)];
   } else if(md === 'rank'){
     title = `Spotlight — ${mfr} in ${ctry}`;
-    kpis = sideKpis(d.sel, d.rank, mfr, brandColor(mfr), world) + (top ? kpi('Leader here', esc(top.name), `${compactN(top.total)} units · ${(100 * top.total / (d.total || 1)).toFixed(1)}% of the market`, brandColor(top.name)) : '');
+    kpis = sideKpis(d.sel, d.rank, mfr, brandColor(mfr), world) + (top && !d.noRank ? kpi('Leader here', esc(top.name), `${compactN(top.total)} units · ${(100 * top.total / (d.total || 1)).toFixed(1)}% of the market`, brandColor(top.name)) : '');
     donuts = donutOf(d.sel || { bev:0, phev:0, other:0, total:0 }, mfr); histNames = [mfr]; histTitle = `${mfr} in ${ctry}, last five years`;
     series = [yearsOf(y => entityYearTotal(ctry, y, mfr), mfr)];
   } else {
@@ -1566,7 +1607,7 @@ function renderCtryCard(){
   const names = md === 'match' ? [mfr, mfr2] : [mfr];
   host.innerHTML = '';
   const mixTxt = a => a && a.total ? `BEV ${(100 * a.bev / a.total).toFixed(1)}% · PHEV ${(100 * a.phev / a.total).toFixed(1)}% of ${ctry} sales` : '';
-  const ms = MONTHS_SHOWN.slice().sort();
+  const ms = MONTHS_SHOWN.concat(teslaPicked() ? TESLA_X_MONTHS_BEFORE : []).sort();
   const sers = names.map((name, i) => ({ name, color:names.length > 1 ? matchColor(i + 1) : brandColor(name), rows:ms.map(m => {
     const a = aggregate(ctry, { type:'month', ym:m }).get(name), lbl = `${MONTH_NAMES[+m.slice(5) - 1].slice(0, 3)} ${m.slice(2, 4)}`;
     return { y:lbl, v:a ? Math.round(a.total) : 0, kind:'a', bk:'m', none:`no ${name} sales recorded in ${ctry}`, basis:`${MONTH_NAMES[+m.slice(5) - 1]} ${m.slice(0, 4)}`, extra:mixTxt(a) };
@@ -1624,6 +1665,8 @@ function entityYearTotal(country, year, name){
   if(!rows.length) return null;
   let sum = 0;
   rows.forEach(r => { if(entityOf(r.brand, year) === name) sum += rowUnits(r).total; });
+  const x = isTesla(name) && teslaPicked() ? (TESLA_X.years[country] || {})[year] : null;       // more complete Tesla year than the brand table
+  if(x && x[0] > sum) sum = x[0];
   return sum;
 }
 function modelYearRows(country, year){
@@ -1718,7 +1761,7 @@ function showModal(e, country){
   if(!d){ modal.innerHTML = `<h3>${country}</h3><div class="sub">No manufacturer breakdown for this period.</div>${historyHTML(country)}`; place(e); return; }
   const rankedBrands = d.list.filter(a => !isOtherName(a.name)), unranked = d.list.filter(a => isOtherName(a.name));     // "Other (unclassified)" is never ranked
   const top = rankedBrands.slice(0, 10), max = (top[0] || d.list[0]).total;
-  let rows = top.map((a, i) => rowHTML(i + 1, a, max, a === d.sel || a === d.sel2)).join('');
+  let rows = top.map((a, i) => rowHTML(d.noRank ? '–' : i + 1, a, max, a === d.sel || a === d.sel2)).join('');
   if(d.sel && d.sel2 && d.rank > 10 && d.rank2 > 10){
     // both outside the top 10 shown above -- still order the two appended rows by actual sales,
     // not by which manufacturer happens to be "manufacturer 1" vs. "manufacturer 2"
@@ -1739,7 +1782,7 @@ function showModal(e, country){
     sub += ` · ${mfr}: ${fmt(u1)}${d.rank ? ` (#${d.rank})` : ''} vs. ${mfr2}: ${fmt(u2)}${d.rank2 ? ` (#${d.rank2})` : ''}` +
       (winner === 'tie' ? ' · tied' : winner ? ` · ${winner} leads` : '');
   } else if(mfr){
-    sub += d.sel ? ` · ${mfr}: #${d.rank} (${rankTierLabel(d.rank)}), ${(100 * d.sel.total / (d.market || d.total)).toFixed(1)}% share` : ` · ${mfr}: no sales`;
+    sub += d.sel ? ` · ${mfr}: ${d.rank ? `#${d.rank} (${rankTierLabel(d.rank)})` : 'rank unknown'}${d.noShare ? '' : `, ${(100 * d.sel.total / (d.market || d.total)).toFixed(1)}% share`}` : ` · ${mfr}: no sales`;
   }
   modal.innerHTML = `<h3>${country}</h3><div class="sub">${sub}</div>${rows}` +
     `<div class="foot"><span><i class="sw" style="background:${COLORS.bev}"></i>BEV <b>${pc(bev)}</b></span>` +
@@ -1957,16 +2000,18 @@ function scopeCountries(scope, key){
 // the selected manufacturer's totals over a set of countries: {sel:{bev,phev,other,total}, marketTotal, rank}
 function aggScope(countries){
   const ent = new Map(), entBev = new Map(), sel = { bev:0, phev:0, other:0, total:0 }; let marketTotal = 0;
+  let selR = 0, selRB = 0;                 // units that can be ranked: countries whose other brands are known
   countries.forEach(c => {
     const d = byCountry[c]; if(!d) return;
+    if(d.sel && !d.noRank){ selR += d.sel.total; selRB += d.sel.bev; }
     marketTotal += (d.market || d.total);
     d.list.forEach(a => { ent.set(a.name, (ent.get(a.name) || 0) + a.total); entBev.set(a.name, (entBev.get(a.name) || 0) + a.bev); });
     if(d.sel){ sel.bev += d.sel.bev; sel.phev += d.sel.phev; sel.other += d.sel.other; sel.total += d.sel.total; }
   });
   let rank = null, rankBev = null, rankNon = null;
-  if(sel.total > 0){ rank = 1; ent.forEach((v, k) => { if(!isOtherName(k) && k !== mfr && v > sel.total) rank++; }); }
-  if(sel.bev > 0){ rankBev = 1; entBev.forEach((v, k) => { if(!isOtherName(k) && k !== mfr && v > sel.bev) rankBev++; }); }       // rank by BEV sales
-  const selNon = sel.total - sel.bev;
+  if(selR > 0){ rank = 1; ent.forEach((v, k) => { if(!isOtherName(k) && k !== mfr && v > selR) rank++; }); }
+  if(selRB > 0){ rankBev = 1; entBev.forEach((v, k) => { if(!isOtherName(k) && k !== mfr && v > selRB) rankBev++; }); }       // rank by BEV sales
+  const selNon = selR - selRB;
   if(selNon > 0){ rankNon = 1; ent.forEach((v, k) => { if(!isOtherName(k) && k !== mfr && v - (entBev.get(k) || 0) > selNon) rankNon++; }); }     // rank by non-BEV sales
   return { sel, marketTotal, rank, rankBev, rankNon };
 }
@@ -2050,7 +2095,7 @@ function renderContinentBars(){
     const rankedAll = [...world.entries()].filter(([, e]) => cv(e) > 0).map(([name, e]) => {
       const f = finOn ? finFor(name) : null, gap = f ? Math.max(0, f.units - e.total) : 0;
       return { name, e, f, gap, eff:cv(e) + gap };
-    }).sort((a, b) => b.eff - a.eff).map((r, i) => ({ ...r, rank:i + 1 }));
+    }).sort((a, b) => b.eff - a.eff).map((r, i) => ({ ...r, rank:ctry && byCountry[ctry] && byCountry[ctry].noRank ? null : i + 1 }));
     const barParts = (e, mk) => {                                       // the bar of one row for the active toggles
       const u = sideU(e), P = (v, color, label) => ({ value:v, color, label:`${label}: ${fmt(v)}` });
       if(cmpMode === 'bev') return [P(u.bev, COLORS.bev, 'BEV')];
@@ -2167,13 +2212,15 @@ function renderCountryBars(){
     const denomWorld = f ? f.units : worldTotal;
     built = all.map(x => ({
       country:x.country, scope:'country', key:x.country, est:x.sel && x.sel.est,
-      brandRank: cmpMode === 'all' ? x.rank : fieldRank(x.list, mfr, cmpMode === 'bev' ? (a => a.bev) : (a => a.total - a.bev)),
+      brandRank: byCountry[x.country].noRank ? null : cmpMode === 'all' ? x.rank : fieldRank(x.list, mfr, cmpMode === 'bev' ? (a => a.bev) : (a => a.total - a.bev)),
       pctOfWorld: denomWorld ? 100 * x.total / denomWorld : null,
       yoyHTML: yoyLabelHTML(yoyProjected(x.country, mfr)),
       parts: cmpFuelParts(x.sel, x.marketTotal),
     }));
     const tag = cmpMode === 'bev' ? ' BEV only,' : cmpMode === 'nonbev' ? ' non-BEV only,' : '';
+    const nx = all.filter(x => byCountry[x.country].noRank).length;
     note.textContent = `All ${all.length} markets with ${mfr} sales,${tag} ${periodLabel(period)}, sorted by units. ` +
+      (nx ? `No rank for ${nx} of them: ${mfr}'s sales are published there, the other brands are not. ` : '') +
       (cmpMode !== 'all' ? 'Bars show only the compared units' : splitOn ? 'Bars are split into BEV and non-BEV' : 'Bars are split into BEV, PHEV and HEV + ICE + Diesel') +
       (metric === 'share' ? '; numbers are points of the country\'s market' : '') + '.' +
       (f ? finNote(f, worldTotal) : '');
@@ -2403,7 +2450,7 @@ function growthPeriods(){
   return { cur, prev, n, label:`${y === CUR_YEAR ? `${y} projected (year to date x 12 / ${CUR_YEAR_MONTHS_ELAPSED})` : y} vs ${y - n}${n > 1 ? ` (${n} years earlier)` : ''}` };
 }
 function growthVal(c, p, name){
-  const sig = [groupMode, kind, [...clsSel].sort().join(), [...motSel].sort().join(), MODEL_LABEL ? 1 : 0].join('|');
+  const sig = [groupMode, kind, [...clsSel].sort().join(), [...motSel].sort().join(), MODEL_LABEL ? 1 : 0, teslaPicked() ? 1 : 0].join('|');
   if(grCache.sig !== sig){ grCache.sig = sig; grCache.m.clear(); }
   const k = c + '|' + JSON.stringify(p);
   let a = grCache.m.get(k); if(!a){ a = aggregate(c, p); grCache.m.set(k, a); }
@@ -2831,12 +2878,24 @@ function renderWorldBars(){
     `A group missing from a year was outside the published top 15–20. Source: <a href="${MFR_HIST.meta.url}" target="_blank" rel="noopener">Wikipedia compilation of OICA and F&amp;I Tools</a> and the companies' own reports.`;
 }
 
+// November and December 2025 are offered only while Tesla is picked (few other brands have them)
+function syncTeslaMonths(){
+  const m1 = selModel.value ? '' : selMfr.value, m2 = selMfr2.value, on = isTesla(m1) && (!m2 || m2 === m1) && !clsSel.size && (!motSel.size || motSel.has('bev'));
+  const have = [...selPeriod.querySelectorAll('option[data-tesla]')];
+  if(on === have.length > 0) return;
+  if(on){ addTeslaMonths(); return; }
+  const cur = have.some(o => o.selected);
+  have.forEach(o => o.remove());
+  if(cur) selPeriod.value = `yp:${CUR_YEAR}`;
+}
+function addTeslaMonths(){ const g = selPeriod.querySelector('optgroup[label="Months"]'); TESLA_X_MONTHS_BEFORE.forEach(m => { const o = document.createElement('option'); o.value = 'm:' + m; o.dataset.tesla = '1'; o.textContent = periodLabel({ type:'month', ym:m }) + ' (Tesla only)'; g.appendChild(o); }); }
 function refresh(rebuildMfr){
+  syncTeslaMonths();
   readPeriod();
   cont = selCont.value;
   if(ctry && cont && continentOf(selCountry.value) !== cont) selCountry.value = '';
   ctry = selCountry.value;
-  if(rebuildMfr){ buildMfrSelect(); if(MODEL_LABEL) buildModelSelect(); }
+  if(rebuildMfr){ buildMfrSelect(); if(MODEL_LABEL) buildModelSelect(); const pv = selPeriod.value; syncTeslaMonths(); if(selPeriod.value !== pv){ readPeriod(); buildMfrSelect(); } }
   if(selModel.value && MODEL_LABEL){
     kind = 'model';
     mfr = selModel.value; mfr2 = selModel2.value;
@@ -3066,6 +3125,7 @@ buildPeriodSelect();
 buildContinentSelect(); buildCountrySelect();
 const savedFilters = window.FilterMemory ? FilterMemory.load() : null;
 if(savedFilters){        // put the visitor's last selections back (anything that no longer exists is ignored)
+  if(isTesla(savedFilters.mfr) && TESLA_X_MONTHS_BEFORE.includes(String(savedFilters.period).slice(2))) addTeslaMonths();
   if([...selPeriod.options].some(o => o.value === savedFilters.period)) selPeriod.value = savedFilters.period;
   if(Array.isArray(savedFilters.years) && savedFilters.years.length > 1 && savedFilters.years.every(k => /^y:\d{4}$/.test(k) && [...selPeriod.options].some(o => o.value === k))) setMulti(savedFilters.years);
   if([...selCont.options].some(o => o.value === savedFilters.continent)){ selCont.value = savedFilters.continent; cont = selCont.value; buildCountrySelect(); }
