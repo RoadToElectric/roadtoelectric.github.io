@@ -1,0 +1,59 @@
+"""py build.py BRAND : merge harvests + site rows -> final/<BRAND>.json rows (one per country month, site 2026 rows win) ; prints checks"""
+import json,sys,os,glob
+from collections import defaultdict
+sys.path.insert(0,'scripts/brand_months')
+from gap import L
+BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'}}.get(lo,{lo})
+B='.scratch/brand_gaps/';import datetime;LAST=(datetime.date.today().replace(day=1)-datetime.timedelta(1)).strftime('%Y-%m')
+PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'United States':['tmna','db'],'China':['sohu','cpca','tmcest'],'Australia':['vfacts','tmc'],'South Africa':['naamsa']}
+SKIP={('Poland','cepik')}
+FORCE={('Canada','2026-02'),('Canada','2026-03')}|{('United States','2026-%02d'%m) for m in range(1,7)} if BR in('Toyota','Lexus') else set()
+H=defaultdict(dict)
+for f in glob.glob(B+'harvest/*.json'):
+    c,t=os.path.basename(f)[:-5].split('__')
+    if (c,t) not in SKIP:H[c][t]=json.load(open(f,encoding='utf8'))
+S=L('manufacturer-monthly-data.js');Y=L('manufacturer-yearly-data.js')
+kind=json.load(open(B+'toyota/us_kind.json')) if BR in('Toyota','Lexus') else {}
+DER={('Germany',k) for k in('2021-02','2021-10','2022-10','2026-08')}|{('Turkey','2024-05')}
+R={}
+for c in H:
+    order=PREF.get(c,[])+[t for t in H[c] if t not in PREF.get(c,[])]
+    for t in order:
+        h=H[c].get(t)
+        if not h:continue
+        for ym,x in h['data'].items():
+            if ym>LAST or ym<'2021' or (c,ym) in R:continue
+            v=next((v for k,v in x.items() if k.strip().lower() in al),None)
+            if v is None or v<0:continue
+            if v==0 and lo in('toyota','volkswagen'):continue
+            vt='exact'
+            if t in('tmcest','kbaest'):vt='estimate'
+            elif t=='tmcgroup' or t=='naamsa' and lo in('toyota','volkswagen'):vt='group'
+            elif c=='United States' and lo=='volkswagen':vt='estimate'  # VW of America publishes quarters only
+            elif t=='tmna':vt='exact' if kind.get(ym)=='exact' else 'derived'
+            elif c=='Australia' and t=='tmc':vt='derived'
+            elif c=='Japan' and ym<'2022' and lo=='toyota':vt='derived'
+            elif c in('Romania','Peru') and ym[5:]!='01':vt='derived'
+            elif (c,ym) in DER:vt='derived'
+            elif c=='Israel':vt='registry'
+            R[c,ym]=dict(country=c,ym=ym,units=int(v),vt=vt,source=h['source'],url=h['url'],basis=h['basis'],tag=t)
+n=0
+for c,rs in S.items():
+    for r in rs:
+        if r['brand'].lower() in al and r['year_month']<=LAST:
+            if (c,r['year_month']) in FORCE:continue
+            if r['total'] is None:continue
+            o=R.get((c,r['year_month']));n+=1
+            R[c,r['year_month']]=dict(country=c,ym=r['year_month'],units=int(round(r['total'])),vt='bscb' if r.get('source_type')=='bscb' else 'site',source=o['source'] if o and o['units']==r['total'] else 'Site brand table (national source of the country, see methodology)',url=o['url'] if o and o['units']==r['total'] else None,basis=o['basis'] if o and o['units']==r['total'] else 'same row as sales_manufacturer_country_month',tag='site',st=r.get('source_type'),alt=o and [o['units'],o['tag']])
+if lo=='volkswagen':
+    for (c,ym),r in R.items():
+        if c=='United States':r['vt']='estimate';r['basis']='company reports quarters only; months are an estimate inside the published quarter'
+os.makedirs(B+'final',exist_ok=True)
+json.dump(sorted(R.values(),key=lambda r:(r['country'],r['ym'])),open(B+f'final/{BR}.json','w',encoding='utf8'),ensure_ascii=False)
+C=defaultdict(lambda:defaultdict(int));N=defaultdict(lambda:defaultdict(int))
+for (c,ym),r in R.items():C[c][ym[:4]]+=1;N[c][ym[:4]]+=r['units']
+print(len(R),'rows',len(C),'countries; site rows',n,'full 2021-25:',sum(all(C[c][str(y)]==12 for y in range(2021,2026)) for c in C),'full 2026:',sum(C[c]['2026']==11 for c in C))
+for c in sorted(C):
+    y={r['year']:r['total'] for r in Y.get(c,[]) if r['brand'].lower() in al}
+    bad=[(yy,N[c][str(yy)],y[yy]) for yy in range(2021,2026) if C[c][str(yy)]==12 and y.get(yy) and abs(N[c][str(yy)]-y[yy])>.01*y[yy]]
+    print(f'{c:20}',' '.join(f'{C[c][str(y)]:2}' for y in range(2021,2027)),'year mismatch' if bad else '',bad or '')
