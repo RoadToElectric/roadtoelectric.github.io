@@ -36,6 +36,12 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Kia, world | Kia IR workbooks per year: retail by month for the USA, Canada, India, China, Korea, Mexico | `https://worldwide.kia.com/api/investors/business-sales-results?year=0&page=1&language=en` | the sheet called "Ma21" is March |
 | Hyundai, Vietnam | TC Group monthly release | tcgroup.vn | 2026 includes trucks and buses, 2021 to 2025 cars only |
 | Hyundai, India | company release on the 1st | hyundai.com/in | domestic sales, not exports |
+| GM brands, USA and Canada | quarters by brand only: news.gm.com releases, Canada PDF "Total Brand Deliveries" linked on the news.gm.ca release | add 4 numbers per quarter to `gm_quarters.py`, run it, then `update.py` | months are estimates (quarter shared by the size of the whole market each month); GM's US tables moved to investor.gm.com, which refuses scripts |
+| Mexico, GM | INEGI models split into Chevrolet, Buick, GMC, Cadillac | `.scratch/brand_gaps/raw/gm/mx.py` | INEGI has one line for the whole of GM |
+| Colombia, every brand | FENALCO-ANDI bulletin, top 20 brands, since 2021 | `fenalco.com.co/blog/gremial-4?search=automotor` (PDF on the public Drive link of each post); scripts `raw/gm/co_get.py`, `co_parse.py`, `co_build.py` | andi.com.co refuses scripts; no bulletin for August and September 2021 |
+| Ecuador, every brand | AEADE press bulletins since 2021, top 20, each also prints the year before | `aeade.net/wp-json/wp/v2/media?search=BOLETIN-DE-VENTAS`; scripts `raw/gm/ec_get.py`, `ec_build.py` | digits are split in the PDF ("3 40" = 340): settled with the printed totals; 2022 was revised during 2023 |
+| Kazakhstan, every brand | VERcity, 2021 to 2025 | `auto.vercity.ru/statistics/sales/asia/2022/kazakhstan/` | used before August 2023, then the car union |
+| Uzbekistan | Uzavtosanoat via uzdaily.uz | monthly articles, cumulative by brand | only January to March, August and September 2026 found |
 | Korea | Carcharts (registrations, 2025 on), company sales before | see the coverage table | no vans or trucks |
 
 Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
