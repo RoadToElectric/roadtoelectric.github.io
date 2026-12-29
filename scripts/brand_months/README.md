@@ -30,3 +30,15 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Israel, Latvia, Lithuania, Luxembourg, Malaysia, Guatemala | vehicle registries, open data | see the coverage table | Lithuania 2023 spells "Wolkswagen"; Latvia "Vw" |
 | Toyota, Lexus | Toyota company releases | global.toyota, pressroom.toyota.com | country figures include Lexus in 8 markets |
 | Volkswagen, USA | quarters only | media.vw.com | months are estimates inside the quarter |
+| Hyundai, world | Hyundai IR workbooks per year (Korea by model, US, Europe, plants) | POST `https://www.hyundai.com/wsvc/ww/salesPerformance.list.do` with `lang=en&year=2026` | Genesis is split out by model; the 2025 plant sheet has blank section titles |
+| Hyundai and Kia, USA | monthly releases; both months of the year are printed, so each month has two sources | prnewswire.com, hyundainews.com, kiamedia.com | the site's January to June 2026 rows are thirds of a quarter |
+| Hyundai, Canada | monthly releases, all in one list | `https://www.hyundainews.ca/api/releases?page=1` (open the site in Chrome, 24 pages) | Hyundai without Genesis; no release for January, March, July, September 2021, February, March 2022, January to March 2023; GoodCarBadCar's months are wrong |
+| Kia, world | Kia IR workbooks per year: retail by month for the USA, Canada, India, China, Korea, Mexico | `https://worldwide.kia.com/api/investors/business-sales-results?year=0&page=1&language=en` | the sheet called "Ma21" is March |
+| Hyundai, Vietnam | TC Group monthly release | tcgroup.vn | 2026 includes trucks and buses, 2021 to 2025 cars only |
+| Hyundai, India | company release on the 1st | hyundai.com/in | domestic sales, not exports |
+| Korea | Carcharts (registrations, 2025 on), company sales before | see the coverage table | no vans or trucks |
+
+Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
+Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
+instead of the car table), Spain January 2021 (Kia SUVs missing) and Denmark February 2024 (three months in one).
+Denmark by make: March, April, September and October are missing in 2024 and 2025, and February 2024.

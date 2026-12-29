@@ -5,9 +5,11 @@ sys.path.insert(0,'scripts/brand_months')
 from gap import L
 BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'}}.get(lo,{lo})
 B='.scratch/brand_gaps/';import datetime;LAST=(datetime.date.today().replace(day=1)-datetime.timedelta(1)).strftime('%Y-%m')
-PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'United States':['tmna','db'],'China':['sohu','cpca','tmcest'],'Australia':['vfacts','tmc'],'South Africa':['naamsa']}
+PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'Canada':['maker','hyundai'],'United States':['maker','tmna','db'],'China':['maker','sohu','cpca','tmcest'],'South Korea':['carcharts','maker','kaida'],'India':['hyundai','kia'],'Vietnam':['tcgroup','hyundai'],'Australia':['vfacts','tmc'],'South Africa':['naamsa']}
 SKIP={('Poland','cepik')}
-FORCE={('Canada','2026-02'),('Canada','2026-03')}|{('United States','2026-%02d'%m) for m in range(1,7)} if BR in('Toyota','Lexus') else set()
+US6={('United States','2026-%02d'%m) for m in range(1,7)}  # the site's months there are thirds of the quarter
+FORCE={'Toyota':US6|{('Canada','2026-02'),('Canada','2026-03')},'Hyundai':US6|{('Vietnam','2026-05')},'Kia':US6|{('Canada','2026-%02d'%m) for m in range(1,7)}}
+FORCE['Lexus']=FORCE['Toyota'];FORCE=FORCE.get(BR,set())
 H=defaultdict(dict)
 for f in glob.glob(B+'harvest/*.json'):
     c,t=os.path.basename(f)[:-5].split('__')
@@ -34,6 +36,7 @@ for c in H:
             elif c=='Australia' and t=='tmc':vt='derived'
             elif c=='Japan' and ym<'2022' and lo=='toyota':vt='derived'
             elif c in('Romania','Peru') and ym[5:]!='01':vt='derived'
+            elif t=='yeardiff' or (c,ym)==('Poland','2021-07'):vt='derived'
             elif (c,ym) in DER:vt='derived'
             elif c=='Israel':vt='registry'
             R[c,ym]=dict(country=c,ym=ym,units=int(v),vt=vt,source=h['source'],url=h['url'],basis=h['basis'],tag=t)
