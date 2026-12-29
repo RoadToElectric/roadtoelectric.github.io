@@ -520,7 +520,7 @@
     $('ag-chart').innerHTML = o + '</svg>';
     renderLeg('ag-leg', 'ag', AGE.map(function(a, i){ return ['age_' + i, a[1], a[0]]; }), drawAge);
   }
-  var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK'];
+  var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK', 'Thailand'];
   function subjectOf(t){
     // about trucks worldwide, although the title names China
     if(/China's new heavy trucks/i.test(t)) return 'World Trucks';
@@ -529,7 +529,7 @@
     for(var i = 0; i < CTRY.length; i++) if(t.indexOf(CTRY[i]) > -1) return CTRY[i];
     return 'Other';
   }
-  var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb' };
+  var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb', 'Thailand':'th' };
   function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
   function shortTitle(t){
     var sj = subjectOf(t), tr = /truck|vans?\b/i.test(t);
