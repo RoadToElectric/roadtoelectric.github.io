@@ -84,6 +84,12 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Geely, Changan, Chery, MG, China | insured cars only: Sohu Oct-Dec 2025, then the site (Autohome) | nothing before October 2025 | CPCA shipments include exports. Taking them out by the group's export share fails: Chery October 2025 gives 86,000, insured 36,072 |
 | Chery, Malaysia | JPJ register by model | `Malaysia__mychery` | the register writes Omoda, Jaecoo and iCaur under Chery |
 | Volvo, Lexus, Geely, Changan, MG, Thailand | registrations, car250.com | `Thailand__thregsix` | same months as Suzuki |
+| Porsche, Land Rover, Jaguar, Polestar, Rivian, Lucid, USA and Canada; Porsche China | quarters: Porsche newsrooms (US, Canada, worldwide), GoodCarBadCar (Land Rover, Jaguar), Cox / Kelley Blue Book EV sales PDF (Rivian, Lucid, Polestar) | each quarter add the numbers to `lux_quarters.py`, run it, then `update.py` | months are estimates inside the quarter. Read the Cox PDF by position (pdfplumber words), its plain text mixes the rows. Cox counts Rivian's Canadian cars too. Polestar July-December 2024 and Q4 2025: nothing reliable |
+| Polestar, China | nothing used | | CPCA shipments are nearly all exports |
+| Land Rover, Jaguar, China | CPCA | | only the cars built in China, imports are missing |
+| Ferrari, Lamborghini, USA | only the site's 2026 estimates | | both companies publish the US once a year |
+| Togg, Turkey | ODMD + press (`Turkey__trtogg`) | years checked: 30,093 in 2024, 39,020 in 2025 | |
+| Porsche, Land Rover, Ferrari, Lamborghini, Thailand | registrations, car250.com | `Thailand__thregten` | same months as Suzuki |
 
 Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
 Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
