@@ -1,5 +1,5 @@
 """py publish.py BRAND... : final/<BRAND>.json -> assets/brand-monthly-data.js (only months the page's brand table does not have, other brands kept) and final/db_<BRAND>.json"""
-import json,sys,os,collections
+import json,sys,os,collections,datetime
 sys.path.insert(0,'scripts/brand_months')
 from gap import L
 F='assets/brand-monthly-data.js';B='.scratch/brand_gaps/final/'
@@ -27,7 +27,7 @@ for BR in sys.argv[1:]:
         Y[c][y]=[u,sum(k) if len(k)==12 else None]+([fl] if fl else [])
     cur[BR]={'months':M,'years':Y}
     print(BR,'overlay months',sum(map(len,M.values())),'countries',len(M),'years',sum(map(len,Y.values())),'table month exists without brand:',len(skip),skip[:20])
-    db=[dict(brand=BR,region=CONT.get(r['country']),country=r['country'],year=int(r['ym'][:4]),month=int(r['ym'][5:]),year_month=r['ym'],units=r['units'],value_type=VT.get(r['vt'],r['vt']),sources=r['source'],source_url=r['url'],basis=r['basis'],notes=None,date_updated='2026-12-28') for r in R]
+    db=[dict(brand=BR,region=CONT.get(r['country']),country=r['country'],year=int(r['ym'][:4]),month=int(r['ym'][5:]),year_month=r['ym'],units=r['units'],value_type=VT.get(r['vt'],r['vt']),sources=r['source'],source_url=r['url'],basis=r['basis'],notes=None,date_updated=datetime.date.today().isoformat()) for r in R]
     json.dump(db,open(B+f'db_{BR}.json','w',encoding='utf8'),ensure_ascii=False)
 open(F,'w',encoding='utf8',newline='\n').write('''// Units of one brand for the months and years that have no full brand table (month: [units, market or null, flag]; year: the same). Flag 1 = estimate, 2 = company figure that includes the sister brand (Lexus).
 // Only manufacturers.html uses it, and only while that brand alone is picked. Built by scripts/brand_months/update.py; the same rows with sources are in the Supabase table brand_sales_country_month.
