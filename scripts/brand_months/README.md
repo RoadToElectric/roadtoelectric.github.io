@@ -37,6 +37,14 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Hyundai, Vietnam | TC Group monthly release | tcgroup.vn | 2026 includes trucks and buses, 2021 to 2025 cars only |
 | Hyundai, India | company release on the 1st | hyundai.com/in | domestic sales, not exports |
 | GM brands, USA and Canada | quarters by brand only: news.gm.com releases, Canada PDF "Total Brand Deliveries" linked on the news.gm.ca release | add 4 numbers per quarter to `gm_quarters.py`, run it, then `update.py` | months are estimates (quarter shared by the size of the whole market each month); GM's US tables moved to investor.gm.com, which refuses scripts |
+| BMW, Mini, Audi, Mercedes-Benz, USA and Canada | quarters: press.bmwgroup.com, media.audiusa.com, media.mbusa.com, media.mercedes-benz.ca | each quarter add the numbers to `premium_quarters.py`, run it, then `update.py` | months are estimates inside the quarter; Mercedes = cars and vans, 2024 = sales to dealers; GoodCarBadCar has errors (Mini Q4 2021, Audi August 2022) |
+| Seat and Cupra, Germany | KBA FZ10.1, one "SEAT" line | `Germany__deseat` for 2021 to 2023, evstats after | Cupra = Formentor, Born, Tavascan, Terramar, Raval; a Cupra Leon or Ateca is inside Seat; year sums equal the site |
+| Seat and Cupra, Switzerland | auto-schweiz prints one line for both | evstats from 2024, the ASTRA register for 2023 | the register gives far more Cupra than evstats (2024: 5,645 against 3,591); the site follows evstats |
+| Isuzu, Thailand | Toyota Motor Thailand monthly report, Isuzu line | `Thailand__thisuzu`, `__thdisuzu` (differences) | December comes out in late January |
+| Isuzu, Indonesia | GAIKINDO wholesales in detikOto's monthly top 10 | `Indonesia__idisuzu` | some months not in the top 10 list: June and December 2021, five months in 2022, four in 2023, August and December 2024 |
+| BMW, France before 2024 | PFA bulletin, written "B.M.W." | `France__pfabmw` | |
+| Mercedes-Benz, Brazil | ANFAVEA, cars only | `Brazil__anfmb` | vans are listed apart; site rows for January to April 2026 mix both |
+| Skoda, India | RushLane Skoda and VW break-up pages | `India__inskoda` (2025), then `rushlane` | April 2023 missing |
 | Mexico, GM | INEGI models split into Chevrolet, Buick, GMC, Cadillac | `.scratch/brand_gaps/raw/gm/mx.py` | INEGI has one line for the whole of GM |
 | Ford and Lincoln, USA | monthly sales releases (PDF) | shareholder.ford.com, releases; scripts `raw/ford/us.py`, `us_months.py`, `us_ca_save.py` | site basis = Ford brand minus the "Heavy trucks" row; a footnote digit can sit at the end of the Lincoln row; company-wide electric and hybrid units are on the same page |
 | Ford and Lincoln, Canada | quarters (GoodCarBadCar tables follow Ford of Canada) | `raw/ford/us_ca_save.py` | months are estimates inside the quarter; Q1 2024 is lower at Ford Authority (48,105 against 58,448), the year total supports ours |
