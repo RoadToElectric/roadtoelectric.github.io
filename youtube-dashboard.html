@@ -609,8 +609,12 @@
     if(/China's new heavy trucks/i.test(t)) return 'World Trucks';
     if(/^(Europe|Americas|Asia|Latin America|Africa|Middle East|The battle for #1 in Europe)/i.test(t)) return 'Regions';
     if(/gasoline|coal|oil\b|energy|electricity|clean power|renewable/i.test(t)) return 'Energy';
-    for(var i = 0; i < CTRY.length; i++) if(t.indexOf(CTRY[i]) > -1) return CTRY[i];
-    return 'Other';
+    var best = null, bestIdx = Infinity;
+    for(var i = 0; i < CTRY.length; i++){
+      var idx = t.indexOf(CTRY[i]);
+      if(idx > -1 && idx < bestIdx){ bestIdx = idx; best = CTRY[i]; }
+    }
+    return best || 'Other';
   }
   var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb', 'Thailand':'th', 'Poland':'pl', 'Austria':'at', 'Vietnam':'vn', 'Czechia':'cz', 'Indonesia':'id' };
   function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
