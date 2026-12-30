@@ -3,14 +3,15 @@ import json,sys,os,glob
 from collections import defaultdict
 sys.path.insert(0,'scripts/brand_months')
 from gap import L
-BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'}}.get(lo,{lo})
+BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'},'citroen':{'citroen','citroën'},'ds':{'ds','ds automobiles'}}.get(lo,{lo})
 B='.scratch/brand_gaps/';import datetime;LAST=(datetime.date.today().replace(day=1)-datetime.timedelta(1)).strftime('%Y-%m')
-PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['gm','inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'Canada':['gm','maker','hyundai'],'United States':['gm','maker','tmna','db'],'China':['maker','sohu','cpca','tmcest'],'South Korea':['carcharts','maker','kaida'],'India':['hyundai','kia'],'Vietnam':['tcgroup','hyundai'],'Australia':['vfacts','tmc'],'South Africa':['naamsa'],'Ecuador':['aeade','aeade2'],'Kazakhstan':['kao','vercity']}
+PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['gm','brands','inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'Canada':['gm','fordq','stla','maker','hyundai'],'United States':['gm','ford','stla','maker','tmna','db'],'China':['maker','sohu','cpca','tmcest'],'South Korea':['carcharts','maker','kaida'],'India':['hyundai','kia'],'Vietnam':['tcgroup','hyundai','tmcgroup','vama'],'Thailand':['tmcgroup','tmt','tmtyoy'],'Philippines':['tmcgroup','campi'],'Australia':['vfacts','tmc'],'South Africa':['naamsa'],'Ecuador':['aeade','aeade2'],'Kazakhstan':['kao','vercity']}
 SKIP={('Poland','cepik')}
 US6={('United States','2026-%02d'%m) for m in range(1,7)}  # the site's months there are thirds of the quarter
 FORCE={'Toyota':US6|{('Canada','2026-02'),('Canada','2026-03')},'Hyundai':US6|{('Vietnam','2026-05')},'Kia':US6|{('Canada','2026-%02d'%m) for m in range(1,7)}}
 FORCE['Lexus']=FORCE['Toyota']
 for b in('Chevrolet','Buick','GMC','Cadillac'):FORCE[b]={(c,'2026-%02d'%m) for c in('United States','Canada') for m in range(1,10)}  # thirds of the quarter there
+for b in('Ford','Lincoln','Jeep','Ram','Dodge','Chrysler','Fiat','Alfa Romeo'):FORCE[b]=FORCE['GMC']
 FORCE=FORCE.get(BR,set())
 H=defaultdict(dict)
 for f in glob.glob(B+'harvest/*.json'):
@@ -26,19 +27,24 @@ for c in H:
         h=H[c].get(t)
         if not h:continue
         for ym,x in h['data'].items():
-            if ym>LAST or ym<'2021' or (c,ym) in R:continue
-            v=next((v for k,v in x.items() if k.strip().lower() in al),None)
+            if ym>LAST or ym<'2021' or (c,ym) in R or (BR,c,ym)==('DS','Spain','2025-02'):continue  # that one: 4 cars, misread
+            if c=='Mexico' and lo=='chrysler' and t!='brands':continue  # INEGI's Chrysler line is the whole group
+            A=al
+            if (c,t)==('United Kingdom','evs'):  # evstats writes Vauxhall as Opel
+                if lo=='opel':continue
+                if lo=='vauxhall':A={'opel'}
+            v=next((v for k,v in x.items() if k.strip().lower() in A),None)
             if v is None or v<0:continue
-            if v==0 and lo in('toyota','volkswagen'):continue
+            if v==0 and (lo in('toyota','volkswagen') or c=='India'):continue
             vt='exact'
-            if t in('tmcest','kbaest') or t=='gm' and c!='Mexico':vt='estimate'  # GM: US and Canada publish quarters only
+            if t in('tmcest','kbaest','fordq','stla') or t=='gm' and c!='Mexico':vt='estimate'  # GM: US and Canada publish quarters only
             elif t=='tmcgroup' or t=='naamsa' and lo in('toyota','volkswagen'):vt='group'
             elif c=='United States' and lo=='volkswagen':vt='estimate'  # VW of America publishes quarters only
             elif t=='tmna':vt='exact' if kind.get(ym)=='exact' else 'derived'
             elif c=='Australia' and t=='tmc':vt='derived'
             elif c=='Japan' and ym<'2022' and lo=='toyota':vt='derived'
             elif c in('Romania','Peru') and ym[5:]!='01':vt='derived'
-            elif t=='yeardiff' or (c,ym)==('Poland','2021-07'):vt='derived'
+            elif t in('yeardiff','tmtyoy') or (c,ym)==('Poland','2021-07'):vt='derived'
             elif (c,ym) in DER:vt='derived'
             elif c=='Israel':vt='registry'
             R[c,ym]=dict(country=c,ym=ym,units=int(v),vt=vt,source=h['source'],url=h['url'],basis=h['basis'],tag=t)
