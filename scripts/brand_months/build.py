@@ -3,8 +3,8 @@ import json,sys,os,glob
 from collections import defaultdict
 sys.path.insert(0,'scripts/brand_months')
 from gap import L
-BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'},'mercedes-benz':{'mercedes-benz','mercedes','mercedes benz'},'citroen':{'citroen','citroën'},'ds':{'ds','ds automobiles'},'skoda':{'skoda','škoda'},'isuzu':{'isuzu','isuzu ute'},'mitsubishi':{'mitsubishi','mitsubishi motors'}}.get(lo,{lo})
-SUB={'mercedes-benz':{'mercedes-amg','mercedes amg','mercedes-amg gmbh','mercedes-maybach'},'bmw':{'bmw i'},'mini':{'bmw mini'}}.get(lo,set())  # written apart in some registries, added to the brand
+BR=sys.argv[1];lo=BR.lower();al={'volkswagen':{'volkswagen','vw'},'mercedes-benz':{'mercedes-benz','mercedes','mercedes benz'},'citroen':{'citroen','citroën'},'ds':{'ds','ds automobiles'},'skoda':{'skoda','škoda'},'isuzu':{'isuzu','isuzu ute'},'mitsubishi':{'mitsubishi','mitsubishi motors'},'mg':{'mg','m.g.','mg motor','mg roewe'},'volvo':{'volvo','volvo car sverige'}}.get(lo,{lo})
+SUB={'mercedes-benz':{'mercedes-amg','mercedes amg','mercedes-amg gmbh','mercedes-maybach'},'bmw':{'bmw i'},'mini':{'bmw mini'},'mg':{'mg3','mg4','mg5','mgs6'}}.get(lo,set())  # written apart in some registries, added to the brand
 B='.scratch/brand_gaps/';import datetime;LAST=(datetime.date.today().replace(day=1)-datetime.timedelta(1)).strftime('%Y-%m')
 PREF={'Austria':['stat','evs'],'Belgium':['evs','febiac'],'Czechia':['db','evs','rsv'],'Denmark':['evs','mobility'],'Finland':['db','evs','traficom'],'France':['pfa','evs'],'Germany':['kbapm','kba','evs','db','kbaest'],'Ireland':['evs','db','cso'],'Italy':['unrae','evs'],'Mexico':['gm','brands','inegi','db'],'Netherlands':['evs','rdw'],'Poland':['db','pzpm'],'Spain':['evs','km77'],'Sweden':['mobility','evs'],'Switzerland':['auto','evs','db'],'United Kingdom':['evs','smmt'],'Canada':['gm','fordq','stla','maker','hyundai'],'United States':['gm','ford','stla','maker','tmna','db'],'China':['maker','sohu','cpca','tmcest'],'South Korea':['carcharts','maker','kaida'],'India':['hyundai','kia'],'Vietnam':['tcgroup','hyundai','tmcgroup','vama'],'Thailand':['tmcgroup','tmt','tmtyoy'],'Philippines':['tmcgroup','campi'],'Australia':['vfacts','tmc'],'South Africa':['naamsa'],'Ecuador':['aeade','aeade2'],'Kazakhstan':['kao','vercity']}
 PREF['France']=['pfa','evs','aaa','frbyd']  # aaa = AAA Data bulletins, same numbers as evstats
@@ -15,6 +15,11 @@ for c,t in {  # company or cleaner files found per brand (30 December 2026); the
  'Canada':['cahonda','cahondaq','canissan','casubaru','cadsubaru','caestsubaru','camazda','plestmitsubishi'],
  'Thailand':['thhonda','thyoyhonda','thnissan','thdnissan','thsubaru','thdsubaru','thregmazda','thmazda','thyoymazda','thregsmb'],
  'France':['frrenault','pfabmw'],'Australia':['aurenault']}.items():PREF[c]=t+PREF.get(c,[])
+PREF['China']=['cnvolvo','plestvolvo']+PREF['China']
+for c in('United States','Canada'):PREF[c]=(['usvolvo'] if c=='United States' else ['cavolvo'])+['plestvolvo']+PREF[c]
+PREF['Thailand']+=['thregsix'];PREF['Malaysia']=PREF.get('Malaysia',[])+(['mychery'] if lo=='chery' else [])
+if lo=='mg':PREF['India']=['inmg']+PREF.get('India',[])  # registrations 2023-25; Rushlane (deliveries to dealers) before
+if lo in('volvo','lexus','geely','changan','chery','mg'):PREF['France']=['frvendi']+PREF['France']
 PREF['India']=PREF.get('India',[])+['rushlane','inhonda','innissan','inrenault','inskoda','inmaruti suzuki','inbyd']
 if lo in('bmw','mini','audi','mercedes-benz'):
     for c in('United States','Canada'):PREF[c]=['prem']+PREF.get(c,[])  # premium_quarters.py
@@ -23,6 +28,8 @@ if lo in('seat','cupra'):
     PREF['Germany']=['deseat','evs'];PREF['Switzerland']=['evs','db'];PREF['Mexico']=['vwbrands']+PREF.get('Mexico',[])  # auto-schweiz prints Seat and Cupra as one line
 CZ_SUBARU=['evs','rsv','db']
 SKIP={('Poland','cepik')}
+if lo in('geely','changan','chery','mg','volvo'):SKIP.add(('China','cpca'))  # factory shipments include the exports: half of Chery's cars
+if lo=='chery':SKIP|={('Malaysia','jpj'),('Brazil','fenabrave')}  # the register mixes in Omoda and Jaecoo; Brazil's Caoa Chery is its own brand on the site
 US6={('United States','2026-%02d'%m) for m in range(1,7)}  # the site's months there are thirds of the quarter
 FORCE={'Toyota':US6|{('Canada','2026-02'),('Canada','2026-03')},'Hyundai':US6|{('Vietnam','2026-05')},'Kia':US6|{('Canada','2026-%02d'%m) for m in range(1,7)}}
 FORCE['Lexus']=FORCE['Toyota']
@@ -38,6 +45,9 @@ FORCE['Renault']={('Brazil','2026-07')}
 for b in('BMW','Mini','Audi','Mercedes-Benz'):FORCE[b]=FORCE['GMC']
 FORCE['Mercedes-Benz']=FORCE['GMC']|{('Brazil','2026-%02d'%m) for m in range(1,8)}  # the site mixes cars and vans there
 FORCE['Mitsubishi']=FORCE['GMC']
+FORCE['Volvo']=FORCE['GMC']|{('Brazil','2026-10'),('Brazil','2026-11')}  # these and the ones below: the site only has the electric cars
+FORCE['MG']={('France','2026-%02d'%m) for m in range(1,13)}|{('Brazil','2026-%02d'%m) for m in(7,8,10,11)}|{('Indonesia','2026-10'),('Indonesia','2026-11')}  # France: the site misses about a quarter of the cars
+FORCE['Chery']={('Indonesia','2026-10')}
 FORCE=FORCE.get(BR,set())
 H=defaultdict(dict)
 for f in glob.glob(B+'harvest/*.json'):
@@ -61,6 +71,8 @@ for c in H:
         for ym,x in h['data'].items():
             if ym>LAST or ym<'2021' or (c,ym) in R or (BR,c,ym,t)==('DS','Spain','2025-02','evs'):continue  # that one: 4 cars, misread
             if c=='Mexico' and lo=='chrysler' and t!='brands':continue  # INEGI's Chrysler line is the whole group
+            if t=='frvendi' and not x.get(BR) or (c,lo,ym)==('France','mg','2021-03'):continue
+            if (c,t,lo)==('Kazakhstan','vercity','chery') and ym<'2023':continue  # Exeed inside
             if (c,t,lo) in(('Uruguay','acau','ram'),('Uruguay','acau','mitsubishi')):continue  # cars and SUVs only, Ram sells pickups
             A=al
             if (c,t)==('United Kingdom','evs'):  # evstats writes Vauxhall as Opel
@@ -73,7 +85,7 @@ for c in H:
             if v is None or v<0:continue
             if v==0 and (lo in('toyota','volkswagen') or c=='India' or c=='China' and lo in('mini','skoda','smart','suzuki','mitsubishi')):continue  # left out of the list, not a zero
             vt='exact'
-            if t in('prem','tmcest','kbaest','fordq','stla','cahondaq','canissan','trestnissan','caestsubaru','plestmazda','trestrenault','plestmitsubishi') or t=='gm' and c!='Mexico':vt='estimate'  # GM: US and Canada publish quarters only
+            if t in('prem','tmcest','kbaest','fordq','stla','cahondaq','canissan','trestnissan','caestsubaru','plestmazda','trestrenault','plestmitsubishi','plestvolvo') or t=='gm' and c!='Mexico':vt='estimate'  # GM: US and Canada publish quarters only
             elif t=='tmcgroup' or t=='naamsa' and lo in('toyota','volkswagen','bmw'):vt='group'
             elif c=='United States' and lo=='volkswagen':vt='estimate'  # VW of America publishes quarters only
             elif t=='tmna':vt='exact' if kind.get(ym)=='exact' else 'derived'

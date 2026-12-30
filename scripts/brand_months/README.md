@@ -71,12 +71,19 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | France, every brand | AAA Data monthly bulletin (PDF), 2021 to 2024 and January, February 2025; prints the month, the year before and the running total | `aaa-data.fr/wp-json/wp/v2/media?search=flash_marche`; `raw/smb/fr_aaa.py` -> `France__aaa` | same numbers as evstats; every page is checked against its printed total; the later files are gone from the site |
 | Brazil, every brand | FENABRAVE monthly report, top 21 makes, cars and light commercials, 2023 to 2025 | `fenabrave.org.br/portal/files/<year>_<month>_02.pdf` (`_2` in 2023); `raw/smb/br_fen.py` -> `Brazil__fenabrave` | year sums equal the site; March and September 2023 and January 2024 come from the running totals |
 | BYD, China | CPCA shipments of the brand minus the overseas number BYD announces each month | `China__cnbyd`, from July 2022; script `raw/smb/save.py` | before July 2022: shipments with exports; site years are lower (retail) |
-| BYD, France | AAA Data by make on vendiauto.fr | `France__frbyd`, 2025 and 2026: add the month | the site rows come from model lists and miss most hybrids, so they are not used |
+| BYD, France | AAA Data by make on vendiauto.fr | `France__frbyd`, 2025 and 2026: add the month | the site rows were corrected on 30 December 2026 (9efca24); a new month loaded from model lists misses the hybrids again, so check it against vendiauto |
 | BYD, India | Flash Finance (Vahan by maker, every month since 2023; other makers too) | `flashfinance.news/vahan/reports/byd-india-sales-<month>-<year>`, chart data inside the page | Vahan leaves out Telangana |
 | Maruti Suzuki, India | monthly release, "domestic passenger vehicles" | `marutisuzuki.com/corporate/media/press-releases`; RushLane 2021 to 2024 | Suzuki sells under this name in India, a brand of its own on the site |
 | Mitsubishi, USA and Canada | quarters: media.mitsubishicars.com (browser only), mitsubishi-motors-pr.ca | each quarter add the numbers to `mitsubishi_quarters.py`, run it, then `update.py Mitsubishi --apply` | months are estimates inside the quarter |
 | Suzuki, Mitsubishi, BYD, Japan | JADA standard + small cars | `Japan__jpsuzuki`, `__jpmitsubishi`, `__jpbyd` | no minicars; 2021 missing |
 | Suzuki, Mitsubishi, BYD, Thailand and Indonesia | registrations from car250.com; GAIKINDO wholesales from detikOto | `Thailand__thregsmb`, `Indonesia__idsmb` | Thailand: only October 2023 to July 2024, November and December 2024, January to June 2025 |
+| Volvo, China and United States | Volvo Cars monthly releases (China, US, Europe) | `news.cision.com/volvo-car-ab--publ-?pageIx=N`; `China__cnvolvo`, `United States__usvolvo` | every month to March 2024, then quarter-end months + running totals; since 2026 quarters by region only |
+| Volvo, Canada and US quarters | Volvo Car Canada / USA releases | `volvo_quarters.py`: add the quarter to CAQ and USQ, rerun | Canada monthly to 2024, quarters since 2025 |
+| MG, Volvo, Lexus, Geely, Chery, France | AAA Data by make, vendiauto.fr/prix-voiture-neuve/<make> (MG = mg-motor) | `France__frvendi`; script `raw/vlgccm/save.py`, curl the pages again first | the site's MG rows are a quarter too low |
+| MG, India | Flash Finance (Vahan), mg-motor-sales-<month>-<year> | `India__inmg`, 2023-25; before: RushLane (deliveries to dealers) | |
+| Geely, Changan, Chery, MG, China | insured cars only: Sohu Oct-Dec 2025, then the site (Autohome) | nothing before October 2025 | CPCA shipments include exports. Taking them out by the group's export share fails: Chery October 2025 gives 86,000, insured 36,072 |
+| Chery, Malaysia | JPJ register by model | `Malaysia__mychery` | the register writes Omoda, Jaecoo and iCaur under Chery |
+| Volvo, Lexus, Geely, Changan, MG, Thailand | registrations, car250.com | `Thailand__thregsix` | same months as Suzuki |
 
 Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
 Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
