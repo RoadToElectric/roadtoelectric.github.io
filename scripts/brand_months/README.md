@@ -90,6 +90,13 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Ferrari, Lamborghini, USA | only the site's 2026 estimates | | both companies publish the US once a year |
 | Togg, Turkey | ODMD + press (`Turkey__trtogg`) | years checked: 30,093 in 2024, 39,020 in 2025 | |
 | Porsche, Land Rover, Ferrari, Lamborghini, Thailand | registrations, car250.com | `Thailand__thregten` | same months as Suzuki |
+| Lada, Haval, Chery, Geely, Changan, Omoda, Jaecoo, Tank, Belgee and others, Russia | Autostat monthly release, ten best brands | `Russian Federation__autostat`, July 2022 to December 2025 (then the site); `autostat.ru/press-releases/`, texts in `raw/next/ru/`, parser `raw/next/ru_parse.py`, `save.py` | only the ten best brands are in the text. Before July 2022: AEB (importers' figures, vans included). Kia, Hyundai, Toyota, VW stay on AEB |
+| Mahindra, Tata Motors, India 2025 | company releases through RushLane "Car Sales <month>" | `India__intm` | domestic cars and SUVs only; April 2023 missing. Flash Finance mixes in tractors and trucks |
+| VinFast, Vietnam | company announcements, table on Vietnamese Wikipedia | `Vietnam__vnvinfast` | 2024 missing (rounded only), also September and October 2022, August to December 2023; January to March 2025 scaled to the year total |
+| Daihatsu, Japan | JADA standard + small cars | `Japan__jpdaihatsu` | no minicars, as on the site; 2021 missing |
+| Genesis, USA and Canada | Genesis monthly releases (USA); GoodCarBadCar (Canada) | `United States__maker`, `Canada__lqgenesis` | some Canada months are estimates |
+| Chinese brands, China (Xiaomi, AITO, Li Auto, NIO, XPeng, Zeekr, Avatr, Deepal, GAC Aion, Tank) | CPCA shipments, only for the years before the brand exports (`CN` in build.py) | `China__cpca`; then Sohu Oct-Dec 2025, then the site | Wuling, Haval, Geely Galaxy, GAC Trumpchi, Lynk & Co: only from October 2025, shipments include exports |
+| KGM | SsangYong is added, except in the years where the site keeps SsangYong as its own brand | | |
 
 Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
 Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
