@@ -68,6 +68,15 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
 | Kazakhstan, every brand | VERcity, 2021 to 2025 | `auto.vercity.ru/statistics/sales/asia/2022/kazakhstan/` | used before August 2023, then the car union |
 | Uzbekistan | Uzavtosanoat via uzdaily.uz | monthly articles, cumulative by brand | only January to March, August and September 2026 found |
 | Korea | Carcharts (registrations, 2025 on), company sales before | see the coverage table | no vans or trucks |
+| France, every brand | AAA Data monthly bulletin (PDF), 2021 to 2024 and January, February 2025; prints the month, the year before and the running total | `aaa-data.fr/wp-json/wp/v2/media?search=flash_marche`; `raw/smb/fr_aaa.py` -> `France__aaa` | same numbers as evstats; every page is checked against its printed total; the later files are gone from the site |
+| Brazil, every brand | FENABRAVE monthly report, top 21 makes, cars and light commercials, 2023 to 2025 | `fenabrave.org.br/portal/files/<year>_<month>_02.pdf` (`_2` in 2023); `raw/smb/br_fen.py` -> `Brazil__fenabrave` | year sums equal the site; March and September 2023 and January 2024 come from the running totals |
+| BYD, China | CPCA shipments of the brand minus the overseas number BYD announces each month | `China__cnbyd`, from July 2022; script `raw/smb/save.py` | before July 2022: shipments with exports; site years are lower (retail) |
+| BYD, France | AAA Data by make on vendiauto.fr | `France__frbyd`, 2025 and 2026: add the month | the site rows come from model lists and miss most hybrids, so they are not used |
+| BYD, India | Flash Finance (Vahan by maker, every month since 2023; other makers too) | `flashfinance.news/vahan/reports/byd-india-sales-<month>-<year>`, chart data inside the page | Vahan leaves out Telangana |
+| Maruti Suzuki, India | monthly release, "domestic passenger vehicles" | `marutisuzuki.com/corporate/media/press-releases`; RushLane 2021 to 2024 | Suzuki sells under this name in India, a brand of its own on the site |
+| Mitsubishi, USA and Canada | quarters: media.mitsubishicars.com (browser only), mitsubishi-motors-pr.ca | each quarter add the numbers to `mitsubishi_quarters.py`, run it, then `update.py Mitsubishi --apply` | months are estimates inside the quarter |
+| Suzuki, Mitsubishi, BYD, Japan | JADA standard + small cars | `Japan__jpsuzuki`, `__jpmitsubishi`, `__jpbyd` | no minicars; 2021 missing |
+| Suzuki, Mitsubishi, BYD, Thailand and Indonesia | registrations from car250.com; GAIKINDO wholesales from detikOto | `Thailand__thregsmb`, `Indonesia__idsmb` | Thailand: only October 2023 to July 2024, November and December 2024, January to June 2025 |
 
 Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months far from their neighbours. It caught
 Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
