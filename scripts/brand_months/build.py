@@ -38,7 +38,6 @@ FORCE['Renault']={('Brazil','2026-07')}
 for b in('BMW','Mini','Audi','Mercedes-Benz'):FORCE[b]=FORCE['GMC']
 FORCE['Mercedes-Benz']=FORCE['GMC']|{('Brazil','2026-%02d'%m) for m in range(1,8)}  # the site mixes cars and vans there
 FORCE['Mitsubishi']=FORCE['GMC']
-FORCE['BYD']={('France','2026-%02d'%m) for m in range(1,12)}  # the site rows come from model lists and miss most hybrids
 FORCE=FORCE.get(BR,set())
 H=defaultdict(dict)
 for f in glob.glob(B+'harvest/*.json'):
