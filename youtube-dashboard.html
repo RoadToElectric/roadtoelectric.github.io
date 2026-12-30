@@ -900,11 +900,11 @@
       ['hours', 'NB HOURS', 1],
       ['views', 'VIEWS', 1],
       ['vph', 'NB VIEWS / 1 HOUR OF VIEWING', 1],
+      ['subPct', '% MEMBERS HOURS', 1],
+      ['day3Pct', 'DAY 3+ %', 1],
       ['ctr', 'CLICK %', 1],
       ['impressions', 'NB OF THUMBNAILS IMPRESSIONS', 1],
       ['occPct', '% OCCASIONAL HOURS', 1],
-      ['subPct', '% MEMBERS HOURS', 1],
-      ['day3Pct', 'DAY 3+ %', 1],
       ['likes', 'NB LIKES', 1],
       ['subs', 'NB MEMBERS', 1],
       ['comments', 'NB COMMENTS', 1]
@@ -919,7 +919,7 @@
       var dt = subj ? r.date : dayName(r.date);
       var ttl = '<div class="vt-vid" title="' + esc(r.title) + '">' + fl + '<span>' + esc(r.dispTitle) + '</span></div>';
       if(!r.reached) return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td colspan="11" style="color:var(--text-muted);font-style:italic">not yet ' + names[vh] + ' old</td></tr>';
-      return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td class="num">' + num(r.hours, 1) + '</td><td class="num">' + num(r.views, 0) + '</td><td class="num">' + dash(r.vph, 1) + '</td><td class="num">' + dash(r.ctr, 1, '%') + '</td><td class="num">' + dash(r.impressions, 0) + '</td><td class="num">' + dash(r.occPct, 1, '%') + '</td><td class="num">' + dash(r.subPct, 1, '%') + '</td><td class="num">' + dash(r.day3Pct, 1, '%') + '</td><td class="num">' + dash(r.likes, 0) + '</td><td class="num">' + dash(r.subs, 0) + '</td><td class="num">' + dash(r.comments, 0) + '</td></tr>';
+      return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td class="num">' + num(r.hours, 1) + '</td><td class="num">' + num(r.views, 0) + '</td><td class="num">' + dash(r.vph, 1) + '</td><td class="num">' + dash(r.subPct, 1, '%') + '</td><td class="num">' + dash(r.day3Pct, 1, '%') + '</td><td class="num">' + dash(r.ctr, 1, '%') + '</td><td class="num">' + dash(r.impressions, 0) + '</td><td class="num">' + dash(r.occPct, 1, '%') + '</td><td class="num">' + dash(r.likes, 0) + '</td><td class="num">' + dash(r.subs, 0) + '</td><td class="num">' + dash(r.comments, 0) + '</td></tr>';
     }).join('');
     $('vt-table').innerHTML = head + '<tbody>' + body + '</tbody>';
   }
