@@ -873,6 +873,15 @@ function teslaPicked(){ return kind === 'brand' && isTesla(mfr) && (!mfr2 || mfr
 const TESLA_REST = 'Other brands (split not published)', NO_SPLIT = '<p class="note" style="display:block">The source gives units only: no BEV / PHEV split for this period.</p>';
 // The same idea for other brands gathered month by month since 2021 (assets/brand-monthly-data.js, table brand_sales_country_month): units only, no fuel split.
 const BRAND_X = typeof BRAND_MONTHLY_EXTRA !== 'undefined' ? BRAND_MONTHLY_EXTRA : {};
+Object.keys(BRAND_X).forEach(b => {      // same merged names as the brand tables (Omoda & Jaecoo with Omoda, Caoa Chery with Chery, Togg as TOGG...)
+  const k = canonicalBrand(b); if(k === b) return;
+  const to = BRAND_X[k] = BRAND_X[k] || { months:{}, years:{} };
+  ['months', 'years'].forEach(t => Object.entries(BRAND_X[b][t] || {}).forEach(([c, o]) => {
+    const q = to[t][c] = to[t][c] || {};
+    Object.entries(o).forEach(([w, x]) => { const y = q[w]; q[w] = y ? [y[0] + x[0], y[1] ?? x[1], Math.max(y[2] || 0, x[2] || 0)] : x; });
+  }));
+  delete BRAND_X[b];
+});
 const brandXMonthsBefore = b => BRAND_X[b] ? [...new Set(Object.values(BRAND_X[b].months).flatMap(o => Object.keys(o)))].filter(m => m < FIRST_MONTH_SHOWN).sort().reverse() : [];
 function brandXPicked(){ return kind === 'brand' && groupMode === 'brand' && !!BRAND_X[mfr] && (!mfr2 || mfr2 === mfr) && !clsSel.size && !motSel.size; }
 function addBrandExtra(country, p, m){
