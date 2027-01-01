@@ -1010,11 +1010,11 @@ const MONTHLY_DATA = {
     label: "August 2026",
     raw: {
       "Kazakhstan": [317,855,257,0,17675,0,19104],
-      // Added 2026-09-25: Chile (ANAC real BEV/PHEV/HEV for August; ANAC's "MHEV" bucket (2,338 units) is bundled by ANAC itself into conventional combustion, so it stays in the unsplit petrol+diesel residual, divided using July 2026's own petrol/diesel ratio), Ecuador (AEADE/press real BEV + combined-hybrid total; petrol/diesel residual split via July 2026's ratio, matching this country's existing no-PHEV-split convention), Uruguay (ACAU headline total 6,781 -- other outlets report 6,477/5,933 for what may be narrower vehicle-category scopes, flagged as a data-quality caveat; the reported combined "electricos" figure of 3,471 was split into bev/phev using July 2026's bev:phev ratio since ACAU did not separate them for August), South Africa (naamsa's August release only republishes July's NEV mix -- no fresh August EV breakdown exists yet -- so bev/phev/hev were ESTIMATED by scaling July 2026's ratios onto August's real total of 57,898; replace with real figures once naamsa publishes an August-specific NEV breakdown).
+      // Added 2026-09-25: Chile (ANAC real BEV/PHEV/HEV for August; ANAC's "MHEV" bucket (2,338 units) is bundled by ANAC itself into conventional combustion, so it stays in the unsplit petrol+diesel residual, divided using July 2026's own petrol/diesel ratio), Ecuador (AEADE/press real BEV + combined-hybrid total; petrol/diesel residual split via July 2026's ratio, matching this country's existing no-PHEV-split convention), Uruguay (ACAU headline total 6,781 -- other outlets report 6,477/5,933 for what may be narrower vehicle-category scopes, flagged as a data-quality caveat; the reported combined "electricos" figure of 3,471 was split into bev/phev using July 2026's bev:phev ratio since ACAU did not separate them for August), South Africa (REAL split since 2027-01-01: naamsa's cumulative figures, Jan-Aug 2,622 BEV / 6,919 PHEV / 9,404 HEV minus Jan-Jul 2,360 / 5,851 / 8,078; July + August + September equal naamsa's published third quarter, 1,314 / 3,459 / 4,423).
       "Chile": [696,593,3662,0,16360,6585,27896],
       "Ecuador": [2034,0,3308,0,6407,3532,15281],
       "Uruguay": [3293,312,345,0,1189,5,5144],
-      "South Africa": [459,1232,1416,0,54791,0,57898],
+      "South Africa": [262,1068,1326,0,55242,0,57898],
       // Added 2026-09-25: Indonesia (GAIKINDO wholesale, no petrol/diesel split published -- residual folded into petrol), Taiwan (real BEV+total; HEV/Petrol/Diesel split ESTIMATED by scaling July 2026's proportional mix onto August's actual total, since no official August breakdown beyond BEV+total was published), Malaysia (MAA headline total, HEV/Diesel/BEV derived by applying JPJ registration-category ratios per this project's usual method -- JPJ's "EV" category does not separate BEV from PHEV so phev is left 0 here to avoid double count), United States (Argonne National Laboratory monthly EV data + Cox/Wards/NADA total, diesel folded into petrol per existing US convention), and Ukraine (Ukravtoprom-reported ~5,000 total with fuel-type % shares -- approximate, PHEV not separated from HEV by the source).
       "Indonesia": [17413,1993,7667,0,54683,0,81756],
       "Taiwan": [3226,0,10599,0,11361,379,25565],
@@ -2166,8 +2166,8 @@ const MONTHLY_DATA = {
       "Mauritius": [2001,0,7571,0,14069,0,23641],
       // source: uvoznicivozila.rs (Serbian Association of Vehicle and Parts Importers) / Cube Team -- H1 2026 (Jan-Jun), real: Petrol 8,168, Diesel 1,992, Hybrid 8,511 (petrol-hybrid+diesel-hybrid combined), Electric 535, Other/LPG 309. PHEV not separately tracked, folded into HEV.
       "Serbia": [1166,0,13141,535,11929,2746,29517],
-          // source: naamsa (all-segment total, real) -- Jan-May 2026 summed from monthly
-      "South Africa": [3467,8137,10109,0,370960,0,392673],      // source: AEB (Association of European Businesses -- Jan-Aug 2026 summed from monthly
+          // source: naamsa (all-segment total, real) -- Apr-Nov 2026 summed from monthly (the monthly series starts in April 2026)
+      "South Africa": [4017,9434,11059,0,425822,0,450332],      // source: AEB (Association of European Businesses -- Jan-Aug 2026 summed from monthly
       "Russian Federation": [14600,0,0,0,1073246,16980,1104826],
       // source: Transport Department Hong Kong (Monthly Traffic and Transport Digest, Table 4.1(e)) — first registrations of private cars, new cars only (vehicle status A+B; used/owner imports excluded). BEV is exact; hybrids and plug-in hybrids are registered as petrol and cannot be separated, so PHEV and HEV show 0 and are inside Petrol (Jan-Jul 2026)
       "Hong Kong": [36828,0,0,0,5359,0,42187],
@@ -2220,7 +2220,7 @@ const MONTHLY_DATA = {
       "Albania":"through Aug 2026",
       "Paraguay":"through Nov 2026",
       "Mauritius":"through Sep 2026",
-          "South Africa":"through Oct 2026",      "Russian Federation":"through Oct 2026",
+          "South Africa":"Apr-Nov 2026",      "Russian Federation":"through Oct 2026",
       "Hong Kong":"through Oct 2026",
           "Bosnia-Herzegovina":"through Nov 2026",      "Ukraine":"through Nov 2026",      "Morocco":"through Nov 2026"},
     // BEV units for the matching prior-year period (same months)
@@ -2370,7 +2370,7 @@ const MONTHLY_DATA = {
       "Tunisia": [5297, 4514, 1503, 0, 62069, 0, 73383],
       // source: uvoznicivozila.rs (Serbian Association of Vehicle and Parts Importers) / Cube Team — flat annualization (Jan-Sep 2026 x12/9), not the standard trend method: H1 2026 has no internal monthly granularity to trend from (it's itself an even split of the H1 total), so a plain doubling is the least-fabricated option available
       "Serbia": [1555, 0, 17521, 713, 15905, 3661, 39355],
-          "South Africa": [6219, 14075, 18101, 0, 656667, 0, 695062],      "Russian Federation": [20236, 0, 0, 0, 1316353, 21282, 1357871],
+          "South Africa": [6602, 14490, 16951, 0, 653881, 0, 691924],      "Russian Federation": [20236, 0, 0, 0, 1316353, 21282, 1357871],
       // source: derived, not published -- each fuel = Jan-Jul 2026 actuals + the average of the last 3 actual months (May-Jul) x the remaining 5 months. Deliberately NO "YTD floor" (the site standard): Hong Kong ended its electric-car first-registration tax concession on 31 March 2026, so Jan-Apr is inflated by a rush (Mar 9,619 and Apr 8,535 new cars vs ~2,000-4,800 other months) and a YTD floor would project 2026 about 40% above 2025
       "Hong Kong": [44194, 0, 0, 0, 6736, 0, 50930],
       "Bosnia-Herzegovina": [183, 411, 4086, 7115, 0, 0, 11795],
