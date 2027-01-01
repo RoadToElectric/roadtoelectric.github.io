@@ -497,6 +497,148 @@ for b, v, nt in [('Volkswagen Passenger Cars', 3014000, '-13.7% on 3,492,600'), 
     add(G_V, b, 2026, '9M', v, 'deliveries', 'press_release', 'Volkswagen Group deliveries, first nine months of 2026', V9, scope='January-September 2026, worldwide deliveries', notes=nt + '; rounded to hundreds by the company')
 
 
+# =====================================================================================================================
+# CHEVROLET, BMW, MERCEDES-BENZ, TESLA, AUDI, RENAULT (+ DACIA), MAZDA, FIAT, PEUGEOT, SKODA worldwide 2012-2025 + January-September 2026 (added 2027-01-01, next 10 non-Chinese brands).
+# Refresh each January: BMW / Mercedes / Renault / Tesla / Mazda / VW Group releases give the full year directly; Chevrolet needs the estimate below; Fiat and Peugeot only when Stellantis or the press prints a figure.
+G_GM, G_B, G_MB, G_T, G_R, G_MZ = 'General Motors', 'BMW Group', 'Mercedes-Benz Group', 'Tesla', 'Renault Group', 'Mazda Motor'
+
+# Chevrolet 2012-2019: exact brand totals in GM's "Global Sales" charts (stopped after 2019)
+SEC = 'https://www.sec.gov/Archives/edgar/data/1467858/'
+GMC_ = 'https://media.gm.com/content/dam/Media/gmcom/investor/'
+CS = 'Chevrolet worldwide deliveries, incl. China joint venture'
+for y, v, conf, src, url, nt in [
+        (2012, 4964822, 'derived', 'GM 2013 global sales release (8-K exhibit)', SEC + '000146785814000032/a2013gmglobalsalespressrel.htm', '2013 total minus the published increase of 19,304'),
+        (2013, 4984126, 'filing', 'GM 2013 global sales release (8-K exhibit)', SEC + '000146785814000032/a2013gmglobalsalespressrel.htm', ''),
+        (2014, 4787340, 'filing', 'GM 2014 global sales release (8-K exhibit)', SEC + '000146785815000028/a2014globalsalespressrelea.htm', ''),
+        (2015, 4422261, 'media', 'GM Authority reprint of the GM 2016 brand table', 'https://gmauthority.com/blog/2017/03/general-motors-2016-sales-performance-by-brand-and-region/', ''),
+        (2016, 4157456, 'derived', 'GM Q4 2017 global sales chart', GMC_ + '2018/feb/GM-Global-Q4-and-CYTD-2017-Sales-Chart.pdf', 'restated: 2017 total plus the published decrease of 16,871; first print 4,177,484'),
+        (2017, 4138296, 'derived', 'GM Q4 2018 global sales chart', GMC_ + '2019/feb/GM-Global-Q4-2018-Sales-Chart.pdf', 'restated: 2018 total plus the published decrease of 57,598; first print 4,140,585'),
+        (2018, 4081441, 'derived', 'GM Q4 2019 global sales chart', 'https://investor.gm.com/static-files/6eccfabf-49f6-4c38-928b-052dcf5ce314', 'restated: 2019 total plus the published decrease of 202,410; first print 4,080,698'),
+        (2019, 3879031, 'company_data', 'GM Q4 2019 global sales chart', 'https://investor.gm.com/static-files/6eccfabf-49f6-4c38-928b-052dcf5ce314', 'last year GM published a worldwide Chevrolet total')]:
+    add(G_GM, 'Chevrolet', y, 'CY', v, 'retail', conf, src, url, scope=CS, notes=nt)
+
+# Chevrolet 2020 onwards: ESTIMATE from the regional tables of GM's earnings releases (thousands).
+#   US Chevrolet + Chevrolet in Asia/Pacific, Middle East and Africa + South America (sold almost only as Chevrolet) + 73.75% of "Canada, Mexico and other" (the share that closes GM's exact totals: 73.7% in 2018, 73.75% in 2019).
+#   From 2023 GM no longer prints Chevrolet for Asia/Pacific etc.: China Chevrolet + 88.8% of "other Asia/Pacific, Middle East and Africa" (the 2022 ratio: (647 - 198) / 505).
+CNA, CAP = 0.7375, 0.888
+def _chev(us, other_na, south_am, apmea=None, china=0, other_ap=0):
+    return int(round(us + CNA * other_na + south_am + (apmea if apmea is not None else china + CAP * other_ap))) * 1000
+C1 = 'ESTIMATE, about +/-1%%: US Chevrolet %s + Asia/Pacific, Middle East, Africa Chevrolet %s + South America %s + 73.75%% of Canada/Mexico/other %s (thousands)'
+C2 = 'ESTIMATE, about +/-2%%: US Chevrolet %s + 73.75%% of Canada/Mexico/other %s + South America %s + China Chevrolet %s + 88.8%% of other Asia/Pacific, Middle East, Africa %s (thousands)'
+for y, us, ap, sa, na, acc, vc in [(2020, 1739, 764, 470, 377, '000146785821000035/', 3186947), (2021, 1437, 610, 394, 355, '000146785822000032/', 2522136), (2022, 1518, 647, 452, 406, '000146785823000027/', 2586853)]:
+    add(G_GM, 'Chevrolet', y, 'CY', _chev(us, na, sa, apmea=ap), 'retail', 'derived', 'GM fourth-quarter earnings release (8-K), vehicle sales by region and brand', SEC + acc, scope=CS,
+        notes=C1 % (us, ap, sa, na) + f'; third-party compilation auto.vercity.ru shows {vc:,}')
+for y, pt, us, na, sa, cn, oa, acc, nt in [
+        (2023, 'CY', 1716, 460, 456, 169, 576, '000146785824000029/', '; third-party compilation auto.vercity.ru shows 2,798,483'), (2024, 'CY', 1746, 510, 424, 53, 520, '000146785825000030/', '; third-party compilation auto.vercity.ru shows 2,670,472'),
+        (2025, 'CY', 1829, 507, 403, 9, 538, '000146785826000011/', ''), (2026, '9M', 1305, 376, 328, 2, 329, '000146785826000056/', '')]:
+    add(G_GM, 'Chevrolet', y, pt, _chev(us, na, sa, china=cn, other_ap=oa), 'retail', 'derived', 'GM earnings release (8-K), market table by region; US and China Chevrolet added', SEC + acc,
+        scope=('January-September 2026, ' if pt == '9M' else '') + CS, notes=C2 % (us, na, sa, cn, oa) + nt)
+
+# BMW brand only (without MINI and Rolls-Royce)
+BP = 'https://www.press.bmwgroup.com/global/article/detail/'
+BC = 'https://www.best-selling-cars.com/brands/'
+for y, v, conf, src, url, nt in [
+        (2012, 1540085, 'press_release', 'BMW Group 2012 sales release', BP + 'T0135988EN', ''), (2013, 1655138, 'press_release', 'BMW Group 2014 sales release (prior year)', BP + 'T0199942EN', ''),
+        (2014, 1811719, 'press_release', 'BMW Group 2014 sales release', BP + 'T0199942EN', ''), (2015, 1905234, 'press_release', 'BMW Group 2015 sales release', BP + 'T0249765EN', ''),
+        (2016, 2003359, 'press_release', 'BMW Group 2016 sales release', BP + 'T0267084EN', ''), (2017, 2088283, 'press_release', 'BMW Group 2017 annual results release', BP + 'T0279041EN', ''),
+        (2018, 2125026, 'press_release', 'BMW Group 2018 sales release', BP + 'T0289883EN', ''),
+        (2019, 2168516, 'media', 'BMW Group 2019 sales release, reprinted by best-selling-cars.com', BC + '2019-full-year-global-bmw-and-mini-sales-worldwide/', 'as first published; the group total was later restated from 2,520,307 to 2,537,504'),
+        (2020, 2028659, 'media', 'BMW Group 2020 sales release, reprinted by best-selling-cars.com', BC + '2020-full-year-global-bmw-mini-and-rolls-royce-sales-worldwide/', 'published as -7.2% against the restated 2019'),
+        (2021, 2213795, 'press_release', 'BMW Group 2021 sales release', BP + 'T0364013EN', ''),
+        (2022, 2100692, 'media', 'BMW Group 2022 sales release, reprinted by best-selling-cars.com', BC + '2022-full-year-global-bmw-and-mini-brand-worldwide-sales-by-country/', ''),
+        (2023, 2253835, 'press_release', 'BMW Group 2023 sales release', BP + 'T0438999EN', ''),
+        (2024, 2200177, 'media', 'BMW Group 2024 sales release, reprinted by best-selling-cars.com', BC + '2024-full-year-global-bmw-and-mini-worldwide-car-sales/', ''),
+        (2025, 2169761, 'press_release', 'BMW Group 2025 sales release', BP + 'T0454859EN', '')]:
+    add(G_B, 'BMW', y, 'CY', v, 'deliveries', conf, src, url, scope='BMW brand worldwide deliveries, without MINI and Rolls-Royce', notes=nt)
+add(G_B, 'BMW', 2026, '9M', 1483960, 'deliveries', 'press_release', 'BMW Group third-quarter 2026 sales release', BP + 'T0461724EN', scope='January-September 2026, BMW brand worldwide deliveries', notes='-6.4%')
+
+# Mercedes-Benz passenger cars (without vans and smart)
+MI = 'https://media.mercedes-benz.it/'
+MG = 'https://group.mercedes-benz.com/company/news/'
+for y, v, conf, src, url, nt in [
+        (2012, 1320097, 'press_release', 'Daimler 2012 sales release, reprinted by Automotive World', 'https://www.automotiveworld.com/?p=162049', ''),
+        (2013, 1461680, 'press_release', 'Daimler 2013 sales release', MI + 'download/318843/2416971-20140109-mbc-salesreales-2013-eng.docx', ''),
+        (2014, 1650010, 'media', 'Daimler 2014 sales release, reprinted by Autocar Professional', 'https://www.autocarpro.in/news-international/mercedes-benz-posts-sales-history-7320', ''),
+        (2015, 1871511, 'media', 'Daimler 2015 sales release, reprinted by Autocar Professional', 'https://www.autocarpro.in/news-international/mercedes-benz-posts-record-global-sales-2015-10091', ''),
+        (2016, 2083888, 'media', 'Daimler 2016 sales release, reprinted by Autocar Professional', 'https://www.autocarpro.in/news-international/mercedes-benz-sells-vehicles-2016-113-yoy-23194', ''),
+        (2017, 2289344, 'press_release', 'Daimler 2017 sales release', MI + 'mercedes-benz-in-2017-number-1-in-the-premium-segment/', ''),
+        (2018, 2310185, 'press_release', 'Daimler 2018 sales release', MI + 'mercedes-benz-posts-eighth-consecutive-record-year-and-maintains-number-1-position-in-the-premium-segment/', ''),
+        (2019, 2339562, 'press_release', 'Daimler 2019 sales release, table reprinted by best-selling-cars.com', BC + '2019-full-year-global-mercedes-benz-sales-worldwide/', ''),
+        (2020, 2164187, 'press_release', 'Daimler 2020 sales release', 'https://media.mercedes-benz.be/mercedes-2021/', ''),
+        (2021, 2054962, 'press_release', 'Mercedes-Benz 2021 sales release', MG + 'sales-2021.html', ''),
+        (2022, 2043900, 'press_release', 'Mercedes-Benz 2022 sales release', MG + 'sales-2022.html', 'rounded by the company; the 2023 table shows 2,040,700 for 2022'),
+        (2023, 2043800, 'press_release', 'Mercedes-Benz 2023 sales release', MG + 'sales-2023.html', 'rounded by the company'),
+        (2024, 1983400, 'press_release', 'Mercedes-Benz Group sales release 10 Jan 2025', MI + 'download/24df53d9-8466-4835-930f-12f02d6ed572/20250110-mbgroup-pressinformation-sales-2024.docx', 'rounded by the company'),
+        (2025, 1800800, 'press_release', 'Mercedes-Benz Group sales release 12 Jan 2026', MI + 'download/e40ca32d-2bd0-45d5-b8dd-5ee11a0eda77/20260112_mbgroup_pressinformation_sales_2025.pdf', 'rounded by the company')]:
+    add(G_MB, 'Mercedes-Benz', y, 'CY', v, 'retail', conf, src, url, scope='Mercedes-Benz passenger cars worldwide, without vans and smart', notes=nt)
+add(G_MB, 'Mercedes-Benz', 2026, '9M', 1244400, 'retail', 'media', 'Mercedes-Benz third-quarter 2026 sales release, reported by Just Auto', 'https://www.just-auto.com/news/mercedes-benz-car-deliveries-drop-8-percent/',
+    scope='January-September 2026, Mercedes-Benz passenger cars worldwide, without vans', notes='-7%')
+
+# Tesla worldwide deliveries. 10-K figures where the 10-K prints an exact count (slightly above the January release)
+TS = 'https://www.sec.gov/Archives/edgar/data/1318605/'
+for y, v, conf, src, url, nt in [
+        (2012, 2650, 'filing', 'Tesla 2012 Form 10-K', TS + '000119312513096241/', 'Model S, "approximately 2,650"; the few last Roadsters are not in it'),
+        (2013, 22477, 'filing', 'Tesla 2013 Form 10-K', TS + '000119312514069681/', ''),
+        (2014, 31655, 'media', 'Tesla yearly deliveries, reprinted by Tech Times', 'https://www.techtimes.com/articles/269978/20220102/tesla-deliverables-from-2011-to-2021-from-zero-to-936-172.htm', 'the 2014 Form 10-K gives 56,768 cumulative to the end of 2014, which fits within 14 cars'),
+        (2015, 50580, 'media', 'Tesla yearly deliveries, reprinted by Tech Times', 'https://www.techtimes.com/articles/269978/20220102/tesla-deliverables-from-2011-to-2021-from-zero-to-936-172.htm', 'the 2016 Form 10-K says approximately 50,700'),
+        (2016, 76230, 'press_release', 'Tesla Q4 2016 production and deliveries release', 'https://ir.tesla.com/news-releases/news-release-details/tesla-q4-2016-production-and-deliveries', 'approximate in the release'),
+        (2017, 103184, 'filing', 'Tesla 2017 Form 10-K', TS + '000156459018002956/tsla-10k_20171231.htm', '101,420 Model S and X + 1,764 Model 3'),
+        (2018, 245506, 'filing', 'Tesla 2018 Form 10-K', TS + '000156459019003165/tsla-10k_20181231.htm', 'January release: 245,240'),
+        (2019, 367656, 'filing', 'Tesla 2019 Form 10-K', TS + '000156459020004475/tsla-10k_20191231.htm', 'January release: about 367,500'),
+        (2020, 499647, 'filing', 'Tesla 2020 Form 10-K', TS + '000156459021004599/', 'January release: 499,550'),
+        (2021, 936172, 'press_release', 'Tesla Q4 2021 production and deliveries release', 'https://ir.tesla.com/press-release/tesla-q4-2021-vehicle-production-deliveries', ''),
+        (2022, 1313851, 'press_release', 'Tesla Q4 2022 production and deliveries release', '', ''),
+        (2023, 1808581, 'press_release', 'Tesla Q4 2023 production and deliveries release', '', ''), (2024, 1789226, 'press_release', 'Tesla Q4 2024 production and deliveries release', '', ''),
+        (2025, 1636129, 'press_release', 'Tesla Q4 2025 production and deliveries release', '', '')]:
+    add(G_T, 'Tesla', y, 'CY', v, 'deliveries', conf, src, url, scope='Tesla worldwide deliveries', notes=nt)
+add(G_T, 'Tesla', 2026, '9M', 1324681, 'deliveries', 'media', 'Tesla quarterly delivery releases, summed by Electrek', 'https://electrek.co/2026/10/02/tesla-q3-2026-deliveries-486532/', scope='January-September 2026, Tesla worldwide deliveries',
+    notes='358,023 + 480,126 + 486,532; +8.8%')
+
+# Audi, SKODA January-September 2026 (full years already above)
+add(G_V, 'Audi', 2026, '9M', 1042150, 'deliveries', 'press_release', 'Audi first nine months of 2026', 'https://www.audi.com/en/media-releases/challenging-first-nine-months-audi-is-strengthening-its-measures-to-increase-competitiveness-18427',
+    scope='January-September 2026, Audi brand worldwide deliveries', notes='-11.4%')
+add(G_V, 'ŠKODA', 2026, '9M', 812400, 'deliveries', 'press_release', 'Skoda Auto first nine months of 2026', 'https://www.skoda-storyboard.com/en/press-releases/skoda-auto-in-the-first-nine-months-of-2026-strong-results-and-second-best-selling-brand-in-europe/',
+    scope='January-September 2026, worldwide deliveries', notes='+6.1%; rounded to hundreds by the company')
+
+# Renault and Dacia brands, cars + vans. Each year = the figure reprinted as prior year in the next release when there is one
+RM, RA = 'https://media.renaultgroup.com/?p=', 'https://echanges.dila.gouv.fr/OPENDATA/AMF/MKW/'
+RX = 'https://www.newswire.ca/news-releases/groupe-renault-announces-third-consecutive-year-of-sales-growth-565612631.html'
+for y, rn, da, src, url, nt in [
+        (2012, 2124773, 359822, 'Renault world sales results 2012', RM + '76771', ''), (2013, 2131494, 429540, 'Renault world sales results 2013', RM + '85681', ''),
+        (2014, 2119025, 511379, 'Renault world sales results 2015 (prior year)', RX, ''), (2015, 2177959, 550939, 'Renault world sales results 2016 (prior year)', RM + '75619', 'restated; first print Renault 2,170,644, Dacia 550,920'),
+        (2016, 2487309, 584219, 'Renault world sales results 2016', RM + '75619', ''), (2017, 2670982, 655235, 'Renault world sales results 2017', RM + '74803', ''),
+        (2018, 2532602, 700621, 'Renault world sales results 2019 (prior year)', RM + '70810', ''),
+        (2019, 2354291, 735307, 'Renault worldwide sales results 2020 (prior year)', RA + '2021/01/FCMKW110284_20210112.pdf', 'restated; first print Renault 2,357,093, Dacia 736,570'),
+        (2020, 1788545, 520706, 'Renault worldwide sales results 2021 (prior year)', RA + '2022/01/FCMKW119282_20220117.pdf', 'restated; first print Renault 1,787,121, Dacia 520,765'),
+        (2021, 1693609, 537095, 'Renault worldwide sales results 2021', RA + '2022/01/FCMKW119282_20220117.pdf', ''),
+        (2022, 1415263, 574073, 'Renault Group sales results 2023 (prior year)', RA + '2024/01/FCMKW119095_20240117.pdf', 'after the sale of the Russian business in 2022; not checked whether earlier Renault Russia sales are like for like'),
+        (2023, 1548748, 658321, 'Renault Group sales results 2023', RA + '2024/01/FCMKW119095_20240117.pdf', ''),
+        (2024, 1577351, 676340, 'Renault Group sales results 2024', 'https://assets.renaultgroup.com/uploads/2025/01/20250116_Press-Release_Renault-Group_2024-Sales-Results.pdf', ''),
+        (2025, 1628030, 697408, 'Renault Group commercial results 2025', 'https://assets.renaultgroup.com/uploads/2026/01/20260120-Renault-Group-Commercial-Results-2025.pdf', '')]:
+    for b, v in (('Renault', rn), ('Dacia', da)):
+        add(G_R, b, y, 'CY', v, 'sales', 'press_release', src, url, scope=b + ' brand worldwide, cars + light commercial vehicles; without Renault Korea / Samsung, Alpine, Lada', notes=nt)
+for b, v, nt in (('Renault', 1178946, '+1.1%'), ('Dacia', 471007, '-9.7%')):
+    add(G_R, b, 2026, '9M', v, 'sales', 'media', 'Renault Group third-quarter 2026 release, table reprinted by Automobile Propre',
+        'https://www.automobile-propre.com/articles/ventes-de-voitures-renault-resiste-grace-a-lelectrique-dacia-en-difficulte-a-cause-de-lelectrique/', scope='January-September 2026, ' + b + ' brand worldwide, cars + light commercial vehicles', notes=nt)
+
+# Mazda (same figures as manufacturer_fin_report_sales)
+ML, MN = 'https://www.mazda.com/content/dam/mazda/corporate/mazda-com/en/pdf/investors/library/result/', 'https://newsroom.mazda.com/en/publicity/release/'
+for y, v, p in [(2012, 1249000, '2013/pre130206_e'), (2013, 1295000, '2014/pre140205_e'), (2014, 1381000, '2015/pre150204_e'), (2015, 1539000, '2016/pre160204_e'), (2016, 1551000, '2017/pre170202_e'), (2017, 1583000, '2018/pre180207_e'), (2018, 1615000, '2019/pre190206_e')]:
+    add(G_MZ, 'Mazda', y, 'CY', v, 'retail', 'derived', 'Mazda results presentations (fiscal year and nine months)', ML + p + '.pdf', scope='Mazda worldwide retail sales', notes='calendar year rebuilt from fiscal-year and nine-month figures, in thousands')
+for y, v, p in [(2019, 1497823, '2020/202001/200130b'), (2020, 1243005, '2021/202101/210128b'), (2021, 1287548, '2022/202201/220128a'), (2022, 1116107, '2023/202301/230130a'), (2023, 1244613, '2024/202401/240130a'), (2024, 1277578, '2025/202501/250130a'), (2025, 1256215, '2026/202601/260129b')]:
+    add(G_MZ, 'Mazda', y, 'CY', v, 'retail', 'press_release', 'Mazda production and sales release, December', MN + p + '.html', scope='Mazda worldwide retail sales')
+add(G_MZ, 'Mazda', 2026, '9M', 919198, 'retail', 'press_release', 'Mazda production and sales release, September 2026', MN + '2026/202610/261029a.html', scope='January-September 2026, Mazda worldwide retail sales')
+
+# Fiat: years missing above. 2025 full year and 2026 have no published worldwide figure
+for y, v in {2012: 1847996, 2013: 1811628, 2014: 1774334}.items():
+    add(G_S, 'Fiat', y, 'CY', v, 'sales', 'media', 'VERcity brand sales statistics (auto.vercity.ru)', VC % 'fiat', scope='VERcity worldwide compilation, Jan-Dec', notes=VC_NOTE + '. The Fiat plan of 2014 spoke of about 1.5 million for 2013 (narrower scope), so treat 2012-2014 as an order of magnitude')
+add(G_S, 'Fiat', 2020, 'CY', 1150000, 'sales', 'media', 'Fiat Group World (Felipe Munoz), February 2021', 'https://fiatgroupworld.com/2021/02/14/stellantis-sold-6-2-million-vehicles-in-2020-dropping-two-positions-in-the-top-10-global-ranking/',
+    scope='Fiat worldwide, incl. Abarth and Fiat Professional', notes='"1.15 million", -15%; rounded. The same author gives 1.33 million for 2019 (VERcity 1,321,469)')
+# Peugeot: 2025 from the brand's chief executive; nothing worldwide published for 2026 yet
+add(G_S, 'Peugeot', 2025, 'CY', 1080000, 'registrations', 'media', "L'argus, January 2026: figure given by Alain Favey, Peugeot CEO", 'https://www.largus.fr/pros/actualite-automobile/ventes-mondiales-des-constructeurs-en-2025-toyota-confirme-byd-roi-de-l-electrique-tesla-dechante-30045413.html',
+    scope='Peugeot worldwide', notes='"1.08 million", -1.5% on 1.097 million; rounded')
+
+
 if __name__ == '__main__':
     q = lambda s: "'" + str(s).replace("'", "''") + "'"
     vals = []
