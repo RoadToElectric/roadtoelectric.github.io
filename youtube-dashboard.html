@@ -1147,7 +1147,7 @@
       svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + num(g, st < 1 ? 1 : 0) + '</text>';
     }
     var xTicks = [0];
-    if(totalH <= 96){ for(var th = 6; th <= totalH; th += 12) xTicks.push(th); }
+    if(totalH <= 96){ for(var th = 24; th <= totalH; th += 24) xTicks.push(th); }
     else if(totalH <= 240){ for(var th2 = 24; th2 <= totalH; th2 += 24) xTicks.push(th2); }
     else { var stepD = Math.max(2, Math.ceil(totalH / 24 / 7)); for(var td = stepD; td * 24 <= totalH; td += stepD) xTicks.push(td * 24); }
     if(xTicks[xTicks.length - 1] !== totalH) xTicks.push(totalH);
@@ -1188,7 +1188,7 @@
     $('vm-chart-note').textContent = 'Sampled every 6 hours between known Studio checkpoints (blue dots = exact Studio milestones; grey dots = interpolated/estimated). Markers show 24h, 48h, 72h, and Total watch hours.';
     // Right side: INCREMENTAL watch hours and % of total for each slice
     var tblDefs = [
-      ['12h', 0, 12], ['24h', 12, 24], ['2d', 24, 48], ['3d', 48, 72], ['5d', 72, 120],
+      ['24h', 0, 24], ['2d', 24, 48], ['3d', 48, 72], ['5d', 72, 120],
       ['10d', 120, 240], ['15d', 240, 360], ['30d', 360, 720], ['60d', 720, 1440]
     ];
     var thtml = '<thead><tr><th>Window</th><th class="num">Hours added</th><th class="num">% of total</th></tr></thead><tbody>';
