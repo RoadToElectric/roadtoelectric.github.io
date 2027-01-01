@@ -84,14 +84,14 @@
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
   #ea-chart text.vid-lbl, #vt-table .vt-vid.has-vid{ cursor:pointer; }
   #ea-chart text.vid-lbl:hover, #vt-table .vt-vid.has-vid:hover span{ fill:var(--accent); color:var(--accent); text-decoration:underline; }
-  .vm-preview{ width:min(1160px, 94vw); max-height:90vh; overflow:auto; z-index:9999; pointer-events:auto; padding:16px 20px 14px; }
+  .vm-preview{ position:fixed; left:50%; top:50%; transform:translate(-50%, -50%); width:min(1380px, 96vw); max-height:92vh; overflow:auto; z-index:9999; pointer-events:auto; padding:20px 24px 18px; }
   .vm-preview[hidden]{ display:none !important; }
-  .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
-  .vm-title{ margin:0; font-size:15px; font-weight:800; line-height:1.25; }
-  .vm-sub{ margin:3px 0 0; font-size:12px; color:var(--text-muted); }
-  .vm-close{ appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); width:28px; height:28px; border-radius:7px; font-size:18px; line-height:1; cursor:pointer; flex:0 0 auto; }
+  .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .vm-title{ margin:0; font-size:18px; font-weight:800; line-height:1.25; }
+  .vm-sub{ margin:4px 0 0; font-size:13px; color:var(--text-muted); }
+  .vm-close{ appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); width:32px; height:32px; border-radius:8px; font-size:20px; line-height:1; cursor:pointer; flex:0 0 auto; }
   .vm-close:hover{ border-color:var(--accent); color:var(--accent); }
-  .vm-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr); gap:18px; align-items:start; }
+  .vm-grid{ display:grid; grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr); gap:20px; align-items:start; }
   @media (max-width:860px){ .vm-grid{ grid-template-columns:1fr; } }
   .vm-panel{ background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
   .vm-panel h3{ margin:0 0 6px; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
@@ -305,12 +305,12 @@
   </div>
   <div class="vm-grid">
     <div class="vm-panel">
-      <h3>Cumulative views (every 6 hours)</h3>
+      <h3>Cumulative watch hours (every 6 hours)</h3>
       <div id="vm-chart"></div>
       <p class="vm-note" id="vm-chart-note"></p>
     </div>
     <div class="vm-panel">
-      <h3>Views by age</h3>
+      <h3>Incremental watch hours by window</h3>
       <table class="vm-table" id="vm-table"></table>
       <p class="vm-note">~ = estimated between known YouTube Studio checkpoints (or daily totals). — = video has not reached this age yet.</p>
     </div>
@@ -1021,7 +1021,7 @@
   var vmOpenTimer = null, vmCloseTimer = null;
   function closeVidModal(){ clearTimeout(vmOpenTimer); clearTimeout(vmCloseTimer); $('vid-modal').hidden = true; }
   function buildVidSeries(v){
-    var e = v.early || {}, totV = Number(v.views || 0), dl = v.daily || {};
+    var e = v.early || {}, totV = Number(v.hours || 0), dl = v.daily || {};
     var pubMs = new Date(v.published + 'T12:00:00').getTime();
     var refIso = rows.length ? rows[rows.length - 1].day : v.published;
     var dlDays = Object.keys(dl).sort();
@@ -1030,20 +1030,20 @@
     var ageH = Math.max(24, ageDays * 24);
     var anchors = [{ h:0, v:0, real:true }];
     var addA = function(h, val, real){ if(val != null && isFinite(val)) anchors.push({ h:h, v:Number(val), real:!!real }); };
-    if(e.h12) addA(12, e.h12[0], true);
-    if(e.d1) addA(24, e.d1[0], true);
-    if(e.d2) addA(48, e.d2[0], true);
-    if(e.d3) addA(72, e.d3[0], true);
-    if(e.d5) addA(120, e.d5[0], true);
-    if(e.d10) addA(240, e.d10[0], true);
-    if(e.d15) addA(360, e.d15[0], true);
-    if(e.d30) addA(720, e.d30[0], true);
-    if(e.d60) addA(1440, e.d60[0], true);
+    if(e.h12) addA(12, e.h12[1], true);
+    if(e.d1) addA(24, e.d1[1], true);
+    if(e.d2) addA(48, e.d2[1], true);
+    if(e.d3) addA(72, e.d3[1], true);
+    if(e.d5) addA(120, e.d5[1], true);
+    if(e.d10) addA(240, e.d10[1], true);
+    if(e.d15) addA(360, e.d15[1], true);
+    if(e.d30) addA(720, e.d30[1], true);
+    if(e.d60) addA(1440, e.d60[1], true);
     // Use daily cumulative only for day marks missing from early (e.g., 3d / 60d)
     var cumByDay = {};
     var runV = 0;
     dlDays.forEach(function(dk){
-      runV += Number((dl[dk] || [])[0] || 0);
+      runV += Number((dl[dk] || [])[1] || 0);
       var dd = Math.round((new Date(dk + 'T12:00:00').getTime() - pubMs) / 864e5) + 1;
       if(dd >= 1) cumByDay[dd] = runV;
     });
@@ -1082,21 +1082,21 @@
     if(pts[pts.length - 1].h < totalH) pts.push({ h:totalH, v:finalV, real:true });
     return { pts:pts, totalH:totalH, finalV:finalV, interpAt:interpAt };
   }
-  function openVidModal(v, anchorEl){
+  function openVidModal(v){
     if(!v) return;
     var s = buildVidSeries(v), totalH = s.totalH, finalV = s.finalV, pts = s.pts;
     var fl = flagOf(v.title), flHtml = fl ? '<img src="https://flagcdn.com/w20/' + fl + '.png" alt="" style="width:22px;height:15px;border-radius:2px;margin-right:8px;vertical-align:-2px">' : '';
     var esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
     $('vm-title').innerHTML = flHtml + esc(v.title);
-    $('vm-sub').textContent = 'Published ' + dayName(v.published) + ', ' + v.published.slice(0, 4) + ' · ' + num(finalV, 0) + ' views · ' + num(v.hours || 0, 1) + ' watch hours · age ≈ ' + Math.round(totalH / 24) + ' days';
+    $('vm-sub').textContent = 'Published ' + dayName(v.published) + ', ' + v.published.slice(0, 4) + ' · ' + num(finalV, 1) + ' watch hours · ' + num(v.views || 0, 0) + ' views · age ≈ ' + Math.round(totalH / 24) + ' days';
     // Left side: 6-hour line chart with markers at 24h, 48h, 72h, Total
-    var W = 680, H = 350, L = 58, R = 64, T = 30, B = 38, w = W - L - R, h = H - T - B;
+    var W = 760, H = 400, L = 58, R = 74, T = 32, B = 38, w = W - L - R, h = H - T - B;
     var st = step(Math.max(finalV, 1)), top = Math.ceil(Math.max(finalV, 1) / st) * st;
     var x = function(hh){ return L + hh / Math.max(totalH, 6) * w; };
     var y = function(val){ return T + h - val / top * h; };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="6-hour cumulative views">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="6-hour cumulative watch hours">';
     for(var g = 0; g <= top + st / 2; g += st){
-      svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + num(g, 0) + '</text>';
+      svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + num(g, st < 1 ? 1 : 0) + '</text>';
     }
     var xTicks = [0];
     if(totalH <= 96){ for(var th = 6; th <= totalH; th += 12) xTicks.push(th); }
@@ -1113,7 +1113,7 @@
     svg += '<polygon fill="var(--accent)" fill-opacity=".12" points="' + areaPts + '"/>';
     svg += '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + linePts + '"/>';
     pts.forEach(function(p){
-      svg += '<circle cx="' + x(p.h).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.real ? '3' : '2') + '" fill="' + (p.real ? 'var(--accent)' : '#94a3b8') + '"><title>' + xLab(p.h) + ' (' + p.h + 'h): ' + num(p.v, 0) + ' views' + (p.real ? '' : ' (est.)') + '</title></circle>';
+      svg += '<circle cx="' + x(p.h).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.real ? '3' : '2') + '" fill="' + (p.real ? 'var(--accent)' : '#94a3b8') + '"><title>' + xLab(p.h) + ' (' + p.h + 'h): ' + num(p.v, 1) + ' h' + (p.real ? '' : ' (est.)') + '</title></circle>';
     });
     var marks = [
       { h:24, label:'24h', col:'#0a7fd1', dy:-12 },
@@ -1133,40 +1133,32 @@
       ly = Math.max(T + 10, Math.min(T + h - 6, ly));
       usedMarks.push({ x:mx, y:ly });
       svg += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="5" fill="' + mk.col + '" stroke="var(--surface)" stroke-width="1.5"/>';
-      svg += '<text class="vl" style="fill:' + mk.col + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">' + mk.label + ': ' + num(mp.v, 0) + '</text>';
+      svg += '<text class="vl" style="fill:' + mk.col + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">' + mk.label + ': ' + num(mp.v, 1) + 'h</text>';
     });
     svg += '</svg>';
     $('vm-chart').innerHTML = svg;
-    $('vm-chart-note').textContent = 'Sampled every 6 hours between known Studio checkpoints (blue dots = exact Studio milestones; grey dots = interpolated/estimated). Markers show 24h, 48h, 72h, and Total.';
-    // Right side: table for 12h, 24h, 2d, 3d, 5d, 10d, 15d, 30d, 60d, total
+    $('vm-chart-note').textContent = 'Sampled every 6 hours between known Studio checkpoints (blue dots = exact Studio milestones; grey dots = interpolated/estimated). Markers show 24h, 48h, 72h, and Total watch hours.';
+    // Right side: INCREMENTAL watch hours and % of total for each slice
     var tblDefs = [
-      ['12h', 12], ['24h', 24], ['2d', 48], ['3d', 72], ['5d', 120],
-      ['10d', 240], ['15d', 360], ['30d', 720], ['60d', 1440]
+      ['12h', 0, 12], ['24h', 12, 24], ['2d', 24, 48], ['3d', 48, 72], ['5d', 72, 120],
+      ['10d', 120, 240], ['15d', 240, 360], ['30d', 360, 720], ['60d', 720, 1440]
     ];
-    var thtml = '<thead><tr><th>Window</th><th class="num">Views</th><th class="num">% of total</th></tr></thead><tbody>';
+    var thtml = '<thead><tr><th>Window</th><th class="num">Hours added</th><th class="num">% of total</th></tr></thead><tbody>';
     tblDefs.forEach(function(def){
-      var pt = s.interpAt(def[1]);
-      if(!pt){
+      var p0 = s.interpAt(def[1]), p1 = s.interpAt(def[2]);
+      if(!p0 || !p1){
         thtml += '<tr><td>' + def[0] + '</td><td class="num">—</td><td class="num">—</td></tr>';
         return;
       }
-      var pct = finalV > 0 ? pt.v / finalV * 100 : 0;
-      var pre = pt.real ? '' : '~';
-      thtml += '<tr' + (pt.real ? '' : ' class="vm-est"') + '><td>' + def[0] + '</td><td class="num">' + pre + num(pt.v, 0) + '</td><td class="num">' + pre + num(pct, 1) + '%</td></tr>';
+      var inc = Math.max(0, p1.v - p0.v);
+      var pct = finalV > 0 ? inc / finalV * 100 : 0;
+      var exact = p0.real && p1.real;
+      var pre = exact ? '' : '~';
+      thtml += '<tr' + (exact ? '' : ' class="vm-est"') + '><td>' + def[0] + '</td><td class="num">' + pre + num(inc, 1) + '</td><td class="num">' + pre + num(pct, 1) + '%</td></tr>';
     });
-    thtml += '<tr class="vm-tot"><td>Total</td><td class="num">' + num(finalV, 0) + '</td><td class="num">100.0%</td></tr></tbody>';
+    thtml += '<tr class="vm-tot"><td>Total</td><td class="num">' + num(finalV, 1) + '</td><td class="num">100.0%</td></tr></tbody>';
     $('vm-table').innerHTML = thtml;
-    var modal = $('vid-modal');
-    modal.hidden = false;
-    if(anchorEl){
-      var rect = anchorEl.getBoundingClientRect();
-      var mw = modal.offsetWidth || 1160, mh = modal.offsetHeight || 460;
-      var left = Math.max(8, Math.min(rect.right + 12, window.innerWidth - mw - 8));
-      var top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - mh - 8));
-      if(rect.bottom + 8 + mh > window.innerHeight && rect.top - mh - 8 >= 8) top = rect.top - mh - 8;
-      modal.style.left = left + 'px';
-      modal.style.top = top + 'px';
-    }
+    $('vid-modal').hidden = false;
   }
   $('ea-chart').addEventListener('pointerover', function(e){
     var el = e.target.closest('text.vid-lbl');
@@ -1221,7 +1213,7 @@
   function initCompareSelection(){
     if(vcInit || !vids.length) return;
     vcInit = true;
-    var byViews = vids.slice().sort(function(a, b){ return Number(b.views || 0) - Number(a.views || 0); }).slice(0, 3);
+    var byViews = vids.slice().sort(function(a, b){ return Number(b.hours || 0) - Number(a.hours || 0); }).slice(0, 3);
     var byDate = vids.slice().sort(function(a, b){ return b.published.localeCompare(a.published); }).slice(0, 2);
     var seen = {};
     byViews.concat(byDate).forEach(function(v){
@@ -1269,11 +1261,11 @@
       return { k:k, v:v, col:col, pts:pts, reached:pts.length > 0, endVal:endVal };
     });
     var legItems = lines.map(function(ln){
-      var lbl = shortTitle(ln.v.title) + ' (' + dayName(ln.v.published) + ') — ' + (ln.reached ? (isRel ? '+' : '') + num(ln.endVal, 0) : 'not yet old enough');
+      var lbl = shortTitle(ln.v.title) + ' (' + dayName(ln.v.published) + ') — ' + (ln.reached ? (isRel ? '+' : '') + num(ln.endVal, 1) + 'h' : 'not yet old enough');
       return [ln.k, ln.col, esc(lbl)];
     });
     var vis = lines.filter(function(ln){ return ln.reached && !legOff.vc[ln.k]; });
-    $('vc-note').textContent = vcSel.length + ' / 10 videos selected · ' + (isRel ? 'views gained inside ' + wc.label + ' (each video starts at 0 at the start of the window so early and long-tail growth compare fairly).' : 'cumulative views sampled every 6 hours.') + ' Click chips above to add/remove videos, or legend pills to hide/show lines.';
+    $('vc-note').textContent = vcSel.length + ' / 10 videos selected · ' + (isRel ? 'watch hours gained inside ' + wc.label + ' (each video starts at 0 at the start of the window so early and long-tail growth compare fairly).' : 'cumulative watch hours sampled every 6 hours.') + ' Click chips above to add/remove videos, or legend pills to hide/show lines.';
     if(!vis.length){
       $('vc-chart').innerHTML = '<p class="st-note" style="padding:18px 0">' + (vcSel.length ? 'None of the visible selected videos have reached ' + wc.label + ' yet.' : 'Select up to 10 videos above to compare.') + '</p>';
       renderLeg('vc-leg', 'vc', legItems, drawCompare);
@@ -1294,7 +1286,7 @@
     };
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Video comparison line chart">';
     for(var g = 0; g <= top + st / 2; g += st){
-      svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + (isRel ? '+' : '') + num(g, 0) + '</text>';
+      svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + (isRel ? '+' : '') + num(g, st < 1 ? 1 : 0) + 'h</text>';
     }
     var nTicks = 8;
     for(var ti = 0; ti <= nTicks; ti++){
@@ -1309,10 +1301,10 @@
       var stride = Math.max(1, Math.floor(ln.pts.length / 40));
       ln.pts.forEach(function(p, pi){
         if(pi !== 0 && pi !== ln.pts.length - 1 && pi % stride !== 0 && !p.real) return;
-        svg += '<circle cx="' + x(p.h).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (pi === ln.pts.length - 1 ? '3.5' : '2') + '" fill="' + ln.col + '"><title>' + esc(ln.v.title) + ' · ' + xLab(p.h) + ': ' + (isRel ? '+' : '') + num(p.v, 0) + ' views' + (p.real ? '' : ' (est.)') + '</title></circle>';
+        svg += '<circle cx="' + x(p.h).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (pi === ln.pts.length - 1 ? '3.5' : '2') + '" fill="' + ln.col + '"><title>' + esc(ln.v.title) + ' · ' + xLab(p.h) + ': ' + (isRel ? '+' : '') + num(p.v, 1) + ' h' + (p.real ? '' : ' (est.)') + '</title></circle>';
       });
       var lastP = ln.pts[ln.pts.length - 1];
-      endLabels.push({ x:x(lastP.h) + 6, y:y(lastP.v), text:shortTitle(ln.v.title) + ' (' + (isRel ? '+' : '') + num(ln.endVal, 0) + ')', col:ln.col });
+      endLabels.push({ x:x(lastP.h) + 6, y:y(lastP.v), text:shortTitle(ln.v.title) + ' (' + (isRel ? '+' : '') + num(ln.endVal, 1) + 'h)', col:ln.col });
     });
     // De-overlap end-of-line labels vertically
     endLabels.sort(function(a, b){ return a.y - b.y; });
@@ -1333,7 +1325,7 @@
     var b = e.target.closest('[data-q]'); if(!b) return;
     var q = b.dataset.q;
     if(q === 'clear') vcSel = [];
-    else if(q === 'top5') vcSel = vids.slice().sort(function(a, b){ return Number(b.views || 0) - Number(a.views || 0); }).slice(0, 5).map(vKey);
+    else if(q === 'top5') vcSel = vids.slice().sort(function(a, b){ return Number(b.hours || 0) - Number(a.hours || 0); }).slice(0, 5).map(vKey);
     else if(q === 'new5') vcSel = vids.slice().sort(function(a, b){ return b.published.localeCompare(a.published); }).slice(0, 5).map(vKey);
     legOff.vc = {};
     drawCompare();
