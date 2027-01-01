@@ -1193,16 +1193,19 @@
     ];
     var thtml = '<thead><tr><th>Window</th><th class="num">Hours added</th><th class="num">% of total</th></tr></thead><tbody>';
     tblDefs.forEach(function(def){
-      var p0 = s.interpAt(def[1]), p1 = s.interpAt(def[2]);
-      if(!p0 || !p1){
+      var p0 = s.interpAt(def[1]);
+      if(!p0 || totalH <= def[1]){
         thtml += '<tr><td>' + def[0] + '</td><td class="num">—</td><td class="num">—</td></tr>';
         return;
       }
+      var inProg = totalH < def[2];
+      var p1 = inProg ? { h:totalH, v:finalV, real:true } : s.interpAt(def[2]);
       var inc = Math.max(0, p1.v - p0.v);
       var pct = finalV > 0 ? inc / finalV * 100 : 0;
-      var exact = p0.real && p1.real;
-      var pre = exact ? '' : '~';
-      thtml += '<tr' + (exact ? '' : ' class="vm-est"') + '><td>' + def[0] + '</td><td class="num">' + pre + num(inc, 1) + '</td><td class="num">' + pre + num(pct, 1) + '%</td></tr>';
+      var exact = p0.real && p1.real && !inProg;
+      var pre = (p0.real && p1.real) ? '' : '~';
+      var lbl = def[0] + (inProg ? ' <small style="color:var(--text-muted);font-weight:600">(in progress)</small>' : '');
+      thtml += '<tr' + (exact ? '' : ' class="vm-est"') + '><td>' + lbl + '</td><td class="num">' + pre + num(inc, 1) + '</td><td class="num">' + pre + num(pct, 1) + '%</td></tr>';
     });
     thtml += '<tr class="vm-tot"><td>Total</td><td class="num">' + num(finalV, 1) + '</td><td class="num">100.0%</td></tr></tbody>';
     $('vm-table').innerHTML = thtml;
