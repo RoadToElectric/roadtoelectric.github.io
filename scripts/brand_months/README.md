@@ -110,3 +110,4 @@ Denmark by make: March, April, September and October are missing in 2024 and 202
 
 ## Tesla 2024
 `tesla_2024.py` builds `tesla_2024.json` (455 rows with sources, plus the countries that only have a year figure) for the Supabase table `tesla_sales_country_month`. Run `build.py Tesla` first. Denmark by make, 2024: the harvest months mix first-published and revised year-to-date totals; `tesla_2024.py` holds the corrected Tesla months.
+`tesla_2025.py` does the same for January-October 2025 (375 rows). `tesla_asset_history.py` puts both years in `assets/tesla-monthly-data.js`; run it after any change of those months in the table.

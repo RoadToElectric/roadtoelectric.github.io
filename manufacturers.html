@@ -1006,6 +1006,7 @@ function buildMfrSelect(){
   if(kind !== 'model' && groupMode === 'brand') Object.keys(BRAND_X).forEach(b => {       // brands gathered month by month: listed in the months that have no brand table
     if(period.type === 'month' && !tot.has(b)){ const u = scopedC().reduce((t, c) => t + (((BRAND_X[b].months[c] || {})[period.ym] || [0])[0]), 0); if(u) tot.set(b, u); }
   });
+  if(kind !== 'model' && period.type === 'month'){ const k = groupMode === 'brand' ? 'Tesla' : 'Tesla, Inc.'; if(!tot.has(k)){ const u = scopedC().reduce((t, c) => t + (((TESLA_X.months[c] || {})[period.ym] || [0])[0]), 0); if(u) tot.set(k, u); } }      // the same for Tesla (2024 and 2025 months)
   const names = [...tot.entries()].filter(([, v]) => v > 0).map(([k]) => k).sort((a, b) => a.localeCompare(b, 'en', { sensitivity:'base' }));
   if(kind === 'brand'){ if(mfr && !tot.has(mfr)) mfr = ''; if(mfr2 && !tot.has(mfr2)) mfr2 = ''; }
   window.__topBrands = [...tot.entries()].filter(([k, v]) => !isOtherName(k) && v > 0).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => k);
