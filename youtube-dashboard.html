@@ -603,7 +603,7 @@
     $('ag-chart').innerHTML = o + '</svg>';
     renderLeg('ag-leg', 'ag', AGE.map(function(a, i){ return ['age_' + i, a[1], a[0]]; }), drawAge);
   }
-  var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK', 'Thailand', 'Poland', 'Austria', 'Vietnam', 'Czechia', 'Indonesia'];
+  var CTRY = ['South Korea', 'Netherlands', 'Switzerland', 'Denmark', 'Germany', 'Australia', 'Uruguay', 'Ethiopia', 'Finland', 'Norway', 'France', 'Sweden', 'Turkey', 'Brazil', 'Mexico', 'Canada', 'Japan', 'China', 'India', 'Italy', 'Spain', 'USA', 'UK', 'Thailand', 'Poland', 'Austria', 'Vietnam', 'Czechia', 'Indonesia', 'Colombia'];
   function subjectOf(t){
     // about trucks worldwide, although the title names China
     if(/China's new heavy trucks/i.test(t)) return 'World Trucks';
@@ -616,7 +616,7 @@
     }
     return best || 'Other';
   }
-  var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb', 'Thailand':'th', 'Poland':'pl', 'Austria':'at', 'Vietnam':'vn', 'Czechia':'cz', 'Indonesia':'id' };
+  var ISO = { 'South Korea':'kr', 'Netherlands':'nl', 'Switzerland':'ch', 'Denmark':'dk', 'Germany':'de', 'Australia':'au', 'Uruguay':'uy', 'Ethiopia':'et', 'Finland':'fi', 'Norway':'no', 'France':'fr', 'Sweden':'se', 'Turkey':'tr', 'Brazil':'br', 'Mexico':'mx', 'Canada':'ca', 'Japan':'jp', 'China':'cn', 'India':'in', 'Italy':'it', 'Spain':'es', 'USA':'us', 'UK':'gb', 'Thailand':'th', 'Poland':'pl', 'Austria':'at', 'Vietnam':'vn', 'Czechia':'cz', 'Indonesia':'id', 'Colombia':'co' };
   function flagOf(t){ var sj = subjectOf(t); return ISO[sj] || (/^Europe/i.test(t) ? 'eu' : ''); }
   function shortTitle(t){
     var sj = subjectOf(t), tr = /truck|vans?\b/i.test(t);
