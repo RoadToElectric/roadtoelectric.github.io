@@ -8,6 +8,10 @@ Supabase table `brand_sales_country_month` (all months, with source, address, ba
    every country in that file is copied automatically.
 2. `py scripts/brand_months/update.py --apply`, then commit `assets/brand-monthly-data.js`.
 
+Trap (1 January 2027): the harvest file `Israel__mot.json` holds a PARTIAL December 2026 (read on 28 December). As soon as one country has
+December in the site file, `update.py` copies that partial month. Read Israel December again in full before running `update.py --apply`;
+the Netherlands December 2026 rows are already in Supabase.
+
 ## A new brand
 1. `py scripts/brand_months/build.py Honda`: prints months found per country and the years that do not add up.
 2. Find what is missing, save it with `hv.save(country, tag, source, url, basis, {month: {brand: units}})`.
