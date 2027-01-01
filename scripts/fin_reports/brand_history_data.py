@@ -380,6 +380,123 @@ for b, (slugs, yrs) in VC_CY.items():
 for b, u in VC_H1_2025.items():
     add(G_S, b, 2025, 'H1', u, 'sales', 'media', 'VERcity brand sales statistics (auto.vercity.ru)', VC % VC_CY[b][0][0], scope='VERcity worldwide compilation, January-June 2025' + (' (Opel + Vauxhall pages added)' if len(VC_CY[b][0]) > 1 else ''), notes=VC_NOTE)
 
+# =====================================================================================================================
+# HYUNDAI, KIA, HONDA, NISSAN, SUZUKI, FORD worldwide 2012-2025 + January-September 2026 (added 2027-01-01, Frank's gap list). 2026 stops in September for every brand so that
+# the partial years compare; January-November is in the notes where the company publishes it. Refresh: read the December releases in January-February, replace the 9M row by a CY row.
+def _many(group, brand, data, basis, conf, src, url, scope, notes=''):
+    for y, v in data.items():
+        add(group, brand, y, 'CY', v, basis, conf, src, url, scope=scope, notes=notes)
+
+
+# Hyundai: KRX disclosure "December YYYY Sales Results" (YTD table). Each year = the figure reprinted as prior year in the NEXT December's disclosure when there is one
+HMC = 'https://www.hyundai.com/worldwide/en/company/ir/notices/view-0000000%d-en-10-1-'
+B_H, SC_H = 'Hyundai (incl. Genesis)', 'worldwide, Hyundai + Genesis: Korea domestic + overseas wholesale'
+for y, (v, nid, nt) in {
+        2012: (4401946, 253, 'prior-year column of the December 2013 disclosure'),
+        2013: (4732533, 239, 'restated; first print 4,721,156'),
+        2014: (4963535, 223, 'restated; first print 4,963,456'),
+        2015: (4964831, 206, 'restated; first print 4,964,837'),
+        2016: (4815542, 183, 'restated without CKD kits; first print 4,860,049. 2016-2018 exclude CKD kits, so 2015 to 2016 is not like for like'),
+        2017: (4506275, 160, 'excludes CKD kits; first print 4,504,825'),
+        2018: (4589199, 135, 'excludes CKD kits; first print 4,586,775'),
+        2019: (4425528, 112, 'restated including CKD kits; first print 4,422,644 without them'),
+        2020: (3743514, 112, 'includes CKD kits'),
+        2021: (3890726, 70, 'restated, includes CKD kits'),
+        2022: (3944579, 70, 'includes CKD kits'),
+        2023: (4216898, 299, 'prior-year column of the December 2024 disclosure'),
+        2024: (4141791, 299, '')}.items():
+    add('Hyundai Motor Group', B_H, y, 'CY', v, 'wholesale', 'filing', 'Hyundai Motor "December Sales Results" disclosure to the Korea Exchange', HMC % nid, scope=SC_H, notes=nt)
+add('Hyundai Motor Group', B_H, 2025, 'CY', 4138389, 'wholesale', 'press_release', 'Hyundai Motor 2025 annual and Q4 business results', 'https://www.hyundaimotorgroup.com/en/news/hyundai-motor-announces-2025-annual-and-q4-business-results', scope=SC_H)
+add('Hyundai Motor Group', B_H, 2026, '9M', 2886763, 'wholesale', 'filing', 'Hyundai Motor "September 2026 Sales Results" disclosure', HMC % 377, scope='January-September 2026, ' + SC_H, notes='January-November 2026: 3,550,829 (-6.8%), notice 385')
+
+# Kia: two company series. 2012-2016 = factory shipments incl. overseas plants; 2017 on = wholesale
+KIR = 'https://worldwide.kia.com/en/company/ir/archive/ir-library'
+KN = 'https://www.kianewscenter.com/news/'
+K_S = 'worldwide, Kia: shipments from Korean and overseas plants'
+K_W = 'worldwide, Kia: Korea domestic + overseas wholesale'
+JA13 = 'https://www.just-auto.com/news/south-korea-top-five-sold-8-61m-vehicles-in-2013/'
+K15 = KN + 'kia-motors-posts-0.3--rise-in-2015-global-sales/s/e578391e-6783-4ce8-bd4a-d6c0103fcd1e'
+K21 = KN + 'kia-announces-2021-global-sales-and-2022-targets/s/40a35bff-212b-47ee-9de6-322e881eb141'
+K23 = KN + 'kia-announces-2023--fourth-quarter-business-results/s/6eb3080e-9367-41e0-9bc6-39577f239234'
+for y, (v, basis, conf, src, url, sc, nt) in {
+        2012: (2720735, 'shipments', 'media', 'Just Auto, January 2014, company figures', JA13, K_S, 'Kia IR prints 2,720 thousand ex-factory; retail 2,710,017'),
+        2013: (2827321, 'shipments', 'media', 'Just Auto, January 2014, company figures', JA13, K_S, 'sum of the Kia IR workbooks = 2,827,305; retail 2,746,643'),
+        2014: (3041685, 'shipments', 'press_release', 'Kia 2015 global sales release (shipment basis, prior year)', K15, K_S, ''),
+        2015: (3050908, 'shipments', 'press_release', 'Kia 2015 global sales release (shipment basis)', K15, K_S, 'retail 2,916,118'),
+        2016: (3018000, 'shipments', 'company_data', 'Kia 2016 and 2017 business results presentations (ex-factory sales, thousands)', KIR, K_S, 'thousands only; wholesale 2,980 thousand; the January 2017 release gives 3,007,976 on the retail basis'),
+        2017: (2743000, 'wholesale', 'company_data', 'Kia 2017 business results presentation (wholesale, thousands)', KIR, K_W, 'thousands only. SERIES CHANGE: 2016 on the same basis = 2,980 thousand, so the 2017 fall is 8.0%, not 9.1%'),
+        2018: (2812200, 'wholesale', 'press_release', 'Kia 2018 global sales release', KN + 'kia-motors-posts-2.4--increase-in-2018-global-sales/s/a45dcd25-eae4-43e6-8747-7eb89a1b2c43', K_W, 'reprinted as 2,812,293 a year later'),
+        2019: (2770693, 'wholesale', 'media', 'Asia Business Daily, 2 January 2020, Kia disclosure', 'https://www.asiae.co.kr/en/article/2020010215483701951', K_W, 'fourth-quarter results print 2,772,076'),
+        2020: (2606832, 'wholesale', 'press_release', 'Kia 2021 global sales release (prior year)', K21, K_W, ''),
+        2021: (2777056, 'wholesale', 'press_release', 'Kia 2021 global sales release', K21, K_W, ''),
+        2022: (2901797, 'wholesale', 'press_release', 'Kia 2023 fourth-quarter results (prior year)', K23, K_W, ''),
+        2023: (3087384, 'wholesale', 'press_release', 'Kia 2023 fourth-quarter results', K23, K_W, 'the January 2024 sales release says 3,085,771'),
+        2024: (3089457, 'wholesale', 'media', 'Just Auto / Kia release', 'https://just-auto.com/news/kia-vehicle-sales-in-2024', K_W, ''),
+        2025: (3135873, 'wholesale', 'press_release', 'Kia 2025 annual results', 'https://worldwide.kia.com/en/newsroom/view/?id=161055', K_W, 'the January 2026 sales release says 3,135,803')}.items():
+    add('Hyundai Motor Group', 'Kia', y, 'CY', v, basis, conf, src, url, scope=sc, notes=nt)
+add('Hyundai Motor Group', 'Kia', 2026, '9M', 1630988 + 846764, 'wholesale', 'derived', 'Kia June 2026 release (first half 1,630,988) + third quarter 846,764', 'https://www.hyundaimotorgroup.com/en/news/kia-announces-june-2026-global-sales-results',
+    scope='January-September 2026, ' + K_W, notes='press prints "about 2.48 million, +4.4%"; January-November 2026: 3,048,973 (+5.2%)')
+
+# Honda: 2019 on = Honda's own calendar-year worldwide retail table; 2012-2018 = Honda Group unit sales, calendar year rebuilt from fiscal quarters
+HX = 'https://global.honda/en/investors/financial_data/monthly.html'
+_many('Honda Motor Co.', 'Honda (incl. Acura)', {2019: 5178434, 2020: 4460284, 2021: 4489874, 2022: 3778236, 2023: 3989812, 2024: 3809137, 2025: 3521850}, 'retail', 'company_data',
+      'Honda monthly production, sales and exports workbook (November 2026), worldwide auto retail sales', HX, 'worldwide retail, Honda + Acura incl. China joint ventures')
+add('Honda Motor Co.', 'Honda (incl. Acura)', 2026, '9M', 2491308, 'retail', 'company_data', 'Honda monthly production, sales and exports workbook (November 2026)', HX,
+    scope='January-September 2026, worldwide retail, Honda + Acura incl. China joint ventures', notes='January-November 2026: 2,989,069 (-6.9% on the same months of 2025)')
+H_FY = {2011: 3108, 2012: 4014, 2013: 4323, 2014: 4367, 2015: 4743, 2016: 5028, 2017: 5199}                                     # fiscal year (starts in April), Honda Group unit sales, thousands
+H_9M = {2011: 2149, 2012: 2981, 2013: 3128, 2014: 3298, 2015: 3514, 2016: 3743, 2017: 3903, 2018: 3959}                          # April-December
+for y in range(2012, 2019):
+    apr_dec = 3160 if y == 2014 else H_9M[y]                                                                                     # 2014: first print, same definition as FY2013
+    add('Honda Motor Co.', 'Honda (incl. Acura)', y, 'CY', (H_FY[y - 1] - H_9M[y - 1] + apr_dec) * 1000, 'derived', 'derived', 'Honda third-quarter results releases: fiscal year minus April-December, plus April-December of the next fiscal year', 'https://global.honda/en/investors/library/financialresult.html',
+        scope='worldwide Honda Group automobile unit sales (factory side, incl. joint ventures)', notes='thousands; not the retail series used from 2019 (same method gives 5,173 thousand for 2019, retail 5,178)')
+
+# Nissan: retail, calendar year
+NR = 'https://global.nissannews.com/en/releases/'
+NB, NS = 'Nissan (incl. Infiniti, Datsun)', 'worldwide retail, Nissan + Infiniti + Datsun, incl. China'
+for y, (v, rel) in {2012: (4940133, '130128-01-e'), 2013: (5102979, '140129-01-e'), 2014: (5310064, '150128-01-e'), 2015: (5421804, '160127-01-e'), 2016: (5559902, '170130-01-e'),
+                    2022: (3225632, 'nissan-production-sales-exports-dec-2023'), 2023: (3374374, 'nissan-production-sales-exports-dec-2024'), 2024: (3348692, 'nissan-production-sales-exports-dec-2025'),
+                    2025: (3202137, 'nissan-production-sales-exports-dec-2025')}.items():
+    add('Nissan Motor Corporation', NB, y, 'CY', v, 'retail', 'press_release', 'Nissan production, sales and exports release, calendar year', NR + rel, scope=NS)
+N_FY = {2016: 5642383, 2017: 5790252, 2018: 5522548, 2019: 4791595, 2020: 4198807}
+N_9M = {2016: 4119930, 2017: 4293825, 2018: 4157256, 2019: 3810915, 2020: 3048504, 2021: 2914711}
+for y in range(2017, 2022):
+    add('Nissan Motor Corporation', NB, y, 'CY', N_FY[y - 1] - N_9M[y - 1] + N_9M[y], 'derived', 'derived', 'Nissan_Sales monthly PDFs: fiscal year minus April-December, plus April-December of the next fiscal year', 'https://www.nissan-global.com/EN/IR/',
+        scope=NS, notes='releases of these years print percentages only; the same method gives 3,225,552 for 2022, printed 3,225,632')
+add('Nissan Motor Corporation', NB, 2026, '9M', 2393338 - 210803, 'retail', 'derived', 'Nissan October 2026 release: January-October 2,393,338 minus October 210,803', NR + 'nissan-production-sales-exports-oct-2026',
+    scope='January-September 2026, ' + NS, notes='January-November 2026: 2,607,016 (-11.0%)')
+
+# Suzuki: company workbook (calendar years from 2015). No calendar-year world total published for 2012-2014 -> fiscal years instead (April-March)
+SZ = 'https://www.globalsuzuki.com/ir/library/data/excel/'
+SB, SS = 'Suzuki (incl. Maruti Suzuki)', 'worldwide automobile sales, Suzuki + Maruti Suzuki'
+add('Suzuki Motor Corporation', SB, 2015, 'CY', 2875670, 'sales', 'company_data', 'Suzuki production, sales and export workbook 2015-2024', SZ + 'data_15-24.xlsx', scope=SS)
+_many('Suzuki Motor Corporation', SB, {2016: 2864108, 2017: 3161881, 2018: 3335351, 2019: 3006895, 2020: 2448011, 2021: 2763975, 2022: 2968240, 2023: 3073122, 2024: 3248844, 2025: 3295013}, 'sales', 'company_data',
+      'Suzuki production, sales and export workbook 2016-2025', SZ + 'data_16-25.xlsx', SS)
+add('Suzuki Motor Corporation', SB, 2026, '9M', 2726404, 'sales', 'company_data', 'Suzuki production, sales and export workbook 2026', SZ + 'data_latest.xlsx', scope='January-September 2026, ' + SS, notes='January-November 2026: 3,388,512 (+13.1%)')
+for y, v, rel in [(2012, 2660364, '2013/0424'), (2013, 2710888, '2014/0423'), (2014, 2867191, '2015/0423')]:
+    add('Suzuki Motor Corporation', SB, y, 'FY', v, 'sales', 'press_release', 'Suzuki fiscal-year production and sales release', f'https://www.globalsuzuki.com/globalnews/{rel}.html', scope=SS, notes='preliminary overseas part; fiscal year, no calendar-year world total published')
+
+# Ford: company wholesales, thousands (Ford + Lincoln, incl. vehicles sold in China by unconsolidated affiliates). No worldwide split between Ford and Lincoln is published
+FS = 'worldwide company wholesales, Ford + Lincoln, incl. China unconsolidated affiliates, medium and heavy trucks'
+F20 = 'https://www.sec.gov/Archives/edgar/data/37996/000003799621000012/f-20201231.htm'
+F22 = 'https://d18rn0p25nwr6d.cloudfront.net/CIK-0000037996/b57765e8-f164-43d9-a47b-d48a3e7c5c41.pdf'
+F25 = 'https://s205.q4cdn.com/882619693/files/doc_financials/2025/q4/Ford-Q4-2025-Earnings-Press-Release.pdf'
+for y, (v, conf, src, url) in {
+        2012: (5668, 'filing', 'Ford 2014 Form 10-K', ''), 2013: (6330, 'filing', 'Ford 2014 Form 10-K', ''), 2014: (6323, 'filing', 'Ford 2014 Form 10-K', ''),
+        2015: (6635, 'filing', 'Ford 2017 Form 10-K', ''), 2016: (6651, 'filing', 'Ford 2017 Form 10-K', ''), 2017: (6607, 'filing', 'Ford 2017 Form 10-K', ''),
+        2018: (5982, 'filing', 'Ford 2020 Form 10-K', F20), 2019: (5386, 'filing', 'Ford 2020 Form 10-K', F20), 2020: (4187, 'filing', 'Ford 2020 Form 10-K', F20),
+        2021: (3942, 'filing', 'Ford 2022 Form 10-K', F22), 2022: (4231, 'filing', 'Ford 2022 Form 10-K', F22),
+        2023: (4413, 'media', 'MarkLines summary of the Ford 2023 results', 'https://www.marklines.com/en/news/303069'),
+        2024: (4470, 'press_release', 'Ford Q4 2025 earnings release (prior year)', F25), 2025: (4395, 'press_release', 'Ford Q4 2025 earnings release', F25)}.items():
+    add('Ford Motor Company', 'Ford (incl. Lincoln)', y, 'CY', v * 1000, 'wholesale', conf, src, url, scope=FS, notes='published in thousands')
+add('Ford Motor Company', 'Ford (incl. Lincoln)', 2026, '9M', 3023000, 'wholesale', 'filing', 'Ford third-quarter 2026 earnings release (8-K)', 'https://www.sec.gov/Archives/edgar/data/37996/000003799626000190/exhibit99tooctober282026.htm',
+    scope='January-September 2026, ' + FS, notes='-9%; = Ford Blue 1,880 + Model e 97 + Pro 1,046 in the 10-Q')
+
+# Volkswagen January-September 2026
+V9 = 'https://www.volkswagen-group.com/en/press-releases/volkswagen-group-delivers-6-million-vehicles-through-september-around-40-percent-of-the-order-book-in-europe-are-all-electric-models-20737'
+for b, v, nt in [('Volkswagen Passenger Cars', 3014000, '-13.7% on 3,492,600'), ('Volkswagen Commercial Vehicles', 286100, '+2.8% on 278,200')]:
+    add(G_V, b, 2026, '9M', v, 'deliveries', 'press_release', 'Volkswagen Group deliveries, first nine months of 2026', V9, scope='January-September 2026, worldwide deliveries', notes=nt + '; rounded to hundreds by the company')
+
+
 if __name__ == '__main__':
     q = lambda s: "'" + str(s).replace("'", "''") + "'"
     vals = []
