@@ -84,7 +84,8 @@
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
   #ea-chart text.vid-lbl, #vt-table .vt-vid.has-vid{ cursor:pointer; }
   #ea-chart text.vid-lbl:hover, #vt-table .vt-vid.has-vid:hover span{ fill:var(--accent); color:var(--accent); text-decoration:underline; }
-  .vm-preview{ position:fixed; left:50%; top:50%; transform:translate(-50%, -50%); width:min(1380px, 96vw); max-height:92vh; overflow:auto; z-index:9999; pointer-events:auto; padding:20px 24px 18px; }
+  .vm-preview{ position:fixed; left:auto; right:24px; top:50%; transform:translateY(-50%); width:min(1120px, calc(100vw - 440px)); max-height:92vh; overflow:auto; z-index:9999; pointer-events:auto; padding:20px 24px 18px; }
+  @media (max-width:1100px){ .vm-preview{ left:50%; right:auto; transform:translate(-50%, -50%); width:min(96vw, 1040px); } }
   .vm-preview[hidden]{ display:none !important; }
   .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
   .vm-title{ margin:0; font-size:18px; font-weight:800; line-height:1.25; }
@@ -742,7 +743,16 @@
     if(/clean power|renewable/i.test(t)) return 'Energy: Clean Power';
     if(/electricity|gasoline/i.test(t)) return 'Energy: Power';
     if(/lost decade/i.test(t)) return 'Lost Decade';
-    if(sj === 'Regions') return tr ? 'Regions: Trucks' : 'Regions: Cars';
+    if(sj === 'Regions'){
+      var reg = /^Europe|^The battle for #1 in Europe/i.test(t) ? 'Europe'
+        : /^Asia/i.test(t) ? 'Asia'
+        : /^Latin America/i.test(t) ? 'Latin America'
+        : /^Americas|^America\b/i.test(t) ? 'America'
+        : /^Africa/i.test(t) ? 'Africa'
+        : /^Middle East/i.test(t) ? 'Middle East'
+        : 'Regions';
+      return reg + ': ' + (tr ? 'Trucks' : 'Cars');
+    }
     return t.length > 26 ? t.slice(0, 25) + '…' : t;
   }
   // viewer countries as read from Studio (early.geo); names for the rows
