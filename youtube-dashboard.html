@@ -82,8 +82,8 @@
   #vt-table .vt-vid{ display:flex; align-items:center; gap:6px; min-width:220px; }
   #vt-table .vt-vid img{ width:20px; height:14px; flex:0 0 auto; border-radius:2px; }
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
-  #ea-chart text.vid-lbl{ cursor:pointer; }
-  #ea-chart text.vid-lbl:hover{ fill:var(--accent); text-decoration:underline; }
+  #ea-chart text.vid-lbl, #vt-table .vt-vid.has-vid{ cursor:pointer; }
+  #ea-chart text.vid-lbl:hover, #vt-table .vt-vid.has-vid:hover span{ fill:var(--accent); color:var(--accent); text-decoration:underline; }
   .vm-preview{ width:min(1160px, 94vw); max-height:90vh; overflow:auto; z-index:9999; pointer-events:auto; padding:16px 20px 14px; }
   .vm-preview[hidden]{ display:none !important; }
   .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
@@ -960,13 +960,14 @@
       var arr = vcol === c[0] ? (vdir > 0 ? ' ▲' : ' ▼') : '';
       return '<th' + (cls ? ' class="' + cls.trim() + '"' : '') + ' data-col="' + c[0] + '">' + c[1] + arr + '</th>';
     }).join('') + '</tr></thead>';
-    var body = list.map(function(r){
+    var body = list.map(function(r, i){
       var fl = r.flag ? '<img src="https://flagcdn.com/w20/' + r.flag + '.png" alt="">' : '';
       var dt = subj ? r.date : dayName(r.date);
-      var ttl = '<div class="vt-vid" title="' + esc(r.title) + '">' + fl + '<span>' + esc(r.dispTitle) + '</span></div>';
+      var ttl = '<div class="vt-vid' + (!subj && r.v ? ' has-vid" data-vti="' + i + '"' : '"') + ' title="' + esc(r.title) + '">' + fl + '<span>' + esc(r.dispTitle) + '</span></div>';
       if(!r.reached) return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td colspan="11" style="color:var(--text-muted);font-style:italic">not yet ' + names[vh] + ' old</td></tr>';
       return '<tr><td>' + dt + '</td><td>' + ttl + '</td><td class="num">' + num(r.hours, 1) + '</td><td class="num">' + num(r.views, 0) + '</td><td class="num">' + dash(r.vph, 1) + '</td><td class="num">' + dash(r.subPct, 1, '%') + '</td><td class="num">' + dash(r.day3Pct, 1, '%') + '</td><td class="num">' + dash(r.ctr, 1, '%') + '</td><td class="num">' + dash(r.impressions, 0) + '</td><td class="num">' + dash(r.occPct, 1, '%') + '</td><td class="num">' + dash(r.likes, 0) + '</td><td class="num">' + dash(r.subs, 0) + '</td><td class="num">' + dash(r.comments, 0) + '</td></tr>';
     }).join('');
+    window._vtVids = !subj ? list.map(function(r){ return r.v; }) : null;
     $('vt-table').innerHTML = head + '<tbody>' + body + '</tbody>';
   }
   $('rv-toggle').addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; rmetric = b.dataset.m; try{ localStorage.setItem('rte-yt-rmetric', rmetric); }catch(e2){} drawRel(); });
@@ -1146,10 +1147,24 @@
     if(e.relatedTarget && $('vid-modal').contains(e.relatedTarget)) return;
     vmCloseTimer = setTimeout(closeVidModal, 120);
   });
+  $('vt-table').addEventListener('pointerover', function(e){
+    var el = e.target.closest('.vt-vid.has-vid');
+    if(!el || !window._vtVids) return;
+    var vi = Number(el.getAttribute('data-vti')), v = window._vtVids[vi];
+    if(!v) return;
+    clearTimeout(vmCloseTimer);
+    openVidModal(v, el);
+  });
+  $('vt-table').addEventListener('pointerout', function(e){
+    var el = e.target.closest('.vt-vid.has-vid');
+    if(!el) return;
+    if(e.relatedTarget && ($('vid-modal').contains(e.relatedTarget) || el.contains(e.relatedTarget))) return;
+    vmCloseTimer = setTimeout(closeVidModal, 120);
+  });
   $('vid-modal').addEventListener('pointerenter', function(){ clearTimeout(vmCloseTimer); });
   $('vid-modal').addEventListener('pointerleave', function(){ vmCloseTimer = setTimeout(closeVidModal, 120); });
   document.addEventListener('click', function(e){
-    if(!$('vid-modal').hidden && !$('vid-modal').contains(e.target) && !e.target.closest('text.vid-lbl')) closeVidModal();
+    if(!$('vid-modal').hidden && !$('vid-modal').contains(e.target) && !e.target.closest('text.vid-lbl, .vt-vid.has-vid')) closeVidModal();
   });
   $('vm-close').addEventListener('click', closeVidModal);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('vid-modal').hidden) closeVidModal(); });
