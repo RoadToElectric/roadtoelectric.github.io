@@ -84,26 +84,26 @@
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
   #ea-chart text.vid-lbl{ cursor:pointer; }
   #ea-chart text.vid-lbl:hover{ fill:var(--accent); text-decoration:underline; }
-  .vm-back{ position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:18px; z-index:9999; }
-  .vm-box{ width:min(1180px, 95vw); max-height:92vh; overflow:auto; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:16px; box-shadow:0 24px 64px rgba(0,0,0,.35); padding:20px 22px 22px; }
-  .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
-  .vm-title{ margin:0; font-size:18px; font-weight:800; line-height:1.25; }
-  .vm-sub{ margin:4px 0 0; font-size:12.5px; color:var(--text-muted); }
-  .vm-close{ appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); width:32px; height:32px; border-radius:8px; font-size:20px; line-height:1; cursor:pointer; flex:0 0 auto; }
+  .vm-preview{ width:min(1160px, 94vw); max-height:90vh; overflow:auto; z-index:9999; pointer-events:auto; padding:16px 20px 14px; }
+  .vm-preview[hidden]{ display:none !important; }
+  .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; }
+  .vm-title{ margin:0; font-size:15px; font-weight:800; line-height:1.25; }
+  .vm-sub{ margin:3px 0 0; font-size:12px; color:var(--text-muted); }
+  .vm-close{ appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); width:28px; height:28px; border-radius:7px; font-size:18px; line-height:1; cursor:pointer; flex:0 0 auto; }
   .vm-close:hover{ border-color:var(--accent); color:var(--accent); }
   .vm-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr); gap:18px; align-items:start; }
   @media (max-width:860px){ .vm-grid{ grid-template-columns:1fr; } }
-  .vm-panel{ background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px; }
-  .vm-panel h3{ margin:0 0 8px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
+  .vm-panel{ background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+  .vm-panel h3{ margin:0 0 6px; font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
   #vm-chart svg{ display:block; width:100%; height:auto; }
   #vm-chart text{ fill:var(--text-muted); font-size:11px; }
   #vm-chart text.vl{ fill:var(--text); font-weight:800; font-size:11.5px; }
   #vm-chart .gl{ stroke:var(--border); }
-  .vm-note{ margin:8px 0 0; font-size:11.5px; color:var(--text-muted); line-height:1.4; }
-  .vm-table{ width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
-  .vm-table th{ text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:6px 8px; border-bottom:1px solid var(--border); }
+  .vm-note{ margin:6px 0 0; font-size:11px; color:var(--text-muted); line-height:1.4; }
+  .vm-table{ width:100%; border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; }
+  .vm-table th{ text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:5px 8px; border-bottom:1px solid var(--border); }
   .vm-table th.num, .vm-table td.num{ text-align:right; }
-  .vm-table td{ padding:6px 8px; border-bottom:1px solid var(--border); }
+  .vm-table td{ padding:5px 8px; border-bottom:1px solid var(--border); }
   .vm-table tr.vm-tot td{ font-weight:800; border-bottom:none; border-top:2px solid var(--border); }
   .vm-table tr.vm-est td.num{ color:var(--text-muted); }
 </style>
@@ -260,26 +260,24 @@
     </div>
   </div>
 </main>
-<div class="vm-back" id="vid-modal" hidden>
-  <div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title">
-    <div class="vm-head">
-      <div>
-        <h2 class="vm-title" id="vm-title"></h2>
-        <p class="vm-sub" id="vm-sub"></p>
-      </div>
-      <button type="button" class="vm-close" id="vm-close" aria-label="Close">×</button>
+<div class="mfr-sales-preview elec-share-preview vm-preview" id="vid-modal" role="dialog" aria-labelledby="vm-title" hidden>
+  <div class="vm-head">
+    <div>
+      <h2 class="vm-title" id="vm-title"></h2>
+      <p class="vm-sub" id="vm-sub"></p>
     </div>
-    <div class="vm-grid">
-      <div class="vm-panel">
-        <h3>Cumulative views (every 6 hours)</h3>
-        <div id="vm-chart"></div>
-        <p class="vm-note" id="vm-chart-note"></p>
-      </div>
-      <div class="vm-panel">
-        <h3>Views by age</h3>
-        <table class="vm-table" id="vm-table"></table>
-        <p class="vm-note">~ = estimated between known YouTube Studio checkpoints (or daily totals). — = video has not reached this age yet.</p>
-      </div>
+    <button type="button" class="vm-close" id="vm-close" aria-label="Close">×</button>
+  </div>
+  <div class="vm-grid">
+    <div class="vm-panel">
+      <h3>Cumulative views (every 6 hours)</h3>
+      <div id="vm-chart"></div>
+      <p class="vm-note" id="vm-chart-note"></p>
+    </div>
+    <div class="vm-panel">
+      <h3>Views by age</h3>
+      <table class="vm-table" id="vm-table"></table>
+      <p class="vm-note">~ = estimated between known YouTube Studio checkpoints (or daily totals). — = video has not reached this age yet.</p>
     </div>
   </div>
 </div>
@@ -1048,7 +1046,7 @@
     if(pts[pts.length - 1].h < totalH) pts.push({ h:totalH, v:finalV, real:true });
     return { pts:pts, totalH:totalH, finalV:finalV, interpAt:interpAt };
   }
-  function openVidModal(v){
+  function openVidModal(v, anchorEl){
     if(!v) return;
     var s = buildVidSeries(v), totalH = s.totalH, finalV = s.finalV, pts = s.pts;
     var fl = flagOf(v.title), flHtml = fl ? '<img src="https://flagcdn.com/w20/' + fl + '.png" alt="" style="width:22px;height:15px;border-radius:2px;margin-right:8px;vertical-align:-2px">' : '';
@@ -1122,26 +1120,37 @@
     });
     thtml += '<tr class="vm-tot"><td>Total</td><td class="num">' + num(finalV, 0) + '</td><td class="num">100.0%</td></tr></tbody>';
     $('vm-table').innerHTML = thtml;
-    $('vid-modal').hidden = false;
+    var modal = $('vid-modal');
+    modal.hidden = false;
+    if(anchorEl){
+      var rect = anchorEl.getBoundingClientRect();
+      var mw = modal.offsetWidth || 1160, mh = modal.offsetHeight || 460;
+      var left = Math.max(8, Math.min(rect.right + 12, window.innerWidth - mw - 8));
+      var top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - mh - 8));
+      if(rect.bottom + 8 + mh > window.innerHeight && rect.top - mh - 8 >= 8) top = rect.top - mh - 8;
+      modal.style.left = left + 'px';
+      modal.style.top = top + 'px';
+    }
   }
-  $('ea-chart').addEventListener('mouseover', function(e){
+  $('ea-chart').addEventListener('pointerover', function(e){
     var el = e.target.closest('text.vid-lbl');
     if(!el || !window._eaVids) return;
     var vi = Number(el.getAttribute('data-vi')), v = window._eaVids[vi];
     if(!v) return;
     clearTimeout(vmCloseTimer);
-    clearTimeout(vmOpenTimer);
-    vmOpenTimer = setTimeout(function(){ openVidModal(v); }, 120);
+    openVidModal(v, el);
   });
-  $('ea-chart').addEventListener('mouseout', function(e){
+  $('ea-chart').addEventListener('pointerout', function(e){
     var el = e.target.closest('text.vid-lbl');
     if(!el) return;
-    clearTimeout(vmOpenTimer);
-    vmCloseTimer = setTimeout(function(){ closeVidModal(); }, 220);
+    if(e.relatedTarget && $('vid-modal').contains(e.relatedTarget)) return;
+    vmCloseTimer = setTimeout(closeVidModal, 120);
   });
-  $('vid-modal').addEventListener('mouseenter', function(){ clearTimeout(vmCloseTimer); });
-  $('vid-modal').addEventListener('mouseleave', function(){ vmCloseTimer = setTimeout(function(){ closeVidModal(); }, 180); });
-  $('vid-modal').addEventListener('click', function(e){ if(e.target === $('vid-modal')) closeVidModal(); });
+  $('vid-modal').addEventListener('pointerenter', function(){ clearTimeout(vmCloseTimer); });
+  $('vid-modal').addEventListener('pointerleave', function(){ vmCloseTimer = setTimeout(closeVidModal, 120); });
+  document.addEventListener('click', function(e){
+    if(!$('vid-modal').hidden && !$('vid-modal').contains(e.target) && !e.target.closest('text.vid-lbl')) closeVidModal();
+  });
   $('vm-close').addEventListener('click', closeVidModal);
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('vid-modal').hidden) closeVidModal(); });
 
