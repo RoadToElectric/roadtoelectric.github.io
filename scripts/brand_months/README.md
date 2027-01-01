@@ -107,3 +107,6 @@ Run `py scripts/brand_months/scan.py Brand` before `--apply`: it lists months fa
 Peru August to November 2022 (rows of Kia, Nissan and Changan swapped), Chile August to October 2023 (truck table read
 instead of the car table), Spain January 2021 (Kia SUVs missing) and Denmark February 2024 (three months in one).
 Denmark by make: March, April, September and October are missing in 2024 and 2025, and February 2024.
+
+## Tesla 2024
+`tesla_2024.py` builds `tesla_2024.json` (455 rows with sources, plus the countries that only have a year figure) for the Supabase table `tesla_sales_country_month`. Run `build.py Tesla` first. Denmark by make, 2024: the harvest months mix first-published and revised year-to-date totals; `tesla_2024.py` holds the corrected Tesla months.
