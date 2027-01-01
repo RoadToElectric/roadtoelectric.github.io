@@ -82,6 +82,30 @@
   #vt-table .vt-vid{ display:flex; align-items:center; gap:6px; min-width:220px; }
   #vt-table .vt-vid img{ width:20px; height:14px; flex:0 0 auto; border-radius:2px; }
   .yt-leg i{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; }
+  #ea-chart text.vid-lbl{ cursor:pointer; }
+  #ea-chart text.vid-lbl:hover{ fill:var(--accent); text-decoration:underline; }
+  .vm-back{ position:fixed; inset:0; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:18px; z-index:9999; }
+  .vm-box{ width:min(1180px, 95vw); max-height:92vh; overflow:auto; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:16px; box-shadow:0 24px 64px rgba(0,0,0,.35); padding:20px 22px 22px; }
+  .vm-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:14px; }
+  .vm-title{ margin:0; font-size:18px; font-weight:800; line-height:1.25; }
+  .vm-sub{ margin:4px 0 0; font-size:12.5px; color:var(--text-muted); }
+  .vm-close{ appearance:none; border:1px solid var(--border); background:var(--bg); color:var(--text); width:32px; height:32px; border-radius:8px; font-size:20px; line-height:1; cursor:pointer; flex:0 0 auto; }
+  .vm-close:hover{ border-color:var(--accent); color:var(--accent); }
+  .vm-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr); gap:18px; align-items:start; }
+  @media (max-width:860px){ .vm-grid{ grid-template-columns:1fr; } }
+  .vm-panel{ background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:14px; }
+  .vm-panel h3{ margin:0 0 8px; font-size:13px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
+  #vm-chart svg{ display:block; width:100%; height:auto; }
+  #vm-chart text{ fill:var(--text-muted); font-size:11px; }
+  #vm-chart text.vl{ fill:var(--text); font-weight:800; font-size:11.5px; }
+  #vm-chart .gl{ stroke:var(--border); }
+  .vm-note{ margin:8px 0 0; font-size:11.5px; color:var(--text-muted); line-height:1.4; }
+  .vm-table{ width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+  .vm-table th{ text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:6px 8px; border-bottom:1px solid var(--border); }
+  .vm-table th.num, .vm-table td.num{ text-align:right; }
+  .vm-table td{ padding:6px 8px; border-bottom:1px solid var(--border); }
+  .vm-table tr.vm-tot td{ font-weight:800; border-bottom:none; border-top:2px solid var(--border); }
+  .vm-table tr.vm-est td.num{ color:var(--text-muted); }
 </style>
 </head>
 <body>
@@ -236,6 +260,29 @@
     </div>
   </div>
 </main>
+<div class="vm-back" id="vid-modal" hidden>
+  <div class="vm-box" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+    <div class="vm-head">
+      <div>
+        <h2 class="vm-title" id="vm-title"></h2>
+        <p class="vm-sub" id="vm-sub"></p>
+      </div>
+      <button type="button" class="vm-close" id="vm-close" aria-label="Close">×</button>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-panel">
+        <h3>Cumulative views (every 6 hours)</h3>
+        <div id="vm-chart"></div>
+        <p class="vm-note" id="vm-chart-note"></p>
+      </div>
+      <div class="vm-panel">
+        <h3>Views by age</h3>
+        <table class="vm-table" id="vm-table"></table>
+        <p class="vm-note">~ = estimated between known YouTube Studio checkpoints (or daily totals). — = video has not reached this age yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 (function(){
   'use strict';
@@ -696,7 +743,7 @@
       if(geo) nm = r.name;
       else if(subj) nm = r.name + ' · ' + r.n + ' video' + (r.n > 1 ? 's' : '');
       else nm = dayName(r.v.published) + ' · ' + shortTitle(r.v.title);
-      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj || geo ? ' style="font-weight:800"' : '') + '>' + esc(nm) + '<title>' + esc(subj || geo ? r.titles.join('\n') : r.v.title) + '</title></text>';
+      o += '<text x="' + (L - 8) + '" y="' + (y + rowH / 2 + 4) + '" text-anchor="end"' + (subj || geo ? ' style="font-weight:800"' : ' class="vid-lbl" data-vi="' + i + '"') + '>' + esc(nm) + '<title>' + esc(subj || geo ? r.titles.join('\n') : r.v.title + ' (hover to open 6h detail)') + '</title></text>';
       if(fl) o += '<image class="fg" href="https://flagcdn.com/w20/' + fl + '.png" x="8" y="' + (y + rowH / 2 - 7) + '" width="20" height="14"/>';
       if(!r.reached){ o += '<text x="' + (L + 6) + '" y="' + (y + rowH / 2 + 4) + '" font-style="italic">not yet ' + names[eh] + ' old</text>'; return; }
       var acc = 0;
@@ -704,6 +751,7 @@
       o += '<text class="vl" x="' + (x(acc) + 6) + '" y="' + (y + rowH / 2 + 4) + '">' + num(acc, d) + '</text>';
     });
     $('ea-chart').innerHTML = o + '</svg>';
+    window._eaVids = (!subj && !geo) ? list.map(function(r){ return r.v; }) : null;
     Array.prototype.forEach.call(document.querySelectorAll('#ea-chart .fg'), function(im){ try{ var bb = im.previousElementSibling.getBBox(); im.setAttribute('x', Math.max(bb.x - 26, 2)); }catch(e){} });
     renderLeg('ea-leg', 'ea', (last ? KEYS : KEYS.slice(0, hi + 1)).map(function(k){ return [k[0], k[2], k[1]]; }), drawEarly);
   }
@@ -934,6 +982,169 @@
   $('go').addEventListener('click', go);
   $('key').addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
   $('st-lock').addEventListener('click', function(){ $('key').value = ''; lockUI(); });
+
+  // Video detail modal on hover over Y-axis video names in #ea-chart
+  var vmOpenTimer = null, vmCloseTimer = null;
+  function closeVidModal(){ clearTimeout(vmOpenTimer); clearTimeout(vmCloseTimer); $('vid-modal').hidden = true; }
+  function buildVidSeries(v){
+    var e = v.early || {}, totV = Number(v.views || 0), dl = v.daily || {};
+    var pubMs = new Date(v.published + 'T12:00:00').getTime();
+    var refIso = rows.length ? rows[rows.length - 1].day : v.published;
+    var dlDays = Object.keys(dl).sort();
+    var lastIso = dlDays.length && dlDays[dlDays.length - 1] > refIso ? dlDays[dlDays.length - 1] : refIso;
+    var ageDays = Math.max(1, Math.round((new Date(lastIso + 'T12:00:00').getTime() - pubMs) / 864e5));
+    var ageH = Math.max(24, ageDays * 24);
+    var anchors = [{ h:0, v:0, real:true }];
+    var addA = function(h, val, real){ if(val != null && isFinite(val)) anchors.push({ h:h, v:Number(val), real:!!real }); };
+    if(e.h12) addA(12, e.h12[0], true);
+    if(e.d1) addA(24, e.d1[0], true);
+    if(e.d2) addA(48, e.d2[0], true);
+    if(e.d3) addA(72, e.d3[0], true);
+    if(e.d5) addA(120, e.d5[0], true);
+    if(e.d10) addA(240, e.d10[0], true);
+    if(e.d15) addA(360, e.d15[0], true);
+    if(e.d30) addA(720, e.d30[0], true);
+    if(e.d60) addA(1440, e.d60[0], true);
+    // Use daily cumulative only for day marks missing from early (e.g., 3d / 60d)
+    var cumByDay = {};
+    var runV = 0;
+    dlDays.forEach(function(dk){
+      runV += Number((dl[dk] || [])[0] || 0);
+      var dd = Math.round((new Date(dk + 'T12:00:00').getTime() - pubMs) / 864e5) + 1;
+      if(dd >= 1) cumByDay[dd] = runV;
+    });
+    if(!e.d3 && cumByDay[3] != null && ageH >= 72) addA(72, cumByDay[3], false);
+    if(!e.d60 && cumByDay[60] != null && ageH >= 1440) addA(1440, cumByDay[60], false);
+    var maxAnchorH = anchors.reduce(function(m, a){ return Math.max(m, a.h); }, 0);
+    var totalH = Math.max(ageH, maxAnchorH);
+    var maxAnchorV = anchors.reduce(function(m, a){ return Math.max(m, a.v); }, 0);
+    var finalV = Math.max(totV, maxAnchorV);
+    anchors.push({ h:totalH, v:finalV, real:true });
+    // Sort and enforce monotone cumulative values (keep real over est on tie)
+    anchors.sort(function(a, b){ return a.h - b.h || (b.real ? 1 : 0) - (a.real ? 1 : 0); });
+    var clean = [];
+    anchors.forEach(function(a){
+      var last = clean[clean.length - 1];
+      if(last && last.h === a.h){ if(!last.real && a.real) clean[clean.length - 1] = a; return; }
+      var val = last ? Math.max(last.v, a.v) : a.v;
+      clean.push({ h:a.h, v:val, real:a.real });
+    });
+    var exactMap = {};
+    clean.forEach(function(a){ exactMap[a.h] = a; });
+    var interpAt = function(hh){
+      if(hh > totalH) return null;
+      if(exactMap[hh]) return { h:hh, v:exactMap[hh].v, real:exactMap[hh].real };
+      for(var i = 0; i < clean.length - 1; i++){
+        var a = clean[i], b = clean[i + 1];
+        if(hh >= a.h && hh <= b.h){
+          var t = b.h === a.h ? 0 : (hh - a.h) / (b.h - a.h);
+          return { h:hh, v:a.v + (b.v - a.v) * t, real:false };
+        }
+      }
+      return { h:hh, v:finalV, real:false };
+    };
+    var pts = [];
+    for(var hh = 0; hh <= totalH; hh += 6) pts.push(interpAt(hh));
+    if(pts[pts.length - 1].h < totalH) pts.push({ h:totalH, v:finalV, real:true });
+    return { pts:pts, totalH:totalH, finalV:finalV, interpAt:interpAt };
+  }
+  function openVidModal(v){
+    if(!v) return;
+    var s = buildVidSeries(v), totalH = s.totalH, finalV = s.finalV, pts = s.pts;
+    var fl = flagOf(v.title), flHtml = fl ? '<img src="https://flagcdn.com/w20/' + fl + '.png" alt="" style="width:22px;height:15px;border-radius:2px;margin-right:8px;vertical-align:-2px">' : '';
+    var esc = function(t){ return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+    $('vm-title').innerHTML = flHtml + esc(v.title);
+    $('vm-sub').textContent = 'Published ' + dayName(v.published) + ', ' + v.published.slice(0, 4) + ' · ' + num(finalV, 0) + ' views · ' + num(v.hours || 0, 1) + ' watch hours · age ≈ ' + Math.round(totalH / 24) + ' days';
+    // Left side: 6-hour line chart with markers at 24h, 48h, 72h, Total
+    var W = 680, H = 350, L = 58, R = 64, T = 30, B = 38, w = W - L - R, h = H - T - B;
+    var st = step(Math.max(finalV, 1)), top = Math.ceil(Math.max(finalV, 1) / st) * st;
+    var x = function(hh){ return L + hh / Math.max(totalH, 6) * w; };
+    var y = function(val){ return T + h - val / top * h; };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="6-hour cumulative views">';
+    for(var g = 0; g <= top + st / 2; g += st){
+      svg += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + y(g) + '" y2="' + y(g) + '"/><text x="' + (L - 8) + '" y="' + (y(g) + 4) + '" text-anchor="end">' + num(g, 0) + '</text>';
+    }
+    var xTicks = [0];
+    if(totalH <= 96){ for(var th = 6; th <= totalH; th += 12) xTicks.push(th); }
+    else if(totalH <= 240){ for(var th2 = 24; th2 <= totalH; th2 += 24) xTicks.push(th2); }
+    else { var stepD = Math.max(2, Math.ceil(totalH / 24 / 7)); for(var td = stepD; td * 24 <= totalH; td += stepD) xTicks.push(td * 24); }
+    if(xTicks[xTicks.length - 1] !== totalH) xTicks.push(totalH);
+    var xLab = function(hh){ return hh === 0 ? '0h' : hh < 96 ? hh + 'h' : Math.round(hh / 24) + 'd'; };
+    xTicks.forEach(function(hh){
+      svg += '<line class="gl" x1="' + x(hh) + '" x2="' + x(hh) + '" y1="' + T + '" y2="' + (T + h) + '" stroke-dasharray="2 3" opacity=".5"/>';
+      svg += '<text x="' + x(hh) + '" y="' + (H - 12) + '" text-anchor="middle">' + xLab(hh) + '</text>';
+    });
+    var linePts = pts.map(function(p){ return x(p.h).toFixed(1) + ',' + y(p.v).toFixed(1); }).join(' ');
+    var areaPts = x(0).toFixed(1) + ',' + (T + h).toFixed(1) + ' ' + linePts + ' ' + x(totalH).toFixed(1) + ',' + (T + h).toFixed(1);
+    svg += '<polygon fill="var(--accent)" fill-opacity=".12" points="' + areaPts + '"/>';
+    svg += '<polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="' + linePts + '"/>';
+    pts.forEach(function(p){
+      svg += '<circle cx="' + x(p.h).toFixed(1) + '" cy="' + y(p.v).toFixed(1) + '" r="' + (p.real ? '3' : '2') + '" fill="' + (p.real ? 'var(--accent)' : '#94a3b8') + '"><title>' + xLab(p.h) + ' (' + p.h + 'h): ' + num(p.v, 0) + ' views' + (p.real ? '' : ' (est.)') + '</title></circle>';
+    });
+    var marks = [
+      { h:24, label:'24h', col:'#0a7fd1', dy:-12 },
+      { h:48, label:'48h', col:'#2a9d5c', dy:18 },
+      { h:72, label:'72h', col:'#8e44ad', dy:-12 },
+      { h:totalH, label:'Total', col:'#e8710a', dy:-10 }
+    ];
+    var usedMarks = [];
+    marks.forEach(function(mk){
+      if(mk.h > totalH) return;
+      if(mk.label !== 'Total' && totalH - mk.h < 6) return;
+      var mp = s.interpAt(mk.h); if(!mp) return;
+      var mx = x(mp.h), my = y(mp.v), anchor = mk.label === 'Total' ? 'end' : 'middle', lx = mk.label === 'Total' ? mx - 4 : mx;
+      var ly = Math.max(T + 10, Math.min(T + h - 6, my + mk.dy));
+      // Avoid vertical label collisions with previous marker
+      usedMarks.forEach(function(prev){ if(Math.abs(mx - prev.x) < 42 && Math.abs(ly - prev.y) < 15) ly = my + (mk.dy < 0 ? 18 : -12); });
+      ly = Math.max(T + 10, Math.min(T + h - 6, ly));
+      usedMarks.push({ x:mx, y:ly });
+      svg += '<circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="5" fill="' + mk.col + '" stroke="var(--surface)" stroke-width="1.5"/>';
+      svg += '<text class="vl" style="fill:' + mk.col + '" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '">' + mk.label + ': ' + num(mp.v, 0) + '</text>';
+    });
+    svg += '</svg>';
+    $('vm-chart').innerHTML = svg;
+    $('vm-chart-note').textContent = 'Sampled every 6 hours between known Studio checkpoints (blue dots = exact Studio milestones; grey dots = interpolated/estimated). Markers show 24h, 48h, 72h, and Total.';
+    // Right side: table for 12h, 24h, 2d, 3d, 5d, 10d, 15d, 30d, 60d, total
+    var tblDefs = [
+      ['12h', 12], ['24h', 24], ['2d', 48], ['3d', 72], ['5d', 120],
+      ['10d', 240], ['15d', 360], ['30d', 720], ['60d', 1440]
+    ];
+    var thtml = '<thead><tr><th>Window</th><th class="num">Views</th><th class="num">% of total</th></tr></thead><tbody>';
+    tblDefs.forEach(function(def){
+      var pt = s.interpAt(def[1]);
+      if(!pt){
+        thtml += '<tr><td>' + def[0] + '</td><td class="num">—</td><td class="num">—</td></tr>';
+        return;
+      }
+      var pct = finalV > 0 ? pt.v / finalV * 100 : 0;
+      var pre = pt.real ? '' : '~';
+      thtml += '<tr' + (pt.real ? '' : ' class="vm-est"') + '><td>' + def[0] + '</td><td class="num">' + pre + num(pt.v, 0) + '</td><td class="num">' + pre + num(pct, 1) + '%</td></tr>';
+    });
+    thtml += '<tr class="vm-tot"><td>Total</td><td class="num">' + num(finalV, 0) + '</td><td class="num">100.0%</td></tr></tbody>';
+    $('vm-table').innerHTML = thtml;
+    $('vid-modal').hidden = false;
+  }
+  $('ea-chart').addEventListener('mouseover', function(e){
+    var el = e.target.closest('text.vid-lbl');
+    if(!el || !window._eaVids) return;
+    var vi = Number(el.getAttribute('data-vi')), v = window._eaVids[vi];
+    if(!v) return;
+    clearTimeout(vmCloseTimer);
+    clearTimeout(vmOpenTimer);
+    vmOpenTimer = setTimeout(function(){ openVidModal(v); }, 120);
+  });
+  $('ea-chart').addEventListener('mouseout', function(e){
+    var el = e.target.closest('text.vid-lbl');
+    if(!el) return;
+    clearTimeout(vmOpenTimer);
+    vmCloseTimer = setTimeout(function(){ closeVidModal(); }, 220);
+  });
+  $('vid-modal').addEventListener('mouseenter', function(){ clearTimeout(vmCloseTimer); });
+  $('vid-modal').addEventListener('mouseleave', function(){ vmCloseTimer = setTimeout(function(){ closeVidModal(); }, 180); });
+  $('vid-modal').addEventListener('click', function(e){ if(e.target === $('vid-modal')) closeVidModal(); });
+  $('vm-close').addEventListener('click', closeVidModal);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('vid-modal').hidden) closeVidModal(); });
+
   if(key) unlock(); else $('lock').hidden = false;
 })();
 </script>
