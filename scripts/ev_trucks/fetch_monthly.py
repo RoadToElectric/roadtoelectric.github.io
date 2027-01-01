@@ -487,7 +487,9 @@ def fetch_il():
                     e['heavy_total'] += 1; e['heavy_el'] += el
             elif c in ('M2', 'M3'):
                 e['bus_total'] += 1; e['bus_el'] += el
-        if r['records']:
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        # the registry fills in late (November 2026 buses: 223 on 8 December, 274 on 1 January): a month is kept from the 8th of the next month on
+        if r['records'] and t >= datetime.date(ny, nm, 8):
             out[ym(y, m)] = e
         y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     save('il', out)

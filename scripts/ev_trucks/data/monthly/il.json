@@ -278,13 +278,5 @@
 "heavy_el": 0,
 "bus_total": 260,
 "bus_el": 144
-},
-"2026-12": {
-"total": 42,
-"el": 0,
-"heavy_total": 20,
-"heavy_el": 0,
-"bus_total": 88,
-"bus_el": 45
 }
 }
