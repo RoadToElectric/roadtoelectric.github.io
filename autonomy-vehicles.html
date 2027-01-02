@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Autonomy Vehicles — Coming soon — Road to Electric</title>
+<title>Autonomy Vehicles: Tesla FSD, Robotaxi &amp; Waymo Tracker — Road to Electric</title>
+<meta name="description" content="Track Tesla FSD (Supervised), Tesla Robotaxi, Cybercab, Waymo, Baidu Apollo Go, and Uber. History, pricing, take rate, safety data, weekly miles vs US traffic, interactive maps, and 2027 expansions.">
 <link rel="icon" type="image/png" href="assets/favicon-road-to-electric.png">
 <link rel="stylesheet" href="assets/styles.css">
 <link rel="stylesheet" href="assets/mobile.css?v=12">
@@ -12,30 +13,191 @@
 <script src="assets/section-link.js?v=4" defer></script>
 <script src="assets/tooltip-fit.js" defer></script>
 <script src="assets/deeplink.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 <style>
-  .cs-hero{ position:relative; overflow:hidden; border-radius:26px; padding:64px 28px 58px; text-align:center; color:#fff;
-    background:radial-gradient(900px 380px at 85% -15%, rgba(47,174,78,.5), transparent 60%), radial-gradient(800px 460px at -8% 115%, rgba(10,128,208,.6), transparent 60%), linear-gradient(135deg,#031a36,#06264d 55%,#073a63);
-    box-shadow:0 18px 44px rgba(2,16,40,.32); }
-  .cs-hero::before{ content:''; position:absolute; inset:0; background:repeating-linear-gradient(115deg, transparent 0 46px, rgba(255,255,255,.035) 46px 48px); pointer-events:none; }
-  .cs-k{ position:relative; font-size:13px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:#7be0ff; }
-  .cs-big{ position:relative; margin:14px 0 10px; font-size:clamp(46px,11vw,132px); font-weight:900; letter-spacing:-.04em; line-height:.95; text-transform:uppercase;
-    background:linear-gradient(90deg,#7be0ff 0%,#22d3ee 30%,#6fe14a 60%,#7be0ff 100%); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:csShift 6s linear infinite; }
-  @keyframes csShift{ to{ background-position:-200% 0; } }
-  @media (prefers-reduced-motion:reduce){ .cs-big{ animation:none; } }
-  .cs-sub{ position:relative; max-width:60ch; margin:0 auto; font-size:clamp(15px,2.2vw,19px); line-height:1.55; color:#cfe3f5; }
-  .cs-pill{ position:relative; display:inline-block; margin-top:22px; padding:8px 18px; border-radius:999px; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.1); font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
-  .cs-tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-  .cs-tile{ background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--c,var(--accent)); border-radius:16px; padding:18px; box-shadow:var(--shadow); }
-  .cs-tile .ic{ width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:21px; background:var(--surface-alt); margin-bottom:8px; }
-  .cs-tile h3{ margin:0 0 4px; font-size:16px; font-weight:800; }
-  .cs-tile p{ margin:0; font-size:14px; line-height:1.55; color:var(--text-muted); }
-  .cs-live{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent-2); border-radius:14px; padding:16px 20px; }
-  .cs-live b{ font-size:16px; font-weight:900; }
-  .cs-live p{ margin:2px 0 0; font-size:13.5px; color:var(--text-muted); line-height:1.5; }
-  .cs-btn{ display:inline-block; padding:11px 20px; border-radius:12px; background:linear-gradient(135deg,#0a80d0,#2fae4e); color:#fff; font-weight:800; font-size:14px; text-decoration:none; white-space:nowrap; }
-  .cs-btn:hover{ filter:brightness(1.08); }
-  .cs-page{ display:flex; flex-direction:column; gap:22px; }
-  .cs-h{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--text-muted); margin:6px 0 -8px; }
+  .av-page{ display:flex; flex-direction:column; gap:22px; }
+  /* Hero */
+  .av-hero{ position:relative; overflow:hidden; border-radius:22px; padding:28px 30px 26px; color:#fff;
+    background:radial-gradient(900px 380px at 92% -18%, rgba(47,174,78,.48), transparent 60%), radial-gradient(740px 440px at -6% 115%, rgba(10,128,208,.58), transparent 60%), linear-gradient(135deg,#031a36,#06264d 55%,#073a63);
+    box-shadow:0 16px 40px rgba(2,16,40,.30); display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:22px; align-items:center; }
+  .av-hero .k{ font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#7be0ff; }
+  .av-hero .big{ display:flex; flex-wrap:wrap; gap:8px 30px; margin:10px 0 8px; }
+  .av-hero .big b{ display:block; font-size:clamp(34px,5.6vw,58px); font-weight:900; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums;
+    background:linear-gradient(90deg,#7be0ff,#22d3ee 45%,#6fe14a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .av-hero .big span{ display:block; font-size:12.5px; color:#cfe3f5; margin-top:4px; }
+  .av-hero p{ margin:0; color:#cfe3f5; font-size:14.5px; line-height:1.55; }
+  .av-hero-box{ background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:14px 16px; display:grid; gap:9px; }
+  .av-hero-box div{ display:flex; justify-content:space-between; gap:12px; font-size:13px; color:#cfe3f5; }
+  .av-hero-box div b{ color:#fff; font-size:13.5px; text-align:right; font-variant-numeric:tabular-nums; }
+  .av-jump{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .av-jump a{ display:inline-block; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; text-decoration:none;
+    color:#e6f4ff; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); }
+  .av-jump a:hover{ background:rgba(255,255,255,.22); }
+  @media (max-width:920px){ .av-hero{ grid-template-columns:1fr; padding:22px 18px; } }
+
+  /* KPI Grid */
+  .av-kpis{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px; }
+  @media (max-width:980px){ .av-kpis{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:560px){ .av-kpis{ grid-template-columns:1fr; } }
+  .av-kpi{ background:var(--surface); border:1px solid var(--border); border-radius:15px; padding:15px 17px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:3px; }
+  .av-kpi .l{ font-size:11px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--text-muted); }
+  .av-kpi .v{ font-size:26px; font-weight:900; letter-spacing:-.025em; font-variant-numeric:tabular-nums; line-height:1.15; }
+  .av-kpi .s{ font-size:12.5px; color:var(--text-muted); line-height:1.45; }
+  .av-kpi .t{ margin-top:auto; padding-top:8px; font-size:11px; color:var(--text-muted); }
+  .av-kpi .t a{ color:var(--accent); text-decoration:none; }
+  .av-kpi .t a:hover{ text-decoration:underline; }
+
+  /* Badges & Tiers */
+  .av-tier{ display:inline-block; min-width:18px; text-align:center; padding:0 6px; border-radius:6px; font-size:10px; font-weight:900; letter-spacing:.03em; margin-right:5px; color:#fff; vertical-align:middle; }
+  .av-tier.t-P{ background:#1b9e3f; } .av-tier.t-PC{ background:#4f9d2d; } .av-tier.t-C{ background:#d98a0b; } .av-tier.t-T{ background:#64748b; }
+  .av-badge{ display:inline-block; border-radius:999px; padding:2px 9px; font-size:11px; font-weight:800; color:#fff; white-space:nowrap; }
+
+  /* Cards */
+  .av-card h2{ font-size:20px; font-weight:900; letter-spacing:-.015em; margin:0 0 4px; }
+  .av-card h3{ font-size:14.5px; font-weight:800; margin:16px 0 8px; }
+  .av-note{ font-size:13px; color:var(--text-muted); line-height:1.55; margin:0 0 12px; }
+  .av-callout{ background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:12px; padding:11px 14px; font-size:13px; line-height:1.5; margin-top:12px; }
+  .av-callout.warn{ border-left-color:#d98a0b; }
+  .av-callout.ok{ border-left-color:#1b9e3f; }
+
+  /* Grids */
+  .av-two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+  .av-two-wide{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:18px; align-items:start; }
+  .av-four{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; }
+  @media (max-width:1100px){ .av-four{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:860px){ .av-two, .av-two-wide{ grid-template-columns:1fr; } }
+  @media (max-width:560px){ .av-four{ grid-template-columns:1fr; } }
+
+  /* Product 4-way cards */
+  .av-prod{ background:var(--surface-alt); border:1px solid var(--border); border-top:4px solid var(--c,var(--accent)); border-radius:14px; padding:14px 15px; display:flex; flex-direction:column; gap:6px; }
+  .av-prod .cat{ font-size:10.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); }
+  .av-prod h3{ margin:0; font-size:17px; font-weight:900; }
+  .av-prod dl{ margin:4px 0 0; display:grid; gap:6px; font-size:12.5px; line-height:1.45; }
+  .av-prod dt{ font-weight:800; color:var(--text-muted); font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; }
+  .av-prod dd{ margin:0; }
+
+  /* Chips & Legends */
+  .av-row{ display:flex; flex-wrap:wrap; align-items:center; gap:7px 10px; margin:8px 0; }
+  .av-chip{ appearance:none; border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:999px; padding:5px 12px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .av-chip.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .av-chip.ghost{ color:var(--text-muted); }
+  .av-chip.ghost:hover{ border-color:var(--accent); color:var(--text); }
+  .av-leg{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:12.5px; margin:8px 0 8px; }
+  .av-leg span{ display:inline-flex; align-items:center; gap:6px; }
+  .av-leg i{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .av-leg i.sq{ border-radius:3px; }
+  .av-leg b{ font-variant-numeric:tabular-nums; }
+
+  /* Maps */
+  .av-map{ border:1px solid var(--border); border-radius:14px; background:var(--surface-alt); overflow:hidden; position:relative; }
+  .av-map svg{ display:block; width:100%; height:auto; touch-action:pan-y; }
+  .av-map .land{ fill:var(--surface); stroke:var(--border); stroke-width:.55; vector-effect:non-scaling-stroke; }
+  .av-map .dot{ stroke:#fff; cursor:pointer; vector-effect:non-scaling-stroke; }
+  .av-map .dot.sel{ stroke:#000; stroke-width:2.5px; }
+  .av-map text{ fill:var(--text); font-size:9px; paint-order:stroke; stroke:var(--surface); stroke-width:2.6px; pointer-events:none; font-weight:700; }
+  .av-detail{ margin-top:10px; border:1px solid var(--border); border-radius:12px; padding:12px 14px; background:var(--surface-alt); font-size:13px; line-height:1.5; }
+  .av-detail h4{ margin:0 0 6px; font-size:15px; font-weight:900; }
+  .av-detail .r{ display:grid; grid-template-columns:86px 1fr; gap:2px 10px; padding:6px 0; border-top:1px solid var(--border); }
+
+  /* Tables (override site monospace right-align rule!) */
+  table.av-t{ width:100%; border-collapse:collapse; font-size:13px; }
+  .av-t, .av-t th, .av-t td{ font-family:inherit; }
+  .av-t th{ text-align:left; font-size:10.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:7px 9px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--surface); cursor:default; }
+  .av-t td{ padding:7px 9px; border-bottom:1px solid var(--border); vertical-align:top; text-align:left; white-space:normal; line-height:1.45; }
+  .av-t td.n, .av-t th.n{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .av-t tr.clk{ cursor:pointer; }
+  .av-t tr.clk:hover td{ background:var(--surface-alt); }
+  .av-scroll{ max-height:380px; overflow:auto; border:1px solid var(--border); border-radius:12px; }
+
+  /* Bars */
+  .av-bars{ display:grid; gap:9px; }
+  .av-bar-row{ display:grid; grid-template-columns:minmax(130px,195px) 1fr auto; gap:10px; align-items:center; font-size:12.5px; }
+  .av-bar-row .tr{ height:14px; background:var(--surface-alt); border-radius:7px; overflow:hidden; border:1px solid var(--border); }
+  .av-bar-row .fl{ height:100%; border-radius:6px; }
+  .av-bar-row .val{ font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; min-width:86px; }
+  .av-bar-sub{ font-size:11.5px; color:var(--text-muted); margin:-5px 0 4px 0; }
+  @media (max-width:560px){ .av-bar-row{ grid-template-columns:110px 1fr auto; gap:6px; } }
+
+  /* Charts (SVG) */
+  .av-svg-box{ width:100%; border:1px solid var(--border); border-radius:12px; background:var(--surface-alt); padding:10px 10px 4px; }
+  .av-svg-box svg{ width:100%; height:auto; display:block; }
+  .av-svg-box text{ fill:var(--text-muted); font-size:10.5px; font-family:inherit; }
+  .av-svg-box text.vl{ fill:var(--text); font-weight:800; font-size:10.5px; }
+  .av-svg-box .gl{ stroke:var(--border); stroke-dasharray:3 3; }
+
+  /* Fleet split mini-box */
+  .av-fleet-split{ display:flex; height:22px; border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:10px 0 8px; }
+  .av-fleet-split .cc{ background:#f59e0b; height:100%; }
+  .av-fleet-split .my{ background:#0a80d0; height:100%; }
+
+  /* Timelines */
+  .av-tl{ list-style:none; margin:4px 0 0; padding:0; }
+  .av-tl li{ display:grid; grid-template-columns:108px 1fr; gap:12px; padding:8px 0; border-top:1px solid var(--border); font-size:13px; line-height:1.5; }
+  .av-tl li b{ font-variant-numeric:tabular-nums; color:var(--text); }
+  .av-tl li .ver{ display:inline-block; font-size:10.5px; font-weight:800; padding:1px 7px; border-radius:6px; background:var(--surface-alt); border:1px solid var(--border); margin-right:6px; color:var(--accent); }
+  @media (max-width:560px){ .av-tl li{ grid-template-columns:1fr; gap:2px; } }
+
+  /* Regional 2027 cards */
+  .av-exp{ background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--c,var(--accent)); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:7px; }
+  .av-exp h3{ margin:0; font-size:16px; font-weight:900; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .av-exp p{ margin:0; font-size:12.5px; line-height:1.5; }
+
+  /* Company cards */
+  .av-co{ display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:13px; }
+  .av-co > div{ border:1px solid var(--border); border-radius:14px; padding:14px 16px; background:var(--surface-alt); display:flex; flex-direction:column; }
+  .av-co h3{ margin:0 0 8px; font-size:15.5px; font-weight:900; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .av-co dl{ margin:0; display:grid; grid-template-columns:60px 1fr; gap:5px 10px; font-size:12.5px; line-height:1.45; }
+  .av-co dt{ font-weight:800; color:var(--text-muted); font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; padding-top:2px; }
+  .av-co dd{ margin:0; }
+  .av-co .src{ margin-top:auto; padding-top:10px; font-size:11.5px; color:var(--text-muted); }
+  .av-co .src a{ color:var(--accent); }
+
+  /* Mini stat strip */
+  .av-mini-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; margin-top:12px; }
+  @media (max-width:780px){ .av-mini-grid{ grid-template-columns:1fr; } }
+  .av-mini{ background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:12px 14px; }
+  .av-mini .l{ font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--text-muted); }
+  .av-mini .v{ font-size:21px; font-weight:900; font-variant-numeric:tabular-nums; margin:2px 0; }
+  .av-mini .s{ font-size:12px; color:var(--text-muted); line-height:1.45; }
+
+  /* Promo banner for EU Vote */
+  .av-live{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--accent-2); border-radius:14px; padding:15px 18px; }
+  .av-live b{ font-size:15.5px; font-weight:900; }
+  .av-live p{ margin:2px 0 0; font-size:13px; color:var(--text-muted); line-height:1.5; }
+  .av-btn{ display:inline-block; padding:10px 18px; border-radius:12px; background:linear-gradient(135deg,#0a80d0,#2fae4e); color:#fff; font-weight:800; font-size:13.5px; text-decoration:none; white-space:nowrap; }
+  .av-btn:hover{ filter:brightness(1.08); }
+
+  /* Sources */
+  .av-src{ list-style:none; margin:0; padding:0; font-size:13px; columns:2; column-gap:22px; }
+  .av-src li{ padding:4px 0; break-inside:avoid; }
+  .av-src a{ color:var(--accent); text-decoration:none; }
+  .av-src a:hover{ text-decoration:underline; }
+  @media (max-width:760px){ .av-src{ columns:1; } }
+  .av-range{ flex:1; min-width:180px; accent-color:var(--accent); }
+  .av-gaps{ margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:var(--text-muted); }
+
+  /* Tabs */
+  .av-tabs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; border-bottom:1px solid var(--border); padding-bottom:10px; }
+  .av-tab{ appearance:none; border:1px solid var(--border); background:var(--surface-alt); color:var(--text-muted); border-radius:10px; padding:7px 14px; font:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+  .av-tab.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+  .av-pane{ display:none; }
+  .av-pane.on{ display:block; }
+
+  /* Tier ranking list */
+  .av-rank-list{ display:grid; gap:9px; }
+  .av-rank-row{ display:grid; grid-template-columns:46px minmax(150px,230px) 1fr; gap:12px; align-items:center; padding:11px 14px; background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--rc,#0a80d0); border-radius:12px; font-size:13px; line-height:1.45; }
+  .av-rank-tier{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center; font-size:19px; font-weight:900; color:#fff; background:var(--rc,#0a80d0); }
+  .av-rank-meta b{ display:block; font-size:14.5px; }
+  .av-rank-meta span{ font-size:11.5px; color:var(--text-muted); }
+  @media (max-width:700px){ .av-rank-row{ grid-template-columns:42px 1fr; } .av-rank-row > div:last-child{ grid-column:1 / -1; } }
+
+  /* Trap bar (23% vehicle vs 77% ops) */
+  .av-trap-bar{ display:flex; height:26px; border-radius:10px; overflow:hidden; border:1px solid var(--border); margin:10px 0 8px; font-size:11.5px; font-weight:800; color:#fff; }
+  .av-trap-bar div{ display:grid; place-items:center; white-space:nowrap; padding:0 8px; }
+  .av-fin-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+  @media (max-width:860px){ .av-fin-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:540px){ .av-fin-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -86,38 +248,768 @@
   </aside>
 
   <main class="main">
-    <div class="page cs-page">
+    <div class="page av-page">
       <header class="page-header">
-        <div class="eyebrow">Overview · Autonomy Vehicles</div>
-        <h1>Autonomy vehicles</h1>
-        <p class="subtitle">Robotaxis and self-driving cars: where they run, how far they have driven, who allows them.</p>
+        <div class="eyebrow">Overview · Autonomy Vehicles · Updated Monthly</div>
+        <h1>Autonomy vehicles &amp; Robotaxi tracker</h1>
+        <p class="subtitle">Tesla FSD (Supervised), Tesla Robotaxi, Cybercab, Waymo, Baidu Apollo Go, and Uber: fleets, miles driven, pricing history, safety data, weekly scale vs U.S. traffic, and the 2027 global expansion race.</p>
       </header>
 
-      <section class="cs-hero" aria-label="Coming soon">
-        <div class="cs-k">Autonomy vehicles</div>
-        <div class="cs-big">Coming soon</div>
-        <p class="cs-sub">We are building the page on robotaxis and self-driving: Waymo, Tesla, Zoox, Baidu, Pony.ai, WeRide and the others, with maps and sourced numbers.</p>
-        <span class="cs-pill">In the works</span>
+      <!-- Hero -->
+      <section class="av-hero" id="top-summary">
+        <div>
+          <div class="k">Monthly Series Baseline · As of <span id="asof">31 Dec 2026</span></div>
+          <div class="big">
+            <div><b>20M+</b><span>Tesla Robotaxi miles (Dec 30)</span></div>
+            <div><b>925k+</b><span>Waymo paid rides / week</span></div>
+          </div>
+          <p>Tesla doubled its Robotaxi counter from 10M to 20M miles in just <strong>27 days</strong> in December 2026, while Waymo scaled to 15 U.S. metros and 7,000+ cars. Every figure below carries a source tier: <span class="av-tier t-P">P</span> regulator/company primary, <span class="av-tier t-C">C</span> company via press/call, <span class="av-tier t-T">T</span> third-party tracker.</p>
+          <div class="av-jump">
+            <a href="#differentiate">FSD vs Robotaxi vs Cybercab</a>
+            <a href="#robotaxi-tracker">Robotaxi Growth &amp; Fleet</a>
+            <a href="#tesla-financials">Earnings &amp; AI War Chest</a>
+            <a href="#uber-disruption">Uber Disruption (US vs EU)</a>
+            <a href="#replace-car">Future of Transportation?</a>
+            <a href="#weekly-scale">Weekly Miles vs US Traffic</a>
+            <a href="#fsd-deep-dive">FSD History, Price &amp; Safety</a>
+            <a href="#power-rankings">Global Rankings (S–D)</a>
+            <a href="#robotaxi-map">Global City Map</a>
+            <a href="#expansion-2027">2027 Expansions</a>
+          </div>
+        </div>
+        <div class="av-hero-box">
+          <div><span>Tesla Robotaxi 1st 10M miles</span><b>~10 months (Jan 22–Dec 2)</b></div>
+          <div><span>Tesla Robotaxi 2nd 10M miles</span><b>27 days (Dec 2–Dec 30)</b></div>
+          <div><span>1st private Cybercab delivery</span><b>23 Dec 2026 ($29,990 + $299/mo)</b></div>
+          <div><span>FSD purchase option ended</span><b>14 Feb 2026 ($99/mo sub only)</b></div>
+          <div><span>EU vote on Tesla Assisted Driving</span><b>Passed 22–0 (15 Dec 2026)</b></div>
+          <div><span>U.S. total road traffic (FHWA)</span><b>~64–68 billion mi / week</b></div>
+        </div>
       </section>
 
-      <div class="cs-h">What is coming</div>
-      <div class="cs-tiles">
-        <div class="cs-tile" style="--c:#1b9e3f"><div class="ic">🗺️</div><h3>Where the robotaxis are</h3><p>Every city with a driverless or supervised robotaxi service, by operator and by how open it is to the public.</p></div>
-        <div class="cs-tile" style="--c:#0a80d0"><div class="ic">🚗</div><h3>Where Tesla FSD is allowed</h3><p>A world map of the countries that have approved FSD (Supervised), with the European approvals arriving one by one.</p></div>
-        <div class="cs-tile" style="--c:#f59e0b"><div class="ic">📈</div><h3>How far they have driven</h3><p>Miles driven by Tesla FSD, Tesla Robotaxi and Waymo, and Baidu's driverless kilometres.</p></div>
-        <div class="cs-tile" style="--c:#8b5cf6"><div class="ic">🏢</div><h3>The companies</h3><p>Fleets, rides and cities for each operator, every figure with its source.</p></div>
-      </div>
+      <!-- KPIs -->
+      <section class="av-kpis" id="kpis" aria-label="Key metrics"></section>
 
-      <div class="cs-live">
-        <div><b>Already live: the EU vote on Tesla FSD</b><p>Which EU states approved it, what the vote needs, and a simulator to play the vote yourself.</p></div>
-        <a class="cs-btn" href="eu-fsd-vote.html">Open the simulator →</a>
-      </div>
+      <!-- 4-way differentiation -->
+      <section class="card chart-card av-card" id="differentiate">
+        <h2>FSD (Supervised) vs FSD (Unsupervised) vs Robotaxi vs Cybercab</h2>
+        <p class="av-note">Tesla’s four terms are often mixed up in headlines, but they refer to completely different products: software, capability, service, and hardware.</p>
+        <div class="av-four" id="prod-matrix"></div>
+      </section>
+
+      <!-- Robotaxi birth, growth, fleet -->
+      <section class="card chart-card av-card" id="robotaxi-tracker">
+        <h2>Tesla Robotaxi: Birth, growth &amp; fleet (June 2025 – Dec 2026)</h2>
+        <p class="av-note">Launched June 22, 2025 in Austin with front-seat safety monitors and $4.20 flat rides. By November 11, 2026, operations upgraded to 24/7 across 8 Texas &amp; Florida cities (plus San Francisco with safety drivers).</p>
+        <div class="av-two-wide">
+          <div>
+            <h3 style="margin-top:0">Cumulative autonomous miles (Tesla live counter)</h3>
+            <div class="av-svg-box" id="ch-rt-growth"></div>
+            <p class="av-note" style="margin-top:8px"><b>Two distinct scopes:</b> Tesla’s formal Oct 21 Safety Report tracked <strong>3,112,541 purely unsupervised miles</strong> (no monitor, Jan 22–Oct 18, 2026: Austin 2.12M, Dallas 0.61M, Houston 0.23M). Tesla’s live counter tracks a broader/faster pace that crossed 10M on Dec 2 and 20M on Dec 30 (~380k mi/day).</p>
+          </div>
+          <div>
+            <h3 style="margin-top:0">Texas DMV registered fleet (late Dec 2026)</h3>
+            <div class="av-mini" style="margin-top:0">
+              <div class="l">TxDMV Autonomous Registry</div>
+              <div class="v">2,862 vehicles</div>
+              <div class="av-fleet-split" aria-label="Cybercab vs Model Y split">
+                <div class="cc" style="width:74.4%" title="Cybercabs: 2,128 (74.4%)"></div>
+                <div class="my" style="width:25.6%" title="Model Ys: 734 (25.6%)"></div>
+              </div>
+              <div class="av-leg" style="margin:4px 0 0">
+                <span><i class="sq" style="background:#f59e0b"></i>Cybercabs <b>2,128</b> (74%)</span>
+                <span><i class="sq" style="background:#0a80d0"></i>Model Ys <b>734</b> (26%)</span>
+              </div>
+              <div class="s" style="margin-top:6px">Registered vehicles, not live active passenger cars. Austin local active fleet est. <b>900–1,120 cars</b>. Florida has no comparable public DMV count.</div>
+            </div>
+            <h3>Service area footprints (sq mi, Dec 2026)</h3>
+            <div class="av-bars" id="ch-zones"></div>
+          </div>
+        </div>
+        <h3>Key milestones: Birth to December 2026</h3>
+        <ul class="av-tl" id="rt-tl"></ul>
+      </section>
+
+      <!-- Tesla Financials & AI War Chest -->
+      <section class="card chart-card av-card" id="tesla-financials">
+        <h2>Tesla earnings, AI CapEx &amp; FSD deferred revenue (Form 10-Q)</h2>
+        <p class="av-note">In 2026, Tesla pivoted aggressively from pure EV margins to “Physical AI” spending — pushing R&amp;D +69% YoY and full-year CapEx near $20B, temporarily compressing operating margins to 1.4%–2.6%.</p>
+        <div class="av-two-wide">
+          <div>
+            <h3 style="margin-top:0">2026 quarterly revenue ($B) vs operating margin (%)</h3>
+            <div class="av-svg-box" id="ch-fin"></div>
+            <p class="av-note" style="margin-top:8px">Source: Tesla Q1–Q3 2026 earnings releases &amp; Form 10-Q <span class="av-tier t-P">P</span>. Reg credits fell from $380M (Q1) to $113M (Q3); Services &amp; Other rose +33% YoY to $4.61B.</p>
+          </div>
+          <div class="av-fin-grid" id="fin-cards" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+        </div>
+        <div class="av-mini-grid" id="fin-infra"></div>
+      </section>
+
+      <!-- Can Tesla Disrupt Uber? Economics: USA vs Europe -->
+      <section class="card chart-card av-card" id="uber-disruption">
+        <h2>Can Tesla disrupt Uber? Economics: USA vs Europe</h2>
+        <p class="av-note">Stripping out the human driver removes ~60–70% of an Uber fare — but vehicle hardware is only ~20–23% of total robotaxi trip cost. Below is the real unit-economics showdown plus why Europe plays by completely different rules.</p>
+        <div class="av-scroll"><table class="av-t" id="tbl-econ"></table></div>
+        <h3>The “23% Trap”: Illustrative Robotaxi Trip Cost Structure (Bear Case)</h3>
+        <div class="av-trap-bar" aria-label="Vehicle hardware ~23% vs operating costs ~77%">
+          <div style="width:23%;background:#0a80d0">Vehicle ~23%</div>
+          <div style="width:77%;background:#d98a0b">Deadhead, Depots, Cleaning, Insurance, Charging, Teleops &amp; Idle ~77%</div>
+        </div>
+        <div class="av-callout warn" id="trap-note"></div>
+        <div class="av-two" style="margin-top:14px" id="us-eu-grid"></div>
+        <div class="av-mini-grid" id="waymo-fin-grid"></div>
+      </section>
+
+      <!-- Could Robotaxi Replace Your 2nd Car or 1st Car? -->
+      <section class="card chart-card av-card" id="replace-car">
+        <h2>This should be the future of taxi &amp; ride-sharing — but could Robotaxi be the future of people transportation?</h2>
+        <p class="av-note">We crunched 5-year new-car ownership costs in the USA (AAA 2026) and Europe (ADAC compact class) at <b>12,000 km/yr (7,456 mi)</b> and <b>24,000 km/yr (14,913 mi)</b> to find the exact fare where ditching a car breaks even — before counting parking, tolls, or tickets.</p>
+        <div class="av-scroll"><table class="av-t" id="tbl-own"></table></div>
+        <p class="av-note" style="margin-top:8px" id="own-src"></p>
+        <div class="av-callout ok"><b>Interactive Break-Even Calculator:</b> Slide your yearly driving distance to see your personal break-even robotaxi fare!</div>
+        <div class="av-row" style="margin-top:10px">
+          <button class="av-chip on" id="calc-us">USA (USD, AAA 2026)</button>
+          <button class="av-chip" id="calc-eu">Europe (EUR, ADAC Compact*)</button>
+          <label for="calc-km" style="font-size:12.5px;font-weight:800;margin-left:8px">Annual distance:</label>
+          <input id="calc-km" class="av-range" type="range" min="4000" max="32000" step="1000" value="12000">
+          <b id="calc-km-lbl" style="min-width:118px;text-align:right">12,000 km / yr</b>
+        </div>
+        <div class="av-mini-grid" id="calc-out"></div>
+        <div class="av-two" style="margin-top:16px">
+          <div class="av-exp" style="--c:#1b9e3f">
+            <h3><span>✅ Benefits of going car-free (or 1-car)</span></h3>
+            <ul class="av-gaps" id="own-pros" style="color:var(--text)"></ul>
+          </div>
+          <div class="av-exp" style="--c:#d64541">
+            <h3><span>⚠️ Drawbacks of relying on robotaxis</span></h3>
+            <ul class="av-gaps" id="own-cons" style="color:var(--text)"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly scale vs Waymo, Uber & US VMT -->
+      <section class="card chart-card av-card" id="weekly-scale">
+        <h2>Weekly scale: Tesla Robotaxi vs Waymo vs Uber vs U.S. driving</h2>
+        <p class="av-note">Autonomous fleets are growing exponentially, yet remain a tiny fraction of total American driving. Level 2 FSD (human at the wheel) and Level 4 driverless robotaxis are separated clearly below — do not add them together.</p>
+        <div class="av-bars" id="ch-weekly"></div>
+        <div class="av-mini-grid" id="uber-grid"></div>
+        <div class="av-callout"><b>Perspective check:</b> At late-December 2026 pace (~2.66M mi/week), Tesla’s Robotaxi fleet drives about <strong>0.004%</strong> of total U.S. weekly traffic (~64–68B mi/week) — equivalent to roughly <strong>10,300 average American drivers</strong>. Waymo (7M+ mi/week) equals ~<strong>27,100 drivers</strong> (~0.011% of U.S. traffic). Meanwhile, Uber handles ~44M global trips every single day — meaning Waymo’s entire week of 925k+ rides equals roughly <strong>30 minutes</strong> of Uber’s combined Mobility + Delivery platform.</div>
+      </section>
+
+      <!-- FSD Deep Dive (Interactive Tabs) -->
+      <section class="card chart-card av-card" id="fsd-deep-dive">
+        <h2>Tesla FSD deep dive: History, pricing, take rate, miles &amp; safety</h2>
+        <p class="av-note">Switch tabs to explore FSD’s 10-year evolution from Hardware 2 (2016) through FSD v14, subscription-only pricing, buyer adoption, version-level tracker stats, and safety / NHTSA records.</p>
+        <div class="av-tabs" role="tablist">
+          <button class="av-tab on" data-tab="t-price" role="tab">Pricing (2016–2026)</button>
+          <button class="av-tab" data-tab="t-take" role="tab">Take Rate &amp; Users</button>
+          <button class="av-tab" data-tab="t-miles" role="tab">Miles by Year &amp; Version</button>
+          <button class="av-tab" data-tab="t-safety" role="tab">Safety &amp; Accidents</button>
+          <button class="av-tab" data-tab="t-hist" role="tab">Version History (v8–v14)</button>
+        </div>
+
+        <div class="av-pane on" id="t-price">
+          <div class="av-two-wide">
+            <div>
+              <h3 style="margin-top:0">U.S. FSD outright purchase price &amp; monthly subscription</h3>
+              <div class="av-svg-box" id="ch-price"></div>
+              <div class="av-leg" style="margin-top:8px">
+                <span><i class="sq" style="background:#0a80d0"></i>Outright Purchase ($3k → $15k peak → ended Feb 2026)</span>
+                <span><i class="sq" style="background:#1b9e3f"></i>Monthly Subscription ($199 → $99/mo; EAP $49/mo)</span>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin-top:0">Pricing milestones</h3>
+              <div class="av-scroll" style="max-height:290px"><table class="av-t" id="tbl-price"></table></div>
+              <div class="av-callout warn"><b>Feb 14, 2026 pivot:</b> Tesla permanently ended the $8,000 one-time FSD purchase in North America. Today, standard FSD (Supervised) is <b>$99/month</b> ($49/mo for legacy EAP owners), while dedicated Cybercabs require a mandatory <b>$299/month</b> Autonomy subscription.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="av-pane" id="t-take">
+          <div class="av-two">
+            <div>
+              <h3 style="margin-top:0">Active paid FSD users globally (millions)</h3>
+              <div class="av-svg-box" id="ch-users"></div>
+              <p class="av-note" style="margin-top:8px">End-2025 marked Tesla’s first official disclosure: <strong>1.1M active users (~12.4%</strong> of ~8.9M cumulative deliveries). By Q3 2026, active users jumped <strong>+67% YoY to 1.74M</strong>, with over half on monthly subscriptions.</p>
+            </div>
+            <div>
+              <h3 style="margin-top:0">North America new-delivery attach rate</h3>
+              <div class="av-bars" id="ch-attach"></div>
+              <div class="av-callout warn" id="take-caveat"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="av-pane" id="t-miles">
+          <div class="av-two">
+            <div>
+              <h3 style="margin-top:0">FSD (Supervised) annual miles driven (2021–2026*)</h3>
+              <div class="av-svg-box" id="ch-annual"></div>
+              <p class="av-note" style="margin-top:8px" id="annual-note"></p>
+            </div>
+            <div>
+              <h3 style="margin-top:0">Cumulative FSD miles milestones (billions)</h3>
+              <div class="av-svg-box" id="ch-fsd-cum"></div>
+              <p class="av-note" style="margin-top:8px">Tesla jumped from 1B miles (Apr 2024) to 10B (May 2026) and crossed <strong>19B+ miles in Dec 2026</strong> — adding ~45M miles/day.</p>
+            </div>
+          </div>
+          <h3>Version-by-version reliability (crowdsourced tracker, NOT official Tesla miles)</h3>
+          <div class="av-scroll"><table class="av-t" id="tbl-ver"></table></div>
+          <p class="av-note" style="margin-top:8px" id="ver-caveat"></p>
+        </div>
+
+        <div class="av-pane" id="t-safety">
+          <div class="av-two">
+            <div>
+              <h3 style="margin-top:0">Tesla Safety Report: Miles between major (airbag) collisions</h3>
+              <div class="av-bars" id="ch-safe-maj"></div>
+              <h3>Minor collisions (rolling 12-mo North America)</h3>
+              <div class="av-bars" id="ch-safe-min"></div>
+              <div class="av-callout ok" style="margin-top:12px" id="rt-safe-box"></div>
+            </div>
+            <div>
+              <h3 style="margin-top:0">NHTSA Standing General Order (SGO) &amp; probes</h3>
+              <div class="av-scroll"><table class="av-t" id="tbl-nhtsa"></table></div>
+              <div class="av-callout warn" id="safe-bias"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="av-pane" id="t-hist">
+          <ul class="av-tl" id="fsd-tl"></ul>
+        </div>
+      </section>
+
+      <!-- Global Robotaxi Map -->
+      <section class="card chart-card av-card" id="robotaxi-map">
+        <h2>Global robotaxi city map</h2>
+        <p class="av-note">One dot per city, coloured by its most advanced active service. Filter operators, zoom in, or click any city/row for source details.</p>
+        <div class="av-row" id="rt-ops"></div>
+        <div class="av-row" id="rt-presets"></div>
+        <div class="av-leg" id="rt-leg"></div>
+        <div class="av-map" id="rt-map"></div>
+        <div class="av-detail" id="rt-detail">Click a city on the map or in the table below.</div>
+        <h3>All tracked cities</h3>
+        <div class="av-scroll"><table class="av-t" id="rt-table"></table></div>
+      </section>
+
+      <!-- FSD World Availability Map -->
+      <section class="card chart-card av-card" id="fsd-map">
+        <h2>Where Tesla FSD (Supervised) is approved</h2>
+        <p class="av-note">Level 2 consumer software (branded “Tesla Assisted Driving” in Europe). Slide the date to watch 2026 national approvals arrive — then check the EU vote simulator below for the historic 15 December 2026 TCMV vote.</p>
+        <div class="av-row">
+          <label for="fsd-date" style="font-weight:800;font-size:13px">Approvals up to</label>
+          <input id="fsd-date" class="av-range" type="range">
+          <b id="fsd-dl" style="min-width:104px;text-align:right"></b>
+        </div>
+        <div class="av-leg" id="fsd-leg"></div>
+        <div class="av-map" id="fsd-map-box"></div>
+        <div class="av-two" style="margin-top:12px">
+          <div><h3 style="margin-top:0">Markets open at this date</h3><div class="av-scroll" style="max-height:260px"><table class="av-t" id="fsd-table"></table></div></div>
+          <div id="fsd-side"></div>
+        </div>
+        <div class="av-live" style="margin-top:14px">
+          <div><b>EU Vote Passed (15 Dec 2026): 22 Yes · 0 No · 1 Abstain · 4 Absent</b><p>Explore the interactive European vote simulator, country populations, and Commission timeline.</p></div>
+          <a class="av-btn" href="eu-fsd-vote.html">Open EU vote simulator →</a>
+        </div>
+      </section>
+
+      <!-- 2027 Expansions -->
+      <section class="card chart-card av-card" id="expansion-2027">
+        <h2>2027 expansion outlook: U.S., Europe, UAE &amp; China</h2>
+        <p class="av-note">Where consumer FSD (Supervised / TAD) and driverless Robotaxis are headed next — and the regulatory gates separating software updates from empty-front-seat fleets.</p>
+        <div class="av-four" id="exp-grid"></div>
+      </section>
+
+      <!-- Global Autonomy Power Rankings -->
+      <section class="card chart-card av-card" id="power-rankings">
+        <h2>Global autonomy power ranking (S → D Tiers)</h2>
+        <p class="av-note">Never mix Level 4 driverless robotaxis with Level 2+ consumer driver-assist — toggle between both tracks below to see where Waymo, Tesla, Zoox (Amazon), Rivian, BYD, Huawei, XPeng, GM, Ford, Mercedes, BMW, Nvidia, and Mobileye stand at the end of 2026.</p>
+        <div class="av-tabs" role="tablist">
+          <button class="av-tab on" data-rtab="r-l4" role="tab">Track A: L4 Driverless Robotaxis</button>
+          <button class="av-tab" data-rtab="r-l2" role="tab">Track B: Consumer L2+ / L3 &amp; Silicon</button>
+        </div>
+        <div class="av-pane on" id="r-l4"><div class="av-rank-list" id="rank-l4"></div></div>
+        <div class="av-pane" id="r-l2"><div class="av-rank-list" id="rank-l2"></div></div>
+      </section>
+
+      <!-- Companies -->
+      <section class="card chart-card av-card" id="companies">
+        <h2>Major operators side-by-side</h2>
+        <p class="av-note">Disclosed and reported metrics as of late December 2026. “Not disclosed” means we checked and found no public company figure.</p>
+        <div class="av-co" id="co"></div>
+      </section>
+
+      <!-- Sources & Limits -->
+      <section class="card chart-card av-card" id="sources">
+        <h2>Sources, limits &amp; tracking gaps</h2>
+        <p class="av-note">Reliability tags: <span class="av-tier t-P">P</span> regulator or company primary source, <span class="av-tier t-C">C</span> company figure via press/earnings call, <span class="av-tier t-T">T</span> third-party tracker or news report.</p>
+        <ul class="av-src" id="src-list"></ul>
+        <h3>Known gaps &amp; methodology caveats</h3>
+        <ul class="av-gaps" id="gap-list"></ul>
+      </section>
 
       <footer class="page-footer">
-        Road to Electric — analyzing the current shift to EVs.
+        Road to Electric — analyzing the current shift to EVs &amp; autonomous mobility.
       </footer>
     </div>
   </main>
 </div>
+
+<script src="assets/eu-fsd-vote-data.js?v=20261217"></script>
+<script src="assets/autonomy-data.js?v=20261231"></script>
+<script>AUTONOMY.eu = EU_FSD;</script>
+<script>
+(function(){
+  'use strict';
+  var A = AUTONOMY, $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); };
+  var chip = function(t){ return '<span class="av-tier t-' + String(t).replace('/', '') + '">' + esc(t) + '</span>'; };
+  var ST = A.statuses, ORDER = ['paid', 'limited', 'driver', 'next'];
+
+  $('asof').textContent = new Date(A.asOf + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+
+  // KPIs
+  $('kpis').innerHTML = A.kpis.map(function(k){
+    return '<div class="av-kpi"><div class="l">' + esc(k.label) + '</div><div class="v">' + esc(k.value) + '</div><div class="s">' + esc(k.sub) + '</div><div class="t">' + chip(k.tier) + '<a href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(k.src) + '</a></div></div>';
+  }).join('');
+
+  // 4-way product matrix
+  $('prod-matrix').innerHTML = A.productMatrix.map(function(p){
+    return '<div class="av-prod" style="--c:' + p.color + '"><div class="cat">' + esc(p.category) + '</div><h3>' + esc(p.name) + '</h3><dl>' +
+      '<dt>Driver</dt><dd>' + esc(p.driver) + '</dd>' +
+      '<dt>Hardware</dt><dd>' + esc(p.hardware) + '</dd>' +
+      '<dt>Controls</dt><dd>' + esc(p.steering) + '</dd>' +
+      '<dt>Pricing</dt><dd>' + esc(p.price) + '</dd>' +
+      '<dt>Where</dt><dd>' + esc(p.where) + '</dd></dl></div>';
+  }).join('');
+
+  // Helper: horizontal bars
+  function renderBars(id, rows, maxOverride){
+    var mx = maxOverride || Math.max.apply(null, rows.map(function(r){ return r.val; }));
+    $(id).innerHTML = rows.map(function(r){
+      var pct = Math.max(1.2, Math.min(100, 100 * r.val / mx));
+      return '<div class="av-bar-row"><span><b>' + esc(r.label) + '</b></span><div class="tr"><div class="fl" style="width:' + pct.toFixed(1) + '%;background:' + (r.color || 'var(--accent)') + '"></div></div><span class="val">' + esc(r.display) + '</span></div>' +
+        (r.sub ? '<div class="av-bar-sub">' + esc(r.sub) + '</div>' : '');
+    }).join('');
+  }
+
+  // Robotaxi zones & timeline
+  renderBars('ch-zones', A.robotaxiFleetStats.zones.map(function(z){
+    return { label: z.city + ', ' + z.state, val: z.area, display: z.area + ' sq mi', color: z.mode.indexOf('Supervised') >= 0 ? '#64748b' : (z.mode.indexOf('Cybercab') >= 0 ? '#f59e0b' : '#0a80d0'), sub: z.mode + ' · ' + z.note };
+  }));
+  $('rt-tl').innerHTML = A.robotaxiTimeline.map(function(t){
+    return '<li><b>' + esc(t.d) + '</b><span><span class="ver">' + esc(t.city) + '</span><strong>' + esc(t.title) + ':</strong> ' + esc(t.note) + '</span></li>';
+  }).join('');
+
+  // Robotaxi cumulative miles SVG
+  (function(){
+    var M = A.robotaxiMilesGrowth, W = 560, H = 230, L = 42, R = 24, T = 24, B = 32, pw = W - L - R, ph = H - T - B;
+    var t0 = new Date('2026-01-15').getTime(), t1 = new Date('2027-01-05').getTime();
+    var X = function(d){ return L + pw * (new Date(d).getTime() - t0) / (t1 - t0); };
+    var Y = function(v){ return T + ph * (1 - v / 22); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tesla Robotaxi cumulative miles 2026">';
+    [0, 5, 10, 15, 20].forEach(function(v){ s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + 'M</text>'; });
+    ['2026-02-01', '2026-04-01', '2026-06-01', '2026-08-01', '2026-10-01', '2026-12-01'].forEach(function(d){
+      s += '<text x="' + X(d) + '" y="' + (H - 10) + '" text-anchor="middle">' + new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { month:'short' }) + '</text>';
+    });
+    // Area fill
+    var pts = M.map(function(m){ return X(m.d).toFixed(1) + ',' + Y(m.m).toFixed(1); });
+    s += '<polygon fill="rgba(245,158,11,.18)" points="' + X(M[0].d).toFixed(1) + ',' + Y(0) + ' ' + pts.join(' ') + ' ' + X(M[M.length-1].d).toFixed(1) + ',' + Y(0) + '"/>';
+    s += '<polyline fill="none" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round" points="' + pts.join(' ') + '"/>';
+    // Highlight 27-day surge annotation
+    s += '<text x="' + (X('2026-11-12') - 6) + '" y="' + (Y(15.5)) + '" text-anchor="end" style="fill:#d97706;font-weight:800;font-size:10px">10M → 20M in 27 days</text>';
+    M.forEach(function(m, i){
+      var x = X(m.d), y = Y(m.m), dy = (i === 4 ? 16 : -9);
+      if (i === 0) return;
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="#f59e0b" stroke="#fff" stroke-width="1.5"><title>' + m.d + ': ' + m.label + '</title></circle>';
+      if (i !== 4) s += '<text class="vl" x="' + (i === M.length - 1 ? x - 6 : x).toFixed(1) + '" y="' + (y + dy).toFixed(1) + '" text-anchor="' + (i === M.length - 1 ? 'end' : 'middle') + '">' + m.label + '</text>';
+    });
+    $('ch-rt-growth').innerHTML = s + '</svg>';
+  })();
+
+  // Weekly comparison (log-scaled bar widths so tiny percentages are still visible, labeled clearly!)
+  (function(){
+    var W = A.weeklyComparison;
+    var logMax = Math.log10(W.usTotalWeeklyMiles);
+    var logMin = Math.log10(0.5);
+    $('ch-weekly').innerHTML = W.rows.map(function(r){
+      var w = Math.max(4, 100 * (Math.log10(r.weeklyMilesM) - logMin) / (logMax - logMin));
+      return '<div class="av-bar-row"><span><b>' + esc(r.name) + '</b></span><div class="tr"><div class="fl" style="width:' + w.toFixed(1) + '%;background:' + r.color + '"></div></div><span class="val">' + esc(r.display) + '</span></div>' +
+        '<div class="av-bar-sub">Equiv. to <b>' + esc(r.driversEq) + '</b> (' + esc(r.pctUS) + ' of U.S. VMT) · ' + esc(r.note) + '</div>';
+    }).join('') + '<div class="av-bar-sub" style="margin-top:2px;font-style:italic">Note: Bar lengths use a logarithmic scale so Tesla Robotaxi (0.004%) and Waymo (0.011%) remain visible alongside all U.S. road traffic (66 billion mi/week).</div>';
+
+    $('uber-grid').innerHTML = W.uberCompare.map(function(u){
+      return '<div class="av-mini"><div class="l">' + esc(u.label) + '</div><div class="v">' + esc(u.val) + '</div><div class="s">' + esc(u.sub) + '</div></div>';
+    }).join('');
+  })();
+
+  // Tabs (FSD deep dive)
+  document.querySelectorAll('[data-tab]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-tab]').forEach(function(b){ b.classList.toggle('on', b === btn); });
+      document.querySelectorAll('#fsd-deep-dive .av-pane').forEach(function(p){ p.classList.toggle('on', p.id === btn.dataset.tab); });
+    });
+  });
+
+  // Tabs (Power Rankings)
+  document.querySelectorAll('[data-rtab]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('[data-rtab]').forEach(function(b){ b.classList.toggle('on', b === btn); });
+      document.querySelectorAll('#power-rankings .av-pane').forEach(function(p){ p.classList.toggle('on', p.id === btn.dataset.rtab); });
+    });
+  });
+
+  // Tesla Financials
+  (function(){
+    var F = A.teslaFinancials, Q = F.quarters, W = 500, H = 220, L = 42, R = 42, T = 26, B = 32, pw = W - L - R, ph = H - T - B;
+    var bw = pw / Q.length * 0.44;
+    var Yr = function(v){ return T + ph * (1 - v / 34); };
+    var Ym = function(v){ return T + ph * (1 - v / 5.5); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tesla 2026 quarterly revenue and operating margin">';
+    [0, 10, 20, 30].forEach(function(v){ s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Yr(v) + '" y2="' + Yr(v) + '"/><text x="' + (L - 6) + '" y="' + (Yr(v) + 4) + '" text-anchor="end">$' + v + 'B</text>'; });
+    [0, 2, 4].forEach(function(v){ s += '<text x="' + (W - R + 6) + '" y="' + (Ym(v) + 4) + '" text-anchor="start" style="fill:#d98a0b">' + v + '%</text>'; });
+    Q.forEach(function(q, i){
+      var cx = L + pw * (i + 0.5) / Q.length, y = Yr(q.rev);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (Yr(0) - y).toFixed(1) + '" rx="6" fill="#0a80d0"/>';
+      s += '<text class="vl" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">$' + q.rev.toFixed(2) + 'B</text>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(q.q) + '</text>';
+    });
+    var mp = Q.map(function(q, i){ return (L + pw * (i + 0.5) / Q.length).toFixed(1) + ',' + Ym(q.opMargin).toFixed(1); }).join(' ');
+    s += '<polyline fill="none" stroke="#d98a0b" stroke-width="3" points="' + mp + '"/>';
+    Q.forEach(function(q, i){
+      var cx = L + pw * (i + 0.5) / Q.length, ym = Ym(q.opMargin);
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + ym.toFixed(1) + '" r="4.5" fill="#d98a0b" stroke="#fff" stroke-width="1.5"/>';
+      s += '<text class="vl" x="' + cx.toFixed(1) + '" y="' + (ym + 15).toFixed(1) + '" text-anchor="middle" style="fill:#d97706">' + q.opMargin.toFixed(1) + '% op.</text>';
+    });
+    $('ch-fin').innerHTML = s + '</svg>';
+
+    $('fin-cards').innerHTML = F.balanceSheet.map(function(b){
+      return '<div class="av-mini"><div class="l">' + esc(b.label) + '</div><div class="v">' + esc(b.val) + '</div><div class="s">' + esc(b.sub) + '</div></div>';
+    }).join('');
+    $('fin-infra').innerHTML = F.infra.map(function(x){
+      return '<div class="av-mini"><div class="l">' + esc(x.name) + '</div><div class="s" style="margin-top:4px;color:var(--text)">' + esc(x.detail) + '</div></div>';
+    }).join('');
+  })();
+
+  // Unit Economics & Uber Disruption (USA vs Europe)
+  (function(){
+    var E = A.unitEconomics;
+    $('tbl-econ').innerHTML = '<thead><tr><th>Model</th><th>Internal Operating Cost</th><th>Rider Fare</th><th>Human Driver Share</th><th>Reality Check</th></tr></thead><tbody>' +
+      E.fareTable.map(function(r){ return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + esc(r.opCost) + '</td><td>' + esc(r.riderFare) + '</td><td>' + esc(r.driverShare) + '</td><td>' + esc(r.note) + '</td></tr>'; }).join('') + '</tbody>';
+    $('trap-note').innerHTML = '<b>Why unit economics aren’t just the car price:</b> ' + esc(E.trapNote);
+    $('us-eu-grid').innerHTML = E.usaVsEurope.map(function(m){
+      return '<div class="av-exp" style="--c:' + m.color + '"><h3><span>' + m.flag + ' ' + esc(m.market) + '</span><span class="av-badge" style="background:' + m.color + '">' + esc(m.risk) + '</span></h3>' +
+        '<p><b>Case FOR disruption:</b> ' + esc(m.whyYes) + '</p>' +
+        '<p><b>Case AGAINST / Friction:</b> ' + esc(m.whyNot) + '</p></div>';
+    }).join('');
+    $('waymo-fin-grid').innerHTML = [
+      { l:'Waymo Capital', v:'$126 B val.', s:E.waymoFinance.round },
+      { l:'Alphabet Other Bets Q3', v:'$372 M rev', s:E.waymoFinance.otherBetsQ3 },
+      { l:'Waymo Gen 6 Hardware', v:'>50% cut', s:E.waymoFinance.gen6 }
+    ].map(function(x){ return '<div class="av-mini"><div class="l">' + esc(x.l) + '</div><div class="v">' + esc(x.v) + '</div><div class="s">' + esc(x.s) + '</div></div>'; }).join('');
+  })();
+
+  // Own a Car vs Robotaxi (TCO table + interactive calculator)
+  (function(){
+    var M = A.carOwnershipMath;
+    $('tbl-own').innerHTML = '<thead><tr><th>Market</th><th class="n">Annual Dist.</th><th class="n">Cost / Year</th><th class="n">5-Year Total</th><th class="n">Break-Even / km</th><th class="n">Break-Even / mi</th><th>Verdict</th></tr></thead><tbody>' +
+      M.scenarios.map(function(s){
+        return '<tr><td><b>' + esc(s.market) + '</b></td><td class="n">' + s.km.toLocaleString('en-US') + ' km</td><td class="n"><b>' + esc(s.yearly) + '</b></td><td class="n">' + esc(s.fiveYr) + '</td><td class="n"><b>' + esc(s.perKm) + '</b></td><td class="n"><b>' + esc(s.perMi) + '</b></td><td>' + esc(s.verdict) + '</td></tr>';
+      }).join('') + '</tbody>';
+    $('own-src').textContent = M.sourceNote + ' *Representative compact class; lower for budget subcompacts, much higher for SUVs/pickups.';
+    $('own-pros').innerHTML = M.pros.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+    $('own-cons').innerHTML = M.cons.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+
+    var curMkt = 'us', inp = $('calc-km');
+    function updCalc(){
+      var km = +inp.value, mi = km / 1.60934;
+      $('calc-km-lbl').textContent = km.toLocaleString('en-US') + ' km (' + Math.round(mi).toLocaleString('en-US') + ' mi)';
+      var yearly, sym, beKm, beMi, note;
+      if (curMkt === 'us') {
+        // AAA 2026: non-dep fixed $4,084 + dep scaled gently around $4,422 @ 15k mi (70% age + 30% mileage) + $0.290/mi variable
+        var dep = 4422 * (0.70 + 0.30 * (mi / 15000));
+        yearly = 4084 + dep + mi * 0.290;
+        sym = '$'; beKm = yearly / km; beMi = yearly / mi;
+        note = beMi >= 1.25 ? 'Near or above Austin pilot dynamic fares (~$1 base + $1–$1.25/mi) — prime 2nd-car replacement zone!' : 'Below current pilot & Waymo fares — needs further scaling before replacing a primary car.';
+      } else {
+        // ADAC compact: age+fixed ~5,040 + mileage-dep ~840*(km/15000) + €0.184/km variable
+        yearly = 5040 + 840 * (km / 15000) + km * 0.184;
+        sym = '€'; beKm = yearly / km; beMi = yearly / mi;
+        note = beKm >= 1.50 ? 'Approaching current EU taxi/UberX fares (€1.50–€2.50+/km).' : 'Still cheaper to own than pay today’s EU taxis/UberX — robotaxi fares must fall sharply.';
+      }
+      $('calc-out').innerHTML = [
+        { l:'Est. Yearly Cost', v: sym + Math.round(yearly).toLocaleString('en-US') + ' / yr', s:'Est. 5-year total: ' + sym + Math.round(yearly * 5).toLocaleString('en-US') },
+        { l:'Break-Even Fare / km', v: sym + beKm.toFixed(2) + ' / km', s:(curMkt === 'us' ? '≈ $' + beMi.toFixed(2) + ' / mile' : 'Compact class (budget cars are lower)') },
+        { l:'Replacement Outlook', v: (km <= 14000 ? '2nd Car Candidate' : 'Primary Car Bar'), s: note }
+      ].map(function(x){ return '<div class="av-mini"><div class="l">' + esc(x.l) + '</div><div class="v">' + esc(x.v) + '</div><div class="s">' + esc(x.s) + '</div></div>'; }).join('');
+    }
+    $('calc-us').addEventListener('click', function(){ curMkt = 'us'; $('calc-us').classList.add('on'); $('calc-eu').classList.remove('on'); updCalc(); });
+    $('calc-eu').addEventListener('click', function(){ curMkt = 'eu'; $('calc-eu').classList.add('on'); $('calc-us').classList.remove('on'); updCalc(); });
+    inp.addEventListener('input', updCalc);
+    updCalc();
+  })();
+
+  // Power Rankings
+  function renderRank(id, rows){
+    $(id).innerHTML = rows.map(function(r){
+      return '<div class="av-rank-row" style="--rc:' + r.color + '"><div class="av-rank-tier">' + esc(r.tier) + '</div><div class="av-rank-meta"><b>' + esc(r.name) + '</b><span>' + esc(r.origin) + ' · ' + esc(r.fleet) + '</span></div><div>' + esc(r.summary) + '</div></div>';
+    }).join('');
+  }
+  renderRank('rank-l4', A.powerRankings.l4Robotaxi);
+  renderRank('rank-l2', A.powerRankings.l2l3Consumer);
+
+  // Pricing chart & table
+  (function(){
+    var P = A.fsdPricing, W = 580, H = 245, L = 46, R = 18, T = 20, B = 32, pw = W - L - R, ph = H - T - B;
+    var parse = function(d){ var a = d.split('-'); return new Date(+a[0], +a[1] - 1, 15).getTime(); };
+    var t0 = parse('2016-09'), t1 = parse('2027-01');
+    var X = function(d){ return L + pw * (parse(d) - t0) / (t1 - t0); };
+    var Yb = function(v){ return T + ph * (1 - v / 16500); };
+    var Ys = function(v){ return T + ph * (1 - (v * 50) / 16500); }; // scaled for visibility: $200/mo aligns at $10k line
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tesla FSD pricing history 2016 to 2026">';
+    [0, 5000, 10000, 15000].forEach(function(v){ s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Yb(v) + '" y2="' + Yb(v) + '"/><text x="' + (L - 6) + '" y="' + (Yb(v) + 4) + '" text-anchor="end">$' + (v / 1000) + 'k</text>'; });
+    ['2017-01', '2019-01', '2021-01', '2023-01', '2025-01', '2026-12'].forEach(function(d){ s += '<text x="' + X(d) + '" y="' + (H - 10) + '" text-anchor="middle">' + d.slice(0, 4) + '</text>'; });
+    // Step line for outright buy
+    var buyPts = P.filter(function(p){ return p.buy != null; });
+    var bp = '';
+    buyPts.forEach(function(p, i){
+      var x = X(p.d), y = Yb(p.buy);
+      if (i === 0) bp += x.toFixed(1) + ',' + y.toFixed(1);
+      else bp += ' ' + x.toFixed(1) + ',' + Yb(buyPts[i - 1].buy).toFixed(1) + ' ' + x.toFixed(1) + ',' + y.toFixed(1);
+    });
+    bp += ' ' + X('2026-02').toFixed(1) + ',' + Yb(8000).toFixed(1);
+    s += '<polyline fill="none" stroke="#0a80d0" stroke-width="3" points="' + bp + '"/>';
+    // Step marker for end of purchase
+    s += '<circle cx="' + X('2026-02').toFixed(1) + '" cy="' + Yb(8000).toFixed(1) + '" r="4.5" fill="#d64541" stroke="#fff" stroke-width="1.5"/>';
+    s += '<text class="vl" x="' + X('2022-09').toFixed(1) + '" y="' + (Yb(15000) - 7).toFixed(1) + '" text-anchor="middle">$15k Peak</text>';
+    s += '<text class="vl" x="' + X('2026-02').toFixed(1) + '" y="' + (Yb(8000) - 10).toFixed(1) + '" text-anchor="end" style="fill:#d64541">Ended Feb ’26</text>';
+    // Sub line (2021–2026)
+    var sp = X('2021-07').toFixed(1) + ',' + Ys(199).toFixed(1) + ' ' + X('2024-04').toFixed(1) + ',' + Ys(199).toFixed(1) + ' ' + X('2024-04').toFixed(1) + ',' + Ys(99).toFixed(1) + ' ' + X('2026-12').toFixed(1) + ',' + Ys(99).toFixed(1);
+    s += '<polyline fill="none" stroke="#1b9e3f" stroke-width="2.5" stroke-dasharray="6 3" points="' + sp + '"/>';
+    s += '<text x="' + X('2022-11').toFixed(1) + '" y="' + (Ys(199) + 14).toFixed(1) + '" text-anchor="middle" style="fill:#1b9e3f;font-weight:800">$199/mo</text>';
+    s += '<text x="' + X('2025-10').toFixed(1) + '" y="' + (Ys(99) + 14).toFixed(1) + '" text-anchor="middle" style="fill:#1b9e3f;font-weight:800">$99/mo</text>';
+    $('ch-price').innerHTML = s + '</svg>';
+
+    $('tbl-price').innerHTML = '<thead><tr><th>Date</th><th class="n">Purchase</th><th class="n">Sub / mo</th><th>Note</th></tr></thead><tbody>' +
+      P.slice().reverse().map(function(p){
+        return '<tr><td><b>' + esc(p.label) + '</b></td><td class="n">' + (p.buy ? '$' + p.buy.toLocaleString('en-US') : 'Discontinued') + '</td><td class="n">' + (p.sub ? '$' + p.sub : '—') + '</td><td>' + esc(p.note) + '</td></tr>';
+      }).join('') + '</tbody>';
+  })();
+
+  // Take Rate & Active Users
+  (function(){
+    var U = A.fsdTakeRate.paidUsers, W = 500, H = 215, L = 40, R = 16, T = 22, B = 30, pw = W - L - R, ph = H - T - B;
+    var bw = pw / U.length * 0.56;
+    var Y = function(v){ return T + ph * (1 - v / 2.1); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Paid FSD users Q4 2025 to Q3 2026">';
+    [0, 0.5, 1.0, 1.5, 2.0].forEach(function(v){ s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v.toFixed(1) + 'M</text>'; });
+    U.forEach(function(u, i){
+      var cx = L + pw * (i + 0.5) / U.length, y = Y(u.users);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (Y(0) - y).toFixed(1) + '" rx="6" fill="' + (i === U.length - 1 ? '#1b9e3f' : '#0a80d0') + '"/>';
+      s += '<text class="vl" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + u.users.toFixed(2) + 'M</text>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(u.q) + '</text>';
+    });
+    $('ch-users').innerHTML = s + '</svg>';
+
+    renderBars('ch-attach', A.fsdTakeRate.naAttach.map(function(a){
+      return { label: a.q + ' NA Deliveries', val: a.pct, display: a.pct + '%+', color: a.pct >= 70 ? '#1b9e3f' : '#0a80d0', sub: a.note };
+    }), 100);
+    $('take-caveat').innerHTML = '<b>Important caveat:</b> ' + esc(A.fsdTakeRate.caveat);
+  })();
+
+  // FSD Annual & Cumulative Miles + Version Table
+  (function(){
+    var AN = A.fsdAnnualMiles, W = 500, H = 220, L = 46, R = 16, T = 22, B = 32, pw = W - L - R, ph = H - T - B;
+    var bw = pw / AN.length * 0.58;
+    var Y = function(v){ return T + ph * (1 - v / 13500); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FSD annual miles driven 2021 to 2026">';
+    [0, 3000, 6000, 9000, 12000].forEach(function(v){ s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + (v / 1000) + 'B</text>'; });
+    AN.forEach(function(a, i){
+      var cx = L + pw * (i + 0.5) / AN.length, y = Y(a.mi), h = Math.max(2, Y(0) - y);
+      s += '<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" fill="' + (i === AN.length - 1 ? '#1b9e3f' : '#0a80d0') + '"/>';
+      s += '<text class="vl" x="' + cx.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle">' + esc(a.label) + '</text>';
+      s += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + esc(a.year) + '</text>';
+    });
+    $('ch-annual').innerHTML = s + '</svg>';
+    $('annual-note').textContent = A.fsdAnnualNote;
+
+    // Cumulative line
+    var M = A.fsdMilestones, W2 = 500, H2 = 220, L2 = 38, R2 = 24, T2 = 22, B2 = 32, pw2 = W2 - L2 - R2, ph2 = H2 - T2 - B2;
+    var t0 = new Date('2024-03-01').getTime(), t1 = new Date('2027-01-15').getTime();
+    var X2 = function(d){ return L2 + pw2 * (new Date(d).getTime() - t0) / (t1 - t0); };
+    var Y2 = function(b){ return T2 + ph2 * (1 - b / 21); };
+    var s2 = '<svg viewBox="0 0 ' + W2 + ' ' + H2 + '" role="img" aria-label="FSD cumulative billion miles">';
+    [0, 5, 10, 15, 20].forEach(function(v){ s2 += '<line class="gl" x1="' + L2 + '" x2="' + (W2 - R2) + '" y1="' + Y2(v) + '" y2="' + Y2(v) + '"/><text x="' + (L2 - 6) + '" y="' + (Y2(v) + 4) + '" text-anchor="end">' + v + 'B</text>'; });
+    ['2024-06-01', '2025-01-01', '2025-07-01', '2026-01-01', '2026-07-01', '2026-12-31'].forEach(function(d){ s2 += '<text x="' + X2(d) + '" y="' + (H2 - 10) + '" text-anchor="middle">' + new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { month:'short', year:'2-digit' }) + '</text>'; });
+    var pts2 = M.map(function(m){ return X2(m.d).toFixed(1) + ',' + Y2(m.b).toFixed(1); }).join(' ');
+    s2 += '<polyline fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" points="' + pts2 + '"/>';
+    M.forEach(function(m, i){
+      var x = X2(m.d), y = Y2(m.b);
+      s2 += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + (m.ap ? 'var(--surface)' : 'var(--accent)') + '" stroke="var(--accent)" stroke-width="2"><title>' + m.d + ': ' + m.b + 'B</title></circle>';
+      if (i === 0 || i === 5 || i === M.length - 1) s2 += '<text class="vl" x="' + (i === M.length - 1 ? x - 4 : x).toFixed(1) + '" y="' + (y - 8).toFixed(1) + '" text-anchor="' + (i === M.length - 1 ? 'end' : 'middle') + '">' + m.b + 'B</text>';
+    });
+    $('ch-fsd-cum').innerHTML = s2 + '</svg>';
+
+    $('tbl-ver').innerHTML = '<thead><tr><th>Version</th><th>Architecture</th><th class="n">Mi / Critical Diseng. (All)</th><th class="n">City Only</th><th>Notes</th></tr></thead><tbody>' +
+      A.fsdVersionStats.map(function(v){
+        return '<tr><td><b>' + esc(v.ver) + '</b></td><td>' + esc(v.arch) + '</td><td class="n"><b>' + esc(v.miCritAll) + '</b></td><td class="n">' + esc(v.miCritCity) + '</td><td>' + esc(v.note) + '</td></tr>';
+      }).join('') + '</tbody>';
+    $('ver-caveat').textContent = A.fsdVersionCaveat;
+  })();
+
+  // Safety tab
+  (function(){
+    var SF = A.fsdSafety;
+    renderBars('ch-safe-maj', SF.majorCollisionMiles.map(function(x){
+      return { label: x.label, val: x.miles, display: (x.miles / 1e6).toFixed(2) + ' M mi', color: x.color, sub: x.note };
+    }));
+    renderBars('ch-safe-min', SF.minorCollisionMiles.map(function(x){
+      return { label: x.label, val: x.miles, display: (x.miles / 1e6).toFixed(2) + ' M mi', color: x.color };
+    }));
+    $('rt-safe-box').innerHTML = '<b>Tesla Robotaxi Safety Report (' + esc(SF.robotaxiReport.window) + '):</b> ' + esc(SF.robotaxiReport.miles) + ' purely unsupervised miles (' + esc(SF.robotaxiReport.austinShare) + ' in Austin). <b>' + esc(SF.robotaxiReport.stats) + '.</b> ' + esc(SF.robotaxiReport.caveat);
+    $('tbl-nhtsa').innerHTML = '<thead><tr><th>Metric / Filing</th><th class="n">Count / Status</th><th>Context</th></tr></thead><tbody>' +
+      SF.nhtsaSgo.map(function(n){ return '<tr><td><b>' + esc(n.metric) + '</b></td><td class="n"><b>' + esc(n.value) + '</b></td><td>' + esc(n.note) + '</td></tr>'; }).join('') + '</tbody>';
+    $('safe-bias').innerHTML = '<b>Methodology caveat:</b> ' + esc(SF.biasNote);
+  })();
+
+  // FSD History tab
+  $('fsd-tl').innerHTML = A.fsdHistory.map(function(h){
+    return '<li><b>' + esc(h.date) + '</b><span><span class="ver">' + esc(h.ver) + '</span><strong>' + esc(h.title) + ':</strong> ' + esc(h.note) + '</span></li>';
+  }).join('');
+
+  // 2027 Expansions
+  $('exp-grid').innerHTML = A.expansions2027.map(function(e){
+    return '<div class="av-exp" style="--c:' + e.color + '"><h3><span>' + e.flag + ' ' + esc(e.region) + '</span><span class="av-badge" style="background:' + e.color + '">' + esc(e.status) + '</span></h3>' +
+      '<p><b>FSD (Supervised):</b> ' + esc(e.fsd) + '</p>' +
+      '<p><b>Robotaxi:</b> ' + esc(e.robotaxi) + '</p></div>';
+  }).join('');
+
+  // Companies
+  $('co').innerHTML = A.companies.map(function(c){
+    return '<div><h3>' + esc(c.n) + ' ' + chip(c.tier) + '</h3><dl><dt>Where</dt><dd>' + esc(c.where) + '</dd><dt>Fleet</dt><dd>' + esc(c.fleet) + '</dd><dt>Rides</dt><dd>' + esc(c.rides) + '</dd><dt>Miles</dt><dd>' + esc(c.miles) + '</dd><dt>Other</dt><dd>' + esc(c.other) + '</dd></dl>' +
+      '<div class="src">Source: <a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.src) + '</a></div></div>';
+  }).join('');
+
+  // Sources & Gaps
+  $('src-list').innerHTML = A.sources.map(function(s){
+    return '<li>' + chip(s.t) + '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>';
+  }).join('');
+  $('gap-list').innerHTML = A.gaps.map(function(g){ return '<li>' + esc(g) + '</li>'; }).join('');
+
+  // Maps (D3 + TopoJSON)
+  d3.json('assets/countries-50m.json').then(function(topo){
+    var feats = topojson.feature(topo, topo.objects.countries).features.filter(function(f){ return f.properties.name !== 'Antarctica'; });
+    buildRobotaxiMap(feats);
+    buildFsdMap(feats);
+  }).catch(function(e){
+    ['rt-map', 'fsd-map-box'].forEach(function(id){ $(id).innerHTML = '<p class="av-note" style="padding:14px">Map shapes could not be loaded (' + esc(e.message || e) + ').</p>'; });
+  });
+
+  function buildRobotaxiMap(feats){
+    var W = 960, H = 480, proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj);
+    proj.fitExtent([[4, 4], [W - 4, H - 4]], { type:'FeatureCollection', features:feats });
+    var svg = d3.select('#rt-map').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H), g = svg.append('g');
+    g.append('g').selectAll('path').data(feats).join('path').attr('class', 'land').attr('d', path);
+    var layer = g.append('g'), K = 1, sel = null, ops = {}, showNext = true;
+    A.operators.forEach(function(o){ ops[o] = true; });
+    var zoom = d3.zoom().scaleExtent([1, 40]).translateExtent([[0, 0], [W, H]]).on('zoom', function(ev){ K = ev.transform.k; g.attr('transform', ev.transform); restyle(); });
+    svg.call(zoom);
+    function best(c){ var rows = c.rows.filter(function(r){ return ops[r[0]] && (showNext || r[1] !== 'next'); }); if (!rows.length) return null; return rows.reduce(function(m, r){ return ORDER.indexOf(r[1]) < ORDER.indexOf(m) ? r[1] : m; }, 'next'); }
+    function restyle(){
+      layer.selectAll('circle').attr('r', function(d){ return (d.st === 'next' ? 3.8 : 5.4) / Math.pow(K, .62); }).attr('stroke-width', 1 / Math.pow(K, .3));
+      layer.selectAll('text').attr('font-size', 9 / Math.pow(K, .72)).attr('display', K >= 2.2 ? null : 'none').attr('stroke-width', 2.6 / Math.pow(K, .5));
+    }
+    function draw(){
+      var data = A.cities.map(function(c){ return { c:c, st:best(c) }; }).filter(function(d){ return d.st; }).sort(function(a, b){ return ORDER.indexOf(b.st) - ORDER.indexOf(a.st); });
+      var xy = function(d){ return proj([d.c.lon, d.c.lat]); };
+      layer.selectAll('circle').data(data, function(d){ return d.c.n; }).join('circle').attr('class', function(d){ return 'dot' + (sel === d.c.n ? ' sel' : ''); })
+        .attr('cx', function(d){ return xy(d)[0]; }).attr('cy', function(d){ return xy(d)[1]; }).attr('fill', function(d){ return ST[d.st].color; })
+        .on('click', function(ev, d){ select(d.c.n); }).append('title').text(function(d){ return d.c.n + ' · ' + ST[d.st].label; });
+      layer.selectAll('text').data(data, function(d){ return d.c.n; }).join('text').attr('x', function(d){ return xy(d)[0] + 7 / Math.pow(K, .5); }).attr('y', function(d){ return xy(d)[1] + 3; }).text(function(d){ return d.c.n; });
+      restyle();
+      var cnt = {}; ORDER.forEach(function(s){ cnt[s] = 0; }); data.forEach(function(d){ cnt[d.st]++; });
+      $('rt-leg').innerHTML = ORDER.filter(function(s){ return showNext || s !== 'next'; }).map(function(s){ return '<span><i style="background:' + ST[s].color + '"></i>' + esc(ST[s].label) + ' <b>' + cnt[s] + '</b></span>'; }).join('');
+      var rows = data.slice().sort(function(a, b){ return ORDER.indexOf(a.st) - ORDER.indexOf(b.st) || a.c.n.localeCompare(b.c.n); });
+      $('rt-table').innerHTML = '<thead><tr><th>City</th><th>Country</th><th>Best Status</th><th>Operators</th></tr></thead><tbody>' + rows.map(function(d){
+        return '<tr class="clk" data-c="' + esc(d.c.n) + '"><td><b>' + esc(d.c.n) + '</b></td><td>' + esc(d.c.c) + '</td><td><span class="av-badge" style="background:' + ST[d.st].color + '">' + esc(ST[d.st].label.split(',')[0]) + '</span></td><td>' +
+          d.c.rows.filter(function(r){ return ops[r[0]] && (showNext || r[1] !== 'next'); }).map(function(r){ return '<span class="av-badge" style="background:' + ST[r[1]].color + '">' + esc(r[0]) + '</span>'; }).join(' ') + '</td></tr>'; }).join('') + '</tbody>';
+      $('rt-table').querySelectorAll('tr.clk').forEach(function(tr){ tr.addEventListener('click', function(){ select(tr.dataset.c, true); }); });
+    }
+    function select(name, fly){
+      sel = name; var c = A.cities.filter(function(x){ return x.n === name; })[0]; if (!c) return;
+      layer.selectAll('circle').attr('class', function(d){ return 'dot' + (d.c.n === name ? ' sel' : ''); });
+      $('rt-detail').innerHTML = '<h4>' + esc(c.n) + ', ' + esc(c.c) + '</h4>' + c.rows.map(function(r){
+        return '<div class="r"><b>' + esc(r[0]) + '</b><div><span class="av-badge" style="background:' + ST[r[1]].color + '">' + esc(ST[r[1]].label) + '</span>' + (r[2] ? ' <b>' + esc(r[2]) + '</b>' : '') + '<br><span style="color:var(--text-muted)">' + esc(r[3]) + '</span></div></div>'; }).join('');
+      if (fly) view([[c.lon - 6, c.lat - 3.5], [c.lon + 6, c.lat + 3.5]], true);
+    }
+    function view(box, smooth){
+      var a = proj(box[0]), b = proj(box[1]), x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]), y0 = Math.min(a[1], b[1]), y1 = Math.max(a[1], b[1]);
+      var k = Math.max(1, Math.min(40, 0.92 * Math.min(W / (x1 - x0), H / (y1 - y0)))), t = d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k);
+      (smooth ? svg.transition().duration(600) : svg).call(zoom.transform, t);
+    }
+    var PRE = [['World', null], ['United States', [[-125, 24], [-66, 50]]], ['Texas', [[-101, 25.5], [-93.5, 34]]], ['Florida', [[-84.5, 24.5], [-79, 31]]], ['Europe', [[-10, 36], [30, 60]]], ['China', [[97, 20], [125, 42]]], ['Middle East', [[43, 21], [60, 30]]]];
+    $('rt-presets').innerHTML = '<span style="font-size:12.5px;font-weight:800">Zoom to</span>' + PRE.map(function(p, i){ return '<button class="av-chip ghost" data-p="' + i + '">' + p[0] + '</button>'; }).join('');
+    $('rt-presets').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ var p = PRE[+b.dataset.p]; if (p[1]) view(p[1], true); else svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity); }); });
+    $('rt-ops').innerHTML = '<span style="font-size:12.5px;font-weight:800">Operators</span>' + A.operators.map(function(o){ return '<button class="av-chip on" data-o="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '<button class="av-chip on" data-next="1">Announced</button>';
+    $('rt-ops').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ if (b.dataset.next) showNext = !showNext; else ops[b.dataset.o] = !ops[b.dataset.o]; b.classList.toggle('on'); draw(); }); });
+    draw(); select('Austin');
+  }
+
+  function buildFsdMap(feats){
+    var W = 960, H = 460, proj = d3.geoNaturalEarth1(), path = d3.geoPath(proj);
+    proj.fitExtent([[4, 4], [W - 4, H - 4]], { type:'FeatureCollection', features:feats });
+    var NAME = { US:'United States of America', CA:'Canada', MX:'Mexico', PR:'Puerto Rico', CN:'China', KR:'South Korea', AU:'Australia', NZ:'New Zealand', SA:'Saudi Arabia', NO:'Norway', CH:'Switzerland' };
+    var CHINA_DATE = '2026-05-21', SA_DATE = '2026-11-01', EU_VOTE = '2026-12-15';
+    var min = '2026-04-01', max = A.asOf;
+    var FS = { avail:{ label:'Approved / live (or EU vote passed)', color:'#1b9e3f' }, review:{ label:'National review open', color:'#e8a317' }, none:{ label:'No approval yet', color:'var(--surface)' } };
+    var byName = {};
+    A.fsdOther.forEach(function(o){ byName[NAME[o.iso]] = o; });
+    A.eu.states.forEach(function(s){ byName[s[1]] = { n:s[1], eu:s, s:s[3] === 'approved' ? 'avail' : s[3] === 'review' ? 'review' : 'none', note:s[5] }; });
+    function stAt(name, d){
+      var o = byName[name]; if (!o) return 'none';
+      if (o.eu) {
+        if (d >= EU_VOTE) return 'avail'; // 15 Dec 2026 EU-wide vote passed!
+        return o.eu[3] === 'approved' ? (o.eu[4] <= d ? 'avail' : 'none') : o.eu[3] === 'review' ? 'review' : 'none';
+      }
+      if (o.iso === 'CN') return d >= CHINA_DATE ? 'avail' : 'none';
+      if (o.iso === 'SA') return d >= SA_DATE ? 'avail' : 'none';
+      return o.s;
+    }
+    var svg = d3.select('#fsd-map-box').append('svg').attr('viewBox', '0 0 ' + W + ' ' + H);
+    var paths = svg.append('g').selectAll('path').data(feats).join('path').attr('class', 'land').attr('d', path);
+    paths.append('title').text(function(d){ var o = byName[d.properties.name]; return d.properties.name + (o && o.note ? ' · ' + o.note : ''); });
+    $('fsd-leg').innerHTML = Object.keys(FS).map(function(k){ return '<span><i class="sq" style="background:' + FS[k].color + ';border:1px solid var(--border)"></i>' + esc(FS[k].label) + ' <b id="fl-' + k + '"></b></span>'; }).join('');
+    var inp = $('fsd-date'), day = 86400000, t0 = new Date(min + 'T12:00:00').getTime(), t1 = new Date(max + 'T12:00:00').getTime();
+    inp.min = 0; inp.max = Math.round((t1 - t0) / day); inp.value = inp.max;
+    function upd(){
+      var d = new Date(t0 + inp.value * day).toISOString().slice(0, 10);
+      $('fsd-dl').textContent = new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric' });
+      var cnt = { avail:0, review:0, none:0 }, seen = {};
+      paths.style('fill', function(f){
+        var s = stAt(f.properties.name, d);
+        if (byName[f.properties.name] && !seen[f.properties.name]) { seen[f.properties.name] = 1; cnt[s]++; }
+        return s === 'none' ? 'var(--surface)' : FS[s].color;
+      });
+      $('fl-avail').textContent = cnt.avail; $('fl-review').textContent = cnt.review; $('fl-none').textContent = '';
+      var rows = Object.keys(byName).map(function(n){ return { n:n, o:byName[n], s:stAt(n, d) }; }).filter(function(r){ return r.s === 'avail'; });
+      rows.sort(function(a, b){
+        var da = a.o.eu ? (a.o.eu[4] || EU_VOTE) : (a.o.iso === 'CN' ? CHINA_DATE : (a.o.iso === 'SA' ? SA_DATE : '0000'));
+        var db = b.o.eu ? (b.o.eu[4] || EU_VOTE) : (b.o.iso === 'CN' ? CHINA_DATE : (b.o.iso === 'SA' ? SA_DATE : '0000'));
+        return da < db ? -1 : da > db ? 1 : a.n.localeCompare(b.n);
+      });
+      $('fsd-table').innerHTML = '<thead><tr><th>Country</th><th>Since</th><th>Note</th></tr></thead><tbody>' + rows.map(function(r){
+        var dt = r.o.eu ? (r.o.eu[4] || '2026-12-15*') : (r.o.iso === 'CN' ? CHINA_DATE : (r.o.iso === 'SA' ? SA_DATE : 'before 2026'));
+        var nt = r.o.eu ? (r.o.eu[4] ? r.o.eu[5] : 'EU TCMV 15 Dec vote (Commission decision Jan 2027)') : r.o.note;
+        return '<tr><td><b>' + esc(r.n) + '</b></td><td class="n">' + esc(dt) + '</td><td>' + esc(nt) + '</td></tr>';
+      }).join('') + '</tbody>';
+      $('fsd-side').innerHTML = '<div class="av-kpi"><div class="l">Countries approved / backed at this date</div><div class="v">' + cnt.avail + '</div><div class="s">' + (d >= EU_VOTE ? 'Includes all 27 EU member states following the 15 Dec 2026 TCMV vote (formal Commission publication expected Jan 2027).' : cnt.review + ' EU countries reviewing nationally before the 15 Dec vote.') + '</div></div>' +
+        '<p class="av-note" style="margin-top:10px">Not approved yet: UK, Japan, UAE (next GCC target after Saudi Arabia), Switzerland (no application filed), and Norway (non-EU, monitoring EU UN R171 alignment).</p>';
+    }
+    inp.addEventListener('input', upd); upd();
+  }
+})();
+</script>
 </body>
 </html>
