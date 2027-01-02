@@ -750,6 +750,150 @@ for b, y, pt, v, nt in [('Ram', 2020, 'CY', 743237, 'US 624,637, Canada 87,748, 
     add(G_S, b, y, pt, v, 'registrations', 'derived', 'Our country data, %s%d' % ('January-September ' if pt == '9M' else '', y), '', scope=SUMC, notes=nt)
 add(G_S, 'Jeep', 2020, 'CY', 1230000, 'sales', 'media', 'Motor1 (Jeep growth slows as it waits for EVs)', 'https://www.motor1.com/news/680450/jeep-growth-slows-waits-for-evs/', scope='Jeep worldwide', notes='"1.23 million"; rounded')
 
+# =====================================================================================================================
+# CHINESE BRANDS, 2018-2026 (Frank, 2027-01-02: "For Chinese brands, we will only do 2018-2026")
+# Two series where the company reports both: the brand itself, and "... (all brands)" = the whole company.
+CNP = 'https://cnevpost.com/'
+GAS = 'https://autonews.gasgoo.com/'
+SAICT = 'https://www.saicmotor.com/m/tzzgx/jbqk/xssj/%s.shtml'
+
+# BYD
+G_BY = 'BYD Company'; BYA = 'BYD (all brands)'
+for y, v, src, url, n in [
+    (2018, 520687, 'BYD production and sales bulletin, December 2018 (PCauto)', 'https://www.pcauto.com.cn/news/1435/14357503.html', 'new energy 247,811, petrol 272,876'),
+    (2019, 461399, 'BYD production and sales bulletin, December 2019', 'https://www.autochat.com.cn/zixun/a-12231.html', 'new energy 229,506, petrol 231,893'),
+    (2020, 426972, 'BYD production and sales bulletin, December 2021 (2020 column)', 'http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002594&id=7765669', ''),
+    (2021, 740131, 'BYD production and sales bulletin, December 2021', 'http://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?stockid=002594&id=7765669', 'new energy 603,783')]:
+    add(G_BY, BYA, y, 'CY', v, 'sales', 'filing', src, url, scope='BYD Company, cars + commercial vehicles', notes=n)
+    add(G_BY, 'BYD', y, 'CY', v, 'sales', 'filing', src, url, scope='Whole company (BYD was its only brand; Denza, a joint venture with Daimler of about 2,000-5,000 a year, is not inside). Includes commercial vehicles, about 10,000 a year', notes=n)
+add(G_BY, BYA, 2022, 'CY', 1868543, 'sales', 'derived', 'BYD production and sales bulletin, December 2022: 1,863,494 new energy + 5,049 petrol vehicles', 'https://auto.ifeng.com/c/8MGpMOETCdQ', scope='BYD Company, cars + commercial vehicles', notes='petrol production ended in March 2022')
+add(G_BY, BYA, 2023, 'CY', 3024417, 'sales', 'press_release', 'BYD 2023 sales release', 'https://en.byd.com/news/byd-concludes-2023-with-record-3-million-annual-sales-leading-global-nev-market/', scope='BYD Company, cars + commercial vehicles')
+add(G_BY, BYA, 2024, 'CY', 4272145, 'sales', 'filing', 'BYD production and sales bulletin, December 2025 (2024 column)', 'https://cnevpost.com/2026/01/01/byd-nev-sales-dec-2025/', scope='BYD Company, cars + commercial vehicles')
+add(G_BY, BYA, 2025, 'CY', 4602436, 'sales', 'filing', 'BYD production and sales bulletin, December 2025', 'https://cnevpost.com/2026/01/01/byd-nev-sales-dec-2025/', scope='BYD Company, cars + commercial vehicles')
+add(G_BY, BYA, 2026, 'CY', 4605774, 'sales', 'press_release', 'BYD full-year 2026 figures (company post, 1 January 2027)', CNP + '2027/01/01/byd-sales-dec-2026/', scope='BYD Company, cars + commercial vehicles', notes='passenger 4,531,885; overseas 1,852,552. Stock exchange bulletin was not out yet on 1 January')
+DO = 'BYD brand cars: Dynasty + Ocean series (without Denza, Fangchengbao, Yangwang and commercial vehicles)'
+add(G_BY, 'BYD', 2022, 'CY', 1852776, 'sales', 'derived', 'BYD 2023 sales release: Dynasty + Ocean 2,877,353, +55.3%', 'https://en.byd.com/news/byd-concludes-2023-with-record-3-million-annual-sales-leading-global-nev-market/', scope=DO, notes='2,877,353 / 1.553; good to about 600 cars')
+add(G_BY, 'BYD', 2023, 'CY', 2877353, 'sales', 'press_release', 'BYD 2023 sales release', 'https://en.byd.com/news/byd-concludes-2023-with-record-3-million-annual-sales-leading-global-nev-market/', scope=DO, notes='Denza 127,840 apart')
+add(G_BY, 'BYD', 2024, 'CY', 4044563, 'sales', 'media', 'CnEVPost, BYD 2024 sales by brand', CNP + 'byd/', scope=DO, notes='Dynasty 2,098,035 + Ocean 1,946,528; Denza 126,035, Fangchengbao 56,388, Yangwang 7,454 apart')
+add(G_BY, 'BYD', 2025, 'CY', 1885203 + 2220008, 'sales', 'media', 'CnEVPost, BYD December 2025 sales breakdown', CNP + '2026/01/03/byd-dec-2025-sales-breakdown/', scope=DO, notes='Dynasty 1,885,203 + Ocean 2,220,008; Denza 157,134, Fangchengbao 234,637, Yangwang 4,785 apart')
+add(G_BY, 'BYD', 2026, 'CY', 1827936 + 2003542, 'sales', 'media', 'BYD passenger car detail for 2026 (IT Home, copied by 17173)', 'https://news.17173.com/content/01022027/113208374.shtml', scope=DO, notes='Dynasty 1,827,936 + Ocean 2,003,542; Denza 172,927, Fangchengbao 432,194, Yangwang 4,137 apart. About 91,000 passenger vehicles of the company total are in no series')
+
+# Geely
+G_GE = 'Geely Automobile Holdings'; GEA = 'Geely Auto (all brands)'; GW = 'https://www.geelyauto.com.hk/wp-content/uploads/'
+GE25 = GW + '2026/01/20260101-Geely-Dec-2025-Sales-Announcement_ENG_Revised.pdf'; GE23 = GW + '2024/01/Geely_2023_Dec_sales_EN_final.pdf'
+GE21 = CNP + '2022/01/06/geely-sold-record-18813-nevs-in-dec-up-162-4-year-on-year/'
+GE20 = 'https://www.geely.com/en/news/2021/geely-auto-sales-2020'; GE19 = 'https://www.geely.com/en/news/2020/geely-auto-sales-champion-third-consecutive-year'
+GE18 = 'https://www.marklines.com/en/news/221820'; GE26 = CNP + '2027/01/01/geely-sales-dec-2026-sets-2027-sales-target/'
+GS = 'Geely Automobile Holdings: Geely, Lynk & Co, Zeekr (and Livan in 2022-2023); not Volvo, Polestar, Proton'
+for y, tot, own, conf, src, url, n in [
+    (2018, 1500838, 1500838 - 120414, 'press_release', 'Geely Auto 2018 sales results (MarkLines)', GE18, 'Lynk & Co 120,414'),
+    (2019, 1361560, 1361560 - 128066, 'press_release', 'Geely Auto 2019 sales release', GE19, 'Lynk & Co 128,066 (annual results deck; the January release prints 128,606)'),
+    (2020, 1320217, 1320217 - 175456, 'press_release', 'Geely Auto 2020 sales release', GE20, 'Lynk & Co 175,456'),
+    (2021, 1328029, 1328029 - 220516 - 6007, 'press_release', 'Geely Auto December 2021 sales announcement', GE21, 'Lynk & Co 220,516, Zeekr 6,007'),
+    (2022, 1432988, 1124780, 'filing', 'Geely Auto December 2023 sales announcement (2022 column)', GE23, 'Lynk & Co 180,127, Zeekr 71,941, Livan 56,140'),
+    (2023, 1686516, 1309580, 'filing', 'Geely Auto December 2023 sales announcement', GE23, 'Lynk & Co 220,250, Zeekr 118,685, Livan 38,001 (Livan is left out of the later comparisons: 1,648,515)'),
+    (2024, 2176567, 1669003, 'filing', 'Geely Auto December 2025 sales announcement (2024 column)', GE25, 'Lynk & Co 285,441, Zeekr 222,123'),
+    (2025, 3024567, 2449939, 'filing', 'Geely Auto December 2025 sales announcement', GE25, 'Lynk & Co 350,495, Zeekr 224,133'),
+    (2026, 3120533, 3120533 - 381927 - 256540, 'press_release', 'Geely Auto 2026 sales, 1 January 2027 (CnEVPost)', GE26, 'Zeekr 381,927, Lynk & Co 256,540; overseas 1,080,242')]:
+    add(G_GE, GEA, y, 'CY', tot, 'wholesale', conf, src, url, scope=GS, notes=n)
+    add(G_GE, 'Geely', y, 'CY', own, 'wholesale', conf if 2022 <= y <= 2025 else 'derived', src, url, scope='Geely brand incl. Galaxy' + (' and Geometry' if y < 2024 else ''), notes=('' if 2022 <= y <= 2025 else 'total less the other brands; ') + n)
+
+# Changan
+G_CA = 'Chongqing Changan Automobile'; CAA = 'Changan (group incl. joint ventures)'
+COWN = 'Chinese own brands of the group: Changan, Kaicheng vans, Qiyuan, Deepal, Avatr; Ford and Mazda joint ventures are not inside'
+AR18 = 'https://www.changan.com.cn/uploads/chan_reportreportfile/b3e4df986aa6dcdb1a9a08fcd214da16.pdf'; S20 = 'https://finance.sina.com.cn/stock/s/2021-01-11/doc-iiznctkf1411638.shtml'
+for y, tot, own, conf, src, url, nt, no in [
+    (2018, 2137800, 1499700, 'filing', 'Changan Annual Report 2018', AR18, 'rounded, "2.1378 million"; joint ventures not fully comparable: the 2019 bulletin compares with about 2.07 million', 'rounded, "1.4997 million"'),
+    (2019, 1759000, 1331802, 'media', 'Sina Finance, January 2021', S20, 'rounded, "1.759 million"', '1,503,605 (2020) / 1.129; good to about 600'),
+    (2020, 2003663, 1503605, 'press_release', 'Changan December 2020 sales bulletin (Sina Finance)', S20, '', ''),
+    (2021, 2300530, 1754707, 'press_release', 'Changan December 2021 sales bulletin (Jiemian)', 'https://www.jiemian.com/article/6995048.html', '', ''),
+    (2022, 2346000, 1874600, 'press_release', 'Changan December 2022 sales bulletin (Beijing News)', 'https://m.bjnews.com.cn/detail/1673347602169285.html', 'rounded, "2.346 million"', 'rounded, "1.8746 million"'),
+    (2023, 2553100, 2097800, 'press_release', 'Changan December 2023 sales bulletin (Nandu)', 'https://m.mp.oeeee.com/a/BAAFRD000020240110898254.html', 'rounded, "2.5531 million"', 'rounded, "2.0978 million"'),
+    (2024, 2683798, 2226400, 'filing', 'Changan December 2024 and December 2025 sales bulletins', 'https://news.qq.com/rain/a/20250105A06GKM00', '', 'rounded, "2.2264 million"'),
+    (2025, 2913042, 2468197, 'filing', 'Changan December 2025 sales bulletin', 'https://chejiahao.autohome.com.cn/info/24686606', '', '')]:
+    add(G_CA, CAA, y, 'CY', tot, 'sales', conf, src, url, scope='Changan Automobile group incl. Changan Ford and Changan Mazda', notes=nt)
+    add(G_CA, 'Changan', y, 'CY', own, 'sales', 'derived' if y == 2019 else conf, src, url, scope=COWN, notes=no)
+add(G_CA, CAA, 2026, 'CY', 2553900, 'deliveries', 'press_release', 'Changan full-year 2026 deliveries, 1 January 2027 (IT Home)', 'http://stock.10jqka.com.cn/20270102/c683508708.shtml', scope='"Changan Automobile delivered 2.5539 million"; the release does not say which brands are inside',
+    notes='rounded; overseas 1,022,900, new energy 1,162,700. PROVISIONAL: the bulletins give 2,168,220 for January-November, which would leave 385,680 for December (November: 242,315). Replace with the December bulletin')
+
+# Chery
+G_CH = 'Chery Holding Group'; CHA = 'Chery Group (all brands)'; C19 = 'https://chejiahao.m.autohome.com.cn/partner/yidian/article/5427189?pvareaid=6832061'
+C20 = 'https://www.xincheping.com/views/135072.html'; C23 = 'https://www.carguide.ph/2024/01/chery-achieves-best-sales-ever-in-2023.html'
+for y, v, conf, src, url, n in [
+    (2018, 752759, 'press_release', 'Chery Group 2018 sales release (Sohu)', 'https://www.sohu.com/a/287633430_623279', 'exports 126,993'),
+    (2019, 745000, 'press_release', 'Chery Group 2019 sales release (Autohome)', C19, 'rounded, "745,000"'),
+    (2020, 730000, 'press_release', 'Chery Group 2020 sales release (Xincheping)', C20, 'rounded, "730,000"'),
+    (2021, 961926, 'press_release', 'Chery Group 2021 sales release (ifeng)', 'https://auto.ifeng.com/c/8CbcABSavJM', 'exports 269,154'),
+    (2022, 1232727, 'press_release', 'Chery Group 2022 sales release (Gasgoo)', GAS + 'm/70022020.html', ''),
+    (2023, 1881316, 'press_release', 'Chery Group 2023 sales release (CarGuide)', C23, 'exports 937,148'),
+    (2024, 2603916, 'press_release', 'Chery Group 2024 sales release (Tencent News)', 'https://news.qq.com/rain/a/20250102A06V0P00', 'exports 1,144,600'),
+    (2025, 2806393, 'press_release', 'Chery Group 2025 sales release (Sina Finance)', 'https://finance.sina.com.cn/roll/2026-01-04/doc-inhfchyt2965652.shtml', 'exports 1,344,000'),
+    (2026, 3023728, 'press_release', 'Chery Group 2026 sales release (IT Home)', 'https://www.ithome.com/1/050/803.htm', 'exports 2,109,728. Chery brand alone: 1,868,601 in January-November (+21.1%), December not published yet on 2 January')]:
+    add(G_CH, CHA, y, 'CY', v, 'sales', conf, src, url, scope='Chery Holding: Chery, Jetour, Exeed, iCar, Luxeed and commercial vehicles', notes=n)
+CB = 'Chery brand (Tiggo, Arrizo, QQ; with Omoda and Jaecoo abroad); Jetour, Exeed, iCar and Luxeed apart'
+for y, v, conf, src, url, n in [
+    (2019, 413444, 'derived', 'Chery 2020 sales release: brand 449,000, +8.6%', C20, '449,000 / 1.086; good to about 1,000'),
+    (2020, 449000, 'press_release', 'Chery 2020 sales release (Xincheping)', C20, 'rounded, "449,000"; 2021 growth of 46.3% gives 448,972'),
+    (2021, 656846, 'press_release', 'Chery Group 2021 sales release (Guancha)', 'https://www.guancha.cn/qiche/2022_01_19_622825.shtml', 'with exports and Chery New Energy'),
+    (2022, 908553, 'press_release', 'Chery Group 2022 sales release (Gasgoo)', GAS + 'm/70022020.html', 'the listing prospectus counts 813,100 for the brand'),
+    (2023, 1341261, 'press_release', 'Chery Group 2023 sales release (CarGuide)', C23, 'the listing prospectus counts 1,141,200 for the brand'),
+    (2024, 1611374, 'press_release', 'Chery Group 2024 sales release (Tencent News)', 'https://news.qq.com/rain/a/20250102A06V0P00', 'reported as +31.1%, so the 2023 base was cut to about 1,229,000; the listing prospectus counts 1,523,300'),
+    (2025, 1700940, 'press_release', 'Chery Group 2025 sales release (Autohome)', 'https://chejiahao.autohome.com.cn/info/24673290', 'Jetour 622,590, Exeed 120,369, iCar 96,989, Luxeed 90,493')]:
+    add(G_CH, 'Chery', y, 'CY', v, 'sales', conf, src, url, scope=CB, notes=n)
+
+# Haval (Great Wall)
+G_GW = 'Great Wall Motor'
+for y, v, conf, src, url, n in [
+    (2018, 766100, 'press_release', 'Great Wall December 2018 bulletin (CNR)', 'http://m.cnr.cn/auto/20190109/t20190109_524475517.html', 'rounded, "766,100"; 2019 was reported as +0.44%'),
+    (2019, 769454, 'press_release', 'Great Wall December 2019 bulletin (Autohome)', 'https://chejiahao.m.autohome.com.cn/share/info/5458107', ''),
+    (2020, 750228, 'press_release', 'Great Wall December 2020 bulletin (Autohome)', 'https://www.autohome.com.cn/news/202101/1098007.html', ''),
+    (2021, 770008, 'press_release', 'Great Wall December 2021 bulletin (Sina Finance)', 'https://finance.sina.com.cn/jjxw/2022-01-06/doc-ikyamrmz3579914.shtml', ''),
+    (2022, 616550, 'press_release', 'Great Wall December 2022 bulletin (Autohome)', 'https://chejiahao.autohome.com.cn/info/12104295', ''),
+    (2023, 715188, 'press_release', 'Great Wall December 2023 bulletin (Autohome)', 'https://chejiahao.autohome.com.cn/info/14338790', ''),
+    (2024, 706234, 'press_release', 'Great Wall December 2024 bulletin (Tencent News)', 'https://news.qq.com/rain/a/20260104A05EDC00', ''),
+    (2025, 758554, 'press_release', 'Great Wall December 2025 bulletin (Gasgoo)', GAS + 'articles/news/great-wall-motor-posts-record-full-year-sales-in-2025-despite-dec-slowdown-2007721483185168384', ''),
+    (2026, 675674 + 80881, 'derived', 'Great Wall November 2026 bulletin (January-November 675,674) + December release (80,881)', 'https://static.cninfo.com.cn/finalpage/2026-12-02/1225701507.PDF', 'December: http://stock.10jqka.com.cn/20270101/c683507948.shtml')]:
+    add(G_GW, 'Haval', y, 'CY', v, 'sales', conf, src, url, scope='Haval brand worldwide', notes=n)
+
+# Wuling, MG (SAIC)
+G_SA = 'SAIC Motor'; SGA = 'SAIC-GM-Wuling (all brands)'; SGS = 'SAIC-GM-Wuling joint venture: Wuling + Baojun, China + exports'
+for y, v, slug in [(2018, 2071551, '60763'), (2019, 1660007, '60757'), (2020, 1600057, '60756'), (2021, 1660166, '60755'), (2022, 1600007, '60751'), (2023, 1403066, '60750'), (2024, 1340066, '60746'), (2025, 1615066, '63726')]:
+    add(G_SA, SGA, y, 'CY', v, 'wholesale', 'company_data', 'SAIC Motor yearly vehicle sales table', SAICT % slug, scope=SGS, notes='2018 includes the Indonesian factory; without it 2,060,007' if y == 2018 else 'Indonesian factory counted apart by SAIC')
+add(G_SA, SGA, 2026, 'CY', 1570066, 'wholesale', 'press_release', 'SAIC-GM-Wuling 2026 sales (Sina)', 'https://www.sina.cn/weibo/detail/5382550352828038.html', scope=SGS, notes='exports 417,000 cars and kits')
+GC = 'https://investor.gm.com/static-files/'; GA = 'https://gmauthority.com/blog/2020/01/gm-sales-figures-numbers-results-china-2019-calendar-year/'
+for y, v, src, url, n in [
+    (2018, 1055936, 'GM China 2018 sales (2018 column of the 2019 table, GM Authority)', GA, 'Baojun 839,612'),
+    (2019, 1003611, 'GM China 2019 sales release', GAS + 'articles/market-industry/gm-delivers-309-million-vehicles-in-china-in-2019-70016740', 'Baojun 608,269'),
+    (2020, 1092300, 'GM China 2021 full-year sales table (2020 column)', GC + '01bcbbf3-fa4a-4b44-b560-6f8582ce5b3f', 'Baojun 402,200'),
+    (2021, 1403800, 'GM China 2021 full-year sales table', GC + '01bcbbf3-fa4a-4b44-b560-6f8582ce5b3f', 'Baojun 210,800'),
+    (2022, 1216800, 'GM China 2022 full-year sales table', GC + 'a18df02e-6419-45d7-892d-985f379c6d2a', 'Baojun 49,400'),
+    (2023, 1195900, 'GM China 2023 full-year sales table', GC + '1b9f7ea3-87d8-4289-8a1f-a64636908a3a', '')]:
+    add(G_SA, 'Wuling', y, 'CY', v, 'retail', 'company_data', src, url, scope='Wuling brand, China only (GM does not publish the exports)', notes=n + ('; GM stopped publishing Wuling apart from Baojun during 2024' if y == 2023 else ''))
+MGS = 'MG brand worldwide, announced by SAIC MG'
+CJ = 'https://chejiahao.autohome.com.cn/info/18257856'
+for y, v, src, url, n in [
+    (2018, 270000, 'MG 2018 sales release (Sohu)', 'https://www.sohu.com/a/286641564_114773', '"270,000", +100%'),
+    (2019, 298000, 'Autohome Chejiahao, MG yearly sales', CJ, 'China 159,000'),
+    (2020, 310000, 'Autohome Chejiahao, MG yearly sales', CJ, 'China 80,000'),
+    (2021, 470000, 'Autohome Chejiahao, MG yearly sales', CJ, 'China 110,000'),
+    (2022, 660000, 'Autohome Chejiahao, MG yearly sales', CJ, 'China 180,000'),
+    (2023, 840000, 'MG 2023 sales release (Guancha)', 'https://www.guancha.cn/qiche/2024_01_22_723019.shtml', '"840,000", China about 100,000'),
+    (2024, 700000, 'MG brand manager, January 2025 (Yiche)', 'https://hao.yiche.com/wenzhang/97802343/', '"more than 700,000". DOUBTFUL: the whole SAIC passenger car division (MG + Roewe) reported 707,015, and the same article counts 507,329 MG inside it'),
+    (2026, 1110000, 'MG 2026 sales release (MyDrivers)', 'https://news.mydrivers.com/1/1177/1177450.htm', '"more than 1.11 million"')]:
+    add(G_SA, 'MG', y, 'CY', v, 'sales', 'media', src, url, scope=MGS, notes='rounded; ' + n)
+
+# Leapmotor (first deliveries in July 2019)
+LP = 'https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042900917.pdf'
+for y, v, conf, src, url, n in [
+    (2019, 1034, 'media', 'Gasgoo on the Leapmotor listing prospectus', GAS + 'articles/market-industry/leapmotors-emerging-operation-and-ipo-pursuit-on-hong-kong-stock-exchange-70020258', 'first deliveries in July 2019'),
+    (2020, 8050, 'media', 'Gasgoo on the Leapmotor listing prospectus', GAS + 'articles/market-industry/leapmotors-emerging-operation-and-ipo-pursuit-on-hong-kong-stock-exchange-70020258', 'the company had announced 11,391'),
+    (2021, 43748, 'media', 'CnEVPost on the Leapmotor listing prospectus', CNP + '2022/03/18/leap-motor-files-for-hong-kong-ipo-aims-to-launch-eight-new-models-by-2025/', 'the company had announced 43,121'),
+    (2022, 111168, 'filing', 'Leapmotor Annual Report 2023', LP, ''), (2023, 144155, 'filing', 'Leapmotor Annual Report 2023', LP, ''),
+    (2024, 293724, 'press_release', 'Leapmotor 2025 deliveries (CnEVPost)', CNP + '2027/01/01/leapmotor-deliveries-dec-2026/', ''),
+    (2025, 596555, 'press_release', 'Leapmotor 2026 deliveries (CnEVPost)', CNP + '2027/01/01/leapmotor-deliveries-dec-2026/', ''),
+    (2026, 1003337, 'press_release', 'Leapmotor 2026 deliveries (CnEVPost)', CNP + '2027/01/01/leapmotor-deliveries-dec-2026/', '+68.2%')]:
+    add('Leapmotor', 'Leapmotor', y, 'CY', v, 'deliveries', conf, src, url, scope='Leapmotor worldwide', notes=n)
+
 
 if __name__ == '__main__':
     q = lambda s: "'" + str(s).replace("'", "''") + "'"
