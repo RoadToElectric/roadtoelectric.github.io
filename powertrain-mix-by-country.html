@@ -583,12 +583,14 @@ const MONTHLY_DATA = {
     label: "December 2026",
     raw: {
       // PROVISIONAL split: BOVAG / RAI Vereniging / RDC release of 2027-01-01 (bovag.nl, Elektrische auto passeert hybride in 2026): total 56,107, BEV 34,123 and hybrids 19,340 exact; hybrids split PHEV 9,640 / HEV 9,700 with the RDW open register (pulled 2027-01-01: OVC-HEV 9,627, NOVC-HEV 9,686); petrol 2,354 = full-year 25,617 minus January-November; diesel 160 / others 130 estimated inside the exact remainder 290. TO CORRECT with ACEA (2027-01-26)
-      "Netherlands": [34123,9640,9700,130,2354,160,56107]
+      "Netherlands": [34123,9640,9700,130,2354,160,56107],
+      // Mobility Denmark press release 2027-01-02 (bilstatistik.com, via.ritzau.dk 15368193): total 24,926, elbiler 22,904 (92%); the 2,022 non-BEV remainder is placed in petrol per the established convention (no PHEV/HEV/diesel split published free). Full year 217,286 / 183,244 electric, exact; the twelve monthly releases add to 217,311 / 183,265 (late corrections)
+      "Denmark": [22904,0,0,0,2022,0,24926]
     },
     priorYearBev: {
-          "Netherlands":31152},
+          "Netherlands":31152,      "Denmark":14955},
     priorYearTotal: {
-          "Netherlands":48198}
+          "Netherlands":48198,      "Denmark":18475}
   },
   "2026-11": {
     label: "November 2026",
@@ -2095,7 +2097,7 @@ const MONTHLY_DATA = {
       "Croatia": [2995,5442,27156,683,23800,8009,68085],
       "Cyprus": [1253,896,6689,0,3657,167,12662],
       "Czechia": [17438,11492,56089,5275,95084,39384,224762],
-      "Denmark": [160361,706,11702,2,17287,2327,192385],
+      "Denmark": [183244,815,19123,2,10303,3799,217286],
       "Estonia": [1529,1602,9783,0,2695,2010,17619],
       "Finland": [36074,8133,17927,0,5380,2139,69653],
       "France": [520073,91346,634943,56976,197834,33308,1534480],
@@ -2195,7 +2197,7 @@ const MONTHLY_DATA = {
       "Tunisia":"through Oct 2026",
       "Georgia":"through Nov 2026",
       "Austria":"through Nov 2026","Belgium":"through Nov 2026","Bulgaria":"through Nov 2026","Croatia":"through Nov 2026",
-      "Cyprus":"through Nov 2026","Czechia":"through Nov 2026","Denmark":"through Nov 2026","Estonia":"through Nov 2026",
+      "Cyprus":"through Nov 2026","Czechia":"through Nov 2026","Denmark":"through Dec 2026","Estonia":"through Nov 2026",
       "Finland":"through Nov 2026","France":"through Nov 2026","Germany":"through Nov 2026","Greece":"through Nov 2026",
       "Hungary":"through Nov 2026","Iceland":"through Nov 2026","Ireland":"through Nov 2026","Italy":"through Nov 2026",
       "Latvia":"through Nov 2026","Lithuania":"through Nov 2026","Luxembourg":"through Nov 2026","Malta":"through Nov 2026",
@@ -2238,7 +2240,7 @@ const MONTHLY_DATA = {
     priorYearBev: {
       "Nepal":11940,
       "Ecuador":3142,
-      "Austria":56030,"Belgium":132516,"Bulgaria":2188,"Croatia":1082,"Cyprus":1349,"Czechia":12587,"Denmark":111587,
+      "Austria":56030,"Belgium":132516,"Bulgaria":2188,"Croatia":1082,"Cyprus":1349,"Czechia":12587,"Denmark":126542,
       "Estonia":800,"Finland":23788,"France":284711,"Germany":490368,"Greece":7743,"Hungary":9820,"Iceland":4997,
       "Ireland":23430,"Italy":82604,"Latvia":1480,"Lithuania":2726,"Luxembourg":10318,"Malta":2206,"Netherlands":155961,
       "Norway":137884,"Poland":35626,"Portugal":46666,"Romania":7495,"Slovakia":3844,"Slovenia":5740,"Spain":90482,
@@ -2269,7 +2271,7 @@ const MONTHLY_DATA = {
     priorYearTotal: {
       "Nepal":17631,
       "Ecuador":99948,
-      "Austria":262602,"Belgium":385893,"Bulgaria":45202,"Croatia":65961,"Cyprus":13941,"Czechia":227052,"Denmark":166166,"Estonia":11872,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":133453,"Hungary":117510,"Iceland":12840,"Ireland":124693,"Italy":1417957,"Latvia":21118,"Lithuania":39013,"Luxembourg":40294,"Malta":5917,"Netherlands":387577,"Norway":144443,"Poland":529657,"Portugal":204160,"Romania":135491,"Slovakia":84277,"Slovenia":54162,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":14799651,"India":3804936,"South Korea":1554172,"Taiwan":320879,
+      "Austria":262602,"Belgium":385893,"Bulgaria":45202,"Croatia":65961,"Cyprus":13941,"Czechia":227052,"Denmark":184641,"Estonia":11872,"Finland":66327,"France":1459225,"Germany":2611152,"Greece":133453,"Hungary":117510,"Iceland":12840,"Ireland":124693,"Italy":1417957,"Latvia":21118,"Lithuania":39013,"Luxembourg":40294,"Malta":5917,"Netherlands":387577,"Norway":144443,"Poland":529657,"Portugal":204160,"Romania":135491,"Slovakia":84277,"Slovenia":54162,"Spain":1045569,"Sweden":249121,"Switzerland":206996,"United Kingdom":1874274,"Canada":1589990,"Mexico":1370187,"New Zealand":80915,"United States":14799651,"India":3804936,"South Korea":1554172,"Taiwan":320879,
       "Israel":268465,
       "Peru":191280,
       "Chile":255401,
@@ -2313,7 +2315,7 @@ const MONTHLY_DATA = {
       "Croatia": [3267, 6014, 29625, 745, 25964, 8737, 74352],
       "Cyprus": [1367, 1000, 7298, 0, 3989, 182, 13836],
       "Czechia": [19362, 12537, 61188, 5796, 103728, 42964, 245575],
-      "Denmark": [178393, 770, 12766, 2, 19463, 2539, 213933],
+      "Denmark": [183244, 815, 19123, 2, 10303, 3799, 217286],
       "Estonia": [1716, 1762, 10672, 0, 2940, 2193, 19283],
       "Finland": [39986, 8872, 19557, 0, 5881, 2333, 76629],
       "France": [586064, 101411, 692665, 62849, 215819, 36336, 1695144],
