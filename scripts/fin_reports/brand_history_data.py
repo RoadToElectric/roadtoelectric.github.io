@@ -639,6 +639,118 @@ add(G_S, 'Peugeot', 2025, 'CY', 1080000, 'registrations', 'media', "L'argus, Jan
     scope='Peugeot worldwide', notes='"1.08 million", -1.5% on 1.097 million; rounded')
 
 
+# ==== BUICK, GMC, OPEL (GM years), SEAT, VOLVO, SUBARU, MITSUBISHI, MAHINDRA, CITROEN, JEEP, RAM (2027-01-01) ====
+SUMC = 'sum of the country sales held in our own database (assets/manufacturer-yearly / -monthly-data.js); countries we do not hold are missing'
+GA16 = 'https://gmauthority.com/blog/2017/03/general-motors-2016-sales-performance-by-brand-and-region/'
+GC18, GC17 = GMC_ + '2019/feb/GM-Global-Q4-2018-Sales-Chart.pdf', GMC_ + '2018/feb/GM-Global-Q4-and-CYTD-2017-Sales-Chart.pdf'
+GM14, GM13 = SEC + '000146785815000028/a2014globalsalespressrelea.htm', SEC + '000146785814000032/a2013gmglobalsalespressrel.htm'
+GC19 = 'https://investor.gm.com/static-files/6eccfabf-49f6-4c38-928b-052dcf5ce314'
+# GM charts
+for b, rows in {
+    'Buick': [(2012, 895133, 'derived', 'GM 2013 global sales release', GM13, '2013 total minus the published increase of 137,198'), (2013, 1032331, 'press_release', 'GM global sales release', GM13, ''), (2014, 1170089, 'press_release', 'GM global sales release', GM14, ''),
+              (2015, 1231981, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, ''), (2016, 1432679, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, 'restated later to 1,435,411'),
+              (2017, 1424281, 'press_release', 'GM Q4 2017 global sales chart', GC17, ''), (2018, 1248528, 'press_release', 'GM Q4 2018 global sales chart', GC18, ''), (2019, 1076695, 'press_release', 'GM Q4 2019 global sales chart', GC19, '-13.8%')],
+    'GMC': [(2015, 679672, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, ''), (2016, 661154, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, ''),
+            (2017, 687030, 'derived', 'GM Q4 2018 global sales chart', GC18, '2018 total plus the published decrease of 15,938; first print 687,025'), (2018, 671092, 'press_release', 'GM Q4 2018 global sales chart', GC18, ''), (2019, 671988, 'press_release', 'GM Q4 2019 global sales chart', GC19, '+0.1%')],
+    'Opel/Vauxhall': [(2012, 1068040, 'derived', 'GM 2013 global sales release', GM13, '2013 total minus the published change (-4,061)'), (2013, 1063979, 'press_release', 'GM global sales release', GM13, ''), (2014, 1095409, 'press_release', 'GM global sales release', GM14, ''),
+                      (2015, 1134949, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, ''), (2016, 1180645, 'press_release', 'GM 2016 global sales table, reprinted by GM Authority', GA16, ''),
+                      (2017, 693383, 'press_release', 'GM Q4 2017 global sales chart', GC17, 'January-July only, until the sale to PSA. Add the PSA row (403,933, August-December) for the full year: 1,097,316')]}.items():
+    for y, v, conf, src, url, nt in rows:
+        add(G_GM, b, y, 'CY', v, 'retail', conf, src, url, scope=b + ' worldwide, GM and joint ventures' + ('; January-July' if b != 'Buick' and b != 'GMC' and y == 2017 else ''), notes=nt)
+# Buick 2020-2022: GM brand table in thousands (US, Asia/Pacific and other), Canada + Mexico from our country data
+for y, us, ap, camx, acc in [(2020, 163, 885, 17603, '000146785821000035/'), (2021, 180, 816, 17200, '000146785822000032/'), (2022, 104, 644, 12835, '000146785823000027/')]:
+    add(G_GM, 'Buick', y, 'CY', round((us + ap) * 1000 + camx, -3), 'retail', 'derived', 'GM fourth-quarter earnings release (8-K), vehicle sales by region and brand', SEC + acc, scope='Buick worldwide',
+        notes='US %dk + Asia/Pacific, Middle East, Africa %dk from GM; Canada and Mexico %s from our country data. Same method gives 2019 within 0.1%% of the published total' % (us, ap, format(camx, ',')))
+add(G_GM, 'Buick', 2023, 'CY', 703000, 'retail', 'derived', 'GM China 2023 full-year sales table + North America', 'https://investor.gm.com/static-files/1b9f7ea3-87d8-4289-8a1f-a64636908a3a', scope='China, US, Canada, Mexico',
+    notes='China 517.6k (GM) + US 167,030 + Canada 15,958 + Mexico 2,193; China is domestic retail')
+add(G_GM, 'Buick', 2024, 'CY', 570000, 'retail', 'derived', 'Sohu Auto (Buick in 2025) + North America', 'https://www.sohu.com/a/972043389_122061', scope='China, US, Canada, Mexico',
+    notes='approximate: China about 359.9k is a press sum of monthly figures, GM gave no brand total; + US 183,421 + Canada 22,938 + Mexico 3,286. VERcity has 532,607')
+add(G_GM, 'Buick', 2025, 'CY', 667160, 'retail', 'derived', 'SAIC-GM 2025 sales (Buick 436,729), reported by Sohu Auto + North America', 'https://www.sohu.com/a/971572161_120892863', scope='China, US, Canada, Mexico',
+    notes='China 436,729 + US 198,155 + Canada 28,526 + Mexico 3,750; the China figure may include some exports')
+add(G_GM, 'Buick', 2026, '9M', 395181, 'registrations', 'derived', 'Our country data, January-September 2026', '', scope=SUMC, notes='China 236,897, US 135,811, Canada 20,294, Mexico 2,167. In 2025 our China figure was 4% below the SAIC-GM one, so this is slightly low')
+# GMC
+for y, v in {2012: 498378, 2013: 555396, 2014: 607781, 2020: 609896, 2021: 574007, 2022: 617326, 2023: 674458, 2024: 736545}.items():
+    add(G_GM, 'GMC', y, 'CY', v, 'sales', 'media', 'VERcity brand sales statistics (auto.vercity.ru)', VC % 'gmc', scope='VERcity worldwide compilation, Jan-Dec', notes='third-party compilation; within 1% of the GM totals in 2015-2019')
+add(G_GM, 'GMC', 2025, 'CY', 762948, 'retail', 'derived', 'Our country data, 2025', '', scope=SUMC, notes='US 652,394, Canada 100,303, Mexico 9,418; Middle East missing (about 2% of the brand)')
+add(G_GM, 'GMC', 2026, '9M', 550634, 'retail', 'derived', 'Our country data, January-September 2026', '', scope=SUMC, notes='US 472,259, Canada 71,425, Mexico 5,963; Middle East missing (about 2% of the brand)')
+
+add(G_V, SEAT, 2026, '9M', 433400, 'deliveries', 'press_release', 'Volkswagen Group deliveries January-September 2026', V9, scope='SEAT + CUPRA worldwide', notes='-1.4%. Press reports split it into SEAT 182,800 and CUPRA 250,600')
+
+# Volvo Cars
+G_VO, VM = 'Zhejiang Geely Holding Group', 'https://www.volvocars.com/'
+for y, v, src, url in [(2012, 421951, 'Volvo Cars 2012 retail sales', VM + 'intl/media/press-releases/D5DC93F2B5148C3A/'), (2013, 427840, 'Volvo Cars 2014 sales release (prior year)', VM + 'intl/media/press-releases/FF2A5C4FC695F4FA/'),
+        (2014, 465866, 'Volvo Cars reports record sales in 2014', VM + 'intl/media/press-releases/FF2A5C4FC695F4FA/'), (2015, 503127, 'Volvo Cars reports record sales of 503,127 in 2015', VM + 'uk/media/press-releases/B6C5D670A09C7043/'),
+        (2016, 534332, "Volvo Cars' 2016 sales hit new record", VM + 'uk/media/press-releases/F51E1D445BB86A0D/'), (2017, 571577, 'Volvo Cars 2017 sales', VM + 'intl/media/press-releases/472B115203F0A9AA/'),
+        (2018, 642253, 'Volvo Cars 2018 sales', VM + 'intl/media/press-releases/9591B17EB9ADE369/'), (2019, 705452, 'Volvo Cars 2020 sales (prior year)', VM + 'intl/media/press-releases/A73B9E16D541137E/'),
+        (2020, 661713, 'Volvo Cars 2020 sales', VM + 'intl/media/press-releases/A73B9E16D541137E/'), (2021, 698693, 'Volvo Cars 2021 sales', VM + 'intl/media/press-releases/263BBF9FDF445280/'),
+        (2022, 615121, 'Volvo Cars reports Full Year 2022 sales', 'https://news.cision.com/volvo-car-uk/r/volvo-cars-reports-full-year-2022-sales--share-of-fully-electric-cars-at-10-9-,c4194417'),
+        (2023, 708716, 'Volvo Cars reports new global sales record in 2023', 'https://www.media.volvocars.com/global/en-gb/media/pressreleases/322434/volvo-cars-reports-new-global-sales-record-in-2023'),
+        (2024, 763389, 'Volvo Cars sales volumes', VM + 'intl/media/corporate/sales-volumes/'), (2025, 710042, 'Volvo Cars sales volumes', VM + 'intl/media/corporate/sales-volumes/')]:
+    add(G_VO, 'Volvo', y, 'CY', v, 'retail', 'press_release', src, url, scope='Volvo Cars worldwide (cars only, not Volvo Trucks)')
+add(G_VO, 'Volvo', 2026, '9M', 466426, 'retail', 'derived', 'Volvo Cars quarterly sales releases, Q1 + Q2 + Q3 2026', 'https://www.inderes.dk/en/releases/volvo-car-ab-publ-volvo-cars-reports-q3-2026-sales', scope='Volvo Cars worldwide',
+    notes='Q1 153,316 + Q2 171,501 + Q3 141,609 (Q3 as corrected by Volvo for July and August)')
+
+# Subaru (same figures as manufacturer_fin_report_sales)
+G_SU, SR = 'Subaru Corporation', 'https://www.subaru.co.jp/en/ir/library/pdf/fr/%d/%d_3qf_all_e.pdf'
+for y, v in {2012: 735, 2013: 790, 2014: 896, 2015: 959, 2016: 1032, 2017: 1081, 2018: 1033, 2019: 1004, 2020: 894, 2021: 777, 2022: 821, 2023: 953, 2024: 947, 2025: 905}.items():
+    add(G_SU, 'Subaru', y, 'CY', v * 1000, 'wholesale', 'derived', 'Subaru results summaries (fiscal year and nine months)', SR % (y + 1, y + 1), scope='Subaru consolidated unit sales worldwide (to dealers)', notes='calendar year rebuilt from fiscal-year and nine-month figures, in thousands')
+add(G_SU, 'Subaru', 2026, '9M', 664000, 'wholesale', 'derived', 'Subaru results FYE March 2026 and first half FYE March 2027', 'https://6ix.com/news/fye2027-first-half-consolidated-financial-results-under-ifrs', scope='Subaru consolidated unit sales worldwide (to dealers)',
+    notes='January-March 220k (fiscal year 896k minus April-December 676k) + April-September 444k')
+
+# Mitsubishi: fiscal years as published, calendar years from the company or rebuilt
+G_MI, MI = 'Mitsubishi Motors', 'https://www.mitsubishi-motors.com/'
+MIC, MIS = MI + 'content/dam/com/ir_en/pdf/', 'Mitsubishi Motors worldwide retail sales'
+for y, v, src, url in [(2012, 987366, 'Facts and Figures 2017', MIC + 'fact/2017/fact_2017.pdf'), (2013, 1047010, 'Facts and Figures 2018', MIC + 'fact/2018/fact_2018.pdf'), (2014, 1089840, 'Facts and Figures 2018', MIC + 'fact/2018/fact_2018.pdf'),
+        (2015, 1048328, 'Facts and Figures 2018', MIC + 'fact/2018/fact_2018.pdf'), (2016, 926390, 'Facts and Figures 2018', MIC + 'fact/2018/fact_2018.pdf'), (2017, 1101194, 'Facts and Figures 2018', MIC + 'fact/2018/fact_2018.pdf'),
+        (2018, 1244000, 'FY2018 results', 'https://media.mitsubishicars.com/en-US/releases/mitsubishi-motors-reports-full-year-financial-results-for-fy2018-and-issues-fy2019-guidance'),
+        (2019, 1127000, 'Integrated Report 2024', MI + 'en/investors/library/pdf/annual_15.pdf'), (2020, 801000, 'Integrated Report 2024', MI + 'en/investors/library/pdf/annual_15.pdf'), (2021, 937000, 'Integrated Report 2024', MI + 'en/investors/library/pdf/annual_15.pdf'),
+        (2022, 834000, 'Integrated Report 2024', MI + 'en/investors/library/pdf/annual_15.pdf'), (2023, 815000, 'Integrated Report 2024', MI + 'en/investors/library/pdf/annual_15.pdf'),
+        (2024, 842000, 'FY2025 results presentation', MI + 'en/investors/library/pdf/financial/2026/260508_FY25Q4_4e.pdf'), (2025, 797000, 'FY2025 results presentation', MI + 'en/investors/library/pdf/financial/2026/260508_FY25Q4_4e.pdf')]:
+    add(G_MI, 'Mitsubishi', y, 'FY', v, 'retail', 'company_data', 'Mitsubishi Motors ' + src, url, scope=MIS, notes='fiscal year April-March; %d = April %d to March %d' % (y, y, y + 1))
+for y, v, conf, src, url, nt in [
+        (2016, 934013, 'press_release', 'Renault-Nissan Alliance 2016 sales release', 'https://global.nissannews.com/en/releases/renault-nissan-alliance-delivers-significant-growth-in-2016-extends-electric-vehicle-sales-record', '-13%'),
+        (2017, 1030454, 'press_release', 'Renault-Nissan-Mitsubishi 2017 sales release', 'https://global.nissannews.com/en/releases/180130-02-e', '+10%'),
+        (2018, 1218897, 'press_release', 'Mitsubishi Motors 2018 sales release', MI + 'jp/newsroom/newsrelease/2019/20190130_3.html', '+18%'),
+        (2019, 1225283, 'media', 'Nikkan Jidosha Shimbun, from the Mitsubishi release of 30 January 2020', 'https://www.netdenjd.com/articles/-/227301', '+0.5%')]:
+    add(G_MI, 'Mitsubishi', y, 'CY', v, 'retail', conf, src, url, scope=MIS, notes=nt)
+JS = MI + 'content/dam/com/ir_jp/pdf/financial/'
+for y, q4, n, url in [(2013, 263, 776, MIC + 'fact/2018/fact_2018.pdf'), (2014, 271, 806, MIC + 'fact/2018/fact_2018.pdf'),
+        (2015, 284, 787, 'https://www.automotiveworld.com/news-releases/mitsubishi-motors-corporation-announces-fiscal-2015-third-quarter-operating-results-revises-full-year-forecasts/'),
+        (2020, 251, 569, JS + '2021/210202-4h.pdf'), (2021, 232, 687, JS + '2022/220131-4p.pdf'), (2022, 250, 630, 'https://6ix.com/event/mitsubishi-motors-corp-mmtof-q3-2022-earnings-call'),
+        (2023, 204, 585, MI + 'en/investors/library/pdf/financial/2024/250203_FY24Q3_4e.pdf'), (2024, 230, 624, MI + 'en/investors/library/pdf/financial/2024/250203_FY24Q3_4e.pdf'),
+        (2025, 218, 589, MI + 'en/investors/library/pdf/financial/2025/260205_FY25Q3_4e.pdf')]:
+    add(G_MI, 'Mitsubishi', y, 'CY', (q4 + n) * 1000, 'retail', 'derived', 'Mitsubishi Motors results (fiscal year and nine months)', url, scope=MIS, notes='January-March %dk (fiscal year minus nine months) + April-December %dk' % (q4, n) + ('; the press gave 810,000 for 2025' if y == 2025 else ''))
+add(G_MI, 'Mitsubishi', 2026, '9M', 566000, 'retail', 'derived', 'Mitsubishi Motors FY2025 results + first half FY2026 (Just Auto)', 'https://just-auto.com/news/mitsubishi-reports-operating-profit-up-but-sales-down-in-h1-fy27', scope=MIS, notes='January-March 208k + April-September 358k')
+
+# Mahindra: fiscal years only, all vehicles (SUVs, light trucks, three-wheelers, exports)
+G_MA, MH = 'Mahindra Group', 'https://www.mahindra.com/'
+MHS, MHC = 'Mahindra automotive total: SUVs and cars, commercial vehicles, three-wheelers, exports; no tractors', MH + 'sites/default/files/resources/investor-reports/'
+for y, v, src, url in [(2012, 563373, 'Autocar Professional, April 2013', 'https://www.autocarpro.in/news-national/-sells-847-uvs-cars-march-overall-483-164-units-fy13-1159'),
+        (2013, 507176, 'Mahindra March 2015 communique (prior year)', MHC + 'FY15/Monthly%20Update/March%202015.pdf'), (2014, 464851, 'Mahindra March 2015 communique', MHC + 'FY15/Monthly%20Update/March%202015.pdf'),
+        (2015, 494098, 'Mahindra March 2017 communique (prior year)', MHC + 'FY17/Monthly%20Update/M%26M-FY17-Mar-Communique.pdf'), (2016, 506625, 'Mahindra March 2017 communique', MHC + 'FY17/Monthly%20Update/M%26M-FY17-Mar-Communique.pdf'),
+        (2017, 549154, 'Mahindra March 2018 communique', MHC + 'FY18/Monthly%20Update/M%26M-FY18-Mar-Communique.pdf'), (2018, 608596, 'Mahindra FY19 release', MH + 'news-room/press-release/en/mahindra-s-auto-sector-registers-overall-growth-of-11-percent-in-fy-19'),
+        (2019, 476043, 'Mahindra FY20 release', MH + 'news-room/press-release/en/mahindra-s-auto-sector-sells-476043-vehicles-in-fy-20'), (2020, 352281, 'Mahindra March 2022 communique (prior year)', MHC + 'FY22/Monthly%20Update/MM-FY22-Mar-Communique.pdf'),
+        (2021, 465601, 'Mahindra March 2022 communique', MHC + 'FY22/Monthly%20Update/MM-FY22-Mar-Communique.pdf'), (2022, 698456, 'Mahindra FY23 results', MH + 'news-room/press-release/en/mm-q4-and-fy23-results-announced'),
+        (2023, 824939, 'Business Standard, April 2025 (prior year)', 'https://www.business-standard.com/markets/capital-market-news/mahindra-mahindra-records-14-growth-in-fy25-sales-125040100541_1.html'),
+        (2024, 941115, 'Business Standard, April 2025', 'https://www.business-standard.com/markets/capital-market-news/mahindra-mahindra-records-14-growth-in-fy25-sales-125040100541_1.html'),
+        (2025, 1117698, 'Mahindra March 2026 release', MH + 'news-room/press-release/en/mahindra-auto-clocks-60272-suvs-and-99969-total-vehicle-sales-in-march-2026')]:
+    add(G_MA, 'Mahindra', y, 'FY', v, 'wholesale', 'media' if 'Autocar' in src or 'Standard' in src else 'press_release', src, url, scope=MHS, notes='fiscal year April-March; %d = April %d to March %d (Mahindra calls it FY%02d)' % (y, y, y + 1, (y + 1) % 100))
+add(G_MA, 'Mahindra', 2026, '9M', 928307, 'wholesale', 'derived', 'Mahindra monthly auto sales releases, January-September 2026', MH + 'news-room/press-release/en/mahindra-auto-clocks-64092-suvs-a-growth-of-14-percent-and-114874-total-vehicle-sales-a-growth-of-15-percent-in-september-2026', scope=MHS,
+    notes='104,309 + 97,177 + 99,969 + 94,627 + 99,636 + 106,207 + 103,860 + 107,648 + 114,874; trucks above 3.5 t are reported apart')
+
+# Stellantis brands: years missing above
+add(G_S, 'Citro\u00ebn', 2025, 'CY', 686000, 'sales', 'media', 'El Independiente, February 2026', 'https://www.elindependiente.com/motor/2026/02/13/las-grandes-bazas-de-citroen-en-2025-electrificacion-y-liderazgo/', scope='Citro\u00ebn worldwide', notes='"686,000", +1%; rounded')
+add(G_S, 'Opel/Vauxhall', 2021, 'CY', 575874, 'sales', 'derived', 'VERcity (Opel) + UK Vauxhall car registrations from our country data', VC % 'opel', scope='Opel worldwide + Vauxhall cars in the UK', notes='Opel 484,422 + Vauxhall 91,452; Vauxhall vans are missing (roughly 30,000 in 2022), so this is low')
+for y, v in {2012: 381644, 2013: 457870, 2014: 574840}.items():
+    add(G_S, 'Ram', y, 'CY', v, 'sales', 'media', 'VERcity brand sales statistics (auto.vercity.ru)', VC % 'ram', scope='VERcity worldwide compilation, Jan-Dec', notes=VC_NOTE)
+for b, y, pt, v, nt in [('Ram', 2020, 'CY', 743237, 'US 624,637, Canada 87,748, Mexico 24,693; same method gives 2021 within 1% of VERcity'), ('Ram', 2025, 'CY', 559198, 'US 431,670, Canada 48,005, Mexico 37,243, Brazil 29,438; same method gives 2024 within 1% of VERcity'),
+        ('Ram', 2026, '9M', 482494, 'US 369,379, Canada 39,799, Mexico 39,003, Brazil 23,844'),
+        ('Jeep', 2025, 'CY', 938950, 'US 593,401, Brazil 124,133, Italy 62,495, Canada 36,214; same method gives 2024 2% below VERcity. Press reports said "more than one million" for 2025 without a figure (ClubAlfa)'),
+        ('Jeep', 2026, '9M', 658109, 'US 413,793, Brazil 87,525, Italy 45,485, Canada 28,012; about 2% low')]:
+    add(G_S, b, y, pt, v, 'registrations', 'derived', 'Our country data, %s%d' % ('January-September ' if pt == '9M' else '', y), '', scope=SUMC, notes=nt)
+add(G_S, 'Jeep', 2020, 'CY', 1230000, 'sales', 'media', 'Motor1 (Jeep growth slows as it waits for EVs)', 'https://www.motor1.com/news/680450/jeep-growth-slows-waits-for-evs/', scope='Jeep worldwide', notes='"1.23 million"; rounded')
+
+
 if __name__ == '__main__':
     q = lambda s: "'" + str(s).replace("'", "''") + "'"
     vals = []
