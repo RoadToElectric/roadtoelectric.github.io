@@ -175,7 +175,7 @@ const AUTONOMY = {
       { name:'Waymo One (Gen 6)', opCost:'~$0.30 / mi est. at scale*', riderFare:'$1.50 – $2.50 / mi', driverShare:'0% (uncrewed)', note:'Gen 6 cuts hardware BoM >50% (13 cam, 4 LiDAR, 6 radar on Zeekr & Hyundai Ioniq 5)' },
       { name:'UberX (Human Driver)', opCost:'$0.69+ / mi floor (labor)', riderFare:'$1.50 – $3.00+ / mi (+ surge)', driverShare:'~60% – 70%+ of fare', note:'Q3 2026: $29.5B Mobility bookings; ~25.5% take rate (optically lower on UK $1.1B shift)' }
     ],
-    trapNote:'The “23% Trap” (Bear Case): Vehicle hardware is only ~20–23% of total driverless trip cost. The other ~75–80% is urban depot real estate, cleaning/vandalism, insurance/liability, charging, teleops (~70 active agents globally at Waymo; undisclosed at Tesla), deadhead miles (30–40%+), and 3 a.m. idle downtime.',
+    trapNote:'Provenance of the “23%” figure: This is NOT an Uber-commissioned study or audited report — it comes from an independent unit-economics model shared on X by analyst @m0xt_ and amplified by Gary Black (The Future Fund), a known skeptic of Tesla bull robotaxi math. We show it purely to illustrate that ride-hailing involves more than the car itself (depots, cleaning, insurance, deadhead miles, charging, teleops & 3 a.m. downtime). Still, it is far too early to know how the chips fall: Tesla excels at cost-cutting & scale, builds an ultra-efficient vehicle, owns the best Supercharger network, could eventually use Optimus humanoid robots to clean Cybercabs — AND owns its own insurance arm (Tesla Insurance), meaning insuring safer Cybercabs could cost far less.',
     usaVsEurope: [
       {
         market:'United States',
