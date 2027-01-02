@@ -15,6 +15,8 @@
 <script src="assets/deeplink.js?v=2"></script>
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <style>
   .av-page{ display:flex; flex-direction:column; gap:22px; }
   /* Hero */
@@ -198,6 +200,25 @@
   .av-fin-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
   @media (max-width:860px){ .av-fin-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:540px){ .av-fin-grid{ grid-template-columns:1fr; } }
+
+  /* City Geofence Modal */
+  .av-modal-bg{ position:fixed; inset:0; z-index:999; background:rgba(2,10,24,.72); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; padding:18px; }
+  .av-modal-bg.open{ display:flex; }
+  .av-modal{ width:min(960px, 96vw); max-height:92vh; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:0 28px 70px rgba(0,0,0,.55); display:flex; flex-direction:column; }
+  .av-modal-hd{ display:flex; align-items:flex-start; justify-content:space-between; gap:14px; padding:16px 20px 12px; border-bottom:1px solid var(--border); }
+  .av-modal-hd h3{ margin:0; font-size:21px; font-weight:900; }
+  .av-modal-hd .sub{ font-size:12.5px; color:var(--text-muted); margin-top:2px; }
+  .av-modal-close{ appearance:none; border:1px solid var(--border); background:var(--surface-alt); color:var(--text); width:36px; height:36px; border-radius:10px; font-size:20px; font-weight:800; cursor:pointer; flex:none; }
+  .av-modal-close:hover{ border-color:var(--accent); }
+  .av-modal-bd{ display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:0; min-height:430px; overflow:auto; }
+  @media (max-width:780px){ .av-modal-bd{ grid-template-columns:1fr; } }
+  #city-leaflet{ width:100%; min-height:410px; background:var(--surface-alt); }
+  .av-modal-side{ padding:16px 18px; border-left:1px solid var(--border); display:flex; flex-direction:column; gap:10px; overflow-y:auto; max-height:520px; }
+  @media (max-width:780px){ .av-modal-side{ border-left:none; border-top:1px solid var(--border); } }
+  .av-geo-card{ background:var(--surface-alt); border:1px solid var(--border); border-left:4px solid var(--gc,#0a80d0); border-radius:11px; padding:10px 12px; font-size:12.5px; line-height:1.45; }
+  .av-geo-card b{ font-size:13.5px; }
+  .av-geo-warn{ font-size:11.5px; color:var(--text-muted); background:rgba(217,138,11,.10); border:1px solid rgba(217,138,11,.35); border-radius:9px; padding:8px 10px; line-height:1.4; margin-top:auto; }
+  .av-trend-warn{ background:rgba(217,138,11,.12); border:1px solid rgba(217,138,11,.45); border-left:4px solid #d98a0b; border-radius:12px; padding:10px 14px; font-size:12.5px; line-height:1.5; margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -394,6 +415,17 @@
         <div class="av-bars" id="ch-weekly"></div>
         <div class="av-mini-grid" id="uber-grid"></div>
         <div class="av-callout"><b>Perspective check:</b> At late-December 2026 pace (~2.66M mi/week), Tesla’s Robotaxi fleet drives about <strong>0.004%</strong> of total U.S. weekly traffic (~64–68B mi/week) — equivalent to roughly <strong>10,300 average American drivers</strong>. Waymo (7M+ mi/week) equals ~<strong>27,100 drivers</strong> (~0.011% of U.S. traffic). Meanwhile, Uber handles ~44M global trips every single day — meaning Waymo’s entire week of 925k+ rides equals roughly <strong>30 minutes</strong> of Uber’s combined Mobility + Delivery platform.</div>
+
+        <h3>Passenger-vehicle-only view &amp; est. % of U.S. Tesla miles on FSD (Supervised)</h3>
+        <div class="av-mini-grid" id="pass-vmt-grid"></div>
+        <div class="av-trend-warn" id="fsd-trend-warn" style="margin-top:12px"></div>
+        <div class="av-svg-box" id="ch-us-fsd-pct"></div>
+        <div class="av-row" style="margin-top:10px">
+          <label for="us-fsd-share" style="font-size:12.5px;font-weight:800">Sensitivity — Dec 2026 U.S. share of global FSD miles:</label>
+          <input id="us-fsd-share" class="av-range" type="range" min="50" max="85" step="1" value="70">
+          <b id="us-fsd-share-lbl" style="min-width:48px;text-align:right">70%</b>
+        </div>
+        <p class="av-note" id="fsd-trend-assump" style="margin-top:4px"></p>
       </section>
 
       <!-- FSD Deep Dive (Interactive Tabs) -->
@@ -484,7 +516,7 @@
       <!-- Global Robotaxi Map -->
       <section class="card chart-card av-card" id="robotaxi-map">
         <h2>Global robotaxi city map</h2>
-        <p class="av-note">One dot per city, coloured by its most advanced active service. Filter operators, zoom in, or click any city/row for source details.</p>
+        <p class="av-note">One dot per city, coloured by its most advanced active service. <b>Hover or click any city dot</b> to open a zoomed-in interactive street map with its approximate geofenced AV service zone.</p>
         <div class="av-row" id="rt-ops"></div>
         <div class="av-row" id="rt-presets"></div>
         <div class="av-leg" id="rt-leg"></div>
@@ -557,8 +589,25 @@
   </main>
 </div>
 
+<!-- City Geofence Modal -->
+<div class="av-modal-bg" id="city-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+  <div class="av-modal">
+    <div class="av-modal-hd">
+      <div>
+        <h3 id="cm-title">City Name</h3>
+        <div class="sub" id="cm-sub">Country · Approximate AV geofenced service zones</div>
+      </div>
+      <button class="av-modal-close" id="cm-close" aria-label="Close modal">×</button>
+    </div>
+    <div class="av-modal-bd">
+      <div id="city-leaflet"></div>
+      <div class="av-modal-side" id="cm-side"></div>
+    </div>
+  </div>
+</div>
+
 <script src="assets/eu-fsd-vote-data.js?v=20261217"></script>
-<script src="assets/autonomy-data.js?v=20261231"></script>
+<script src="assets/autonomy-data.js?v=20270102"></script>
 <script>AUTONOMY.eu = EU_FSD;</script>
 <script>
 (function(){
@@ -643,6 +692,52 @@
     $('uber-grid').innerHTML = W.uberCompare.map(function(u){
       return '<div class="av-mini"><div class="l">' + esc(u.label) + '</div><div class="v">' + esc(u.val) + '</div><div class="s">' + esc(u.sub) + '</div></div>';
     }).join('');
+  })();
+
+  // Passenger-Vehicle-Only Callout & Est. % of U.S. Tesla Miles on FSD Trend Chart
+  (function(){
+    var T = A.usPassengerFsdTrend;
+    $('pass-vmt-grid').innerHTML = [
+      { l:'U.S. Passenger Vehicles / Day', v:'~8.0 B mi/day', s:'FHWA Table VM-1 (2024 final: 2.924T mi/yr = 88.77% of all U.S. VMT). 6.07B short-WB cars/SUVs + 1.92B pickups/large SUVs.' },
+      { l:'Est. U.S. Teslas on the Road', v:T.usActiveTeslasRange, s:'~120M mi/day est. (~1.5% of U.S. passenger mi/day) at ~37 mi/day avg. Exact Experian/S&P VIO is paywalled.' },
+      { l:'Est. U.S. FSD Share (2026)', v:'~0.4% – 0.5%*', s:'*Of all U.S. passenger-vehicle miles (~45M global FSD/day ÷ 8.0B = 0.56% upper yardstick; U.S. only is lower).' }
+    ].map(function(x){ return '<div class="av-mini"><div class="l">' + esc(x.l) + '</div><div class="v">' + esc(x.v) + '</div><div class="s">' + esc(x.s) + '</div></div>'; }).join('');
+    $('fsd-trend-warn').innerHTML = '<b>⚠️ ' + esc(T.warning.split(':')[0]) + ':</b>' + esc(T.warning.slice(T.warning.indexOf(':') + 1));
+    $('fsd-trend-assump').textContent = T.assumptions;
+
+    var sl = $('us-fsd-share'), lbl = $('us-fsd-share-lbl');
+    function drawTrend(){
+      var decShare = (+sl.value) / 100;
+      lbl.textContent = sl.value + '%';
+      var pts = T.points.map(function(p){
+        // Scale historical share proportionally relative to the 0.70 Dec 2026 default, clamped cleanly <= 0.92
+        var sh = Math.min(0.92, p.usFsdShareDef * (decShare / 0.70));
+        var usFsdDay = p.globalFsdDayM * sh;
+        var usTeslaDay = p.usTeslasM * T.avgMilesPerCarDay;
+        var pct = 100 * usFsdDay / usTeslaDay;
+        return { label:p.label, pct:pct, usFsdDay:usFsdDay, usTeslaDay:usTeslaDay, sh:sh, note:p.note };
+      });
+      var maxY = Math.max(25, Math.ceil(Math.max.apply(null, pts.map(function(x){ return x.pct; })) / 5) * 5 + 5);
+      var W = 760, H = 250, L = 46, R = 28, Top = 26, B = 38, pw = W - L - R, ph = H - Top - B;
+      var X = function(i){ return L + pw * (i / (pts.length - 1)); };
+      var Y = function(v){ return Top + ph * (1 - v / maxY); };
+      var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Estimated percent of US Tesla miles driven on FSD Supervised">';
+      for (var yv = 0; yv <= maxY; yv += (maxY <= 30 ? 5 : 10)) {
+        s += '<line class="gl" x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(yv) + '" y2="' + Y(yv) + '"/><text x="' + (L - 7) + '" y="' + (Y(yv) + 4) + '" text-anchor="end">' + yv + '%</text>';
+      }
+      var poly = pts.map(function(p, i){ return X(i).toFixed(1) + ',' + Y(p.pct).toFixed(1); }).join(' ');
+      s += '<polygon fill="rgba(10,128,208,.14)" points="' + X(0).toFixed(1) + ',' + Y(0) + ' ' + poly + ' ' + X(pts.length - 1).toFixed(1) + ',' + Y(0) + '"/>';
+      s += '<polyline fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linejoin="round" points="' + poly + '"/>';
+      pts.forEach(function(p, i){
+        var x = X(i), y = Y(p.pct);
+        s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="' + (i === pts.length - 1 ? '#1b9e3f' : 'var(--accent)') + '" stroke="#fff" stroke-width="1.5"><title>' + esc(p.label) + ': ~' + p.pct.toFixed(1) + '% (' + p.usFsdDay.toFixed(1) + 'M / ' + p.usTeslaDay.toFixed(0) + 'M mi/day · ' + Math.round(p.sh * 100) + '% US share) — ' + esc(p.note) + '</title></circle>';
+        s += '<text class="vl" x="' + (i === pts.length - 1 ? x - 2 : x).toFixed(1) + '" y="' + (y - 10).toFixed(1) + '" text-anchor="' + (i === pts.length - 1 ? 'end' : 'middle') + '">' + (p.pct < 1 ? p.pct.toFixed(2) : p.pct.toFixed(1)) + '%</text>';
+        s += '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + esc(p.label) + '</text>';
+      });
+      $('ch-us-fsd-pct').innerHTML = s + '</svg>';
+    }
+    sl.addEventListener('input', drawTrend);
+    drawTrend();
   })();
 
   // Tabs (FSD deep dive)
@@ -926,7 +1021,10 @@
       var xy = function(d){ return proj([d.c.lon, d.c.lat]); };
       layer.selectAll('circle').data(data, function(d){ return d.c.n; }).join('circle').attr('class', function(d){ return 'dot' + (sel === d.c.n ? ' sel' : ''); })
         .attr('cx', function(d){ return xy(d)[0]; }).attr('cy', function(d){ return xy(d)[1]; }).attr('fill', function(d){ return ST[d.st].color; })
-        .on('click', function(ev, d){ select(d.c.n); }).append('title').text(function(d){ return d.c.n + ' · ' + ST[d.st].label; });
+        .on('mouseenter', function(ev, d){ scheduleModal(d.c.n); })
+        .on('mouseleave', function(){ clearTimeout(hoverTimer); })
+        .on('click', function(ev, d){ clearTimeout(hoverTimer); select(d.c.n); openCityModal(d.c.n); })
+        .append('title').text(function(d){ return d.c.n + ' · ' + ST[d.st].label + ' (hover/click for zoomed geofence map)'; });
       layer.selectAll('text').data(data, function(d){ return d.c.n; }).join('text').attr('x', function(d){ return xy(d)[0] + 7 / Math.pow(K, .5); }).attr('y', function(d){ return xy(d)[1] + 3; }).text(function(d){ return d.c.n; });
       restyle();
       var cnt = {}; ORDER.forEach(function(s){ cnt[s] = 0; }); data.forEach(function(d){ cnt[d.st]++; });
@@ -935,7 +1033,86 @@
       $('rt-table').innerHTML = '<thead><tr><th>City</th><th>Country</th><th>Best Status</th><th>Operators</th></tr></thead><tbody>' + rows.map(function(d){
         return '<tr class="clk" data-c="' + esc(d.c.n) + '"><td><b>' + esc(d.c.n) + '</b></td><td>' + esc(d.c.c) + '</td><td><span class="av-badge" style="background:' + ST[d.st].color + '">' + esc(ST[d.st].label.split(',')[0]) + '</span></td><td>' +
           d.c.rows.filter(function(r){ return ops[r[0]] && (showNext || r[1] !== 'next'); }).map(function(r){ return '<span class="av-badge" style="background:' + ST[r[1]].color + '">' + esc(r[0]) + '</span>'; }).join(' ') + '</td></tr>'; }).join('') + '</tbody>';
-      $('rt-table').querySelectorAll('tr.clk').forEach(function(tr){ tr.addEventListener('click', function(){ select(tr.dataset.c, true); }); });
+      $('rt-table').querySelectorAll('tr.clk').forEach(function(tr){ tr.addEventListener('click', function(){ select(tr.dataset.c, true); openCityModal(tr.dataset.c); }); });
+    }
+    // ===== City Geofence Modal (Leaflet zoomed street map) =====
+    var modal = $('city-modal'), hoverTimer = null, leafMap = null, leafLayer = null;
+    function scheduleModal(cityName){
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function(){ openCityModal(cityName); }, 200);
+    }
+    function closeCityModal(){
+      clearTimeout(hoverTimer);
+      modal.classList.remove('open');
+    }
+    $('cm-close').addEventListener('click', closeCityModal);
+    modal.addEventListener('click', function(ev){ if (ev.target === modal) closeCityModal(); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeCityModal(); });
+
+    function openCityModal(name){
+      var c = A.cities.filter(function(x){ return x.n === name; })[0]; if (!c) return;
+      $('cm-title').textContent = c.n;
+      $('cm-sub').textContent = c.c + ' · Zoomed-in view with approximate geofenced AV service zones';
+      var gf = (A.cityGeofences && A.cityGeofences[c.n]) || null;
+      var sideHtml = '';
+      if (gf && gf.zones && gf.zones.length) {
+        sideHtml += gf.zones.map(function(z){
+          return '<div class="av-geo-card" style="--gc:' + z.color + '"><b>' + esc(z.op) + '</b> · <span>' + esc(z.area) + '</span><br><b>' + esc(z.mode) + '</b><br><span style="color:var(--text-muted)">' + esc(z.note) + '</span></div>';
+        }).join('');
+      }
+      sideHtml += c.rows.map(function(r){
+        return '<div class="av-geo-card" style="--gc:' + ST[r[1]].color + '"><b>' + esc(r[0]) + '</b> · <span class="av-badge" style="background:' + ST[r[1]].color + '">' + esc(ST[r[1]].label.split(',')[0]) + '</span>' + (r[2] ? '<br><b>' + esc(r[2]) + '</b>' : '') + '<br><span style="color:var(--text-muted)">' + esc(r[3]) + '</span></div>';
+      }).join('');
+      sideHtml += '<div class="av-geo-warn"><b>Approximate zone overlay:</b> Shaded polygons &amp; circles represent publicly reported city footprints (sq mi), not exact turn-by-turn live API GPS boundaries.</div>';
+      $('cm-side').innerHTML = sideHtml;
+
+      modal.classList.add('open');
+
+      if (!window.L) {
+        $('city-leaflet').innerHTML = '<div style="padding:20px;color:var(--text-muted);font-size:13px">Street map library (Leaflet) could not be loaded.</div>';
+        return;
+      }
+      setTimeout(function(){
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+                   (!document.documentElement.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var tileUrl = dark
+          ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
+          : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+        if (!leafMap) {
+          leafMap = L.map('city-leaflet', { zoomControl:true, scrollWheelZoom:true });
+          L.tileLayer(tileUrl, { attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:18 }).addTo(leafMap);
+          leafLayer = L.layerGroup().addTo(leafMap);
+        } else {
+          leafMap.invalidateSize();
+          leafLayer.clearLayers();
+        }
+        var z = (gf && gf.zoom) ? gf.zoom : 11;
+        leafMap.setView([c.lat, c.lon], z);
+
+        var bounds = [];
+        if (gf && gf.zones && gf.zones.length) {
+          gf.zones.forEach(function(zn){
+            var layer;
+            if (zn.poly) {
+              layer = L.polygon(zn.poly, { color:zn.color, weight:2.5, fillColor:zn.color, fillOpacity:0.24 });
+              zn.poly.forEach(function(pt){ bounds.push(pt); });
+            } else {
+              var ctr = zn.c || [c.lat, c.lon];
+              layer = L.circle(ctr, { radius:zn.radiusM || 6000, color:zn.color, weight:2.5, fillColor:zn.color, fillOpacity:0.22 });
+              bounds.push(ctr);
+            }
+            layer.bindPopup('<b>' + esc(zn.op) + '</b><br>' + esc(zn.area) + '<br>' + esc(zn.mode)).addTo(leafLayer);
+          });
+        } else {
+          // Default soft pin radius for "Up next" / unmapped cities
+          L.circleMarker([c.lat, c.lon], { radius:12, color:'#0a80d0', fillColor:'#0a80d0', fillOpacity:0.35, weight:2.5 })
+            .bindPopup('<b>' + esc(c.n) + '</b><br>Active or announced AV market').addTo(leafLayer);
+        }
+        L.circleMarker([c.lat, c.lon], { radius:5, color:'#fff', fillColor:'#06182e', fillOpacity:1, weight:2 }).addTo(leafLayer);
+        if (bounds.length >= 2) {
+          leafMap.fitBounds(bounds, { padding:[34, 34], maxZoom:12 });
+        }
+      }, 60);
     }
     function select(name, fly){
       sel = name; var c = A.cities.filter(function(x){ return x.n === name; })[0]; if (!c) return;

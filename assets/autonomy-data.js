@@ -18,6 +18,133 @@ const AUTONOMY = {
     { id:'eu-vote', label:'EU vote on Tesla FSD', value:'22–0 (Passed)', sub:'15 Dec 2026 TCMV vote for TAD · formal decision Jan 2027', tier:'P', src:'EU Comitology Register V120276/01 / RDW', url:'https://ec.europa.eu/transparency/comitology-register/screen/documents/120276/1/consult' }
   ],
 
+  // ---------- Est. % of U.S. Tesla Miles Driven on FSD (Supervised) ----------
+  // Transparent illustrative model — Tesla does NOT publish country-level FSD splits or exact active U.S. VIO.
+  usPassengerFsdTrend: {
+    warning:'ILLUSTRATIVE ESTIMATE — NOT EXACT OFFICIAL DATA: Tesla does not disclose country-level FSD miles or exact active U.S. Vehicles in Operation (VIO). Use this chart to monitor the directional trend month over month, not as a precise measurement.',
+    passengerDailyMilesB: 8.0,   // FHWA Table VM-1 (2024 final): 2.924T mi/yr / 366 = 7.99B mi/day (88.77% of total U.S. VMT)
+    shortWbDailyMilesB: 6.07,    // <=121 in wheelbase (cars, small SUVs, compact vans)
+    longWbDailyMilesB: 1.92,     // >121 in wheelbase (large SUVs, personal pickups, large vans)
+    avgMilesPerCarDay: 37,       // BTS/NHTS ~13,500 mi/yr / 365
+    usActiveTeslasRange: '3.0 – 3.5+ million',
+    usTeslaEstDailyMilesM: 120,  // ~3.25–3.3M active U.S. Teslas x ~37 mi/day (~1.5% of 8.0B U.S. passenger mi/day)
+    points: [
+      { label:'2021', globalFsdDayM:0.016, usFsdShareDef:0.85, usTeslasM:0.95, note:'Early Beta v8–v10 (~6M mi/yr)' },
+      { label:'2022', globalFsdDayM:0.219, usFsdShareDef:0.85, usTeslasM:1.45, note:'Beta v10–v11 (~80M mi/yr)' },
+      { label:'2023', globalFsdDayM:1.836, usFsdShareDef:0.82, usTeslasM:2.10, note:'Single-stack v11 (~670M mi/yr)' },
+      { label:'2024', globalFsdDayM:6.164, usFsdShareDef:0.80, usTeslasM:2.70, note:'End-to-end v12 + $99/mo (~2.25B mi/yr)' },
+      { label:'2025', globalFsdDayM:11.64, usFsdShareDef:0.78, usTeslasM:3.20, note:'v13–v14 ramp (~4.25B mi/yr)' },
+      { label:'2026 Avg', globalFsdDayM:32.19, usFsdShareDef:0.72, usTeslasM:3.45, note:'Implied ~11.75B mi/yr; intl growing' },
+      { label:'Dec ’26', globalFsdDayM:45.0, usFsdShareDef:0.70, usTeslasM:3.55, note:'Late-Dec pace (~45M/day global)' }
+    ],
+    assumptions: 'Model formula: (Global FSD mi/day × Est. U.S. share of FSD) ÷ (Est. active U.S. Teslas × 37 mi/day). U.S. share tapers from 85% (2021) to 70% (Dec 2026) as China, South Korea, Australia, NZ, and early Europe adopt FSD. Adjust the slider to test sensitivity.'
+  },
+
+  // ---------- Approximate city geofence overlays (for zoomed-in hover/click modal map) ----------
+  // Shapes are representative footprints matched to publicly reported service areas (sq mi); NOT official GPS boundary files.
+  cityGeofences: {
+    'Austin': { zoom:10, zones:[
+      { op:'Tesla', color:'#f59e0b', area:'~690 sq mi', mode:'Unsupervised (Model Y + Cybercab)', note:'Expanded +56% Dec 2026 incl. Round Rock, Cedar Park, Pflugerville & Leander',
+        poly:[[30.58,-97.92],[30.60,-97.62],[30.48,-97.50],[30.22,-97.52],[30.08,-97.68],[30.10,-97.92],[30.28,-97.98],[30.46,-97.96]] },
+      { op:'Waymo', color:'#1b9e3f', area:'~37 sq mi core+', mode:'Paid (via Uber)', note:'Central Austin + surrounding neighborhoods', radiusM:5500, c:[30.267,-97.743] }
+    ]},
+    'Dallas': { zoom:11, zones:[
+      { op:'Tesla', color:'#f59e0b', area:'~81 sq mi', mode:'Unsupervised (Model Y + Cybercab)', note:'Central & North Dallas corridor',
+        poly:[[32.89,-96.89],[32.90,-96.68],[32.75,-96.67],[32.70,-96.82],[32.76,-96.91]] },
+      { op:'Waymo', color:'#1b9e3f', area:'Metro active', mode:'Paid (2026 launch)', note:'Dallas urban core', radiusM:7500, c:[32.78,-96.80] }
+    ]},
+    'Fort Worth': { zoom:10, zones:[
+      { op:'Tesla', color:'#0a80d0', area:'~143 sq mi', mode:'Unsupervised (Model Y)', note:'Launched 2 Nov 2026', radiusM:10800, c:[32.755,-97.33] }
+    ]},
+    'Houston': { zoom:10, zones:[
+      { op:'Tesla', color:'#0a80d0', area:'~254 sq mi', mode:'Unsupervised (Model Y)', note:'Expanded Oct 2026 from 25 sq mi',
+        poly:[[29.93,-95.56],[29.94,-95.24],[29.74,-95.18],[29.60,-95.32],[29.61,-95.56],[29.78,-95.62]] },
+      { op:'Waymo', color:'#1b9e3f', area:'Metro active', mode:'Paid (Aug 2026)', note:'Inner-loop Houston', radiusM:8000, c:[29.76,-95.37] }
+    ]},
+    'San Antonio': { zoom:10, zones:[
+      { op:'Tesla', color:'#0a80d0', area:'~274 sq mi', mode:'Unsupervised (Model Y)', note:'Posted launch map (9 Nov 2026)', radiusM:15000, c:[29.425,-98.49] },
+      { op:'Waymo', color:'#1b9e3f', area:'Limited / active', mode:'2026 rollout', note:'Central San Antonio', radiusM:7500, c:[29.43,-98.49] }
+    ]},
+    'Miami': { zoom:11, zones:[
+      { op:'Tesla', color:'#f59e0b', area:'~125 sq mi', mode:'Unsupervised (Model Y + Cybercab)', note:'+110% Dec expansion incl. Miami Beach, South Miami & Doral',
+        poly:[[25.88,-80.38],[25.88,-80.12],[25.72,-80.12],[25.67,-80.26],[25.72,-80.39]] },
+      { op:'Waymo', color:'#1b9e3f', area:'Metro active', mode:'Paid (Jan 2026)', note:'Core Miami & Brickell/Wynwood', radiusM:6500, c:[25.76,-80.20] }
+    ]},
+    'Orlando': { zoom:11, zones:[
+      { op:'Tesla', color:'#0a80d0', area:'~26.2 sq mi', mode:'Unsupervised (Model Y)', note:'Launched 21 Jul 2026', radiusM:4650, c:[28.538,-81.379] },
+      { op:'Waymo', color:'#1b9e3f', area:'Metro active', mode:'Paid (Apr 2026)', note:'Downtown Orlando corridor', radiusM:6200, c:[28.53,-81.39] }
+    ]},
+    'Tampa': { zoom:11, zones:[
+      { op:'Tesla', color:'#0a80d0', area:'~23.6 sq mi', mode:'Unsupervised (Model Y)', note:'Launched 21 Jul 2026', radiusM:4400, c:[27.951,-82.457] },
+      { op:'Waymo', color:'#1b9e3f', area:'Metro active', mode:'2026 rollout', note:'Tampa downtown / South Tampa', radiusM:5800, c:[27.94,-82.47] }
+    ]},
+    'San Francisco Bay Area': { zoom:9, zones:[
+      { op:'Tesla', color:'#64748b', area:'~1,098 sq mi', mode:'Supervised ONLY (CA DMV)', note:'Human safety driver required across Peninsula & South Bay',
+        poly:[[37.88,-122.52],[37.88,-122.14],[37.56,-121.82],[37.24,-121.80],[37.26,-122.22],[37.55,-122.52]] },
+      { op:'Waymo', color:'#1b9e3f', area:'SF + Peninsula', mode:'Paid (open to all)', note:'High-density 24/7 urban grid',
+        poly:[[37.81,-122.52],[37.81,-122.35],[37.52,-122.15],[37.38,-122.05],[37.39,-122.22],[37.65,-122.50]] },
+      { op:'Zoox', color:'#8b5cf6', area:'SF core', mode:'Free pilot', note:'SoMa / Mission / Downtown', radiusM:3200, c:[37.775,-122.41] }
+    ]},
+    'Phoenix': { zoom:10, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'~315 sq mi+', mode:'Paid (since 2020)', note:'World’s largest mature L4 metro grid (PHX + Tempe + Chandler + Scottsdale + Mesa)',
+        poly:[[33.66,-112.18],[33.64,-111.78],[33.28,-111.76],[33.28,-112.08],[33.42,-112.22]] }
+    ]},
+    'Los Angeles': { zoom:10, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'~79 sq mi+', mode:'Paid (Nov 2024)', note:'Santa Monica → Downtown LA → Beverly Hills → Culver City',
+        poly:[[34.11,-118.50],[34.11,-118.21],[33.96,-118.22],[33.98,-118.48]] }
+    ]},
+    'Las Vegas': { zoom:11, zones:[
+      { op:'Zoox', color:'#8b5cf6', area:'Strip corridor', mode:'Paid (since 10 Aug 2026)', note:'Las Vegas Strip & surrounding resorts',
+        poly:[[36.17,-115.20],[36.17,-115.13],[36.08,-115.14],[36.08,-115.20]] },
+      { op:'Waymo', color:'#1b9e3f', area:'Rolling out', mode:'Active 2026', note:'Central Las Vegas', radiusM:6500, c:[36.15,-115.16] }
+    ]},
+    'Atlanta': { zoom:11, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'~65 sq mi', mode:'Paid (via Uber)', note:'Midtown, Buckhead, Downtown & Old Fourth Ward', radiusM:7300, c:[33.77,-84.38] }
+    ]},
+    'Nashville': { zoom:11, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'Metro core', mode:'Paid (via Lyft)', note:'Downtown / Midtown Nashville', radiusM:6200, c:[36.16,-86.78] }
+    ]},
+    'Denver': { zoom:11, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'Metro core', mode:'Active 2026', note:'Central Denver', radiusM:6800, c:[39.74,-104.99] }
+    ]},
+    'San Diego': { zoom:11, zones:[
+      { op:'Waymo', color:'#1b9e3f', area:'Metro core', mode:'Active 2026', note:'Downtown / La Jolla corridor', radiusM:6800, c:[32.73,-117.16] }
+    ]},
+    'Dubai': { zoom:11, zones:[
+      { op:'Apollo Go / WeRide', color:'#0a80d0', area:'Commercial zones', mode:'Paid driverless (incl. Uber)', note:'Select Dubai urban districts', radiusM:6500, c:[25.19,55.27] }
+    ]},
+    'Abu Dhabi': { zoom:11, zones:[
+      { op:'WeRide / Apollo Go', color:'#0a80d0', area:'Yas / Saadiyat / Al Maryah', mode:'Paid driverless (incl. Uber)', note:'SAVI autonomous cluster zones', radiusM:7500, c:[24.48,54.48] }
+    ]},
+    'London': { zoom:11, zones:[
+      { op:'Wayve + Uber', color:'#0a80d0', area:'Inner London pilot', mode:'Safety driver (<20 cars)', note:'TfL private-hire framework', radiusM:5500, c:[51.51,-0.12] }
+    ]},
+    'Beijing': { zoom:11, zones:[
+      { op:'Pony.ai / WeRide / Apollo Go', color:'#1b9e3f', area:'Yizhuang / BDA zone', mode:'Paid driverless', note:'Beijing High-Level Autonomous Driving Demo Zone', radiusM:8500, c:[39.79,116.51] }
+    ]},
+    'Shanghai (Pudong)': { zoom:11, zones:[
+      { op:'Pony.ai', color:'#1b9e3f', area:'Pudong Jinqiao / Zhangjiang', mode:'Paid driverless', note:'Authorized L4 commercial zone', radiusM:7000, c:[31.22,121.60] }
+    ]},
+    'Guangzhou': { zoom:11, zones:[
+      { op:'Pony.ai / WeRide', color:'#1b9e3f', area:'Nansha / Huangpu', mode:'Paid driverless', note:'Authorized L4 commercial districts', radiusM:8500, c:[23.12,113.45] }
+    ]},
+    'Shenzhen': { zoom:11, zones:[
+      { op:'Pony.ai / Apollo Go', color:'#1b9e3f', area:'Nanshan / Bao’an / Pingshan', mode:'Paid driverless', note:'Core Shenzhen autonomous districts', radiusM:7800, c:[22.54,113.95] }
+    ]},
+    'Wuhan': { zoom:10, zones:[
+      { op:'Apollo Go', color:'#e8a317', area:'3 restarted districts', mode:'Restricted / free trial', note:'Restarted Aug 2026 after Mar stall pause', radiusM:9500, c:[30.55,114.22] }
+    ]},
+    'Singapore': { zoom:12, zones:[
+      { op:'WeRide / Pony.ai', color:'#0a80d0', area:'Punggol shuttle', mode:'Safety driver (Grab / Zig)', note:'Approved autonomous shuttle routes', radiusM:2800, c:[1.404,103.902] }
+    ]},
+    'Madrid': { zoom:11, zones:[
+      { op:'WeRide / Waymo', color:'#8a96a6', area:'Planned H1 2027', mode:'L4 licence / announced', note:'Upcoming European robotaxi hub', radiusM:5500, c:[40.42,-3.70] }
+    ]},
+    'Zagreb': { zoom:12, zones:[
+      { op:'Pony.ai + Verne', color:'#e8a317', area:'~22 km route', mode:'Invited driverless riders', note:'Launched Sep 2026 with Uber', radiusM:3800, c:[45.80,15.98] }
+    ]}
+  },
+
   // ---------- Tesla Financials, AI CapEx & Deferred Revenue (Q4 2025 – Q3 2026) ----------
   teslaFinancials: {
     asOf: 'Q3 2026 Form 10-Q (21 Oct 2026)',
