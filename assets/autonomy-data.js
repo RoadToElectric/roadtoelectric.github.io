@@ -388,7 +388,7 @@ const AUTONOMY = {
       stats:'0 injuries · 0 airbag deployments · 0 pedestrian/cyclist hits in primary-contact crashes',
       caveat:'Excludes edge cases such as a third-party pushing another car into a stopped Robotaxi and a pothole rider injury claim.'
     },
-    biasNote:'Operational bias matters: FSD (Supervised) miles skew toward highways, good weather, and attentive early adopters. Also, NHTSA’s 30-second rule misses disengagements occurring earlier than 30s before impact.'
+    biasNote:'Two crucial caveats: (1) Operational bias — FSD (Supervised) skews toward highways, good weather, and attentive drivers. (2) Saved-by-driver bias — whenever FSD makes a mistake but the human intervenes in time, NO accident is logged (crash reports count unrecovered crashes, not AI mistakes). And strategically, FSD (Supervised) is like a PHEV: useful and worth praising, yet never the end goal — without widely approved Level 5, it is only a tiny consolation prize.'
   },
 
   // ---------- Robotaxi birth & growth timeline (Jun 2025 – Dec 2026) ----------
